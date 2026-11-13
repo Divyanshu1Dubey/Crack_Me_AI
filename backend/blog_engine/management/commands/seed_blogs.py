@@ -38,7 +38,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import connection, transaction
 from django.utils import timezone
 
-from blog_engine.models import BlogPost, BlogSeedImport
+from blog_engine.models import BlogPost, BlogSeedImport, synced_status
 from blog_engine.seeding import (
     SeedDataError,
     content_hash,
@@ -160,10 +160,10 @@ def apply(steps):
             BlogPost.objects.create(slug=step.slug, is_published=step.publish, **step.values)
             record_import(step, step.hash)
         elif step.kind in ("update", "fill", "overwrite"):
-            # .update() bypasses BlogPost.save(), which counts the body otherwise.
+            # .update() bypasses BlogPost.save(), which counts the body and syncs the editorial status otherwise.
             BlogPost.objects.filter(pk=step.row.pk).update(
                 is_published=step.publish, updated=now, body_word_count=count_words(step.values["body"]),
-                **step.values)
+                editorial_status=synced_status(step.publish, step.row.editorial_status), **step.values)
             record_import(step, step.hash)
         elif step.kind == "unchanged":
             if step.imported is None or step.imported.content_hash != step.hash:
@@ -172,7 +172,8 @@ def apply(steps):
             if step.imported is None:
                 record_import(step, "")  # imported, but the content is the admin's
         elif step.kind == "unpublish":
-            BlogPost.objects.filter(pk=step.row.pk).update(is_published=False, updated=now)
+            BlogPost.objects.filter(pk=step.row.pk).update(
+                is_published=False, updated=now, editorial_status=synced_status(False, step.row.editorial_status))
             record_import(step, "")  # handled; a later deploy leaves the row to the admin
 
 

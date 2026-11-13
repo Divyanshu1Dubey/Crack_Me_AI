@@ -1,6 +1,7 @@
 import os
+from datetime import date
 
-from django.db.models import Count
+from django.db.models import Count, Q
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters, permissions, status, viewsets
 from rest_framework.decorators import action
@@ -10,7 +11,8 @@ from accounts.permissions import IsControlTowerAdmin
 from crack_cms.filters import BoundedSearchFilter
 from crack_cms.throttling import AnonRateThrottle, UserRateThrottle
 
-from .models import BlogPost
+from .editorial import EditorialError, clear_medical_review, record_medical_review
+from .models import BlogFeedback, BlogPost, BlogPostRevision, MedicalReviewer
 from .seeding import is_placeholder_body
 from .serializers import PUBLISH_NEEDS_BODY, BlogPostListSerializer, BlogPostSerializer
 from .text_stats import THIN_POST_WORDS
@@ -78,12 +80,13 @@ class BlogPostViewSet(viewsets.ModelViewSet):
     body (BlogPost.body_word_count); see blog_engine.text_stats.
     """
 
-    queryset = BlogPost.objects.all()
+    queryset = BlogPost.objects.select_related("medical_reviewer")
     # BoundedSearchFilter: ?search= (open to anonymous callers) keeps at most
     # 10 distinct terms of up to 100 characters; each term is an ILIKE per
     # search field.
     filter_backends = [DjangoFilterBackend, BoundedSearchFilter, filters.OrderingFilter]
-    filterset_fields = ["category", "difficulty", "is_published", "pinned", "trending", "author_id"]
+    filterset_fields = ["category", "difficulty", "is_published", "pinned", "trending", "author_id",
+                        "editorial_status", "article_type"]
     search_fields = ["title", "slug", "body", "excerpt", "tags", "author", "category"]
     # body_word_count, not the seed's word_count column (never shown, mostly wrong).
     ordering_fields = ["date_published", "created_at", "updated", "title", "body_word_count"]
@@ -132,6 +135,11 @@ class BlogPostViewSet(viewsets.ModelViewSet):
         categories = (
             posts.values("category").annotate(count=Count("id")).order_by("-count", "category")
         )
+        statuses = posts.values("editorial_status").annotate(count=Count("id"))
+        types = posts.values("article_type").annotate(count=Count("id"))
+        feedback = BlogFeedback.objects.aggregate(
+            yes=Count("id", filter=Q(helpful=True)), no=Count("id", filter=Q(helpful=False)),
+            open=Count("id", filter=Q(resolved=False) & (Q(helpful=False) | ~Q(comment=""))))
         return Response({
             "total": total,
             "published": published,
@@ -139,7 +147,39 @@ class BlogPostViewSet(viewsets.ModelViewSet):
             "thin": posts.filter(body_word_count__lt=THIN_POST_WORDS).count(),
             "thin_words": THIN_POST_WORDS,
             "categories": [{"name": row["category"], "count": row["count"]} for row in categories],
+            "editorial_statuses": {row["editorial_status"]: row["count"] for row in statuses},
+            "article_types": {row["article_type"]: row["count"] for row in types},
+            "proposed_revisions": BlogPostRevision.objects.filter(status="proposed").count(),
+            "medically_reviewed": sum(1 for post in posts.filter(medical_reviewer__isnull=False)
+                                      .select_related("medical_reviewer") if post.medical_review_is_current),
+            "feedback": feedback,
         })
+
+    @action(detail=True, methods=["post", "delete"], url_path="medical-review")
+    def medical_review(self, request, pk=None):
+        """Record (POST {reviewer, reviewed_on, confirm: true}) or remove (DELETE) the doctor's review of the
+        post's current text (blog_engine.editorial.record_medical_review)."""
+        post = self.get_object()
+        if request.method == "DELETE":
+            clear_medical_review(post)
+            return Response(BlogPostSerializer(post).data)
+        data = request.data if isinstance(request.data, dict) else {}
+        if data.get("confirm") is not True:
+            return Response({"detail": "Confirm that the reviewer read this version of the article."},
+                            status=status.HTTP_400_BAD_REQUEST)
+        reviewer = MedicalReviewer.objects.filter(pk=data.get("reviewer")).first() \
+            if str(data.get("reviewer") or "").isdigit() else None
+        if reviewer is None:
+            return Response({"detail": "Choose a reviewer."}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            reviewed_on = date.fromisoformat(str(data.get("reviewed_on") or ""))
+        except ValueError:
+            return Response({"detail": "Give the review date, e.g. 2026-11-14."}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            record_medical_review(post, reviewer, reviewed_on, request.user)
+        except EditorialError as exc:
+            return Response({"detail": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(BlogPostSerializer(post).data)
 
     @action(detail=True, methods=["post"], url_path="toggle-publish")
     def toggle_publish(self, request, pk=None):

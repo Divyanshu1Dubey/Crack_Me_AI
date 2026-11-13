@@ -19,6 +19,7 @@ from datetime import date
 
 from rest_framework import serializers
 
+from .editorial import EditorialError, check_status_change, medical_review_state, medical_review_summary
 from .models import BlogPost
 from .seeding import is_placeholder_body
 from .text_stats import is_thin, reading_time_label
@@ -33,6 +34,8 @@ MAX_TAGS = 40
 MAX_TAG_LENGTH = 80
 
 PUBLISH_NEEDS_BODY = "Add the article body before publishing this post."
+# Kinds of a public revision-history line (an update when absent).
+REVISION_KINDS = ("update", "correction", "review")
 
 
 def is_safe_link(value: str) -> bool:
@@ -91,7 +94,23 @@ class _BodyStatsFields(serializers.Serializer):
         return reading_time_label(obj.body_word_count)
 
 
-class BlogPostSerializer(_BodyStatsFields, serializers.ModelSerializer):
+class _EditorialFields(serializers.Serializer):
+    """The editorial workflow of a post (blog_engine.editorial). The medical review is read-only here: an admin
+    records it with POST /api/blog/posts/<id>/medical-review/."""
+
+    medical_review = serializers.SerializerMethodField(
+        help_text="The doctor's review shown on the article, or null (none, unverified reviewer, edited since).")
+    medical_review_state = serializers.SerializerMethodField(
+        help_text="none | current | out_of_date (the article changed after the review) | hidden (reviewer not public).")
+
+    def get_medical_review(self, obj):
+        return medical_review_summary(obj)
+
+    def get_medical_review_state(self, obj) -> str:
+        return medical_review_state(obj)
+
+
+class BlogPostSerializer(_BodyStatsFields, _EditorialFields, serializers.ModelSerializer):
     class Meta:
         model = BlogPost
         fields = [
@@ -126,6 +145,10 @@ class BlogPostSerializer(_BodyStatsFields, serializers.ModelSerializer):
             "pinned",
             "trending",
             "is_published",
+            "editorial_status",
+            "article_type",
+            "medical_review",
+            "medical_review_state",
             "created_at",
             "updated",
         ]
@@ -279,17 +302,27 @@ class BlogPostSerializer(_BodyStatsFields, serializers.ModelSerializer):
 
     def validate_revision_log(self, value):
         log = []
-        for i, item in enumerate(_items(value, {"date", "note"})):
+        for i, item in enumerate(_items(value, {"date", "note", "kind"})):
             day = _text(item, "date", "the date", i)
             if not _is_iso_date(day):
                 raise serializers.ValidationError(f"Item {i + 1}: use a date like 2026-11-04.")
-            log.append({"date": day, "note": _text(item, "note", "the note", i)})
+            entry = {"date": day, "note": _text(item, "note", "the note", i)}
+            kind = _text(item, "kind", "the kind", i, required=False)
+            if kind and kind not in REVISION_KINDS:
+                raise serializers.ValidationError(f"Item {i + 1}: the kind is one of {', '.join(REVISION_KINDS)}.")
+            if kind and kind != "update":
+                entry["kind"] = kind
+            log.append(entry)
         return log
 
     # ── whole post ──────────────────────────────────────────────────────
 
     def validate(self, attrs):
         instance = self.instance
+        try:
+            attrs = check_status_change(instance, attrs)
+        except EditorialError as exc:
+            raise serializers.ValidationError({"editorial_status": str(exc)}) from exc
         published = attrs.get("is_published", instance.is_published if instance else True)
         body = attrs.get("body", instance.body if instance else "")
         if published and is_placeholder_body(body):
@@ -297,7 +330,7 @@ class BlogPostSerializer(_BodyStatsFields, serializers.ModelSerializer):
         return attrs
 
 
-class BlogPostListSerializer(_BodyStatsFields, serializers.ModelSerializer):
+class BlogPostListSerializer(_BodyStatsFields, _EditorialFields, serializers.ModelSerializer):
     """Summary of a post: admin list rows and the public catalog (no body or lists)."""
 
     is_stub = serializers.SerializerMethodField(
@@ -330,6 +363,10 @@ class BlogPostListSerializer(_BodyStatsFields, serializers.ModelSerializer):
             "pinned",
             "trending",
             "is_published",
+            "editorial_status",
+            "article_type",
+            "medical_review",
+            "medical_review_state",
             "is_stub",
             "is_thin",
             "created_at",
