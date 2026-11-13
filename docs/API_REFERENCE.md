@@ -90,6 +90,10 @@ The full field list is `accounts.serializers.UserSerializer` (it also carries `i
 `is_subscribed` and `subscription_info` come from `Subscription` rows only (an active row; `is_premium` is also true for admins and superusers). The `CustomUser.is_subscribed` column is a mirror: a bare flag without a row no longer yields a "Legacy Early Bird (Lifetime)" plan. Accounts flagged before `accounts.0011` got real rows from migration `accounts.0026` where a signed payment is on record ([`DATA_MODEL.md`](./DATA_MODEL.md#subscription)).
 
 ### `PUT / PATCH /api/auth/profile/`
+
+Study profile fields (2026-11-14, private): `education_status`, `graduation_year`, `state`, `exam_attempt`,
+`daily_study_hours`, `preferred_subjects` (list), `bio` (≤ 280 characters). Allowed values are in
+`accounts/profile_options.py`; anything else answers `400` with the field's error.
 **Auth**: required.
 
 Partial update (PATCH) example:
@@ -856,6 +860,14 @@ screenshot, book / chapter / page); `GET /api/tests/<id>/review/` rows carry `st
 
 **AI**: `GET /api/ai/related-figures/?q=<text>` (signed-in) — up to four stem figures from past questions on the
 topic (free users: questions they may open), no AI call, throttle `ai_figures`.
+
+**Newsletter** (`blog_engine/newsletter.py`, 2026-11-14; public, throttle scope `newsletter`, per IP):
+`POST /api/blog/newsletter/subscribe/` `{email, topics?: ['cms'|'jobs'|'articles'], source?, website?}` answers
+`200 {detail}` with the same message for a new, pending or confirmed address (`400` only for an invalid address; a
+filled `website` honeypot stores nothing) and e-mails a confirmation link (at most once per 10 minutes while pending);
+`POST /api/blog/newsletter/confirm/` and `POST /api/blog/newsletter/unsubscribe/` take `{token}` (`404` for an unknown
+token; a confirmation after unsubscribing is void). The e-mailed links open `/newsletter/confirm?token=…` and
+`/newsletter/unsubscribe?token=…`, which call these on a click.
 
 **Blog** (`blog_engine`): public `GET /api/blog/posts/catalog/` (every published post with a body, unpaginated;
 what the public pages read), `GET /api/blog/posts/`, `GET /api/blog/posts/by-slug/<slug>/` (published only for

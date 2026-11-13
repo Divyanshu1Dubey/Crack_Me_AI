@@ -57,6 +57,7 @@ For hands-on work:
 |---|---|
 | [SCALING_ROADMAP.md](./SCALING_ROADMAP.md) | Scaling plan: current → 1K → 10K → 50K → 100K → 500K → 1M users (infra, DB, AI, cost) |
 | [IMPROVEMENTS.md](./IMPROVEMENTS.md) | Top 100 prioritized improvements (impact, difficulty, time, value, priority) |
+| [strategy/CRACK_CMS_3_ROADMAP.md](./strategy/CRACK_CMS_3_ROADMAP.md) | Crack CMS 3.0 (2026-11-14): tools hub, blog trust, newsletter, study profile; cited competitor research; revenue roadmap |
 
 ### Meta
 

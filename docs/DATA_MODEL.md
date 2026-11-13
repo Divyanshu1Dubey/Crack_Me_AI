@@ -42,6 +42,7 @@
 | `active_exam_track` | `FK(ExamTrack, SET_NULL)` | User's selected track |
 | `target_year` | `IntegerField` | User's target exam year |
 | `avatar_url` | `URLField` | |
+| `education_status`, `graduation_year`, `state`, `exam_attempt`, `daily_study_hours`, `preferred_subjects` (JSON list), `bio` | study profile (migration `accounts.0032`) | Private; allowed values in `accounts/profile_options.py` |
 | `scholarship_test_passed` | `BooleanField` | |
 | `scholarship_test_attempts` | `IntegerField` | |
 | `last_seen` | `DateTimeField` | |
@@ -890,6 +891,7 @@ Rules, commands and the review queue: [`ANSWER_KEY_AUDIT.md`](./ANSWER_KEY_AUDIT
 |---|---|---|
 | `BlogSeedImport` | `slug` (unique), `content_hash`, `imported_at`, `updated_at` | One row per static post `seed_blogs` handled (migration `blog_engine.0003`): a post deleted or renamed in the admin is never re-created, and a post an admin edited (row hash differs from `content_hash`) is kept unless `seed_blogs --update`. `BlogPost` ordering is `-date_published, -created_at, -id`. The public blog reads published `BlogPost` rows (`/api/blog/posts/catalog/`); the static modules in `frontend/src/content/blog/` are the seed (`seed_data/static_posts.json`) and the build-time fallback only. |
 | `GeneratedBlogDraft` | `slug` (unique), `kind` (`paper` / `term`), `created_at` | One row per draft `generate_pyq_blog_drafts` created (migration `blog_engine.0005`): a slug is generated once, so a draft deleted or renamed in the admin is not re-created. |
+| `NewsletterSubscriber` | `email` (unique), `topics` (JSON), `source`, `token` (unique), `consent_text`, `created_at`, `confirmation_sent_at`, `confirmed_at`, `unsubscribed_at` | Newsletter double opt-in (migration `blog_engine.0006`, `blog_engine/newsletter.py`): active only when confirmed and not unsubscribed; a returning reader gets a new token. Read-only in Django admin (no manual adds). |
 | `BlogPost.body_word_count` | `PositiveIntegerField`, not editable (migration `blog_engine.0004`, which counts the existing rows) | Words in `body` (`blog_engine/text_stats.py count_words`), recounted by `BlogPost.save()` whenever the body is written (and by `seed_blogs`' bulk updates). The API's read-only `word_count` / `reading_time` / `is_thin` come from it. The older `word_count` / `reading_time` columns hold the static seed's metadata (part of the seed content hash, so kept) and are never shown. |
 
 Blog images are files, not rows: `MEDIA_ROOT/blog/<yyyy>/<mm>/<sha256-32>.<ext>` (`blog_engine/images.py`), written by
