@@ -5,6 +5,7 @@ import { getAllCmsSubjects } from '@/lib/subjectHubData';
 import { getAllCmsCutoffYears } from '@/lib/cutoffData';
 import { getAllCmsBookSlugs } from '@/lib/bookDeepDiveData';
 import { getAllCmsStrategySlugs } from '@/lib/strategyData';
+import { CALCULATOR_SLUGS } from '@/lib/medcalc/registry';
 import {
     MIN_INDEXABLE_TAG_POSTS,
     authorSlugsOf,
@@ -206,6 +207,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { path: '/tools/mock-test-analyzer', priority: 0.75, changeFrequency: 'monthly' as const },
         { path: '/tools/exam-readiness-score', priority: 0.75, changeFrequency: 'monthly' as const },
         { path: '/tools/pyq-attempt-analyzer', priority: 0.75, changeFrequency: 'monthly' as const },
+
+        // Medical, biostatistics and study calculators (lib/medcalc/registry.ts, app/tools/[slug]); formulas rarely change
+        { path: '/tools', priority: 0.85, changeFrequency: 'monthly' as const },
+        ...CALCULATOR_SLUGS.map((slug) => ({ path: `/tools/${slug}`, priority: 0.7, changeFrequency: 'yearly' as const })),
     ];
 
     const staticEntries = publicRoutes.map((r) => ({

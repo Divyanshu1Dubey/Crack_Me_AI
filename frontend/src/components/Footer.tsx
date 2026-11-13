@@ -68,6 +68,20 @@ export default function Footer() {
             ],
         },
         {
+            title: 'Tools',
+            links: [
+                { label: 'All Medical Calculators', href: '/tools' },
+                { label: 'BMI (Indian cut-offs)', href: '/tools/bmi-calculator' },
+                { label: 'eGFR (CKD-EPI 2021)', href: '/tools/egfr-calculator' },
+                { label: 'Glasgow Coma Scale', href: '/tools/glasgow-coma-scale-calculator' },
+                { label: 'Due Date & Gestational Age', href: '/tools/due-date-calculator' },
+                { label: 'Sensitivity & Specificity', href: '/tools/sensitivity-specificity-calculator' },
+                { label: 'Sample Size', href: '/tools/sample-size-calculator' },
+                { label: 'UPSC CMS Score Calculator', href: '/tools/score-calculator' },
+                { label: 'Pomodoro Study Timer', href: '/tools/pomodoro-timer' },
+            ],
+        },
+        {
             title: 'Guides',
             links: [
                 { label: 'All Guides', href: '/guides' },

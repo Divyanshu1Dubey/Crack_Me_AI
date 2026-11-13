@@ -1,5 +1,18 @@
 from django.contrib import admin
-from .models import BlogPost, BlogSeedImport
+from .models import BlogPost, BlogSeedImport, NewsletterSubscriber
+
+
+@admin.register(NewsletterSubscriber)
+class NewsletterSubscriberAdmin(admin.ModelAdmin):
+    """Read-mostly: subscribers manage themselves through the e-mailed links (blog_engine.newsletter)."""
+
+    list_display = ("email", "topics", "source", "created_at", "confirmed_at", "unsubscribed_at")
+    list_filter = ("confirmed_at", "unsubscribed_at")
+    search_fields = ("email",)
+    readonly_fields = ("email", "token", "consent_text", "source", "created_at", "confirmation_sent_at", "confirmed_at", "unsubscribed_at")
+
+    def has_add_permission(self, request):
+        return False  # a subscription needs the reader's own opt-in
 
 
 @admin.action(description="Publish selected posts")

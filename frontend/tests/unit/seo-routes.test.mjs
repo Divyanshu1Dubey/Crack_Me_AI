@@ -117,6 +117,11 @@ test('tool, /cms/salary and /cms/exam-pattern canonicals point at their own URL'
         const file = path.join(toolDir, dir, 'page.tsx');
         if (!existsSync(file)) continue;
         const src = readFileSync(file, 'utf8');
+        if (dir === '[slug]') {
+            // The calculators of lib/medcalc/registry.ts share one route; each page's canonical is its own /tools/<slug>.
+            assert.match(src, /buildGuideMetadata\(\{ title: def\.title, description: def\.summary, slug, path: `\/tools\/\$\{slug\}` \}\)/, '[slug] passes /tools path');
+            continue;
+        }
         const slug = src.match(/const slug = '([^']+)'/)[1];
         assert.equal(slug, dir, `${dir} slug`);
         assert.match(src, /buildGuideMetadata\(\{ title, description, slug, path: `\/tools\/\$\{slug\}` \}\)/, `${dir} passes /tools path`);

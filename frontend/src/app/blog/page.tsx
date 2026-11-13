@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, BookOpen, Sparkles } from 'lucide-react';
 import { BlogCard } from '@/components/BlogCard';
 import BlogExplorer from '@/components/blog/BlogExplorer';
+import NewsletterSignup from '@/components/blog/NewsletterSignup';
 import { TrackedLink } from '@/components/TrackedLink';
 import { buildPageMetadata, jsonLdString } from '@/lib/metadata';
 import { categoriesOf, loadBlogCatalog, toCardData, type BlogPost } from '@/lib/blog';
@@ -159,6 +160,10 @@ export default async function BlogIndexPage() {
                             No posts yet. Check back soon.
                         </div>
                     )}
+
+                    <div className="mt-14">
+                        <NewsletterSignup source="/blog" />
+                    </div>
 
                     {categories.length > 0 && (
                         <nav aria-label="Blog categories" className="mt-14 border-t border-border pt-8">

@@ -1,0 +1,1254 @@
+/**
+ * The calculators of /tools: inputs, the calculation (formulas.ts), how to read the result, limitations, sources and
+ * FAQs. One definition drives the widget, the page text, the metadata and the FAQ structured data.
+ *
+ * Rules: every formula has its published source; results are educational, never a diagnosis or a treatment
+ * recommendation (scores stop at the published risk category); references are real citations, linked to a PubMed
+ * search rather than to a guessed URL. Tests: tests/unit/medcalc.test.ts.
+ */
+import * as F from './formulas';
+import type { CalcResult, CalculatorDef, CategoryId, Computed, InputDef, Values } from './types';
+
+export type { CalculatorDef, CategoryId } from './types';
+
+export const CATEGORIES: { id: CategoryId; title: string; blurb: string }[] = [
+    { id: 'body', title: 'Body measurements', blurb: 'BMI with Indian cut-offs, body surface area and dosing weights.' },
+    { id: 'pregnancy', title: 'Pregnancy dating', blurb: "Due date by Naegele's rule and gestational age." },
+    { id: 'labs', title: 'Labs & electrolytes', blurb: 'Corrected calcium and sodium, anion gap, osmolality.' },
+    { id: 'kidney', title: 'Kidney function', blurb: 'eGFR (CKD-EPI 2021) and Cockcroft-Gault creatinine clearance.' },
+    { id: 'cardio', title: 'Cardiovascular', blurb: 'MAP, QTc and atrial fibrillation risk scores.' },
+    { id: 'scores', title: 'Clinical scores', blurb: 'GCS, APGAR, CURB-65, Wells, Centor and qSOFA.' },
+    { id: 'biostat', title: 'Biostatistics & PSM', blurb: 'Diagnostic tests, risk ratios, sample size and vital statistics.' },
+    { id: 'study', title: 'Study tools', blurb: 'UPSC CMS score, study plan, revision dates, countdown and a focus timer.' },
+];
+
+// ── helpers ──────────────────────────────────────────────────────────────────
+
+const fmt = (x: number, digits = 1) =>
+    Number.isFinite(x) ? x.toLocaleString('en-IN', { maximumFractionDigits: digits, minimumFractionDigits: 0 }) : '–';
+const pct = (x: number, digits = 1) => (Number.isFinite(x) ? `${fmt(x * 100, digits)}%` : '–');
+const day = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const flag = (v: Values, id: string) => v[id] === true;
+const str = (v: Values, id: string) => (typeof v[id] === 'string' ? (v[id] as string) : '');
+
+function parseDate(raw: string): Date | null {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return null;
+    const d = new Date(`${raw}T00:00:00Z`);
+    return Number.isNaN(d.getTime()) ? null : d;
+}
+
+/** Read and range-check the numeric inputs `ids`; an error message when one is missing or out of range. */
+function numbers(inputs: InputDef[], v: Values, ids: string[]): Record<string, number> | string {
+    const out: Record<string, number> = {};
+    for (const id of ids) {
+        const input = inputs.find((i) => i.id === id);
+        if (!input || input.kind !== 'number') continue;
+        const raw = str(v, id).trim();
+        if (raw === '') {
+            if (input.optional) continue;
+            return `Enter the ${input.label.toLowerCase()}.`;
+        }
+        const x = Number(raw);
+        if (!Number.isFinite(x)) return `The ${input.label.toLowerCase()} must be a number.`;
+        if ((input.min !== undefined && x < input.min) || (input.max !== undefined && x > input.max)) {
+            return `The ${input.label.toLowerCase()} must be between ${input.min} and ${input.max}${input.unit ? ` ${input.unit}` : ''}.`;
+        }
+        out[id] = x;
+    }
+    return out;
+}
+
+function withNumbers(inputs: InputDef[], v: Values, ids: string[], body: (x: Record<string, number>) => Computed): Computed {
+    const x = numbers(inputs, v, ids);
+    return typeof x === 'string' ? { error: x } : body(x);
+}
+
+/** A point score: toggles add their points, selects add the number in their value. */
+function scorePoints(inputs: InputDef[], v: Values): number {
+    let total = 0;
+    for (const input of inputs) {
+        if (input.kind === 'toggle' && flag(v, input.id)) total += input.points ?? 1;
+        if (input.kind === 'select') {
+            const p = Number(str(v, input.id));
+            if (Number.isFinite(p)) total += p;
+        }
+    }
+    return total;
+}
+
+const yes = (id: string, label: string, points = 1, help?: string): InputDef => ({ kind: 'toggle', id, label, points, help });
+const sexInput: InputDef = { kind: 'select', id: 'sex', label: 'Sex', options: [{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }] };
+const sexOf = (v: Values): 'male' | 'female' => (str(v, 'sex') === 'female' ? 'female' : 'male');
+
+const EDU = 'For learning and exam preparation; it does not replace clinical assessment or local protocols.';
+
+// ── definitions ──────────────────────────────────────────────────────────────
+
+const bmiInputs: InputDef[] = [
+    { kind: 'number', id: 'weight', label: 'Weight', unit: 'kg', min: 2, max: 400, step: 0.1 },
+    { kind: 'number', id: 'height', label: 'Height', unit: 'cm', min: 40, max: 250, step: 0.1 },
+];
+
+const bsaInputs = bmiInputs;
+
+const ibwInputs: InputDef[] = [
+    { kind: 'number', id: 'height', label: 'Height', unit: 'cm', min: 120, max: 250, step: 0.1 },
+    { kind: 'number', id: 'weight', label: 'Actual body weight', unit: 'kg', min: 20, max: 400, step: 0.1, optional: true,
+      help: 'Optional: gives the adjusted body weight too.' },
+    sexInput,
+];
+
+const dueInputs: InputDef[] = [
+    { kind: 'date', id: 'lmp', label: 'First day of the last menstrual period' },
+    { kind: 'number', id: 'cycle', label: 'Usual cycle length', unit: 'days', min: 20, max: 45, step: 1 },
+    { kind: 'date', id: 'on', label: 'Gestational age on (date)', optional: true, help: 'Leave empty for today.' },
+];
+
+const calciumInputs: InputDef[] = [
+    { kind: 'select', id: 'units', label: 'Units', options: [{ value: 'conv', label: 'mg/dL and g/dL' }, { value: 'si', label: 'mmol/L and g/L' }] },
+    { kind: 'number', id: 'ca', label: 'Total serum calcium', min: 0.5, max: 20, step: 0.01, help: 'mg/dL, or mmol/L with SI units.' },
+    { kind: 'number', id: 'alb', label: 'Serum albumin', min: 0.5, max: 60, step: 0.1, help: 'g/dL, or g/L with SI units.' },
+];
+
+const agInputs: InputDef[] = [
+    { kind: 'number', id: 'na', label: 'Sodium', unit: 'mEq/L', min: 90, max: 200, step: 0.1 },
+    { kind: 'number', id: 'cl', label: 'Chloride', unit: 'mEq/L', min: 50, max: 160, step: 0.1 },
+    { kind: 'number', id: 'hco3', label: 'Bicarbonate', unit: 'mEq/L', min: 1, max: 60, step: 0.1 },
+    { kind: 'number', id: 'k', label: 'Potassium', unit: 'mEq/L', min: 1, max: 10, step: 0.1, optional: true, help: 'Optional: most labs leave potassium out.' },
+    { kind: 'number', id: 'alb', label: 'Albumin', unit: 'g/dL', min: 0.5, max: 6, step: 0.1, optional: true, help: 'Optional: for the albumin-corrected gap.' },
+];
+
+const osmInputs: InputDef[] = [
+    { kind: 'number', id: 'na', label: 'Sodium', unit: 'mEq/L', min: 90, max: 200, step: 0.1 },
+    { kind: 'number', id: 'glucose', label: 'Glucose', unit: 'mg/dL', min: 10, max: 3000, step: 1 },
+    { kind: 'number', id: 'bun', label: 'Blood urea nitrogen (BUN)', unit: 'mg/dL', min: 1, max: 300, step: 0.1,
+      help: 'BUN, not urea: urea (mg/dL) ÷ 2.14 = BUN.' },
+    { kind: 'number', id: 'measured', label: 'Measured osmolality', unit: 'mOsm/kg', min: 150, max: 500, step: 1, optional: true,
+      help: 'Optional: gives the osmolal gap.' },
+];
+
+const naInputs: InputDef[] = [
+    { kind: 'number', id: 'na', label: 'Measured sodium', unit: 'mEq/L', min: 90, max: 200, step: 0.1 },
+    { kind: 'number', id: 'glucose', label: 'Glucose', unit: 'mg/dL', min: 10, max: 3000, step: 1 },
+];
+
+const egfrInputs: InputDef[] = [
+    { kind: 'number', id: 'scr', label: 'Serum creatinine', unit: 'mg/dL', min: 0.1, max: 25, step: 0.01, help: 'µmol/L ÷ 88.4 = mg/dL.' },
+    { kind: 'number', id: 'age', label: 'Age', unit: 'years', min: 18, max: 110, step: 1 },
+    sexInput,
+];
+
+const crclInputs: InputDef[] = [
+    { kind: 'number', id: 'age', label: 'Age', unit: 'years', min: 18, max: 110, step: 1 },
+    { kind: 'number', id: 'weight', label: 'Weight', unit: 'kg', min: 20, max: 300, step: 0.1 },
+    { kind: 'number', id: 'scr', label: 'Serum creatinine', unit: 'mg/dL', min: 0.1, max: 25, step: 0.01 },
+    sexInput,
+];
+
+const bpInputs: InputDef[] = [
+    { kind: 'number', id: 'sbp', label: 'Systolic blood pressure', unit: 'mmHg', min: 40, max: 300, step: 1 },
+    { kind: 'number', id: 'dbp', label: 'Diastolic blood pressure', unit: 'mmHg', min: 20, max: 200, step: 1 },
+];
+
+const qtcInputs: InputDef[] = [
+    { kind: 'number', id: 'qt', label: 'Measured QT interval', unit: 'ms', min: 200, max: 800, step: 1 },
+    { kind: 'number', id: 'hr', label: 'Heart rate', unit: 'beats/min', min: 30, max: 220, step: 1 },
+];
+
+const gcsInputs: InputDef[] = [
+    { kind: 'select', id: 'eye', label: 'Eye opening', options: [
+        { value: '4', label: '4 · Spontaneous' }, { value: '3', label: '3 · To sound' },
+        { value: '2', label: '2 · To pressure' }, { value: '1', label: '1 · None' }] },
+    { kind: 'select', id: 'verbal', label: 'Verbal response', options: [
+        { value: '5', label: '5 · Oriented' }, { value: '4', label: '4 · Confused' }, { value: '3', label: '3 · Words' },
+        { value: '2', label: '2 · Sounds' }, { value: '1', label: '1 · None' }, { value: 'T', label: 'Not testable (e.g. intubated)' }] },
+    { kind: 'select', id: 'motor', label: 'Best motor response', options: [
+        { value: '6', label: '6 · Obeys commands' }, { value: '5', label: '5 · Localising' },
+        { value: '4', label: '4 · Normal flexion' }, { value: '3', label: '3 · Abnormal flexion' },
+        { value: '2', label: '2 · Extension' }, { value: '1', label: '1 · None' }] },
+];
+
+const apgarInputs: InputDef[] = [
+    { kind: 'select', id: 'appearance', label: 'Appearance (colour)', options: [
+        { value: '2', label: '2 · Pink all over' }, { value: '1', label: '1 · Body pink, extremities blue' }, { value: '0', label: '0 · Blue or pale all over' }] },
+    { kind: 'select', id: 'pulse', label: 'Pulse (heart rate)', options: [
+        { value: '2', label: '2 · 100/min or more' }, { value: '1', label: '1 · Below 100/min' }, { value: '0', label: '0 · Absent' }] },
+    { kind: 'select', id: 'grimace', label: 'Grimace (reflex irritability)', options: [
+        { value: '2', label: '2 · Cry, cough or pulls away' }, { value: '1', label: '1 · Grimace' }, { value: '0', label: '0 · No response' }] },
+    { kind: 'select', id: 'activity', label: 'Activity (muscle tone)', options: [
+        { value: '2', label: '2 · Active movement' }, { value: '1', label: '1 · Some flexion' }, { value: '0', label: '0 · Limp' }] },
+    { kind: 'select', id: 'respiration', label: 'Respiration', options: [
+        { value: '2', label: '2 · Good, crying' }, { value: '1', label: '1 · Slow or irregular' }, { value: '0', label: '0 · Absent' }] },
+];
+
+const curbInputs: InputDef[] = [
+    yes('confusion', 'Confusion (new disorientation in person, place or time)'),
+    yes('urea', 'Urea above 7 mmol/L (BUN above 19 mg/dL)'),
+    yes('rr', 'Respiratory rate 30/min or more'),
+    yes('bp', 'Systolic BP below 90 mmHg or diastolic 60 mmHg or less'),
+    yes('age', 'Age 65 years or more'),
+];
+
+const wellsDvtInputs: InputDef[] = [
+    yes('cancer', 'Active cancer (treatment ongoing, within 6 months, or palliative)'),
+    yes('paralysis', 'Paralysis, paresis or recent plaster immobilisation of the leg'),
+    yes('bedridden', 'Bedridden 3 days or more, or major surgery within 12 weeks'),
+    yes('tenderness', 'Localised tenderness along the deep venous system'),
+    yes('swollen', 'Entire leg swollen'),
+    yes('calf', 'Calf swelling more than 3 cm compared with the other leg'),
+    yes('pitting', 'Pitting oedema confined to the symptomatic leg'),
+    yes('collaterals', 'Collateral superficial veins (not varicose)'),
+    yes('previous', 'Previously documented DVT'),
+    yes('alternative', 'Alternative diagnosis at least as likely as DVT', -2),
+];
+
+const wellsPeInputs: InputDef[] = [
+    yes('dvtSigns', 'Clinical signs and symptoms of DVT', 3),
+    yes('peLikely', 'PE is the most likely diagnosis', 3),
+    yes('hr', 'Heart rate above 100/min', 1.5),
+    yes('immobile', 'Immobilisation 3 days or more, or surgery in the previous 4 weeks', 1.5),
+    yes('previous', 'Previous DVT or PE', 1.5),
+    yes('haemoptysis', 'Haemoptysis', 1),
+    yes('cancer', 'Malignancy (treatment within 6 months or palliative)', 1),
+];
+
+const chadsInputs: InputDef[] = [
+    yes('chf', 'Congestive heart failure or LV dysfunction'),
+    yes('htn', 'Hypertension'),
+    { kind: 'select', id: 'age', label: 'Age', options: [
+        { value: '0', label: 'Under 65 years' }, { value: '1', label: '65–74 years' }, { value: '2', label: '75 years or more' }] },
+    yes('dm', 'Diabetes mellitus'),
+    yes('stroke', 'Prior stroke, TIA or thromboembolism', 2),
+    yes('vascular', 'Vascular disease (prior MI, peripheral artery disease or aortic plaque)'),
+    { kind: 'select', id: 'sex', label: 'Sex category', options: [{ value: '0', label: 'Male' }, { value: '1', label: 'Female' }] },
+];
+
+const hasBledInputs: InputDef[] = [
+    yes('h', 'Hypertension (uncontrolled, systolic above 160 mmHg)'),
+    yes('renal', 'Abnormal renal function (dialysis, transplant or creatinine 2.26 mg/dL or more)'),
+    yes('liver', 'Abnormal liver function (cirrhosis, or bilirubin above 2× and AST/ALT above 3× normal)'),
+    yes('stroke', 'Prior stroke'),
+    yes('bleeding', 'Prior major bleeding or predisposition to bleeding'),
+    yes('inr', 'Labile INR (time in therapeutic range below 60%)'),
+    yes('elderly', 'Age above 65 years'),
+    yes('drugs', 'Antiplatelet drugs or NSAIDs'),
+    yes('alcohol', 'Alcohol use (8 or more drinks a week)'),
+];
+
+const centorInputs: InputDef[] = [
+    yes('exudate', 'Tonsillar exudate or swelling'),
+    yes('nodes', 'Tender or swollen anterior cervical lymph nodes'),
+    yes('fever', 'Temperature above 38 °C'),
+    yes('cough', 'Cough absent'),
+    { kind: 'select', id: 'age', label: 'Age (McIsaac modification)', options: [
+        { value: '1', label: '3–14 years (+1)' }, { value: '0', label: '15–44 years (0)' }, { value: '-1', label: '45 years or more (−1)' }] },
+];
+
+const qsofaInputs: InputDef[] = [
+    yes('rr', 'Respiratory rate 22/min or more'),
+    yes('mentation', 'Altered mentation (GCS below 15)'),
+    yes('sbp', 'Systolic blood pressure 100 mmHg or less'),
+];
+
+const dxInputs: InputDef[] = [
+    { kind: 'number', id: 'a', label: 'True positives (a)', min: 0, max: 1e9, step: 1, help: 'Test positive, disease present.' },
+    { kind: 'number', id: 'b', label: 'False positives (b)', min: 0, max: 1e9, step: 1, help: 'Test positive, disease absent.' },
+    { kind: 'number', id: 'c', label: 'False negatives (c)', min: 0, max: 1e9, step: 1, help: 'Test negative, disease present.' },
+    { kind: 'number', id: 'd', label: 'True negatives (d)', min: 0, max: 1e9, step: 1, help: 'Test negative, disease absent.' },
+];
+
+const riskInputs: InputDef[] = [
+    { kind: 'number', id: 'e1', label: 'Events in group 1', min: 0, max: 1e9, step: 1, help: 'Exposed or treated group.' },
+    { kind: 'number', id: 'n1', label: 'Total in group 1', min: 1, max: 1e9, step: 1 },
+    { kind: 'number', id: 'e2', label: 'Events in group 2', min: 0, max: 1e9, step: 1, help: 'Unexposed or control group.' },
+    { kind: 'number', id: 'n2', label: 'Total in group 2', min: 1, max: 1e9, step: 1 },
+];
+
+const ssInputs: InputDef[] = [
+    { kind: 'select', id: 'mode', label: 'Estimating', options: [{ value: 'proportion', label: 'A proportion (prevalence)' }, { value: 'mean', label: 'A mean' }] },
+    { kind: 'select', id: 'confidence', label: 'Confidence level', options: [{ value: '95', label: '95%' }, { value: '90', label: '90%' }, { value: '99', label: '99%' }] },
+    { kind: 'number', id: 'p', label: 'Expected proportion', unit: '%', min: 0.1, max: 99.9, step: 0.1, optional: true, help: 'For a proportion; 50% if unknown (largest sample).' },
+    { kind: 'number', id: 'sd', label: 'Expected standard deviation', min: 0.0001, max: 1e9, step: 0.01, optional: true, help: 'For a mean, in the unit of the measurement.' },
+    { kind: 'number', id: 'd', label: 'Absolute precision (margin of error)', min: 0.0001, max: 1e9, step: 0.01,
+      help: 'Percentage points for a proportion (e.g. 5), or the unit of the mean.' },
+    { kind: 'number', id: 'population', label: 'Population size', min: 1, max: 1e10, step: 1, optional: true, help: 'Optional: finite population correction.' },
+];
+
+const RATES: Record<string, { label: string; numerator: string; denominator: string; per: number; unit: string }> = {
+    cbr: { label: 'Crude birth rate', numerator: 'live births in the year', denominator: 'mid-year population', per: 1000, unit: 'per 1,000 population' },
+    cdr: { label: 'Crude death rate', numerator: 'deaths in the year', denominator: 'mid-year population', per: 1000, unit: 'per 1,000 population' },
+    imr: { label: 'Infant mortality rate', numerator: 'deaths under 1 year of age', denominator: 'live births in the year', per: 1000, unit: 'per 1,000 live births' },
+    nmr: { label: 'Neonatal mortality rate', numerator: 'deaths in the first 28 days', denominator: 'live births in the year', per: 1000, unit: 'per 1,000 live births' },
+    mmr: { label: 'Maternal mortality ratio', numerator: 'maternal deaths', denominator: 'live births in the same period', per: 100000, unit: 'per 100,000 live births' },
+    gfr: { label: 'General fertility rate', numerator: 'live births in the year', denominator: 'women aged 15–49 at mid-year', per: 1000, unit: 'per 1,000 women aged 15–49' },
+    cfr: { label: 'Case fatality rate', numerator: 'deaths from the disease', denominator: 'cases of the disease', per: 100, unit: '%' },
+    incidence: { label: 'Incidence (cumulative)', numerator: 'new cases in the period', denominator: 'population at risk at the start', per: 1000, unit: 'per 1,000 at risk' },
+    prevalence: { label: 'Point prevalence', numerator: 'existing cases at a point in time', denominator: 'population at that time', per: 1000, unit: 'per 1,000 population' },
+    attack: { label: 'Attack rate', numerator: 'new cases during the outbreak', denominator: 'population at risk', per: 100, unit: '%' },
+};
+
+const rateInputs: InputDef[] = [
+    { kind: 'select', id: 'type', label: 'Measure', options: Object.entries(RATES).map(([value, r]) => ({ value, label: r.label })) },
+    { kind: 'number', id: 'num', label: 'Numerator', min: 0, max: 1e12, step: 1, help: 'The events named in the definition below.' },
+    { kind: 'number', id: 'den', label: 'Denominator', min: 1, max: 1e13, step: 1 },
+];
+
+export const CALCULATORS: CalculatorDef[] = [
+    {
+        slug: 'bmi-calculator',
+        title: 'BMI calculator with Asian Indian cut-offs',
+        category: 'body',
+        summary: 'Body mass index from weight and height, classified by the WHO adult categories and the lower Asian Indian cut-offs.',
+        keywords: ['BMI calculator', 'body mass index', 'BMI for Indians', 'obesity cut-off Asian Indian'],
+        inputs: bmiInputs,
+        defaults: { weight: '70', height: '170' },
+        compute: (v) => withNumbers(bmiInputs, v, ['weight', 'height'], ({ weight, height }) => {
+            const value = F.bmi(weight, height);
+            const indian = F.bmiIndianCategory(value);
+            return {
+                primary: { label: 'Body mass index', value: fmt(value), unit: 'kg/m²' },
+                items: [{ label: 'WHO category', value: F.bmiWhoCategory(value) }, { label: 'Asian Indian category', value: indian }],
+                interpretation: { level: indian === 'Normal' ? 'normal' : 'caution', text: `By the Asian Indian cut-offs this is ${indian.toLowerCase()}.` },
+                steps: [`BMI = ${fmt(weight)} kg ÷ (${fmt(height / 100, 2)} m)² = ${fmt(value)} kg/m²`],
+            };
+        }),
+        formula: ['BMI = weight (kg) ÷ height (m)²'],
+        interpretation: [
+            'WHO (adults): underweight below 18.5; normal 18.5–24.9; overweight 25–29.9; obesity 30 or more (class I 30–34.9, II 35–39.9, III 40 or more).',
+            'Asian Indian consensus (2009): normal 18.0–22.9; overweight 23.0–24.9; obesity 25 or more. Asian Indians carry more body fat and metabolic risk at a given BMI.',
+        ],
+        limitations: ['BMI does not separate muscle from fat or show where fat is stored; waist circumference adds information.',
+            'Not for children and adolescents (use BMI-for-age charts), pregnancy or very muscular people.', EDU],
+        references: [
+            { text: 'WHO Expert Consultation. Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies. Lancet. 2004.', pubmed: 'Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies' },
+            { text: 'Misra A, Chowbey P, Makkar BM, et al. Consensus statement for diagnosis of obesity, abdominal obesity and the metabolic syndrome for Asian Indians and recommendations for physical activity, medical and surgical management. J Assoc Physicians India. 2009.', pubmed: 'Consensus statement for diagnosis of obesity, abdominal obesity and the metabolic syndrome for Asian Indians' },
+        ],
+        faqs: [
+            { q: 'What BMI counts as overweight for Indians?', a: 'The 2009 Indian consensus statement uses 23.0–24.9 kg/m² for overweight and 25 kg/m² or more for obesity, lower than the WHO international cut-offs of 25 and 30.' },
+            { q: 'Why are the Indian cut-offs lower?', a: 'At the same BMI, Asian Indians have more body fat and a higher risk of diabetes and cardiovascular disease than white Europeans, so the risk begins at a lower BMI.' },
+            { q: 'Can I use BMI for a child?', a: 'No. Children are assessed with BMI-for-age percentiles or z-scores on growth charts, not with adult cut-offs.' },
+        ],
+        related: ['body-surface-area-calculator', 'ideal-body-weight-calculator'],
+    },
+    {
+        slug: 'body-surface-area-calculator',
+        title: 'Body surface area (BSA) calculator',
+        category: 'body',
+        summary: 'Body surface area in m² by the Mosteller and Du Bois formulas, from height and weight.',
+        keywords: ['BSA calculator', 'body surface area', 'Mosteller formula', 'Du Bois formula'],
+        inputs: bsaInputs,
+        defaults: { weight: '70', height: '170' },
+        compute: (v) => withNumbers(bsaInputs, v, ['weight', 'height'], ({ weight, height }) => {
+            const m = F.bsaMosteller(weight, height);
+            const d = F.bsaDuBois(weight, height);
+            return {
+                primary: { label: 'BSA (Mosteller)', value: fmt(m, 2), unit: 'm²' },
+                items: [{ label: 'BSA (Du Bois)', value: `${fmt(d, 2)} m²` }],
+                steps: [`Mosteller: √(${fmt(height)} × ${fmt(weight)} ÷ 3600) = ${fmt(m, 2)} m²`,
+                        `Du Bois: 0.007184 × ${fmt(weight)}^0.425 × ${fmt(height)}^0.725 = ${fmt(d, 2)} m²`],
+            };
+        }),
+        formula: ['Mosteller: BSA (m²) = √(height (cm) × weight (kg) ÷ 3600)', 'Du Bois: BSA (m²) = 0.007184 × weight^0.425 × height^0.725'],
+        interpretation: ['An average adult is about 1.7–1.9 m². The two formulas agree closely for most adults.'],
+        limitations: ['Estimates, not measurements; they diverge at extremes of body size.', 'Drug dosing by BSA follows the product and protocol, not this page.', EDU],
+        references: [
+            { text: 'Mosteller RD. Simplified calculation of body-surface area. N Engl J Med. 1987.', pubmed: 'Simplified calculation of body-surface area Mosteller' },
+            { text: 'Du Bois D, Du Bois EF. A formula to estimate the approximate surface area if height and weight be known. Arch Intern Med. 1916.', pubmed: 'A formula to estimate the approximate surface area if height and weight be known' },
+        ],
+        faqs: [
+            { q: 'Which BSA formula should I use?', a: 'Mosteller is the simplest and is widely used; Du Bois is the oldest. For most adults they differ by a few hundredths of a square metre.' },
+            { q: 'Where is BSA used?', a: 'To index cardiac output (cardiac index), to scale some drug doses such as chemotherapy, and in renal and burn calculations.' },
+        ],
+        related: ['bmi-calculator', 'ideal-body-weight-calculator'],
+    },
+    {
+        slug: 'ideal-body-weight-calculator',
+        title: 'Ideal and adjusted body weight calculator',
+        category: 'body',
+        summary: 'Ideal body weight by the Devine formula and adjusted body weight for people above their ideal weight.',
+        keywords: ['ideal body weight', 'Devine formula', 'adjusted body weight', 'IBW calculator'],
+        inputs: ibwInputs,
+        defaults: { height: '170', weight: '', sex: 'male' },
+        compute: (v) => withNumbers(ibwInputs, v, ['height', 'weight'], ({ height, weight }) => {
+            const sex = sexOf(v);
+            const ibw = F.idealBodyWeightDevine(height, sex);
+            const items = [];
+            const notes = [];
+            if (height < 152.4) notes.push('The Devine formula was built for heights of 5 feet (152.4 cm) and above; below that it underestimates.');
+            if (weight !== undefined) {
+                items.push({ label: 'Actual weight vs ideal', value: `${fmt((weight / ibw) * 100, 0)}%` });
+                if (weight > ibw) items.push({ label: 'Adjusted body weight', value: `${fmt(F.adjustedBodyWeight(weight, ibw))} kg` });
+            }
+            return {
+                primary: { label: 'Ideal body weight (Devine)', value: fmt(ibw), unit: 'kg' },
+                items, notes,
+                steps: [`${sex === 'male' ? '50' : '45.5'} + 2.3 × (${fmt(height / 2.54, 1)} in − 60) = ${fmt(ibw)} kg`],
+            };
+        }),
+        formula: ['Ideal body weight (kg) = 50 (men) or 45.5 (women) + 2.3 × (height in inches − 60)', 'Adjusted body weight (kg) = IBW + 0.4 × (actual weight − IBW)'],
+        interpretation: ['Ideal body weight is a reference weight for some drug doses and ventilator settings, not a weight target.'],
+        limitations: ['Validated for heights of 152.4 cm (5 ft) and above.', 'Which weight a drug is dosed by depends on the drug: follow its label and local protocol.', EDU],
+        references: [
+            { text: 'Devine BJ. Gentamicin therapy. Drug Intell Clin Pharm. 1974.', pubmed: 'Devine Gentamicin therapy 1974' },
+            { text: 'Pai MP, Paloucek FP. The origin of the "ideal" body weight equations. Ann Pharmacother. 2000.', pubmed: 'The origin of the ideal body weight equations' },
+        ],
+        faqs: [
+            { q: 'Is ideal body weight the weight I should aim for?', a: 'No. The Devine equation was introduced for drug dosing; it is not a health target. BMI ranges are a better guide to a healthy weight.' },
+            { q: 'When is adjusted body weight used?', a: 'For some drugs in people well above their ideal weight, a weight between ideal and actual is used; the 0.4 factor is the common convention.' },
+        ],
+        related: ['bmi-calculator', 'creatinine-clearance-calculator'],
+    },
+    {
+        slug: 'due-date-calculator',
+        title: 'Pregnancy due date and gestational age calculator',
+        category: 'pregnancy',
+        summary: "Estimated due date by Naegele's rule (LMP + 280 days, adjusted for cycle length), gestational age and trimester.",
+        keywords: ['due date calculator', 'EDD calculator', "Naegele's rule", 'gestational age calculator', 'pregnancy wheel'],
+        inputs: dueInputs,
+        defaults: { lmp: '', cycle: '28', on: '' },
+        compute: (v) => {
+            const lmp = parseDate(str(v, 'lmp'));
+            if (!lmp) return { error: 'Enter the first day of the last menstrual period.' };
+            const x = numbers(dueInputs, v, ['cycle']);
+            if (typeof x === 'string') return { error: x };
+            const onRaw = str(v, 'on');
+            const on = onRaw ? parseDate(onRaw) : new Date();
+            if (!on) return { error: 'Enter a valid date for the gestational age.' };
+            const edd = F.dueDateFromLmp(lmp, x.cycle);
+            const ga = F.gestationalAge(lmp, on, x.cycle);
+            if (ga.totalDays < 0) return { error: 'The date is before the last menstrual period.' };
+            if (ga.totalDays > 44 * 7) return { error: 'More than 44 weeks after the last period: check the dates.' };
+            return {
+                primary: { label: 'Estimated due date', value: day(edd) },
+                items: [
+                    { label: 'Gestational age', value: `${ga.weeks} weeks ${ga.days} days` },
+                    { label: 'Trimester', value: ['First', 'Second', 'Third'][F.trimester(ga.totalDays) - 1] },
+                    { label: 'Days to the due date', value: fmt(F.daysBetween(on, edd), 0) },
+                ],
+                steps: [`${day(lmp)} + 280 days${x.cycle !== 28 ? ` + (${x.cycle} − 28) days` : ''} = ${day(edd)}`],
+            };
+        },
+        formula: ['Due date = first day of LMP + 280 days (+ cycle length − 28 days)', 'Gestational age = days since the LMP (cycle-adjusted), in completed weeks and days'],
+        interpretation: ['Term is 37 weeks 0 days to 41 weeks 6 days; only a minority of births happen on the due date itself.',
+            'First trimester: to 13 weeks 6 days; second: 14 weeks 0 days to 27 weeks 6 days; third: 28 weeks onwards.'],
+        limitations: ['Assumes ovulation 14 days before the next period; irregular cycles make LMP dating unreliable.',
+            'An early (first-trimester) ultrasound is the most accurate way to date a pregnancy; ACOG advises redating by ultrasound when the two differ beyond set limits.', EDU],
+        references: [
+            { text: 'American College of Obstetricians and Gynecologists. Committee Opinion No. 700: Methods for Estimating the Due Date. Obstet Gynecol. 2017.', pubmed: 'Committee Opinion No 700 Methods for Estimating the Due Date' },
+        ],
+        faqs: [
+            { q: "What is Naegele's rule?", a: 'Add 7 days to the first day of the last period, subtract 3 months and add a year: the same as adding 280 days for a 28-day cycle.' },
+            { q: 'How does cycle length change the due date?', a: 'Ovulation happens about 14 days before the next period, so a longer cycle moves the due date later by the number of days over 28.' },
+            { q: 'Is the due date exact?', a: 'No. It is an estimate; first-trimester ultrasound dating is more accurate than the last menstrual period.' },
+        ],
+        related: ['apgar-score-calculator', 'exam-countdown'],
+    },
+    {
+        slug: 'corrected-calcium-calculator',
+        title: 'Corrected calcium calculator (albumin)',
+        category: 'labs',
+        summary: 'Albumin-corrected total calcium by the Payne formula, in conventional (mg/dL) or SI (mmol/L) units.',
+        keywords: ['corrected calcium', 'albumin corrected calcium', 'Payne formula', 'calcium correction'],
+        inputs: calciumInputs,
+        defaults: { units: 'conv', ca: '8.0', alb: '3.0' },
+        compute: (v) => withNumbers(calciumInputs, v, ['ca', 'alb'], ({ ca, alb }) => {
+            const si = str(v, 'units') === 'si';
+            if (si && ca > 6) return { error: 'In mmol/L, total calcium is usually 1.5–3.5: check the units.' };
+            if (!si && alb > 6) return { error: 'In g/dL, albumin is usually 1–6: check the units.' };
+            const value = si ? F.correctedCalciumMmol(ca, alb) : F.correctedCalciumMgDl(ca, alb);
+            const unit = si ? 'mmol/L' : 'mg/dL';
+            return {
+                primary: { label: 'Corrected calcium', value: fmt(value, 2), unit },
+                steps: [si ? `${fmt(ca, 2)} + 0.02 × (40 − ${fmt(alb)}) = ${fmt(value, 2)} mmol/L`
+                           : `${fmt(ca, 2)} + 0.8 × (4.0 − ${fmt(alb)}) = ${fmt(value, 2)} mg/dL`],
+            };
+        }),
+        formula: ['Corrected Ca (mg/dL) = measured Ca + 0.8 × (4.0 − albumin g/dL)', 'Corrected Ca (mmol/L) = measured Ca + 0.02 × (40 − albumin g/L)'],
+        interpretation: ['A typical adult reference range for total calcium is about 8.5–10.5 mg/dL (2.1–2.6 mmol/L); use your laboratory\'s range.'],
+        limitations: ['The correction is imprecise, especially in kidney disease and critical illness; ionised calcium is the better test when it matters.', EDU],
+        references: [
+            { text: 'Payne RB, Little AJ, Williams RB, Milner JR. Interpretation of serum calcium in patients with abnormal serum proteins. Br Med J. 1973.', pubmed: 'Interpretation of serum calcium in patients with abnormal serum proteins' },
+        ],
+        faqs: [
+            { q: 'Why correct calcium for albumin?', a: 'About 40% of serum calcium is bound to albumin, so low albumin lowers total calcium while the physiologically active ionised calcium may be normal.' },
+            { q: 'Should I trust corrected calcium?', a: 'It is a rough estimate. Studies show it often misclassifies calcium status; measure ionised calcium when the result changes management.' },
+        ],
+        related: ['anion-gap-calculator', 'serum-osmolality-calculator'],
+    },
+    {
+        slug: 'anion-gap-calculator',
+        title: 'Anion gap calculator (with albumin correction)',
+        category: 'labs',
+        summary: 'Serum anion gap from sodium, chloride and bicarbonate, optionally with potassium and corrected for albumin.',
+        keywords: ['anion gap calculator', 'high anion gap metabolic acidosis', 'albumin corrected anion gap'],
+        inputs: agInputs,
+        defaults: { na: '140', cl: '104', hco3: '24', k: '', alb: '' },
+        compute: (v) => withNumbers(agInputs, v, ['na', 'cl', 'hco3', 'k', 'alb'], ({ na, cl, hco3, k, alb }) => {
+            const ag = F.anionGap(na, cl, hco3, k);
+            const items = [];
+            if (alb !== undefined) items.push({ label: 'Albumin-corrected anion gap', value: `${fmt(F.albuminCorrectedAnionGap(ag, alb))} mEq/L` });
+            return {
+                primary: { label: 'Anion gap', value: fmt(ag), unit: 'mEq/L' },
+                items,
+                steps: [`${fmt(na)}${k !== undefined ? ` + ${fmt(k)}` : ''} − (${fmt(cl)} + ${fmt(hco3)}) = ${fmt(ag)} mEq/L`],
+                notes: ['Reference ranges depend on the analyser: many laboratories quote about 8–12 mEq/L without potassium.'],
+            };
+        }),
+        formula: ['Anion gap = Na⁺ − (Cl⁻ + HCO₃⁻)  (or Na⁺ + K⁺ − (Cl⁻ + HCO₃⁻))', 'Albumin-corrected gap = anion gap + 2.5 × (4.0 − albumin g/dL)'],
+        interpretation: ['A raised gap in metabolic acidosis points to unmeasured anions (for example lactate, ketones, toxic alcohols or uraemia); a normal-gap acidosis points to bicarbonate loss or chloride gain.',
+            'Low albumin lowers the gap and can hide a high-gap acidosis: use the corrected value.'],
+        limitations: ['Interpret with the arterial blood gas and the clinical picture.', EDU],
+        references: [
+            { text: 'Figge J, Jabor A, Kazda A, Fencl V. Anion gap and hypoalbuminemia. Crit Care Med. 1998.', pubmed: 'Anion gap and hypoalbuminemia Figge' },
+            { text: 'Kraut JA, Madias NE. Serum anion gap: its uses and limitations in clinical medicine. Clin J Am Soc Nephrol. 2007.', pubmed: 'Serum anion gap: its uses and limitations in clinical medicine' },
+        ],
+        faqs: [
+            { q: 'What is a normal anion gap?', a: 'It depends on the laboratory method; many modern analysers give about 8–12 mEq/L without potassium. Use your laboratory\'s reference range.' },
+            { q: 'Why correct the anion gap for albumin?', a: 'Albumin is the main unmeasured anion: each 1 g/dL fall in albumin lowers the gap by about 2.5 mEq/L.' },
+        ],
+        related: ['serum-osmolality-calculator', 'corrected-calcium-calculator'],
+    },
+    {
+        slug: 'serum-osmolality-calculator',
+        title: 'Serum osmolality and osmolal gap calculator',
+        category: 'labs',
+        summary: 'Calculated serum osmolality from sodium, glucose and BUN, and the osmolal gap when measured osmolality is known.',
+        keywords: ['serum osmolality calculator', 'osmolal gap', 'calculated osmolarity'],
+        inputs: osmInputs,
+        defaults: { na: '140', glucose: '90', bun: '14', measured: '' },
+        compute: (v) => withNumbers(osmInputs, v, ['na', 'glucose', 'bun', 'measured'], ({ na, glucose, bun, measured }) => {
+            const calc = F.serumOsmolality(na, glucose, bun);
+            const items = [];
+            if (measured !== undefined) items.push({ label: 'Osmolal gap (measured − calculated)', value: `${fmt(measured - calc)} mOsm/kg` });
+            return {
+                primary: { label: 'Calculated osmolality', value: fmt(calc), unit: 'mOsm/kg' },
+                items,
+                steps: [`2 × ${fmt(na)} + ${fmt(glucose)} ÷ 18 + ${fmt(bun)} ÷ 2.8 = ${fmt(calc)} mOsm/kg`],
+            };
+        }),
+        formula: ['Calculated osmolality = 2 × Na⁺ + glucose (mg/dL) ÷ 18 + BUN (mg/dL) ÷ 2.8', 'Osmolal gap = measured − calculated osmolality'],
+        interpretation: ['Typical serum osmolality is about 275–295 mOsm/kg.', 'A raised osmolal gap suggests unmeasured osmoles such as ethanol, methanol, ethylene glycol or mannitol.'],
+        limitations: ['The formula and the normal gap vary between sources and laboratories; small gaps are not specific.', EDU],
+        references: [
+            { text: 'Kraut JA, Kurtz I. Toxic alcohol ingestions: clinical features, diagnosis, and management. Clin J Am Soc Nephrol. 2008.', pubmed: 'Toxic alcohol ingestions: clinical features, diagnosis, and management' },
+        ],
+        faqs: [
+            { q: 'Osmolality or osmolarity?', a: 'Osmolality is per kilogram of water and is what laboratories measure by freezing-point depression; for serum the two are almost the same number.' },
+            { q: 'Why divide glucose by 18 and BUN by 2.8?', a: 'They convert mg/dL to mmol/L: glucose has a molar mass of 180 and BUN carries 28 g of nitrogen per mole of urea.' },
+        ],
+        related: ['corrected-sodium-calculator', 'anion-gap-calculator'],
+    },
+    {
+        slug: 'corrected-sodium-calculator',
+        title: 'Corrected sodium in hyperglycaemia calculator',
+        category: 'labs',
+        summary: 'Sodium corrected for high glucose with the Katz (1.6) and Hillier (2.4) correction factors.',
+        keywords: ['corrected sodium', 'sodium correction hyperglycemia', 'pseudohyponatremia', 'Katz formula', 'Hillier'],
+        inputs: naInputs,
+        defaults: { na: '130', glucose: '500' },
+        compute: (v) => withNumbers(naInputs, v, ['na', 'glucose'], ({ na, glucose }) => {
+            const katz = F.correctedSodium(na, glucose, 1.6);
+            const hillier = F.correctedSodium(na, glucose, 2.4);
+            return {
+                primary: { label: 'Corrected sodium (Katz, 1.6)', value: fmt(katz), unit: 'mEq/L' },
+                items: [{ label: 'Corrected sodium (Hillier, 2.4)', value: `${fmt(hillier)} mEq/L` }],
+                steps: [`${fmt(na)} + 1.6 × (${fmt(glucose)} − 100) ÷ 100 = ${fmt(katz)}`, `${fmt(na)} + 2.4 × (${fmt(glucose)} − 100) ÷ 100 = ${fmt(hillier)}`],
+                notes: glucose <= 100 ? ['At a glucose of 100 mg/dL or less no correction applies.'] : [],
+            };
+        }),
+        formula: ['Corrected Na⁺ = measured Na⁺ + 1.6 × (glucose − 100) ÷ 100  (Katz)', 'Corrected Na⁺ = measured Na⁺ + 2.4 × (glucose − 100) ÷ 100  (Hillier)'],
+        interpretation: ['High glucose draws water out of cells and dilutes sodium; the corrected value estimates the sodium once glucose is normal.'],
+        limitations: ['The best factor is debated; Hillier found the fall larger above 400 mg/dL.', EDU],
+        references: [
+            { text: 'Katz MA. Hyperglycemia-induced hyponatremia: calculation of expected serum sodium depression. N Engl J Med. 1973.', pubmed: 'Hyperglycemia-induced hyponatremia calculation of expected serum sodium depression' },
+            { text: 'Hillier TA, Abbott RD, Barrett EJ. Hyponatremia: evaluating the correction factor for hyperglycemia. Am J Med. 1999.', pubmed: 'Hyponatremia: evaluating the correction factor for hyperglycemia' },
+        ],
+        faqs: [
+            { q: 'Which factor, 1.6 or 2.4?', a: 'Katz derived 1.6 mEq/L per 100 mg/dL; Hillier measured about 2.4 overall. Both are shown so you can see the range.' },
+            { q: 'Is this pseudohyponatraemia?', a: 'No. Hyperglycaemia causes a true dilutional (translocational) fall in sodium; pseudohyponatraemia is a laboratory artefact from high lipids or proteins.' },
+        ],
+        related: ['serum-osmolality-calculator', 'anion-gap-calculator'],
+    },
+    {
+        slug: 'egfr-calculator',
+        title: 'eGFR calculator (CKD-EPI 2021, race-free)',
+        category: 'kidney',
+        summary: 'Estimated glomerular filtration rate by the 2021 CKD-EPI creatinine equation without race, with the KDIGO GFR category.',
+        keywords: ['eGFR calculator', 'CKD-EPI 2021', 'GFR calculator', 'CKD stage calculator', 'kidney function'],
+        inputs: egfrInputs,
+        defaults: { scr: '1.0', age: '50', sex: 'male' },
+        compute: (v) => withNumbers(egfrInputs, v, ['scr', 'age'], ({ scr, age }) => {
+            const sex = sexOf(v);
+            const value = F.egfrCkdEpi2021(scr, age, sex);
+            const cat = F.gfrCategory(value);
+            return {
+                primary: { label: 'eGFR', value: fmt(value, 0), unit: 'mL/min/1.73 m²' },
+                items: [{ label: 'KDIGO GFR category', value: `${cat.stage}: ${cat.label}` }],
+                interpretation: { level: value >= 60 ? 'normal' : value >= 30 ? 'caution' : 'high', text: `GFR category ${cat.stage} (${cat.label.toLowerCase()}).` },
+                notes: value >= 60 ? ['An eGFR of 60 or more alone does not exclude kidney disease: CKD also needs markers of damage such as albuminuria.'] : [],
+            };
+        }),
+        formula: ['eGFR = 142 × min(SCr/κ, 1)^α × max(SCr/κ, 1)^−1.200 × 0.9938^age × 1.012 (if female)',
+                  'κ = 0.7 (female) or 0.9 (male); α = −0.241 (female) or −0.302 (male); SCr in mg/dL'],
+        interpretation: ['KDIGO categories: G1 90 or more; G2 60–89; G3a 45–59; G3b 30–44; G4 15–29; G5 below 15 mL/min/1.73 m².',
+            'Chronic kidney disease needs abnormalities for more than 3 months; one result does not make a diagnosis.'],
+        limitations: ['Needs a stable creatinine: not valid in acute kidney injury.', 'Less accurate at extremes of muscle mass, in amputees, pregnancy and in children (use paediatric equations).', EDU],
+        references: [
+            { text: 'Inker LA, Eneanya ND, Coresh J, et al. New creatinine- and cystatin C-based equations to estimate GFR without race. N Engl J Med. 2021.', pubmed: 'New creatinine- and cystatin C-based equations to estimate GFR without race' },
+            { text: 'Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2012 clinical practice guideline for the evaluation and management of chronic kidney disease. Kidney Int Suppl. 2013.', url: 'https://kdigo.org/guidelines/' },
+        ],
+        faqs: [
+            { q: 'Why is there no race factor?', a: 'The 2021 CKD-EPI equations were refitted without race; the US National Kidney Foundation and American Society of Nephrology task force recommended adopting them.' },
+            { q: 'eGFR or creatinine clearance?', a: 'eGFR (CKD-EPI) is used to stage kidney disease; Cockcroft-Gault creatinine clearance is still used for some drug dosing because many drug labels were based on it.' },
+        ],
+        related: ['creatinine-clearance-calculator', 'serum-osmolality-calculator'],
+    },
+    {
+        slug: 'creatinine-clearance-calculator',
+        title: 'Creatinine clearance calculator (Cockcroft-Gault)',
+        category: 'kidney',
+        summary: 'Estimated creatinine clearance in mL/min by the Cockcroft-Gault equation from age, weight, creatinine and sex.',
+        keywords: ['creatinine clearance calculator', 'Cockcroft-Gault', 'CrCl calculator', 'renal dose adjustment'],
+        inputs: crclInputs,
+        defaults: { age: '60', weight: '70', scr: '1.0', sex: 'male' },
+        compute: (v) => withNumbers(crclInputs, v, ['age', 'weight', 'scr'], ({ age, weight, scr }) => {
+            const sex = sexOf(v);
+            const value = F.creatinineClearance(age, weight, scr, sex);
+            return {
+                primary: { label: 'Creatinine clearance', value: fmt(value, 0), unit: 'mL/min' },
+                steps: [`(140 − ${fmt(age, 0)}) × ${fmt(weight)} ÷ (72 × ${fmt(scr, 2)})${sex === 'female' ? ' × 0.85' : ''} = ${fmt(value, 0)} mL/min`],
+            };
+        }),
+        formula: ['CrCl (mL/min) = (140 − age) × weight (kg) ÷ (72 × serum creatinine mg/dL) × 0.85 if female'],
+        interpretation: ['The result is not indexed to body surface area; it is the measure many drug labels use for renal dose adjustment.'],
+        limitations: ['Which weight to use (actual, ideal or adjusted) changes the result, especially in obesity.', 'Not valid when creatinine is changing (acute kidney injury).', EDU],
+        references: [
+            { text: 'Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. Nephron. 1976.', pubmed: 'Prediction of creatinine clearance from serum creatinine' },
+        ],
+        faqs: [
+            { q: 'Why multiply by 0.85 for women?', a: 'Cockcroft and Gault estimated that women have about 15% less muscle mass, and so lower creatinine production, at the same weight.' },
+            { q: 'Which weight should I enter?', a: 'The original study used actual body weight; many references use ideal or adjusted weight in obesity. Follow the drug\'s guidance.' },
+        ],
+        related: ['egfr-calculator', 'ideal-body-weight-calculator'],
+    },
+    {
+        slug: 'mean-arterial-pressure-calculator',
+        title: 'Mean arterial pressure (MAP) and pulse pressure calculator',
+        category: 'cardio',
+        summary: 'Mean arterial pressure and pulse pressure from systolic and diastolic blood pressure.',
+        keywords: ['MAP calculator', 'mean arterial pressure', 'pulse pressure calculator'],
+        inputs: bpInputs,
+        defaults: { sbp: '120', dbp: '80' },
+        compute: (v) => withNumbers(bpInputs, v, ['sbp', 'dbp'], ({ sbp, dbp }) => {
+            if (dbp >= sbp) return { error: 'The diastolic pressure must be below the systolic pressure.' };
+            const map = F.meanArterialPressure(sbp, dbp);
+            return {
+                primary: { label: 'Mean arterial pressure', value: fmt(map, 0), unit: 'mmHg' },
+                items: [{ label: 'Pulse pressure', value: `${fmt(F.pulsePressure(sbp, dbp), 0)} mmHg` }],
+                steps: [`${fmt(dbp, 0)} + (${fmt(sbp, 0)} − ${fmt(dbp, 0)}) ÷ 3 = ${fmt(map, 1)} mmHg`],
+            };
+        }),
+        formula: ['MAP = DBP + (SBP − DBP) ÷ 3', 'Pulse pressure = SBP − DBP'],
+        interpretation: ['A MAP of about 65 mmHg is the usual minimum target for organ perfusion in septic shock; normal resting MAP is roughly 70–100 mmHg.',
+            'A wide pulse pressure is seen with stiff arteries and high-output states; a narrow one with low stroke volume (for example tamponade or severe aortic stenosis).'],
+        limitations: ['The one-third rule assumes a normal heart rate; at fast rates diastole shortens and MAP shifts towards the arithmetic mean.', EDU],
+        references: [
+            { text: 'Evans L, Rhodes A, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021. Intensive Care Med. 2021.', pubmed: 'Surviving Sepsis Campaign international guidelines for management of sepsis and septic shock 2021' },
+        ],
+        faqs: [
+            { q: 'Why is MAP not the average of systolic and diastolic?', a: 'At normal heart rates the heart spends about two-thirds of each cycle in diastole, so the mean pressure sits closer to the diastolic value.' },
+        ],
+        related: ['qsofa-calculator', 'qtc-calculator'],
+    },
+    {
+        slug: 'qtc-calculator',
+        title: 'QTc calculator (Bazett, Fridericia, Framingham, Hodges)',
+        category: 'cardio',
+        summary: 'Heart-rate corrected QT interval by four formulas, from the measured QT and the heart rate.',
+        keywords: ['QTc calculator', 'corrected QT', 'Bazett formula', 'Fridericia', 'QT prolongation'],
+        inputs: qtcInputs,
+        defaults: { qt: '400', hr: '75' },
+        compute: (v) => withNumbers(qtcInputs, v, ['qt', 'hr'], ({ qt, hr }) => {
+            const q = F.qtc(qt, hr);
+            const level = q.bazett > 500 ? 'high' : q.bazett > 460 ? 'caution' : 'normal';
+            return {
+                primary: { label: 'QTc (Bazett)', value: fmt(q.bazett, 0), unit: 'ms' },
+                items: [
+                    { label: 'QTc (Fridericia)', value: `${fmt(q.fridericia, 0)} ms` },
+                    { label: 'QTc (Framingham)', value: `${fmt(q.framingham, 0)} ms` },
+                    { label: 'QTc (Hodges)', value: `${fmt(q.hodges, 0)} ms` },
+                    { label: 'RR interval', value: `${fmt(q.rrSeconds, 3)} s` },
+                ],
+                interpretation: { level, text: level === 'high' ? 'Above 500 ms: markedly prolonged.' : level === 'caution' ? 'Above common upper limits (about 450 ms in men, 460 ms in women).' : 'Within common limits.' },
+                notes: hr < 60 || hr > 100 ? ['At heart rates outside 60–100/min Bazett is least accurate; compare with Fridericia or Framingham.'] : [],
+            };
+        }),
+        formula: ['RR (s) = 60 ÷ heart rate', 'Bazett: QT ÷ √RR · Fridericia: QT ÷ ∛RR', 'Framingham: QT + 154 × (1 − RR) · Hodges: QT + 1.75 × (HR − 60)'],
+        interpretation: ['Common upper limits of normal: about 450 ms (men) and 460 ms (women); above 500 ms carries a higher risk of torsades de pointes.'],
+        limitations: ['Measure QT in a lead with a clear T-wave end; bundle branch block lengthens QT for other reasons.', EDU],
+        references: [
+            { text: 'Bazett HC. An analysis of the time-relations of electrocardiograms. Heart. 1920.' },
+            { text: 'Sagie A, Larson MG, Goldberg RJ, Bengtson JR, Levy D. An improved method for adjusting the QT interval for heart rate (the Framingham Heart Study). Am J Cardiol. 1992.', pubmed: 'An improved method for adjusting the QT interval for heart rate Framingham' },
+            { text: 'Rautaharju PM, Surawicz B, Gettes LS. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: part IV: the ST segment, T and U waves, and the QT interval. Circulation. 2009.', pubmed: 'AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram part IV QT interval' },
+        ],
+        faqs: [
+            { q: 'Which QTc formula is best?', a: 'Bazett is the most used but over-corrects at high heart rates and under-corrects at low ones; Fridericia and Framingham perform better at rates outside 60–100/min.' },
+        ],
+        related: ['mean-arterial-pressure-calculator', 'cha2ds2-vasc-calculator'],
+    },
+    {
+        slug: 'cha2ds2-vasc-calculator',
+        title: 'CHA₂DS₂-VASc score calculator',
+        category: 'cardio',
+        summary: 'Stroke risk score in atrial fibrillation: CHA₂DS₂-VASc from heart failure, hypertension, age, diabetes, stroke, vascular disease and sex.',
+        keywords: ['CHA2DS2-VASc', 'CHADSVASc calculator', 'atrial fibrillation stroke risk'],
+        inputs: chadsInputs,
+        defaults: { age: '0', sex: '0' },
+        compute: (v) => {
+            const score = scorePoints(chadsInputs, v);
+            const female = str(v, 'sex') === '1';
+            const low = score === 0 || (female && score === 1);
+            return {
+                primary: { label: 'CHA₂DS₂-VASc score', value: fmt(score, 0), unit: 'of 9' },
+                interpretation: { level: low ? 'normal' : score >= 2 ? 'high' : 'caution',
+                    text: low ? 'Low stroke risk category.' : 'Stroke risk rises with each point; guidelines weigh this score with bleeding risk and patient factors.' },
+                notes: ['Anticoagulation decisions follow current guidelines and a clinician\'s assessment, not the score alone.'],
+            };
+        },
+        formula: ['C: heart failure 1 · H: hypertension 1 · A₂: age 75 or more 2 · D: diabetes 1 · S₂: stroke/TIA/thromboembolism 2 · V: vascular disease 1 · A: age 65–74 1 · Sc: female 1'],
+        interpretation: ['Scores range from 0 to 9. A score of 0 in men or 1 in women (from sex alone) is the low-risk group.'],
+        limitations: ['Validated for non-valvular atrial fibrillation.', EDU],
+        references: [
+            { text: 'Lip GYH, Nieuwlaat R, Pisters R, Lane DA, Crijns HJGM. Refining clinical risk stratification for predicting stroke and thromboembolism in atrial fibrillation using a novel risk factor-based approach: the Euro Heart Survey on atrial fibrillation. Chest. 2010.', pubmed: 'Refining clinical risk stratification for predicting stroke and thromboembolism in atrial fibrillation' },
+        ],
+        faqs: [
+            { q: 'Why does female sex count?', a: 'Women with atrial fibrillation have a higher stroke risk, but female sex alone (a score of 1) is a risk modifier rather than an independent indication.' },
+        ],
+        related: ['has-bled-calculator', 'qtc-calculator'],
+    },
+    {
+        slug: 'has-bled-calculator',
+        title: 'HAS-BLED bleeding risk calculator',
+        category: 'cardio',
+        summary: 'HAS-BLED score for one-year major bleeding risk in atrial fibrillation, with each component explained.',
+        keywords: ['HAS-BLED', 'bleeding risk score', 'atrial fibrillation bleeding'],
+        inputs: hasBledInputs,
+        defaults: {},
+        compute: (v) => {
+            const score = scorePoints(hasBledInputs, v);
+            return {
+                primary: { label: 'HAS-BLED score', value: fmt(score, 0), unit: 'of 9' },
+                interpretation: { level: score >= 3 ? 'high' : 'normal', text: score >= 3 ? 'High bleeding risk (3 or more): look for modifiable risk factors and review regularly.' : 'Lower bleeding risk (0–2).' },
+                notes: ['The score is used to identify and correct bleeding risk factors; it is not on its own a reason to withhold anticoagulation.'],
+            };
+        },
+        formula: ['One point each: Hypertension, Abnormal renal function, Abnormal liver function, Stroke, Bleeding, Labile INR, Elderly (over 65), Drugs, Alcohol'],
+        interpretation: ['A score of 3 or more marks high bleeding risk.'],
+        limitations: ['Derived in atrial fibrillation; several items (labile INR) apply only to warfarin.', EDU],
+        references: [
+            { text: 'Pisters R, Lane DA, Nieuwlaat R, de Vos CB, Crijns HJGM, Lip GYH. A novel user-friendly score (HAS-BLED) to assess 1-year risk of major bleeding in patients with atrial fibrillation: the Euro Heart Survey. Chest. 2010.', pubmed: 'A novel user-friendly score HAS-BLED to assess 1-year risk of major bleeding' },
+        ],
+        faqs: [
+            { q: 'Does a high HAS-BLED score mean no anticoagulation?', a: 'No. It flags patients who need closer follow-up and correction of modifiable risks (blood pressure, drugs, alcohol, labile INR).' },
+        ],
+        related: ['cha2ds2-vasc-calculator'],
+    },
+    {
+        slug: 'glasgow-coma-scale-calculator',
+        title: 'Glasgow Coma Scale (GCS) calculator',
+        category: 'scores',
+        summary: 'Glasgow Coma Scale from eye, verbal and motor responses, with the conventional head-injury severity bands.',
+        keywords: ['GCS calculator', 'Glasgow Coma Scale', 'GCS score', 'head injury severity'],
+        inputs: gcsInputs,
+        defaults: { eye: '4', verbal: '5', motor: '6' },
+        compute: (v) => {
+            const e = Number(str(v, 'eye')), m = Number(str(v, 'motor')), vb = str(v, 'verbal');
+            if (vb === 'T') {
+                return { primary: { label: 'GCS', value: `E${e} VT M${m}` },
+                         notes: ['With the verbal response not testable, report the components (e.g. E3 VT M5) instead of a total.'] };
+            }
+            const total = F.gcsTotal(e, Number(vb), m);
+            const severity = F.gcsSeverity(total);
+            return {
+                primary: { label: 'GCS total', value: fmt(total, 0), unit: 'of 15' },
+                items: [{ label: 'Components', value: `E${e} V${vb} M${m}` }, { label: 'Head-injury severity band', value: severity }],
+                interpretation: { level: total >= 13 ? 'normal' : total >= 9 ? 'caution' : 'high', text: `${severity}.` },
+            };
+        },
+        formula: ['GCS = eye (1–4) + verbal (1–5) + motor (1–6); range 3–15'],
+        interpretation: ['Head injury: mild 13–15, moderate 9–12, severe 3–8. A GCS of 8 or less is the common threshold for considering airway protection.'],
+        limitations: ['Report the three components, not only the total: the same total can describe very different patients.', 'Sedation, intubation, eye swelling and aphasia make components untestable.', EDU],
+        references: [
+            { text: 'Teasdale G, Jennett B. Assessment of coma and impaired consciousness. A practical scale. Lancet. 1974.', pubmed: 'Assessment of coma and impaired consciousness. A practical scale' },
+            { text: 'Teasdale G, Maas A, Lecky F, Manley G, Stocchetti N, Murray G. The Glasgow Coma Scale at 40 years: standing the test of time. Lancet Neurol. 2014.', pubmed: 'The Glasgow Coma Scale at 40 years: standing the test of time' },
+        ],
+        faqs: [
+            { q: 'How do I score an intubated patient?', a: 'The verbal response cannot be tested: record it as "T" (for example E3 VT M5) rather than guessing a number.' },
+            { q: 'What is the lowest possible GCS?', a: '3 (E1 V1 M1). There is no score of 0.' },
+        ],
+        related: ['qsofa-calculator', 'apgar-score-calculator'],
+        practice: { label: 'Practise UPSC CMS questions', href: '/practice' },
+    },
+    {
+        slug: 'apgar-score-calculator',
+        title: 'APGAR score calculator',
+        category: 'scores',
+        summary: 'APGAR score of a newborn from appearance, pulse, grimace, activity and respiration, as recorded at 1 and 5 minutes.',
+        keywords: ['APGAR score calculator', 'Apgar score', 'newborn assessment'],
+        inputs: apgarInputs,
+        defaults: { appearance: '2', pulse: '2', grimace: '2', activity: '2', respiration: '2' },
+        compute: (v) => {
+            const total = scorePoints(apgarInputs, v);
+            const level = total >= 7 ? 'normal' : total >= 4 ? 'caution' : 'high';
+            return {
+                primary: { label: 'APGAR score', value: fmt(total, 0), unit: 'of 10' },
+                interpretation: { level, text: total >= 7 ? '7–10: reassuring.' : total >= 4 ? '4–6: moderately abnormal.' : '0–3: low.' },
+                notes: ['Resuscitation is never delayed to record the score.'],
+            };
+        },
+        formula: ['APGAR = appearance + pulse + grimace + activity + respiration (each 0–2); range 0–10'],
+        interpretation: ['Recorded at 1 and 5 minutes; if the 5-minute score is below 7, repeated every 5 minutes up to 20 minutes.', '7–10 reassuring; 4–6 moderately abnormal; 0–3 low.'],
+        limitations: ['The score alone does not diagnose asphyxia or predict an individual baby\'s neurological outcome.', EDU],
+        references: [
+            { text: 'Apgar V. A proposal for a new method of evaluation of the newborn infant. Curr Res Anesth Analg. 1953.', pubmed: 'A proposal for a new method of evaluation of the newborn infant' },
+            { text: 'American Academy of Pediatrics Committee on Fetus and Newborn; American College of Obstetricians and Gynecologists Committee on Obstetric Practice. The Apgar Score. Pediatrics. 2015.', pubmed: 'The Apgar Score American Academy of Pediatrics 2015' },
+        ],
+        faqs: [
+            { q: 'Does a low Apgar score mean birth asphyxia?', a: 'No. The AAP and ACOG state that the Apgar score alone should not be used to diagnose asphyxia or to predict neurological outcome.' },
+            { q: 'When is the Apgar score taken?', a: 'At 1 and 5 minutes after birth, and every 5 minutes up to 20 minutes while the score is below 7.' },
+        ],
+        related: ['due-date-calculator', 'glasgow-coma-scale-calculator'],
+    },
+    {
+        slug: 'curb-65-calculator',
+        title: 'CURB-65 pneumonia severity calculator',
+        category: 'scores',
+        summary: 'CURB-65 severity score for community-acquired pneumonia: confusion, urea, respiratory rate, blood pressure and age 65 or more.',
+        keywords: ['CURB-65 calculator', 'pneumonia severity score', 'CRB-65'],
+        inputs: curbInputs,
+        defaults: {},
+        compute: (v) => {
+            const score = scorePoints(curbInputs, v);
+            const band = score <= 1 ? ['Low severity (0–1)', 'normal'] : score === 2 ? ['Moderate severity (2)', 'caution'] : ['High severity (3–5)', 'high'];
+            return {
+                primary: { label: 'CURB-65 score', value: fmt(score, 0), unit: 'of 5' },
+                interpretation: { level: band[1] as 'normal' | 'caution' | 'high', text: `${band[0]}; 30-day mortality rises with each point.` },
+                notes: ['Severity scores support, never replace, clinical judgement and social circumstances.'],
+            };
+        },
+        formula: ['One point each: Confusion, Urea > 7 mmol/L, Respiratory rate ≥ 30/min, Blood pressure (SBP < 90 or DBP ≤ 60), age ≥ 65'],
+        interpretation: ['0–1 low severity; 2 moderate; 3–5 high severity (British Thoracic Society bands).', 'Without a urea result, CRB-65 uses the other four items.'],
+        limitations: ['Derived in adults with community-acquired pneumonia; not for hospital-acquired pneumonia or children.', EDU],
+        references: [
+            { text: 'Lim WS, van der Eerden MM, Laing R, et al. Defining community acquired pneumonia severity on presentation to hospital: an international derivation and validation study. Thorax. 2003.', pubmed: 'Defining community acquired pneumonia severity on presentation to hospital' },
+        ],
+        faqs: [
+            { q: 'What is the difference between CURB-65 and CRB-65?', a: 'CRB-65 leaves out urea so it can be used in the community without a blood test.' },
+        ],
+        related: ['qsofa-calculator', 'centor-score-calculator'],
+    },
+    {
+        slug: 'wells-score-dvt-calculator',
+        title: 'Wells score for DVT calculator',
+        category: 'scores',
+        summary: 'Two-level Wells score for deep vein thrombosis (2003 version, including previous DVT).',
+        keywords: ['Wells score DVT', 'DVT probability', 'Wells criteria DVT'],
+        inputs: wellsDvtInputs,
+        defaults: {},
+        compute: (v) => {
+            const score = scorePoints(wellsDvtInputs, v);
+            return {
+                primary: { label: 'Wells DVT score', value: fmt(score, 0) },
+                interpretation: { level: score >= 2 ? 'high' : 'normal', text: score >= 2 ? 'DVT likely (2 or more).' : 'DVT unlikely (below 2).' },
+                notes: ['The score sets pre-test probability; diagnostic pathways combine it with D-dimer and ultrasound.'],
+            };
+        },
+        formula: ['One point each for nine findings; minus 2 if an alternative diagnosis is at least as likely'],
+        interpretation: ['Two-level model: 2 or more DVT likely; below 2 DVT unlikely.'],
+        limitations: ['Validated in outpatients; less reliable in hospitalised patients and pregnancy.', EDU],
+        references: [
+            { text: 'Wells PS, Anderson DR, Rodger M, et al. Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis. N Engl J Med. 2003.', pubmed: 'Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis' },
+        ],
+        faqs: [
+            { q: 'Why can the score be negative?', a: 'An alternative diagnosis at least as likely as DVT subtracts 2 points, so a patient with no other findings can score −2.' },
+        ],
+        related: ['wells-score-pe-calculator'],
+    },
+    {
+        slug: 'wells-score-pe-calculator',
+        title: 'Wells score for pulmonary embolism calculator',
+        category: 'scores',
+        summary: 'Wells criteria for pulmonary embolism with the two-level (likely / unlikely) and three-level interpretations.',
+        keywords: ['Wells score PE', 'pulmonary embolism probability', 'Wells criteria'],
+        inputs: wellsPeInputs,
+        defaults: {},
+        compute: (v) => {
+            const score = scorePoints(wellsPeInputs, v);
+            const three = score < 2 ? 'low' : score <= 6 ? 'moderate' : 'high';
+            return {
+                primary: { label: 'Wells PE score', value: fmt(score, 1) },
+                items: [{ label: 'Two-level', value: score > 4 ? 'PE likely (above 4)' : 'PE unlikely (4 or less)' },
+                        { label: 'Three-level', value: `${three[0].toUpperCase()}${three.slice(1)} probability` }],
+                interpretation: { level: score > 4 ? 'high' : 'normal', text: score > 4 ? 'PE likely.' : 'PE unlikely.' },
+            };
+        },
+        formula: ['DVT signs 3 · PE most likely 3 · HR > 100 1.5 · immobilisation/surgery 1.5 · previous DVT/PE 1.5 · haemoptysis 1 · malignancy 1'],
+        interpretation: ['Two-level: above 4 PE likely; 4 or less PE unlikely. Three-level: below 2 low, 2–6 moderate, above 6 high.'],
+        limitations: ['"PE most likely" is a clinical judgement, which makes the score partly subjective.', EDU],
+        references: [
+            { text: 'Wells PS, Anderson DR, Rodger M, et al. Derivation of a simple clinical model to categorize patients probability of pulmonary embolism: increasing the models utility with the SimpliRED D-dimer. Thromb Haemost. 2000.', pubmed: 'Derivation of a simple clinical model to categorize patients probability of pulmonary embolism' },
+        ],
+        faqs: [
+            { q: 'Two-level or three-level?', a: 'Both come from the same score; the two-level version (likely / unlikely) is the one most diagnostic pathways use with D-dimer.' },
+        ],
+        related: ['wells-score-dvt-calculator'],
+    },
+    {
+        slug: 'centor-score-calculator',
+        title: 'Centor score (McIsaac) calculator for sore throat',
+        category: 'scores',
+        summary: 'Modified Centor (McIsaac) score for streptococcal pharyngitis from exudate, nodes, fever, cough and age.',
+        keywords: ['Centor score', 'McIsaac score', 'strep throat score', 'pharyngitis'],
+        inputs: centorInputs,
+        defaults: { age: '0' },
+        compute: (v) => {
+            const score = scorePoints(centorInputs, v);
+            return {
+                primary: { label: 'McIsaac (modified Centor) score', value: fmt(score, 0) },
+                interpretation: { level: score >= 4 ? 'high' : score >= 2 ? 'caution' : 'normal',
+                    text: 'Higher scores mean a higher likelihood of group A streptococcal pharyngitis; guidelines differ on when to test or treat.' },
+            };
+        },
+        formula: ['One point each: exudate/swelling, tender anterior nodes, fever > 38 °C, no cough; age 3–14 +1, 15–44 0, 45 or more −1'],
+        interpretation: ['Range −1 to 5.'],
+        limitations: ['Derived in North American populations; local prevalence of group A streptococcus changes its meaning.', EDU],
+        references: [
+            { text: 'Centor RM, Witherspoon JM, Dalton HP, Brody CE, Link K. The diagnosis of strep throat in adults in the emergency room. Med Decis Making. 1981.', pubmed: 'The diagnosis of strep throat in adults in the emergency room' },
+            { text: 'McIsaac WJ, White D, Tannenbaum D, Low DE. A clinical score to reduce unnecessary antibiotic use in patients with sore throat. CMAJ. 1998.', pubmed: 'A clinical score to reduce unnecessary antibiotic use in patients with sore throat' },
+        ],
+        faqs: [
+            { q: 'What does McIsaac add to Centor?', a: 'An age adjustment: one point for ages 3–14 and minus one for 45 and over, because streptococcal pharyngitis is commoner in children.' },
+        ],
+        related: ['curb-65-calculator'],
+    },
+    {
+        slug: 'qsofa-calculator',
+        title: 'qSOFA score calculator',
+        category: 'scores',
+        summary: 'Quick SOFA (qSOFA) bedside score from respiratory rate, mental status and systolic blood pressure (Sepsis-3).',
+        keywords: ['qSOFA calculator', 'quick SOFA', 'sepsis score', 'Sepsis-3'],
+        inputs: qsofaInputs,
+        defaults: {},
+        compute: (v) => {
+            const score = scorePoints(qsofaInputs, v);
+            return {
+                primary: { label: 'qSOFA score', value: fmt(score, 0), unit: 'of 3' },
+                interpretation: { level: score >= 2 ? 'high' : 'normal', text: score >= 2 ? '2 or more: higher risk of a poor outcome in suspected infection.' : 'Below 2.' },
+                notes: ['The Surviving Sepsis Campaign 2021 recommends against using qSOFA alone as a screening tool for sepsis.'],
+            };
+        },
+        formula: ['One point each: respiratory rate ≥ 22/min, altered mentation, systolic BP ≤ 100 mmHg'],
+        interpretation: ['A score of 2 or more identifies adults with suspected infection who are more likely to have poor outcomes.'],
+        limitations: ['A negative qSOFA does not exclude sepsis; it is a prognostic prompt, not a diagnostic test.', EDU],
+        references: [
+            { text: 'Singer M, Deutschman CS, Seymour CW, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA. 2016.', pubmed: 'The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3)' },
+            { text: 'Seymour CW, Liu VX, Iwashyna TJ, et al. Assessment of clinical criteria for sepsis: for the Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA. 2016.', pubmed: 'Assessment of clinical criteria for sepsis for the Third International Consensus Definitions' },
+        ],
+        faqs: [
+            { q: 'Is qSOFA a screening test for sepsis?', a: 'No. It was derived to predict poor outcomes; the 2021 Surviving Sepsis Campaign advises against using it alone for screening.' },
+        ],
+        related: ['mean-arterial-pressure-calculator', 'curb-65-calculator'],
+    },
+    {
+        slug: 'sensitivity-specificity-calculator',
+        title: 'Sensitivity, specificity, PPV and NPV calculator (2×2 table)',
+        category: 'biostat',
+        summary: 'Sensitivity, specificity, predictive values, likelihood ratios and accuracy of a diagnostic test from a 2×2 table.',
+        keywords: ['sensitivity specificity calculator', 'PPV NPV calculator', 'likelihood ratio', '2x2 table', 'biostatistics PSM'],
+        inputs: dxInputs,
+        defaults: { a: '90', b: '10', c: '10', d: '90' },
+        compute: (v) => withNumbers(dxInputs, v, ['a', 'b', 'c', 'd'], ({ a, b, c, d }) => {
+            if (a + c === 0 || b + d === 0) return { error: 'Each column needs at least one person (with and without the disease).' };
+            const t = F.diagnosticTest(a, b, c, d);
+            return {
+                primary: { label: 'Sensitivity', value: pct(t.sensitivity) },
+                items: [
+                    { label: 'Specificity', value: pct(t.specificity) },
+                    { label: 'Positive predictive value', value: a + b ? pct(t.ppv) : '–' },
+                    { label: 'Negative predictive value', value: c + d ? pct(t.npv) : '–' },
+                    { label: 'Positive likelihood ratio', value: fmt(t.lrPositive, 2) },
+                    { label: 'Negative likelihood ratio', value: fmt(t.lrNegative, 3) },
+                    { label: 'Accuracy', value: pct(t.accuracy) },
+                    { label: 'Prevalence in this sample', value: pct(t.prevalence) },
+                    { label: "Youden's index", value: fmt(t.youden, 3) },
+                ],
+                steps: [`Sensitivity = a ÷ (a + c) = ${a} ÷ ${a + c}`, `Specificity = d ÷ (b + d) = ${d} ÷ ${b + d}`,
+                        `PPV = a ÷ (a + b) = ${a} ÷ ${a + b}`, `NPV = d ÷ (c + d) = ${d} ÷ ${c + d}`],
+            };
+        }),
+        formula: ['Sensitivity = a/(a+c) · Specificity = d/(b+d) · PPV = a/(a+b) · NPV = d/(c+d)', 'LR+ = sensitivity ÷ (1 − specificity) · LR− = (1 − sensitivity) ÷ specificity'],
+        interpretation: ['Sensitivity and specificity belong to the test; predictive values also depend on prevalence: the same test has a lower PPV where the disease is rare.',
+            'SnNout: a highly sensitive test, when negative, rules out. SpPin: a highly specific test, when positive, rules in.'],
+        limitations: ['Predictive values from one sample apply only at that sample\'s prevalence.', EDU],
+        references: [
+            { text: 'Park K. Park\'s Textbook of Preventive and Social Medicine (chapter on screening for disease). Jabalpur: Banarsidas Bhanot.' },
+            { text: 'Altman DG, Bland JM. Diagnostic tests 1: sensitivity and specificity. BMJ. 1994.', pubmed: 'Diagnostic tests 1: sensitivity and specificity Altman Bland' },
+        ],
+        faqs: [
+            { q: 'Why is PPV low when a disease is rare?', a: 'Most positives then come from the large disease-free group (false positives), even when specificity is high.' },
+            { q: 'Which cell is which?', a: 'a = true positives, b = false positives, c = false negatives, d = true negatives (rows: test result; columns: disease).' },
+        ],
+        related: ['relative-risk-odds-ratio-calculator', 'sample-size-calculator'],
+        practice: { label: 'Practise PSM questions', href: '/practice' },
+    },
+    {
+        slug: 'relative-risk-odds-ratio-calculator',
+        title: 'Relative risk, odds ratio and NNT calculator',
+        category: 'biostat',
+        summary: 'Relative risk and odds ratio with 95% confidence intervals, risk difference, relative risk reduction, NNT and NNH.',
+        keywords: ['relative risk calculator', 'odds ratio calculator', 'NNT calculator', 'number needed to treat', 'attributable risk'],
+        inputs: riskInputs,
+        defaults: { e1: '10', n1: '100', e2: '20', n2: '100' },
+        compute: (v) => withNumbers(riskInputs, v, ['e1', 'n1', 'e2', 'n2'], ({ e1, n1, e2, n2 }) => {
+            if (e1 > n1 || e2 > n2) return { error: 'Events cannot exceed the group total.' };
+            const r = F.riskMeasures(e1, n1, e2, n2);
+            const ci = (x: number[] | null) => (x ? `${fmt(x[0], 2)} to ${fmt(x[1], 2)}` : 'not estimable (a zero cell)');
+            const items = [
+                { label: 'Risk in group 1', value: pct(r.risk1) },
+                { label: 'Risk in group 2', value: pct(r.risk2) },
+                { label: 'Relative risk 95% CI', value: ci(r.rrCi) },
+                { label: 'Odds ratio', value: fmt(r.or, 2) },
+                { label: 'Odds ratio 95% CI', value: ci(r.orCi) },
+                { label: 'Risk difference (group 1 − group 2)', value: `${fmt(r.riskDifference * 100, 1)} percentage points` },
+                { label: r.riskDifference < 0 ? 'Relative risk reduction' : 'Relative risk increase', value: pct(Math.abs(r.relativeChange)) },
+            ];
+            if (r.nnt) items.push({ label: 'Number needed to treat (NNT)', value: fmt(Math.ceil(r.nnt), 0) });
+            if (r.nnh) items.push({ label: 'Number needed to harm (NNH)', value: fmt(Math.ceil(r.nnh), 0) });
+            return { primary: { label: 'Relative risk', value: fmt(r.rr, 2) }, items,
+                     notes: ['NNT and NNH are rounded up to the next whole person.'] };
+        }),
+        formula: ['RR = [a/(a+b)] ÷ [c/(c+d)] · OR = (a×d) ÷ (b×c)', 'ARR = risk(control) − risk(treated) · RRR = ARR ÷ risk(control) · NNT = 1 ÷ ARR',
+                  '95% CI: exp(ln RR ± 1.96 × SE), SE(ln RR) = √(1/a − 1/(a+b) + 1/c − 1/(c+d))'],
+        interpretation: ['RR or OR of 1 means no association; a 95% CI that includes 1 is compatible with no effect.',
+            'Relative risk is used in cohort studies and trials; odds ratio in case-control studies (it approximates RR when the outcome is rare).'],
+        limitations: ['Crude (unadjusted) measures: they do not account for confounding.', EDU],
+        references: [
+            { text: 'Park K. Park\'s Textbook of Preventive and Social Medicine (chapter on epidemiology). Jabalpur: Banarsidas Bhanot.' },
+            { text: 'Altman DG. Confidence intervals for the number needed to treat. BMJ. 1998.', pubmed: 'Confidence intervals for the number needed to treat' },
+        ],
+        faqs: [
+            { q: 'When does the odds ratio approximate the relative risk?', a: 'When the outcome is rare (roughly under 10%) in both groups.' },
+            { q: 'What does an NNT of 10 mean?', a: 'Ten people need the treatment for one extra person to benefit, compared with control, over the study period.' },
+        ],
+        related: ['sensitivity-specificity-calculator', 'vital-statistics-calculator'],
+        practice: { label: 'Practise PSM questions', href: '/practice' },
+    },
+    {
+        slug: 'mean-median-mode-sd-calculator',
+        title: 'Mean, median, mode, SD and confidence interval calculator',
+        category: 'biostat',
+        summary: 'Descriptive statistics of a list of numbers: mean, median, mode, range, standard deviation, standard error and 95% CI.',
+        keywords: ['mean median mode calculator', 'standard deviation calculator', 'standard error', 'confidence interval calculator'],
+        inputs: [{ kind: 'numbers', id: 'values', label: 'Values', help: 'Separate numbers with commas, spaces or new lines.' }],
+        defaults: { values: '2, 4, 4, 4, 5, 5, 7, 9' },
+        compute: (v) => {
+            const values = str(v, 'values').split(/[\s,;]+/).filter(Boolean).map(Number);
+            if (values.some((x) => !Number.isFinite(x))) return { error: 'Only numbers, separated by commas or spaces.' };
+            if (values.length < 2) return { error: 'Enter at least two values.' };
+            if (values.length > 5000) return { error: 'Up to 5,000 values.' };
+            const d = F.describe(values);
+            return {
+                primary: { label: 'Mean', value: fmt(d.mean, 3) },
+                items: [
+                    { label: 'Number of values (n)', value: fmt(d.n, 0) },
+                    { label: 'Median', value: fmt(d.median, 3) },
+                    { label: 'Mode', value: d.mode.length ? d.mode.map((x) => fmt(x, 3)).join(', ') : 'none (no value repeats)' },
+                    { label: 'Range', value: `${fmt(d.min, 3)} to ${fmt(d.max, 3)} (${fmt(d.range, 3)})` },
+                    { label: 'Standard deviation (sample, n − 1)', value: fmt(d.sd, 3) },
+                    { label: 'Variance', value: fmt(d.variance, 3) },
+                    { label: 'Standard error of the mean', value: fmt(d.se, 3) },
+                    { label: '95% confidence interval of the mean', value: `${fmt(d.ci[0], 3)} to ${fmt(d.ci[1], 3)} (t = ${d.t})` },
+                ],
+            };
+        },
+        formula: ['Mean = Σx ÷ n · SD = √(Σ(x − mean)² ÷ (n − 1)) · SE = SD ÷ √n', '95% CI = mean ± t(0.05, n − 1) × SE'],
+        interpretation: ['SD describes the spread of the data; SE describes the precision of the mean.', 'In a normal distribution about 68% of values lie within 1 SD, 95% within 1.96 SD and 99.7% within 3 SD.'],
+        limitations: ['The t-based interval assumes a roughly normal sampling distribution of the mean.', EDU],
+        references: [
+            { text: 'Park K. Park\'s Textbook of Preventive and Social Medicine (chapter on health information and basic medical statistics). Jabalpur: Banarsidas Bhanot.' },
+            { text: 'Altman DG, Bland JM. Standard deviations and standard errors. BMJ. 2005.', pubmed: 'Standard deviations and standard errors Altman Bland' },
+        ],
+        faqs: [
+            { q: 'Why divide by n − 1?', a: 'A sample\'s values sit closer to their own mean than to the population mean; dividing by n − 1 (Bessel\'s correction) removes that bias in the variance.' },
+            { q: 'SD or SE?', a: 'Use SD to describe how spread out the observations are and SE to describe how precisely the mean is estimated.' },
+        ],
+        related: ['sample-size-calculator', 'sensitivity-specificity-calculator'],
+    },
+    {
+        slug: 'sample-size-calculator',
+        title: 'Sample size calculator for a prevalence or a mean',
+        category: 'biostat',
+        summary: 'Sample size to estimate a proportion (prevalence) or a mean with a chosen precision and confidence level.',
+        keywords: ['sample size calculator', 'sample size formula', '4pq/L2', 'prevalence study sample size'],
+        inputs: ssInputs,
+        defaults: { mode: 'proportion', confidence: '95', p: '50', sd: '', d: '5', population: '' },
+        compute: (v) => {
+            const conf = Number(str(v, 'confidence')) || 95;
+            if (str(v, 'mode') === 'mean') {
+                return withNumbers(ssInputs, v, ['sd', 'd'], ({ sd, d }) => {
+                    if (sd === undefined) return { error: 'Enter the expected standard deviation.' };
+                    const n = F.sampleSizeMean(sd, d, conf);
+                    return { primary: { label: 'Sample size', value: fmt(n, 0) },
+                             steps: [`n = ${F.zFor(conf)}² × ${fmt(sd, 2)}² ÷ ${fmt(d, 2)}² → ${n}`] };
+                });
+            }
+            return withNumbers(ssInputs, v, ['p', 'd', 'population'], ({ p, d, population }) => {
+                if (p === undefined) return { error: 'Enter the expected proportion (50% if unknown).' };
+                const r = F.sampleSizeProportion(p / 100, d / 100, conf, population);
+                const items = population ? [{ label: 'Before the finite population correction', value: fmt(r.n0, 0) }] : [];
+                return { primary: { label: 'Sample size', value: fmt(r.n, 0) }, items,
+                         steps: [`n₀ = ${F.zFor(conf)}² × ${fmt(p / 100, 3)} × ${fmt(1 - p / 100, 3)} ÷ ${fmt(d / 100, 3)}² → ${r.n0}`],
+                         notes: ['Add an allowance for non-response (for example 10%).'] };
+            });
+        },
+        formula: ['Proportion: n = z² × p × (1 − p) ÷ d²  (with 95% confidence and z ≈ 2 this is the textbook 4pq/L²)', 'Mean: n = z² × σ² ÷ d²', 'Finite population: n = n₀ ÷ (1 + (n₀ − 1) ÷ N)'],
+        interpretation: ['p = 50% gives the largest (safest) sample when the prevalence is unknown.'],
+        limitations: ['For simple random samples; cluster designs need a design effect, and comparisons between groups need a power calculation.', EDU],
+        references: [
+            { text: 'Lwanga SK, Lemeshow S. Sample size determination in health studies: a practical manual. Geneva: World Health Organization; 1991.' },
+            { text: 'Park K. Park\'s Textbook of Preventive and Social Medicine (chapter on health information and basic medical statistics). Jabalpur: Banarsidas Bhanot.' },
+        ],
+        faqs: [
+            { q: 'What is the 4pq/L² formula?', a: 'The same formula with z rounded to 2 for 95% confidence: n = 4 × p × q ÷ L², where q = 1 − p and L is the allowable error.' },
+            { q: 'Why use 50% when the prevalence is unknown?', a: 'p × (1 − p) is largest at 0.5, so the sample is big enough whatever the true prevalence.' },
+        ],
+        related: ['mean-median-mode-sd-calculator', 'vital-statistics-calculator'],
+        practice: { label: 'Practise PSM questions', href: '/practice' },
+    },
+    {
+        slug: 'vital-statistics-calculator',
+        title: 'Vital statistics and epidemiological rates calculator (IMR, MMR, CFR)',
+        category: 'biostat',
+        summary: 'Crude birth and death rates, IMR, NMR, maternal mortality ratio, fertility rate, case fatality, incidence and prevalence.',
+        keywords: ['IMR calculation', 'maternal mortality ratio', 'case fatality rate', 'crude birth rate', 'PSM formulas'],
+        inputs: rateInputs,
+        defaults: { type: 'imr', num: '30', den: '1000' },
+        compute: (v) => withNumbers(rateInputs, v, ['num', 'den'], ({ num, den }) => {
+            const r = RATES[str(v, 'type')] ?? RATES.imr;
+            const value = F.rate(num, den, r.per);
+            return {
+                primary: { label: r.label, value: fmt(value, 2), unit: r.unit },
+                steps: [`${r.label} = ${r.numerator} ÷ ${r.denominator} × ${r.per.toLocaleString('en-IN')}`, `= ${fmt(num, 0)} ÷ ${fmt(den, 0)} × ${r.per.toLocaleString('en-IN')} = ${fmt(value, 2)}`],
+            };
+        }),
+        formula: Object.values(RATES).map((r) => `${r.label} = ${r.numerator} ÷ ${r.denominator} × ${r.per.toLocaleString('en-IN')}`),
+        interpretation: ['India reports the maternal mortality ratio per 100,000 live births and the infant mortality rate per 1,000 live births (Sample Registration System).'],
+        limitations: ['Numerator and denominator must come from the same population and period.', EDU],
+        references: [
+            { text: 'Park K. Park\'s Textbook of Preventive and Social Medicine (chapters on epidemiology and demography). Jabalpur: Banarsidas Bhanot.' },
+            { text: 'Office of the Registrar General & Census Commissioner, India. Sample Registration System (SRS) bulletins.', url: 'https://censusindia.gov.in' },
+        ],
+        faqs: [
+            { q: 'Is MMR a rate or a ratio?', a: 'The maternal mortality ratio uses live births as the denominator (per 100,000 live births); the maternal mortality rate uses women of reproductive age.' },
+            { q: 'Which deaths count in the neonatal mortality rate?', a: 'Deaths in the first 28 completed days of life, per 1,000 live births.' },
+        ],
+        related: ['relative-risk-odds-ratio-calculator', 'sample-size-calculator'],
+        practice: { label: 'Practise PSM questions', href: '/practice' },
+    },
+    {
+        slug: 'revision-planner',
+        title: 'Spaced revision planner',
+        category: 'study',
+        summary: 'Revision dates for a topic at 1, 3, 7, 14 and 30 days after you first study it, a common spaced-repetition schedule.',
+        keywords: ['spaced repetition schedule', 'revision planner', 'spaced revision', 'study revision dates'],
+        inputs: [{ kind: 'date', id: 'start', label: 'Date you studied the topic' }],
+        defaults: { start: '' },
+        compute: (v) => {
+            const start = parseDate(str(v, 'start'));
+            if (!start) return { error: 'Choose the date you studied the topic.' };
+            const gaps = [1, 3, 7, 14, 30];
+            const dates = F.revisionDates(start, gaps);
+            return {
+                primary: { label: 'First revision', value: day(dates[0]) },
+                table: { head: ['Revision', 'After', 'Date'], rows: dates.map((d, i) => [String(i + 1), `${gaps[i]} day${gaps[i] > 1 ? 's' : ''}`, day(d)]) },
+                notes: ['Test yourself at each revision (questions or flashcards) instead of rereading.'],
+            };
+        },
+        formula: ['Revision dates = study date + 1, 3, 7, 14 and 30 days'],
+        interpretation: ['Spacing reviews out, and retrieving rather than rereading, improves long-term retention compared with massed study.'],
+        limitations: ['The intervals are a common convention, not a fixed rule; lengthen them for material you remember well.'],
+        references: [
+            { text: 'Cepeda NJ, Pashler H, Vul E, Wixted JT, Rohrer D. Distributed practice in verbal recall tasks: a review and quantitative synthesis. Psychol Bull. 2006.', pubmed: 'Distributed practice in verbal recall tasks: a review and quantitative synthesis' },
+            { text: 'Roediger HL, Karpicke JD. Test-enhanced learning: taking memory tests improves long-term retention. Psychol Sci. 2006.', pubmed: 'Test-enhanced learning: taking memory tests improves long-term retention' },
+        ],
+        faqs: [
+            { q: 'Why 1, 3, 7, 14 and 30 days?', a: 'Each review comes as the memory starts to fade; widening gaps are a widely used approximation of the spacing effect.' },
+        ],
+        related: ['pomodoro-timer', 'exam-countdown', 'study-plan-builder'],
+    },
+    {
+        slug: 'exam-countdown',
+        title: 'Exam countdown and daily target calculator',
+        category: 'study',
+        summary: 'Days and weeks left until your exam date and the questions a day you need to finish your target.',
+        keywords: ['exam countdown', 'days until exam', 'UPSC CMS countdown', 'daily study target'],
+        inputs: [
+            { kind: 'date', id: 'exam', label: 'Exam date', help: 'Take it from the official UPSC calendar or notice.' },
+            { kind: 'number', id: 'target', label: 'Questions you still plan to solve', min: 1, max: 100000, step: 1, optional: true },
+        ],
+        defaults: { exam: '', target: '' },
+        compute: (v) => {
+            const exam = parseDate(str(v, 'exam'));
+            if (!exam) return { error: 'Choose your exam date.' };
+            const left = F.daysBetween(new Date(), exam);
+            if (left < 0) return { error: 'That date has passed.' };
+            const items = [{ label: 'Weeks left', value: fmt(left / 7, 1) }];
+            const target = Number(str(v, 'target'));
+            if (Number.isFinite(target) && target > 0) items.push({ label: 'Questions a day', value: fmt(Math.ceil(target / Math.max(left, 1)), 0) });
+            return { primary: { label: 'Days left', value: fmt(left, 0) }, items };
+        },
+        formula: ['Days left = exam date − today · Questions a day = target ÷ days left'],
+        interpretation: ['Plan backwards: reserve the final weeks for full-length mocks and revision.'],
+        limitations: ['Use the date from the official notice; exam dates can change.'],
+        references: [{ text: 'Union Public Service Commission. Examination calendar and notices.', url: 'https://upsc.gov.in' }],
+        faqs: [{ q: 'Where do I find the UPSC CMS exam date?', a: 'In UPSC\'s annual examination calendar and in the CMS examination notice on upsc.gov.in.' }],
+        related: ['revision-planner', 'pomodoro-timer', 'preparation-time-estimator'],
+    },
+    {
+        slug: 'pomodoro-timer',
+        title: 'Pomodoro study timer',
+        category: 'study',
+        summary: 'A focus timer for study sessions: 25-minute work blocks with short and long breaks, adjustable.',
+        keywords: ['pomodoro timer', 'study timer', 'focus timer', 'pomodoro technique'],
+        inputs: [],
+        defaults: {},
+        widget: 'pomodoro',
+        formula: ['Work 25 minutes · short break 5 minutes · a long break of 15–30 minutes after four blocks'],
+        interpretation: ['Short, timed blocks with planned breaks make it easier to start and to keep attention on one task.'],
+        limitations: ['Adjust the lengths to the task: long case reading may need longer blocks.'],
+        references: [],
+        faqs: [{ q: 'Does the timer keep running if I switch tabs?', a: 'Yes; it counts from the start time, so it stays correct even if the browser slows down background tabs.' }],
+        related: ['revision-planner', 'exam-countdown'],
+    },
+];
+
+export const CALCULATOR_SLUGS = CALCULATORS.map((c) => c.slug);
+
+export function getCalculator(slug: string): CalculatorDef | undefined {
+    return CALCULATORS.find((c) => c.slug === slug);
+}
+
+export function pubmedUrl(terms: string): string {
+    return `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(terms)}`;
+}
+
+export function runCalculator(def: CalculatorDef, values: Values): Computed {
+    if (!def.compute) return null;
+    try {
+        return def.compute(values);
+    } catch {
+        return { error: 'Could not calculate with these values.' };
+    }
+}
+
+export type { CalcResult };

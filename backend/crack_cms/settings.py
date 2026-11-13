@@ -544,6 +544,8 @@ REST_FRAMEWORK = {
         # (same defaults as their built-in fallbacks; listed to be tunable).
         'feedback_submit': os.getenv('DRF_THROTTLE_FEEDBACK_SUBMIT', '10/hour'),
         'contact_us_hourly': os.getenv('DRF_THROTTLE_CONTACT_US_HOURLY', '20/hour'),
+        # Newsletter sign-up / confirm / unsubscribe (blog_engine.newsletter), per IP.
+        'newsletter': os.getenv('DRF_THROTTLE_NEWSLETTER', '20/hour'),
         # Medical-accuracy mission (2026-11).
         'admin_explain': os.getenv('DRF_THROTTLE_ADMIN_EXPLAIN', '30/min'),
         'evidence_student': os.getenv('DRF_THROTTLE_EVIDENCE_STUDENT', '300/hour'),   # one per revealed question

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {
     ArrowLeft,
     BookOpen,
+    Calculator,
     CalendarDays,
     CheckCircle2,
     Clock,
@@ -9,8 +10,11 @@ import {
     ListTree,
     MessageCircle,
     Share2,
+    ShieldAlert,
     User,
 } from 'lucide-react';
+import { relatedToolsForPost } from '@/lib/medcalc/blogLinks';
+import NewsletterSignup from '@/components/blog/NewsletterSignup';
 import { TwitterIcon } from '@/components/icons/BrandIcons';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -96,6 +100,7 @@ function shouldEmitMedicalWebPage(post: BlogPost): boolean {
 export function BlogPostLayout({ post }: BlogPostLayoutProps) {
     const canonical = `/blog/${post.slug}`;
     const related = getRelatedPosts(post, 2);
+    const tools = relatedToolsForPost(post);
     const author = getAuthor(post.authorId);
     const reviewer = post.reviewedBy ? getAuthor(post.reviewedBy) : null;
     const medicalPage = shouldEmitMedicalWebPage(post);
@@ -310,6 +315,26 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                                 </div>
                             </div>
 
+                            {/* Tools for this topic (lib/medcalc/blogLinks.ts) */}
+                            {tools.length > 0 ? (
+                                <section className="mt-12 rounded-2xl border border-border bg-card p-5 sm:p-6" aria-labelledby="blog-tools-heading">
+                                    <h2 id="blog-tools-heading" className="text-lg font-bold flex items-center gap-2 mb-3">
+                                        <Calculator className="h-5 w-5 text-primary" aria-hidden="true" />
+                                        Tools for this topic
+                                    </h2>
+                                    <ul className="grid gap-3 sm:grid-cols-3">
+                                        {tools.map((tool) => (
+                                            <li key={tool.slug}>
+                                                <Link href={tool.href} className="block h-full rounded-xl border border-border p-3 hover:bg-muted/40" data-blog-cta={`tool:${tool.slug}`}>
+                                                    <span className="block text-sm font-semibold text-foreground">{tool.title}</span>
+                                                    <span className="mt-1 block text-xs text-muted-foreground">{tool.summary}</span>
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            ) : null}
+
                             {/* References */}
                             {post.references.length > 0 ? (
                                 <section className="mt-12 rounded-2xl border border-border bg-card p-5 sm:p-6">
@@ -373,6 +398,28 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                                     <FAQSection items={post.faqs} showIcon={false} title="" />
                                 </div>
                             ) : null}
+
+                            {/* Medical disclaimer and corrections (every article) */}
+                            <aside className="mt-10 flex gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5 text-sm text-muted-foreground" aria-label="Medical disclaimer">
+                                <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
+                                <div className="space-y-2">
+                                    <p>
+                                        <strong className="text-foreground">For learning and exam preparation.</strong>{' '}
+                                        This article explains medicine for students and doctors preparing for examinations. It is not
+                                        medical advice for any person; clinical decisions follow current guidelines and a clinician&apos;s judgement.
+                                    </p>
+                                    <p>
+                                        How we write and check articles: <Link href="/editorial-policy" className="font-medium text-foreground underline">editorial policy</Link>,{' '}
+                                        <Link href="/medical-review-policy" className="font-medium text-foreground underline">medical review policy</Link>,{' '}
+                                        <Link href="/disclaimer" className="font-medium text-foreground underline">disclaimer</Link>.
+                                        Spotted an error? <Link href="/contact" className="font-medium text-foreground underline">Report it</Link> and we will correct it and note the change in the revision history.
+                                    </p>
+                                </div>
+                            </aside>
+
+                            <div className="mt-6">
+                                <NewsletterSignup source={`/blog/${post.slug}`} compact />
+                            </div>
 
                             {/* Related posts */}
                             {related.length > 0 ? (

@@ -137,3 +137,38 @@ class BlogSeedImport(models.Model):
 
     def __str__(self):
         return self.slug
+
+
+class NewsletterSubscriber(models.Model):
+    """A reader who asked for the CrackCMS newsletter (blog_engine.newsletter).
+
+    Double opt-in: the row is created unconfirmed and a confirmation link is e-mailed; only a click on the
+    confirmation page sets ``confirmed_at``. ``token`` confirms and unsubscribes (it is in every e-mail).
+    Nothing here sends a newsletter: that stays an editor's decision.
+    """
+
+    TOPIC_CHOICES = [
+        ("cms", "UPSC CMS updates and strategy"),
+        ("jobs", "Verified government medical jobs"),
+        ("articles", "New articles and tools"),
+    ]
+
+    email = models.EmailField(unique=True)
+    topics = models.JSONField(default=list, blank=True)
+    source = models.CharField(max_length=120, blank=True, default="", help_text="page the form was on")
+    token = models.CharField(max_length=64, unique=True)
+    consent_text = models.CharField(max_length=300)
+    created_at = models.DateTimeField(auto_now_add=True)
+    confirmation_sent_at = models.DateTimeField(null=True, blank=True)
+    confirmed_at = models.DateTimeField(null=True, blank=True)
+    unsubscribed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return self.email
+
+    @property
+    def active(self) -> bool:
+        return bool(self.confirmed_at and not self.unsubscribed_at)
