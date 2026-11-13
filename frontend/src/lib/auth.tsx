@@ -63,6 +63,14 @@ interface User {
     target_exam: string;
     phone?: string;
     college?: string;
+    // Study profile (Settings -> Study profile; lib/profileOptions.ts)
+    education_status?: string;
+    graduation_year?: number | null;
+    state?: string;
+    exam_attempt?: number | null;
+    daily_study_hours?: number | null;
+    preferred_subjects?: string[];
+    bio?: string;
     profile_bonus_rewarded?: boolean;
     is_subscribed?: boolean;
     scholarship_test_passed?: boolean;

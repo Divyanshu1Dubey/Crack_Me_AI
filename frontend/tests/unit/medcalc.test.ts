@@ -225,6 +225,13 @@ test('registry results: values, errors and the score rules', () => {
     assert.match(get('mean-arterial-pressure-calculator', { sbp: '80', dbp: '90' }).error, /below/);
     assert.match(get('relative-risk-odds-ratio-calculator', { e1: '200', n1: '100' }).error, /exceed/);
     assert.equal(get('vital-statistics-calculator', { type: 'mmr', num: '97', den: '100000' }).primary.value, '97');
+    const bishopMax = { dilation: '3', effacement: '3', station: '3', consistency: '2', position: '2' };
+    assert.equal(get('bishop-score-calculator', bishopMax).primary.value, '13');
+    assert.equal(get('bishop-score-calculator', {}).interpretation.text, 'Unfavourable (6 or less).');
+    assert.equal(get('alvarado-score-calculator', { tenderness: true, leucocytosis: true, migration: true, fever: true }).primary.value, '6');
+    assert.equal(get('child-pugh-calculator', {}).items[0].value, 'Child-Pugh A');
+    assert.equal(get('child-pugh-calculator', { bilirubin: '3', albumin: '3', inr: '2', ascites: '2' }).items[0].value, 'Child-Pugh C');
+    assert.equal(get('burns-tbsa-calculator', { head: '1', frontTrunk: '0.5', perineum: '1' }).primary.value, '19');
 });
 
 test('blog articles link the tools of their topic, precise matches only', () => {

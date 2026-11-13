@@ -14,6 +14,8 @@ from django.utils import timezone
 from datetime import timedelta
 from questions.models import ExamTrack
 
+from .profile_options import EDUCATION_CHOICES
+
 
 # ─── PLAN FEATURES (single source of truth for what each plan grants) ─────
 # Plan code → display name, duration, marketing price (INR), unlimited AI flag,
@@ -123,6 +125,14 @@ class CustomUser(AbstractUser):
     active_exam_track = models.ForeignKey(ExamTrack, on_delete=models.SET_NULL, null=True, blank=True, related_name='users')
     target_year = models.IntegerField(null=True, blank=True)
     avatar_url = models.URLField(blank=True)
+    # Study profile (Settings -> Study profile; private to the learner). Allowed values: accounts/profile_options.py.
+    education_status = models.CharField(max_length=20, blank=True, default='', choices=EDUCATION_CHOICES)
+    graduation_year = models.PositiveSmallIntegerField(null=True, blank=True, help_text='year of MBBS completion (expected)')
+    state = models.CharField(max_length=60, blank=True, default='')
+    exam_attempt = models.PositiveSmallIntegerField(null=True, blank=True, help_text='which attempt at the target exam')
+    daily_study_hours = models.FloatField(null=True, blank=True)
+    preferred_subjects = models.JSONField(default=list, blank=True)
+    bio = models.CharField(max_length=280, blank=True, default='')
     current_session_id = models.CharField(
         max_length=255, blank=True, default='',
         help_text='Unused legacy field (see session_key); devices live in UserDevice.',

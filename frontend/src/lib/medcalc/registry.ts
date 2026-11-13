@@ -17,7 +17,7 @@ export const CATEGORIES: { id: CategoryId; title: string; blurb: string }[] = [
     { id: 'labs', title: 'Labs & electrolytes', blurb: 'Corrected calcium and sodium, anion gap, osmolality.' },
     { id: 'kidney', title: 'Kidney function', blurb: 'eGFR (CKD-EPI 2021) and Cockcroft-Gault creatinine clearance.' },
     { id: 'cardio', title: 'Cardiovascular', blurb: 'MAP, QTc and atrial fibrillation risk scores.' },
-    { id: 'scores', title: 'Clinical scores', blurb: 'GCS, APGAR, CURB-65, Wells, Centor and qSOFA.' },
+    { id: 'scores', title: 'Clinical scores', blurb: 'GCS, APGAR, Bishop, CURB-65, Wells, Centor, qSOFA, Alvarado, Child-Pugh and burns area.' },
     { id: 'biostat', title: 'Biostatistics & PSM', blurb: 'Diagnostic tests, risk ratios, sample size and vital statistics.' },
     { id: 'study', title: 'Study tools', blurb: 'UPSC CMS score, study plan, revision dates, countdown and a focus timer.' },
 ];
@@ -292,6 +292,54 @@ const rateInputs: InputDef[] = [
     { kind: 'number', id: 'num', label: 'Numerator', min: 0, max: 1e12, step: 1, help: 'The events named in the definition below.' },
     { kind: 'number', id: 'den', label: 'Denominator', min: 1, max: 1e13, step: 1 },
 ];
+
+const bishopInputs: InputDef[] = [
+    { kind: 'select', id: 'dilation', label: 'Cervical dilation', options: [
+        { value: '0', label: 'Closed (0 cm)' }, { value: '1', label: '1–2 cm' }, { value: '2', label: '3–4 cm' }, { value: '3', label: '5 cm or more' }] },
+    { kind: 'select', id: 'effacement', label: 'Effacement', options: [
+        { value: '0', label: '0–30%' }, { value: '1', label: '40–50%' }, { value: '2', label: '60–70%' }, { value: '3', label: '80% or more' }] },
+    { kind: 'select', id: 'station', label: 'Station of the presenting part', options: [
+        { value: '0', label: '−3' }, { value: '1', label: '−2' }, { value: '2', label: '−1 or 0' }, { value: '3', label: '+1 or +2' }] },
+    { kind: 'select', id: 'consistency', label: 'Cervical consistency', options: [
+        { value: '0', label: 'Firm' }, { value: '1', label: 'Medium' }, { value: '2', label: 'Soft' }] },
+    { kind: 'select', id: 'position', label: 'Cervical position', options: [
+        { value: '0', label: 'Posterior' }, { value: '1', label: 'Mid-position' }, { value: '2', label: 'Anterior' }] },
+];
+
+const alvaradoInputs: InputDef[] = [
+    yes('migration', 'Migration of pain to the right iliac fossa'),
+    yes('anorexia', 'Anorexia'),
+    yes('nausea', 'Nausea or vomiting'),
+    yes('tenderness', 'Tenderness in the right iliac fossa', 2),
+    yes('rebound', 'Rebound tenderness'),
+    yes('fever', 'Temperature 37.3 °C or more'),
+    yes('leucocytosis', 'Leucocytosis (above 10,000/µL)', 2),
+    yes('shift', 'Shift to the left (neutrophils above 75%)'),
+];
+
+const childPughInputs: InputDef[] = [
+    { kind: 'select', id: 'bilirubin', label: 'Total bilirubin', options: [
+        { value: '1', label: 'Below 2 mg/dL (below 34 µmol/L)' }, { value: '2', label: '2–3 mg/dL (34–50 µmol/L)' }, { value: '3', label: 'Above 3 mg/dL (above 50 µmol/L)' }] },
+    { kind: 'select', id: 'albumin', label: 'Serum albumin', options: [
+        { value: '1', label: 'Above 3.5 g/dL' }, { value: '2', label: '2.8–3.5 g/dL' }, { value: '3', label: 'Below 2.8 g/dL' }] },
+    { kind: 'select', id: 'inr', label: 'INR', options: [
+        { value: '1', label: 'Below 1.7' }, { value: '2', label: '1.7–2.3' }, { value: '3', label: 'Above 2.3' }] },
+    { kind: 'select', id: 'ascites', label: 'Ascites', options: [
+        { value: '1', label: 'None' }, { value: '2', label: 'Mild, or controlled with diuretics' }, { value: '3', label: 'Moderate to severe, or refractory' }] },
+    { kind: 'select', id: 'encephalopathy', label: 'Hepatic encephalopathy', options: [
+        { value: '1', label: 'None' }, { value: '2', label: 'Grade 1–2, or controlled with treatment' }, { value: '3', label: 'Grade 3–4, or refractory' }] },
+];
+
+const BURN_REGIONS: [string, string, number][] = [
+    ['head', 'Head and neck', 9], ['rightArm', 'Right arm', 9], ['leftArm', 'Left arm', 9],
+    ['frontTrunk', 'Front of the trunk', 18], ['backTrunk', 'Back of the trunk', 18],
+    ['rightLeg', 'Right leg', 18], ['leftLeg', 'Left leg', 18], ['perineum', 'Perineum', 1],
+];
+
+const burnsInputs: InputDef[] = BURN_REGIONS.map(([id, label, share]) => ({
+    kind: 'select' as const, id, label: `${label} (${share}%)`,
+    options: [{ value: '0', label: 'Not burnt' }, { value: '0.5', label: 'About half burnt' }, { value: '1', label: 'Entirely burnt' }],
+}));
 
 export const CALCULATORS: CalculatorDef[] = [
     {
@@ -958,6 +1006,116 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'Is qSOFA a screening test for sepsis?', a: 'No. It was derived to predict poor outcomes; the 2021 Surviving Sepsis Campaign advises against using it alone for screening.' },
         ],
         related: ['mean-arterial-pressure-calculator', 'curb-65-calculator'],
+    },
+    {
+        slug: 'bishop-score-calculator',
+        title: 'Bishop score calculator (cervical favourability)',
+        category: 'scores',
+        summary: 'Bishop score of the cervix from dilation, effacement, station, consistency and position, with the favourable and unfavourable bands.',
+        keywords: ['Bishop score', 'Bishop score calculator', 'cervical favourability', 'induction of labour score'],
+        inputs: bishopInputs,
+        defaults: { dilation: '0', effacement: '0', station: '0', consistency: '0', position: '0' },
+        compute: (v) => {
+            const score = scorePoints(bishopInputs, v);
+            const band = score >= 8 ? 'Favourable (8 or more)' : score <= 6 ? 'Unfavourable (6 or less)' : 'Intermediate (7)';
+            return {
+                primary: { label: 'Bishop score', value: fmt(score, 0), unit: 'of 13' },
+                interpretation: { level: score >= 8 ? 'normal' : score <= 6 ? 'caution' : 'info', text: `${band}.` },
+            };
+        },
+        formula: ['Dilation 0–3 + effacement 0–3 + station 0–3 + consistency 0–2 + position 0–2; range 0–13'],
+        interpretation: ['A score above 8 means the chance of vaginal delivery after induction is about the same as after spontaneous labour; 6 or less is the unfavourable cervix (ACOG).'],
+        limitations: ['Cervical assessment varies between examiners; local induction protocols decide what follows.', EDU],
+        references: [
+            { text: 'Bishop EH. Pelvic scoring for elective induction. Obstet Gynecol. 1964.', pubmed: 'Bishop Pelvic scoring for elective induction 1964' },
+            { text: 'American College of Obstetricians and Gynecologists. Practice Bulletin No. 107: Induction of labor. Obstet Gynecol. 2009.', pubmed: 'ACOG Practice Bulletin No. 107 Induction of labor' },
+        ],
+        faqs: [{ q: 'What Bishop score is favourable?', a: 'More than 8 is favourable; 6 or less is unfavourable. Scores of 7 sit in between.' }],
+        related: ['due-date-calculator', 'apgar-score-calculator'],
+        practice: { label: 'Practise obstetrics PYQs', href: '/practice' },
+    },
+    {
+        slug: 'alvarado-score-calculator',
+        title: 'Alvarado score calculator for appendicitis (MANTRELS)',
+        category: 'scores',
+        summary: 'Alvarado (MANTRELS) score for suspected acute appendicitis from symptoms, signs and the white cell count.',
+        keywords: ['Alvarado score', 'MANTRELS', 'appendicitis score', 'acute appendicitis calculator'],
+        inputs: alvaradoInputs,
+        defaults: {},
+        compute: (v) => {
+            const score = scorePoints(alvaradoInputs, v);
+            const band = score >= 9 ? 'very probable (9–10)' : score >= 7 ? 'probable (7–8)' : score >= 5 ? 'possible (5–6)' : 'unlikely (0–4)';
+            return {
+                primary: { label: 'Alvarado score', value: fmt(score, 0), unit: 'of 10' },
+                interpretation: { level: score >= 7 ? 'high' : score >= 5 ? 'caution' : 'normal', text: `Appendicitis ${band}.` },
+                notes: ['The score is best at ruling out (low scores); it over-predicts appendicitis in women.'],
+            };
+        },
+        formula: ['Migration 1 · Anorexia 1 · Nausea/vomiting 1 · Tenderness RIF 2 · Rebound 1 · Elevated temperature 1 · Leucocytosis 2 · Shift to the left 1'],
+        interpretation: ['Alvarado: 5–6 compatible with appendicitis, 7–8 probable, 9–10 very probable; 4 or less makes it unlikely.'],
+        limitations: ['Derived in adults; the Paediatric Appendicitis Score is used in children.', 'Imaging and surgical review decide management, not the score.', EDU],
+        references: [
+            { text: 'Alvarado A. A practical score for the early diagnosis of acute appendicitis. Ann Emerg Med. 1986.', pubmed: 'A practical score for the early diagnosis of acute appendicitis' },
+            { text: 'Ohle R, O\'Reilly F, O\'Brien KK, Fahey T, Dimitrov BD. The Alvarado score for predicting acute appendicitis: a systematic review. BMC Med. 2011.', pubmed: 'The Alvarado score for predicting acute appendicitis: a systematic review' },
+        ],
+        faqs: [{ q: 'What does MANTRELS stand for?', a: 'Migration of pain, Anorexia, Nausea/vomiting, Tenderness in the right iliac fossa, Rebound, Elevated temperature, Leucocytosis and Shift to the left.' }],
+        related: ['curb-65-calculator', 'burns-tbsa-calculator'],
+        practice: { label: 'Practise surgery PYQs', href: '/practice' },
+    },
+    {
+        slug: 'child-pugh-calculator',
+        title: 'Child-Pugh score calculator for cirrhosis',
+        category: 'scores',
+        summary: 'Child-Pugh score and class (A, B, C) of cirrhosis from bilirubin, albumin, INR, ascites and encephalopathy.',
+        keywords: ['Child-Pugh score', 'Child Pugh calculator', 'cirrhosis severity', 'Child Turcotte Pugh'],
+        inputs: childPughInputs,
+        defaults: { bilirubin: '1', albumin: '1', inr: '1', ascites: '1', encephalopathy: '1' },
+        compute: (v) => {
+            const score = scorePoints(childPughInputs, v);
+            const cls = score <= 6 ? 'A' : score <= 9 ? 'B' : 'C';
+            return {
+                primary: { label: 'Child-Pugh score', value: fmt(score, 0), unit: 'of 15' },
+                items: [{ label: 'Class', value: `Child-Pugh ${cls}` }],
+                interpretation: { level: cls === 'A' ? 'normal' : cls === 'B' ? 'caution' : 'high', text: `Class ${cls}: ${cls === 'A' ? 'well-compensated' : cls === 'B' ? 'significant functional compromise' : 'decompensated'} disease.` },
+            };
+        },
+        formula: ['Bilirubin 1–3 + albumin 1–3 + INR 1–3 + ascites 1–3 + encephalopathy 1–3; range 5–15', 'Class A 5–6 · B 7–9 · C 10–15'],
+        interpretation: ['The class grades the severity of chronic liver disease and the risk of surgery; prognosis worsens from A to C.'],
+        limitations: ['Ascites and encephalopathy are graded clinically; the MELD score is used for transplant listing.', EDU],
+        references: [
+            { text: 'Pugh RN, Murray-Lyon IM, Dawson JL, Pietroni MC, Williams R. Transection of the oesophagus for bleeding oesophageal varices. Br J Surg. 1973.', pubmed: 'Transection of the oesophagus for bleeding oesophageal varices' },
+            { text: 'Child CG, Turcotte JG. Surgery and portal hypertension. Major Probl Clin Surg. 1964.', pubmed: 'Child Turcotte Surgery and portal hypertension' },
+        ],
+        faqs: [{ q: 'What is the difference between Child-Pugh and MELD?', a: 'Child-Pugh adds five clinical and laboratory items into classes A–C; MELD is a continuous formula from bilirubin, INR and creatinine (and sodium in MELD-Na) used to rank transplant candidates.' }],
+        related: ['egfr-calculator', 'corrected-sodium-calculator'],
+        practice: { label: 'Practise medicine PYQs', href: '/practice' },
+    },
+    {
+        slug: 'burns-tbsa-calculator',
+        title: 'Burns surface area calculator (rule of nines)',
+        category: 'scores',
+        summary: 'Total body surface area of a burn in an adult by the Wallace rule of nines, counting partial- and full-thickness burns.',
+        keywords: ['rule of nines', 'burns TBSA calculator', 'total body surface area burn', 'Wallace rule of nines'],
+        inputs: burnsInputs,
+        defaults: Object.fromEntries(BURN_REGIONS.map(([id]) => [id, '0'])),
+        compute: (v) => {
+            const tbsa = BURN_REGIONS.reduce((sum, [id, , share]) => sum + share * (Number(str(v, id)) || 0), 0);
+            return {
+                primary: { label: 'Burnt body surface area', value: fmt(tbsa, 1), unit: '% TBSA' },
+                steps: BURN_REGIONS.filter(([id]) => Number(str(v, id)) > 0).map(([id, label, share]) => `${label}: ${Number(str(v, id)) === 1 ? 'all' : 'half'} of ${share}%`),
+                notes: ['Count partial- and full-thickness burns only; superficial (epidermal) burns are left out.', 'In children use the Lund and Browder chart: the head is a larger share of the body.'],
+            };
+        },
+        formula: ['Adult rule of nines: head and neck 9 · each arm 9 · front of the trunk 18 · back of the trunk 18 · each leg 18 · perineum 1'],
+        interpretation: ["The patient's palm with fingers is about 1% of the body surface, useful for scattered burns.", 'The burnt area guides referral and resuscitation under local burns protocols.'],
+        limitations: ['The rule of nines overestimates small burns and is inaccurate in children and in obesity.', EDU],
+        references: [
+            { text: 'Wallace AB. The exposure treatment of burns. Lancet. 1951.', pubmed: 'Wallace The exposure treatment of burns 1951' },
+            { text: 'Lund CC, Browder NC. The estimation of areas of burns. Surg Gynecol Obstet. 1944.' },
+        ],
+        faqs: [{ q: 'Why not use the rule of nines in children?', a: "A child's head is a larger and the legs a smaller share of the body than an adult's; the Lund and Browder chart adjusts the shares for age." }],
+        related: ['body-surface-area-calculator', 'alvarado-score-calculator'],
+        practice: { label: 'Practise surgery PYQs', href: '/practice' },
     },
     {
         slug: 'sensitivity-specificity-calculator',

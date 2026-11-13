@@ -97,12 +97,56 @@ class UserSerializer(serializers.ModelSerializer):
         model = User
         fields = ['id', 'username', 'email', 'first_name', 'last_name',
                   'phone', 'college', 'role', 'target_exam', 'target_year', 'avatar_url',
+                  'education_status', 'graduation_year', 'state', 'exam_attempt', 'daily_study_hours',
+                  'preferred_subjects', 'bio',
                   'created_at', 'is_admin', 'token_info', 'profile_bonus_rewarded', 'is_subscribed',
                   'scholarship_test_passed', 'scholarship_test_attempts', 'scholarship_granted_price',
                   'subscription_info', 'last_seen', 'is_online',
                   'ai_tutor_used_today', 'ai_tutor_daily_cap',
                   'showcase_questions_remaining', 'is_premium', 'auth_methods', 'email_verified']
         read_only_fields = ['id', 'email', 'role', 'created_at', 'token_info', 'profile_bonus_rewarded', 'is_subscribed', 'scholarship_test_passed', 'scholarship_test_attempts', 'scholarship_granted_price', 'subscription_info', 'last_seen', 'is_online', 'ai_tutor_used_today', 'ai_tutor_daily_cap', 'showcase_questions_remaining', 'is_premium', 'auth_methods', 'email_verified']
+
+    # ── study profile (accounts/profile_options.py) ─────────────────────────
+    def validate_graduation_year(self, value):
+        from django.utils import timezone
+
+        if value is not None and not (1960 <= value <= timezone.now().year + 7):
+            raise serializers.ValidationError('Enter a year between 1960 and the expected year of completion.')
+        return value
+
+    def validate_exam_attempt(self, value):
+        if value is not None and not (1 <= value <= 15):
+            raise serializers.ValidationError('Enter an attempt number from 1 to 15.')
+        return value
+
+    def validate_daily_study_hours(self, value):
+        if value is not None and not (0 <= value <= 16):
+            raise serializers.ValidationError('Daily study hours must be between 0 and 16.')
+        return round(value, 1) if value is not None else value
+
+    def validate_state(self, value):
+        from .profile_options import INDIAN_STATES
+
+        value = (value or '').strip()
+        if value and value not in INDIAN_STATES:
+            raise serializers.ValidationError('Choose a state or union territory from the list.')
+        return value
+
+    def validate_preferred_subjects(self, value):
+        from .profile_options import MAX_PREFERRED_SUBJECTS, PROFILE_SUBJECTS
+
+        if not isinstance(value, list) or not all(isinstance(s, str) for s in value):
+            raise serializers.ValidationError('A list of subjects.')
+        chosen = list(dict.fromkeys(s.strip() for s in value if s.strip()))
+        unknown = [s for s in chosen if s not in PROFILE_SUBJECTS]
+        if unknown:
+            raise serializers.ValidationError(f'Unknown subject: {unknown[0]}.')
+        if len(chosen) > MAX_PREFERRED_SUBJECTS:
+            raise serializers.ValidationError(f'Choose up to {MAX_PREFERRED_SUBJECTS} subjects.')
+        return chosen
+
+    def validate_bio(self, value):
+        return (value or '').strip()
 
     def validate_username(self, value):
         from .handles import handle_error

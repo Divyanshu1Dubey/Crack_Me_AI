@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { useAuth } from '@/lib/auth';
+import StudyProfileCard from './StudyProfileCard';
 import { navigateAfterAuthChange } from '@/lib/authNavigation';
 import { useRequireAuth } from '@/lib/hooks/useRequireAuth';
 import Sidebar from '@/components/Sidebar';
@@ -325,6 +326,9 @@ export default function SettingsPage() {
                             </div>
                         )}
                     </div>
+
+                    {/* Study profile: education, attempt, state, study hours, subjects (private) */}
+                    <StudyProfileCard />
 
                     {/* Preferences */}
                     <div className="glass-card p-6">

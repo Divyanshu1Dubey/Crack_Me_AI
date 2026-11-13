@@ -458,7 +458,7 @@ export const authAPI = {
   register: (data: Record<string, string>) => api.post('/auth/register/', data),
   login: (data: { username: string; password: string }) => api.post('/auth/login/', data),
   getProfile: () => api.get('/auth/profile/'),
-  updateProfile: (data: Record<string, string>) => api.patch('/auth/profile/', data),
+  updateProfile: (data: Record<string, unknown>) => api.patch('/auth/profile/', data),
   subscribe: () => api.post('/auth/subscribe/order/'),
   // couponCode: a code from /subscription (src/lib/couponsAPI.ts); priced on the server only.
   subscribeOrder: (plan?: string, requestId?: string, couponCode?: string) =>
