@@ -24,6 +24,7 @@ import { FloatingDock } from "@/components/FloatingDock";
 import { PaywallRoot } from "@/components/paywall/PaywallRoot";
 import { PaywallProvider } from "@/lib/paywall/paywallContext";
 import Footer from "@/components/Footer";
+import HideOnEmbed from "@/components/HideOnEmbed";
 import PublicNav from "@/components/PublicNav";
 import { defaultOgImage, defaultOgImageSize, seoKeywords, siteDescription, siteName, siteTitle, siteUrl } from "@/lib/seo";
 import { graphSchema, jsonLdString, orgSchema, websiteSchema } from "@/lib/metadata";
@@ -226,21 +227,26 @@ export default function RootLayout({
                     <SidebarProvider>
                       <QuestionFocusProvider>
                         <DockProvider>
-                          <DatadogInit />
-                          <ClarityInit />
-                          <PostHogInit />
-                          <Suspense fallback={null}>
-                            <TrafficAnalytics />
-                          </Suspense>
-                          <BackendWarmup />
-                          {/* Brand + Log in bar for public pages that have no header of their own. */}
-                          <PublicNav />
+                          {/* /embed/ pages (calculators shown in other sites' iframes) get no chrome or analytics. */}
+                          <HideOnEmbed>
+                            <DatadogInit />
+                            <ClarityInit />
+                            <PostHogInit />
+                            <Suspense fallback={null}>
+                              <TrafficAnalytics />
+                            </Suspense>
+                            <BackendWarmup />
+                            {/* Brand + Log in bar for public pages that have no header of their own. */}
+                            <PublicNav />
+                          </HideOnEmbed>
                           <main id="main-content">{children}</main>
-                          <Footer />
-                          <FloatingDock />
-                          <StickyExamCta />
-                          <ConsentBanner />
-                          <PaywallRoot />
+                          <HideOnEmbed>
+                            <Footer />
+                            <FloatingDock />
+                            <StickyExamCta />
+                            <ConsentBanner />
+                            <PaywallRoot />
+                          </HideOnEmbed>
                         </DockProvider>
                       </QuestionFocusProvider>
                     </SidebarProvider>

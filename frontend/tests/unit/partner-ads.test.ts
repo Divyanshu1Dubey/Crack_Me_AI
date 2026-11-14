@@ -29,11 +29,12 @@ test('popunder / social-bar scripts are not loaded anywhere', () => {
     }
 });
 
-test('vercel.json keeps the strict headers on every non-ad path and frames ads only from this site', () => {
+test('vercel.json keeps the strict headers on every non-ad, non-embed path and frames ads only from this site', () => {
     const cfg = JSON.parse(read('vercel.json')) as {
         headers: { source: string; headers: { key: string; value: string }[] }[];
     };
-    const strict = cfg.headers.find((r) => r.source === '/((?!ads/).*)');
+    // /embed/ (calculators other sites may frame) has its own rule: tests/unit/embed.test.ts.
+    const strict = cfg.headers.find((r) => r.source === '/((?!ads/|embed/).*)');
     const ads = cfg.headers.find((r) => r.source === '/ads/(.*)');
     assert.ok(strict && ads);
     const get = (rule: typeof strict, key: string) => rule!.headers.find((h) => h.key === key)?.value || '';
@@ -44,8 +45,10 @@ test('vercel.json keeps the strict headers on every non-ad path and frames ads o
     assert.match(get(ads, 'X-Robots-Tag'), /noindex/);
 
     const strictSource = new RegExp(`^${strict!.source}$`);
-    for (const path of ['/', '/login', '/dashboard', '/admin', '/blog/x', '/adsense-info']) {
+    for (const path of ['/', '/login', '/dashboard', '/admin', '/blog/x', '/adsense-info', '/tools/bmi-calculator', '/embedded-notes']) {
         assert.ok(strictSource.test(path), `strict headers cover ${path}`);
     }
     assert.ok(!strictSource.test('/ads/native.html'));
+    assert.ok(!strictSource.test('/embed/bmi-calculator'));
+    assert.equal(cfg.headers.length, 3, 'only the strict, embed and ads rules');
 });

@@ -150,7 +150,8 @@ test('public nav: on public marketing routes only (never on app pages or pages w
         assert.equal(nav.isPublicNavPath(p), false, String(p));
     }
     const layout = read('src/app/layout.tsx');
-    assert.match(layout, /<PublicNav \/>\s*\n\s*<main id="main-content">/);
+    // PublicNav sits right before <main>, inside the gate that hides the chrome on /embed/ pages (HideOnEmbed).
+    assert.match(layout, /<PublicNav \/>\s*\n\s*<\/HideOnEmbed>\s*\n\s*<main id="main-content">/);
     // The homepage shares the same bar, and "Log in" is no longer hidden below sm.
     assert.match(read('src/app/_landing/LandingPage.tsx'), /<PublicNavBar \/>/);
     assert.doesNotMatch(read('src/components/PublicNav.tsx'), /hidden sm:inline-flex/);

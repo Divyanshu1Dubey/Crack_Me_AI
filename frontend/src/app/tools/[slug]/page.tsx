@@ -7,6 +7,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import { buildGuideMetadata } from '@/components/GuideLayout';
 import CalculatorWidget from '@/components/tools/CalculatorWidget';
 import ToolFavouriteButton from '@/components/tools/ToolFavouriteButton';
+import EmbedSnippet from '@/components/tools/EmbedSnippet';
 import DiagramFigure from '@/components/DiagramFigure';
 import { loadBlogCatalog, type BlogPost } from '@/lib/blog';
 import { diagramsForTool } from '@/lib/diagrams';
@@ -227,6 +228,7 @@ export default async function CalculatorPage({ params }: PageProps) {
                                     </ul>
                                 </nav>
                             )}
+                            <EmbedSnippet slug={slug} title={def.title} siteUrl={siteUrl} />
                             <Link href="/tools" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
                                 All tools <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </Link>
