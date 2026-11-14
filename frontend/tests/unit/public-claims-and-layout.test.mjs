@@ -371,7 +371,9 @@ test('exam landing layout: stats shown once per breakpoint, crumb in the hero co
     for (const page of ['cms', 'ini-cet', 'fmge', 'usmle', 'medical-officer', 'government-doctor-jobs']) {
         assert.doesNotMatch(read(`src/app/${page}/page.tsx`), /<Breadcrumbs/, `${page}: crumb comes from the layout`);
     }
-    assert.match(read('src/app/government-doctor-jobs/page.tsx'), /secondaryCta: \{ label: 'Browse vacancies', href: '\/jobs' \}/);
+    // The CTA opens the public, server-rendered verified openings (lib/publicJobs.ts), a page that exists.
+    assert.match(read('src/app/government-doctor-jobs/page.tsx'), /secondaryCta: \{ label: 'Verified openings', href: '\/government-doctor-jobs\/openings' \}/);
+    assert.ok(read('src/app/government-doctor-jobs/openings/page.tsx').includes('loadVerifiedJobs'));
 });
 
 test('footer: same logo as the rest of the site; no login-only links for signed-out visitors', () => {

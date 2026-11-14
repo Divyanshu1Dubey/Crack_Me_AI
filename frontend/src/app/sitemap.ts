@@ -6,6 +6,7 @@ import { getAllCmsCutoffYears } from '@/lib/cutoffData';
 import { getAllCmsBookSlugs } from '@/lib/bookDeepDiveData';
 import { getAllCmsStrategySlugs } from '@/lib/strategyData';
 import { CALCULATOR_SLUGS } from '@/lib/medcalc/registry';
+import { jobPath, loadVerifiedJobs } from '@/lib/publicJobs';
 import {
     MIN_INDEXABLE_TAG_POSTS,
     authorSlugsOf,
@@ -21,7 +22,15 @@ export const revalidate = 300;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const now = new Date();
-    const blogPosts = await loadBlogCatalog();
+    const [blogPosts, jobs] = await Promise.all([loadBlogCatalog(), loadVerifiedJobs()]);
+
+    // Verified openings ([] when there are none or the API is unreachable): each has its own page.
+    const jobRoutes = jobs.map((job) => ({
+        url: `${siteUrl}${jobPath(job)}`,
+        lastModified: new Date(job.verifiedAt ?? job.postedAt),
+        changeFrequency: 'daily' as const,
+        priority: 0.7,
+    }));
 
     // Programmatic year-PYQ routes — keep in sync with PyqYearLandingLayout data.
     const yearRoutes = getAllCmsYears().map((year) => ({
@@ -165,6 +174,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { path: '/usmle', priority: 0.9, changeFrequency: 'weekly' as const },
         { path: '/medical-officer', priority: 0.9, changeFrequency: 'weekly' as const },
         { path: '/government-doctor-jobs', priority: 0.85, changeFrequency: 'weekly' as const },
+        { path: '/government-doctor-jobs/openings', priority: 0.8, changeFrequency: 'daily' as const },
 
         // Guides hub + canonical guides
         { path: '/guides', priority: 0.9, changeFrequency: 'weekly' as const },
@@ -230,6 +240,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...comparisonRoutes,
         ...hubRoutes,
         ...blogRoutes,
+        ...jobRoutes,
     ];
 
     // Each URL once (first entry wins) — duplicates make the sitemap invalid

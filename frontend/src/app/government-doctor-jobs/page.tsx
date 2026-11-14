@@ -11,7 +11,7 @@ const content: ExamLandingContent = {
     description: 'Latest 2026 government doctor jobs guide for MBBS — UPSC CMS, state PSCs, AIIMS, ESIC, Railways & Defence. Salary, eligibility, and PYQs.',
     tagline: 'Find central and state government MBBS doctor vacancies in one place — UPSC CMS, AIIMS, PSCs, NHM, ESIC, Defence, Railways.',
     heroBullets: [
-        'A vacancy list of central & state MBBS doctor posts (free account)',
+        'Verified openings for MBBS doctors, each checked against its official notification',
         'Deadlines, eligibility and salary (where published) for each listed post',
         `${CMS_PYQ_PHRASE} for the central Medical Officer exam`,
         'AI tutor that explains selection-pattern differences',
@@ -58,14 +58,14 @@ const content: ExamLandingContent = {
         { q: 'What is the salary of a government doctor?', a: 'Entry-level Medical Officers earn ₹56,100-₹1,77,500 (Pay Level 10) plus NPA 20%, rural allowance, and HRA. Specialists earn up to Pay Level 11 (₹67,700-2,08,700).' },
         { q: 'How to apply for government doctor jobs?', a: 'Apply via UPSC (for CMS), state PSCs, AIIMS/PGIMER portals, ESIC recruitment portal, NHM state websites, or Railway Recruitment Board (RRB) portals.' },
         { q: 'Which government doctor job has the easiest exam?', a: 'NHM and ESIC recruitments typically have shorter, more predictable papers. State PSC MO posts add GK which makes them more competitive.' },
-        { q: 'Does CrackCMS track live government doctor vacancies?', a: 'Yes — sign in (it is free) and open the Jobs page for central and state MBBS doctor vacancies, with deadlines, eligibility and apply links.' },
+        { q: 'Does CrackCMS track live government doctor vacancies?', a: 'Yes. The verified openings page lists vacancies for MBBS doctors that the team checked against the official notification, with the deadline and the official apply link; signed-in students can also bookmark them.' },
     ],
     accentFrom: 'from-slate-700',
     accentTo: 'to-zinc-900',
     emoji: '🏛️',
     // The bank that prepares for the central MO exam is UPSC CMS.
     pyqCount: `${CMS_PYQ_COUNT} UPSC CMS`,
-    secondaryCta: { label: 'Browse vacancies', href: '/jobs' },
+    secondaryCta: { label: 'Verified openings', href: '/government-doctor-jobs/openings' },
 };
 
 export const metadata = buildExamMetadata(content);
