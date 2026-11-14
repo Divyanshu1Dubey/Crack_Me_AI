@@ -59,6 +59,8 @@ For hands-on work:
 | [IMPROVEMENTS.md](./IMPROVEMENTS.md) | Top 100 prioritized improvements (impact, difficulty, time, value, priority) |
 | [strategy/CRACK_CMS_3_ROADMAP.md](./strategy/CRACK_CMS_3_ROADMAP.md) | Crack CMS 3.0 (2026-11-14): tools hub, blog trust, newsletter, study profile; cited competitor research; revenue roadmap |
 | [strategy/CRACK_CMS_4_REPORT.md](./strategy/CRACK_CMS_4_REPORT.md) | Crack CMS 4.0 (2026-11-14): editorial workflow, medical review, proposed rewrites, new tools, public jobs pages; evidence per area; owner decisions; 60-item opportunity map |
+| [strategy/CRACK_CMS_5_REPORT.md](./strategy/CRACK_CMS_5_REPORT.md) | Crack CMS 5.0 (2026-11-14): SEO audit and fixes, original diagrams, 10 calculators, corrections log, review reminders, source monitor, content metrics; verification; owner decisions |
+| [strategy/crack-cms-5/](./strategy/crack-cms-5/) | 5.0 research: competitor matrix, 148 keyword topics (autocomplete evidence, volume unknown), 100 ranked opportunities, reference link check |
 
 ### Meta
 
