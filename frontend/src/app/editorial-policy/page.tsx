@@ -79,6 +79,22 @@ export default function EditorialPolicyPage() {
                 <li><strong>Tier 4</strong> — institutional guidelines (WHO, ICMR, NICE).</li>
                 <li><strong>Tier 5</strong> — verified open-access medical references.</li>
             </ol>
+            <p>
+                Every reference names a source a reader can open: a PubMed or PMC record, an official page or the
+                publisher&apos;s page. We do not cite a page of a book we have not seen, and we never invent authors,
+                editions, page numbers or quotations. Reference links are checked before a rewrite is applied; a broken
+                link is replaced or removed.
+            </p>
+
+            <h3 id="images">Images and diagrams</h3>
+            <p>
+                We publish only images we have the right to use: our own original diagrams (each listed with its licence
+                and sources in the <Link href="/diagrams">diagram library</Link>), images whose licence allows reuse
+                with the credit it asks for, and official images reproduced as their publisher permits. A picture being
+                online does not make it free to reuse. For every image we record its source, creator, licence,
+                permission, attribution, caption, alt text and whether a doctor has reviewed it. Schematic diagrams are
+                labelled as schematic and are never presented as a real patient&apos;s findings.
+            </p>
 
             <h2>4. Updates &amp; Versioning</h2>
             <p>
@@ -106,8 +122,9 @@ export default function EditorialPolicyPage() {
             <p>
                 Verified corrections are published within 7 days. When a report is accepted, the learner
                 who sent it receives bonus AI tokens and can be told by e-mail that it was resolved.
-                On blog articles, use &quot;Report an error&quot; at the end of the article; a correction is
-                noted in that article&apos;s revision history.
+                On blog articles and calculators, use &quot;Report an error&quot; at the end of the page; a correction
+                is noted in that article&apos;s revision history, and every correction to a published article is
+                listed with its date on the <Link href="/corrections">corrections page</Link>.
             </p>
 
             <h2>8. Community Contributions</h2>

@@ -47,6 +47,20 @@ ARTICLE_TYPE_CHOICES = [
     ('infographic', 'Educational infographic'),
 ]
 
+# How often a live post is due for an editorial review, in months, by article type (blog_engine.review_schedule):
+# recruitment, exam and career facts go out of date faster than clinical explainers; reference-style pages slower.
+REVIEW_INTERVAL_MONTHS = {
+    'recruitment_update': 3,
+    'exam_guide': 6,
+    'career_guidance': 6,
+    'comparison': 6,
+    'faq': 6,
+    'terminology': 24,
+    'revision_notes': 24,
+    'infographic': 24,
+}
+DEFAULT_REVIEW_INTERVAL_MONTHS = 12
+
 # "Was this article helpful?" (BlogFeedback.reason): why a reader answered no, or what they report.
 FEEDBACK_REASON_CHOICES = [
     ('inaccurate', 'Something is wrong'),

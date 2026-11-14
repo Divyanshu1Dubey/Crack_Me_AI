@@ -64,7 +64,7 @@
    "url": "https://bsacs.bihar.gov.in/STD_Components.aspx"
   }
  ],
- "notes": "Shortened the title, replaced clomiphene with letrozole as first-line ovulation induction (2023 guideline), added the AMH and follicle-number criteria, FIGO fibroid types, ESHRE 2022 endometriosis diagnosis, and a new PID section (the old body had none) using CDC 2021 doses. The NACO technical guideline PDF is a scanned image that could not be read, so kit contents and doses are deliberately not stated; an editor should confirm the current Kit 6 composition and whether Indian answer keys still expect clomiphene and laparoscopy as gold standard.",
+ "notes": "Shortened the title, replaced clomiphene with letrozole as first-line ovulation induction (2023 guideline), added the AMH and follicle-number criteria, FIGO fibroid types, ESHRE 2022 endometriosis diagnosis, and a new PID section (the old body had none) using CDC 2021 doses. The NACO technical guideline PDF is a scanned image that could not be read, so kit contents and doses are deliberately not stated; an editor should confirm the current Kit 6 composition and whether Indian answer keys still expect clomiphene and laparoscopy as gold standard. Link check 2026-11-14: https://bsacs.bihar.gov.in/STD_Components.aspx returned HTTP 404. Replace or remove the reference before applying, or open it to confirm.",
  "sources_checked": [
   "https://www.who.int/news-room/fact-sheets/detail/polycystic-ovary-syndrome",
   "https://academic.oup.com/jcem/article/108/10/2447/7242360",

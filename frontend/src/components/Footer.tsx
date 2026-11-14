@@ -117,6 +117,7 @@ export default function Footer() {
                 { label: 'Disclaimer', href: '/disclaimer' },
                 { label: 'Editorial Policy', href: '/editorial-policy' },
                 { label: 'Medical Review Policy', href: '/medical-review-policy' },
+                { label: 'Corrections', href: '/corrections' },
                 { label: 'Feedback', href: '/feedback' },
             ],
         },

@@ -56,7 +56,7 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11972436/"
   }
  ],
- "notes": "Major correction: the old text said AIIMS, PGIMER, JIPMER, NIMHANS and SCTIMST recruit medical officers through UPSC CMS and gave per-institute post counts. The CMS 2026 notice lists only CHS, Railways, NDMC and MCD, so those counts were not real, and the title was changed to match. The notice was read by direct download (upsc.gov.in returns 403 to the fetch tool). Editor to verify: the PGIMER site failed with a certificate error, so PGIMER's INI year (given only as '1960s') and the 2012 date of the NIMHANS Act were not confirmed from fetched pages; INICET participation by NIMHANS and SCTIMST is deliberately not asserted.",
+ "notes": "Major correction: the old text said AIIMS, PGIMER, JIPMER, NIMHANS and SCTIMST recruit medical officers through UPSC CMS and gave per-institute post counts. The CMS 2026 notice lists only CHS, Railways, NDMC and MCD, so those counts were not real, and the title was changed to match. The notice was read by direct download (upsc.gov.in returns 403 to the fetch tool). Editor to verify: the PGIMER site failed with a certificate error, so PGIMER's INI year (given only as '1960s') and the 2012 date of the NIMHANS Act were not confirmed from fetched pages; INICET participation by NIMHANS and SCTIMST is deliberately not asserted. Link check 2026-11-14: https://www.aiims.edu/index.php/en/about-us did not answer an automated check (timeout or TLS error). Replace or remove the reference before applying, or open it to confirm.",
  "sources_checked": [
   "https://www.upsc.gov.in/sites/default/files/Notification-CMSE-2026-English-110326.pdf",
   "https://www.aiims.edu/index.php/en/about-us",

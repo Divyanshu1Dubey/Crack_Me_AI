@@ -195,6 +195,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { path: '/disclaimer', priority: 0.6, changeFrequency: 'yearly' as const },
         { path: '/editorial-policy', priority: 0.7, changeFrequency: 'yearly' as const },
         { path: '/medical-review-policy', priority: 0.7, changeFrequency: 'yearly' as const },
+        { path: '/corrections', priority: 0.4, changeFrequency: 'monthly' as const },
         { path: '/ai-attribution-policy', priority: 0.65, changeFrequency: 'monthly' as const },
 
         // Programmatic PYQ hub

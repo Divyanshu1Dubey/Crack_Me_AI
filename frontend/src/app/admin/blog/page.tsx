@@ -38,6 +38,8 @@ async function refreshPublicPages(slugs: string[]): Promise<boolean> {
 }
 
 const LATER = 'The public blog follows within about 10 minutes.';
+/** Today as YYYY-MM-DD in the browser's time zone (review dates are calendar dates). */
+const todayIso = () => new Date().toLocaleDateString('en-CA');
 
 export default function AdminBlogPage() {
     const router = useRouter();
@@ -55,6 +57,7 @@ export default function AdminBlogPage() {
     const [search, setSearch] = useState('');
     const [status, setStatus] = useState<'' | 'published' | 'draft'>('');
     const [thinOnly, setThinOnly] = useState(false);
+    const [reviewDueOnly, setReviewDueOnly] = useState(false);
     const [category, setCategory] = useState('');
     const [ordering, setOrdering] = useState('');
 
@@ -69,7 +72,7 @@ export default function AdminBlogPage() {
         setLoading(true);
         setError(null);
         try {
-            const res = await blogAPI.list(blogListParams({ page, pageSize: PAGE_SIZE, search, status, category, ordering, thin: thinOnly }));
+            const res = await blogAPI.list(blogListParams({ page, pageSize: PAGE_SIZE, search, status, category, ordering, thin: thinOnly, reviewDue: reviewDueOnly }));
             if (seq !== requestSeq.current) return;
             const data = res.data as { results?: BlogPostAdminRow[]; count?: number } | BlogPostAdminRow[];
             const results = Array.isArray(data) ? data : data?.results ?? [];
@@ -83,7 +86,7 @@ export default function AdminBlogPage() {
         } finally {
             if (seq === requestSeq.current) setLoading(false);
         }
-    }, [page, search, status, category, ordering, thinOnly]);
+    }, [page, search, status, category, ordering, thinOnly, reviewDueOnly]);
 
     const loadFacets = useCallback(async () => {
         try {
@@ -100,7 +103,7 @@ export default function AdminBlogPage() {
         const t = window.setTimeout(() => setSearch(searchInput.trim()), 350);
         return () => window.clearTimeout(t);
     }, [searchInput]);
-    useEffect(() => { setPage(1); }, [search, status, category, ordering, thinOnly]);
+    useEffect(() => { setPage(1); }, [search, status, category, ordering, thinOnly, reviewDueOnly]);
 
     // /admin/blog?edit=<slug> (the "Edit post" button of a post page) or ?new=1 opens the editor.
     const [deepLink, setDeepLink] = useState<string | null>(null);
@@ -261,6 +264,11 @@ export default function AdminBlogPage() {
                     className={`rounded-full border px-3 py-1 text-xs ${thinOnly ? 'border-amber-600 bg-amber-500/20 text-amber-900 dark:text-amber-200' : 'border-border hover:bg-accent'}`}>
                     Thin posts{typeof facets?.thin === 'number' && <span className="opacity-75"> {facets.thin}</span>}
                 </button>
+                <button type="button" aria-pressed={reviewDueOnly} onClick={() => setReviewDueOnly((v) => !v)}
+                    title="Published posts whose editorial review date has come (3 to 24 months after the last update or review, by article type)"
+                    className={`rounded-full border px-3 py-1 text-xs ${reviewDueOnly ? 'border-amber-600 bg-amber-500/20 text-amber-900 dark:text-amber-200' : 'border-border hover:bg-accent'}`}>
+                    Review due{typeof facets?.review_due === 'number' && <span className="opacity-75"> {facets.review_due}</span>}
+                </button>
             </div>
 
             <div className="mb-4 flex flex-wrap items-end gap-2 text-sm">
@@ -303,6 +311,9 @@ export default function AdminBlogPage() {
                                     <Badge variant={row.is_published ? 'success' : 'secondary'}>{row.is_published ? 'Published' : 'Draft'}</Badge>
                                     {row.is_stub && <Badge variant="warning" title="The body is empty or a placeholder: not shown on the site">No body</Badge>}
                                     {!row.is_stub && row.is_thin && <Badge variant="warning" title={`Under ${THIN_POST_WORDS} words: expand this post`}>Thin</Badge>}
+                                    {row.is_published && row.review_due_on && row.review_due_on <= todayIso() && (
+                                        <Badge variant="warning" title={`Editorial review due since ${row.review_due_on}: check facts, links and dates, then save (or record a medical review)`}>Review due</Badge>
+                                    )}
                                     {row.pinned && <Badge variant="outline">Pinned</Badge>}
                                     {row.trending && <Badge variant="outline">Trending</Badge>}
                                     <span className="text-xs text-muted-foreground">{row.category}{row.subcategory ? ` · ${row.subcategory}` : ''}</span>

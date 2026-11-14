@@ -21,6 +21,7 @@ from rest_framework import serializers
 
 from .editorial import EditorialError, check_status_change, medical_review_state, medical_review_summary
 from .models import BlogPost
+from .review_schedule import review_due_on
 from .seeding import is_placeholder_body
 from .text_stats import is_thin, reading_time_label
 
@@ -103,12 +104,18 @@ class _EditorialFields(serializers.Serializer):
         help_text="The doctor's review shown on the article, or null (none, unverified reviewer, edited since).")
     medical_review_state = serializers.SerializerMethodField(
         help_text="none | current | out_of_date (the article changed after the review) | hidden (reviewer not public).")
+    review_due_on = serializers.SerializerMethodField(
+        help_text="When the post is due for an editorial review (blog_engine.review_schedule), or null.")
 
     def get_medical_review(self, obj):
         return medical_review_summary(obj)
 
     def get_medical_review_state(self, obj) -> str:
         return medical_review_state(obj)
+
+    def get_review_due_on(self, obj) -> str | None:
+        due = review_due_on(obj)
+        return due.isoformat() if due else None
 
 
 class BlogPostSerializer(_BodyStatsFields, _EditorialFields, serializers.ModelSerializer):
@@ -151,6 +158,7 @@ class BlogPostSerializer(_BodyStatsFields, _EditorialFields, serializers.ModelSe
             "ai_assisted",
             "medical_review",
             "medical_review_state",
+            "review_due_on",
             "created_at",
             "updated",
         ]
@@ -377,6 +385,7 @@ class BlogPostListSerializer(_BodyStatsFields, _EditorialFields, serializers.Mod
             "ai_assisted",
             "medical_review",
             "medical_review_state",
+            "review_due_on",
             "is_stub",
             "is_thin",
             "created_at",

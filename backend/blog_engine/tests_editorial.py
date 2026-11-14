@@ -453,6 +453,61 @@ class ToolFeedbackTests(TestCase):
         self.assertIn("winters-formula-calculator", TOOL_SLUGS)
 
 
+class ReviewScheduleTests(TestCase):
+    def test_due_dates_follow_the_article_type_and_the_last_check(self):
+        from blog_engine.review_schedule import add_months, is_review_due, last_checked_on, review_due_on
+
+        self.assertEqual(add_months(date(2026, 1, 31), 1), date(2026, 2, 28))
+        self.assertEqual(add_months(date(2024, 1, 31), 1), date(2024, 2, 29))
+        self.assertEqual(add_months(date(2026, 11, 14), 3), date(2027, 2, 14))
+        post = make_post(article_type="recruitment_update", date_published="2026-01-10")
+        self.assertEqual(review_due_on(post), date(2026, 4, 10))  # every 3 months
+        self.assertTrue(is_review_due(post, today=date(2026, 4, 10)))
+        self.assertFalse(is_review_due(post, today=date(2026, 4, 9)))
+        post.date_modified = "2026-06-01"  # an edit moves the date on
+        self.assertEqual(last_checked_on(post), date(2026, 6, 1))
+        self.assertEqual(review_due_on(post), date(2026, 9, 1))
+        clinical = make_post("clinical", article_type="disease_guide", date_published="2026-02-01")
+        self.assertEqual(review_due_on(clinical), date(2027, 2, 1))  # the default 12 months
+        draft = make_post("a-draft", is_published=False, article_type="recruitment_update", date_published="2020-01-01")
+        self.assertFalse(is_review_due(draft, today=date(2026, 11, 14)))  # only live posts are due
+        self.assertIsNone(review_due_on(make_post("undated", date_published="soon")))
+
+    def test_admin_filter_facets_and_the_command(self):
+        make_post("old-recruitment", article_type="recruitment_update", date_published="2020-01-01")
+        make_post("fresh", article_type="disease_guide", date_published=timezone.localdate().isoformat())
+        admin = client_for(User.objects.create_user(username="review_admin", password="x-Strong-Pass-1", role="admin"))
+        data = admin.get("/api/blog/posts/", {"review": "due"}).data
+        rows = data["results"] if isinstance(data, dict) else data
+        self.assertEqual([r["slug"] for r in rows], ["old-recruitment"])
+        self.assertEqual(rows[0]["review_due_on"], "2020-04-01")
+        self.assertEqual(admin.get("/api/blog/posts/facets/").data["review_due"], 1)
+        out = io.StringIO()
+        call_command("blog_review_due", stdout=out)
+        self.assertIn("old-recruitment", out.getvalue())
+        self.assertNotIn("fresh", out.getvalue())
+        self.assertIn("1 post(s) due", out.getvalue())
+
+
+class CorrectionsLogTests(TestCase):
+    def test_the_public_log_lists_corrections_of_published_posts_only(self):
+        make_post("fixed", revision_log=[
+            {"date": "2026-10-05", "note": "Corrected the haemoglobin cut-off for anaemia in pregnancy.", "kind": "correction"},
+            {"date": "2026-10-06", "note": "Added a section on screening."},
+        ])
+        make_post("newer", title="Second post", revision_log=[
+            {"date": "2026-11-01", "note": "Fixed a cut-off figure.", "kind": "correction"}])
+        make_post("hidden", is_published=False, revision_log=[
+            {"date": "2026-11-02", "note": "A draft fix.", "kind": "correction"}])
+        response = client_for().get("/api/blog/posts/corrections/")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["count"], 2)
+        self.assertEqual([e["slug"] for e in response.data["results"]], ["newer", "fixed"])
+        self.assertEqual(response.data["results"][1], {
+            "date": "2026-10-05", "note": "Corrected the haemoglobin cut-off for anaemia in pregnancy.",
+            "slug": "fixed", "title": "Anaemia in pregnancy"})
+
+
 class ErrorsAreEditorErrorsTests(SimpleTestCase):
     def test_editorial_error_is_a_value_error(self):
         self.assertTrue(issubclass(EditorialError, ValueError))

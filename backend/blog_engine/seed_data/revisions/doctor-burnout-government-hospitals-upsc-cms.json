@@ -60,7 +60,7 @@
    "url": "https://dghs.mohfw.gov.in/national-mental-health-programme.php"
   }
  ],
- "notes": "Replaced the unsourced claims (40-60% prevalence, 100-200 patients a day in PHCs, women reporting more exhaustion) with figures from fetched systematic reviews, and added the ICD-11 definition, intervention evidence and Tele-MANAS. The 50.9% resident figure comes from a 2026 conference abstract, not a full paper, so an editor may prefer to drop it or label it more prominently. The interview and PSM question patterns are described as likely areas, not verified past questions.",
+ "notes": "Replaced the unsourced claims (40-60% prevalence, 100-200 patients a day in PHCs, women reporting more exhaustion) with figures from fetched systematic reviews, and added the ICD-11 definition, intervention evidence and Tele-MANAS. The 50.9% resident figure comes from a 2026 conference abstract, not a full paper, so an editor may prefer to drop it or label it more prominently. The interview and PSM question patterns are described as likely areas, not verified past questions. Link check 2026-11-14: https://dghs.mohfw.gov.in/national-mental-health-programme.php returned HTTP 404; https://ijms.pitt.edu/IJMS/article/view/4727 did not answer an automated check (timeout or TLS error). Replace or remove the reference before applying, or open it to confirm.",
  "sources_checked": [
   "https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases",
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7173664/",

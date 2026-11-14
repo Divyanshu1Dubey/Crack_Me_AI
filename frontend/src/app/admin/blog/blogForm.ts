@@ -375,11 +375,13 @@ export function formsDiffer(a: BlogFormState, b: BlogFormState): boolean {
 export function blogListParams(filters: {
     page: number; pageSize: number; search: string; status: '' | 'published' | 'draft'; category: string; ordering: string;
     thin?: boolean;
+    reviewDue?: boolean;
 }) {
     const params: Record<string, string | number> = { page: filters.page, page_size: filters.pageSize };
     if (filters.search.trim()) params.search = filters.search.trim();
     if (filters.status) params.is_published = filters.status === 'published' ? 'true' : 'false';
     if (filters.thin) params.thin = 'true';
+    if (filters.reviewDue) params.review = 'due';
     if (filters.category) params.category = filters.category;
     if (filters.ordering) params.ordering = filters.ordering;
     return params;

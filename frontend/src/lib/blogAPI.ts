@@ -89,6 +89,8 @@ export type BlogPostAdminRow = Pick<
     is_stub: boolean;
     /** Under THIN_POST_WORDS words: a post to expand. */
     is_thin?: boolean;
+    /** When the post is due for an editorial review (backend blog_engine.review_schedule); absent from an older API. */
+    review_due_on?: string | null;
 };
 
 export interface BlogFacets {
@@ -104,6 +106,8 @@ export interface BlogFacets {
     article_types?: Record<string, number>;
     proposed_revisions?: number;
     medically_reviewed?: number;
+    /** Published posts whose editorial review date has come (absent from an older API). */
+    review_due?: number;
     feedback?: { yes: number; no: number; open: number };
 }
 

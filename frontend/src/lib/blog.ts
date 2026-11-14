@@ -1097,6 +1097,46 @@ export async function loadBlogCatalog(): Promise<BlogPost[]> {
     return (await readCatalog()).value;
 }
 
+/** A line of the public corrections log (/corrections). */
+export interface CorrectionEntry {
+    date: string;
+    note: string;
+    slug: string;
+    title: string;
+}
+
+/** The "correction" lines of these posts' revision histories, newest first. */
+export function correctionsOf(posts: Pick<BlogPost, 'slug' | 'title' | 'revisionLog'>[]): CorrectionEntry[] {
+    const entries: CorrectionEntry[] = [];
+    for (const post of posts) {
+        for (const line of post.revisionLog ?? []) {
+            if (line.kind === 'correction' && line.date && line.note) {
+                entries.push({ date: line.date.slice(0, 10), note: line.note, slug: post.slug, title: post.title });
+            }
+        }
+    }
+    return entries.sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
+}
+
+/**
+ * Every correction made to a published post (GET /api/blog/posts/corrections/), newest first; where failures fall
+ * back (a build, development) the static posts' histories.
+ */
+export async function loadCorrections(): Promise<CorrectionEntry[]> {
+    return (await readLive(
+        'the corrections log',
+        async () => {
+            const { data } = await blogApiGet('/blog/posts/corrections/');
+            const rows = plainObject(data)?.results;
+            if (!Array.isArray(rows)) throw new Error('the corrections log is missing');
+            return objectList(rows)
+                .map((r) => ({ date: String(r.date ?? '').slice(0, 10), note: String(r.note ?? ''), slug: String(r.slug ?? ''), title: String(r.title ?? '') }))
+                .filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.date) && e.note && LOOKUP_SLUG.test(e.slug));
+        },
+        () => correctionsOf(getAllPosts()),
+    )).value;
+}
+
 const LOOKUP_SLUG = /^[A-Za-z0-9_-]{1,200}$/;
 
 /**
