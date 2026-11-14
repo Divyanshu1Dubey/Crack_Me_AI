@@ -1,0 +1,84 @@
+{
+ "slug": "nutrition-upsc-cms-overlooked-topics",
+ "title": "Nutrition and Biochemistry for UPSC CMS: Overlooked High-Yield Topics",
+ "description": "Nutrition for UPSC CMS: ICMR-NIN 2020 requirements, vitamin and mineral deficiencies, marasmus versus kwashiorkor, food toxins and national programmes.",
+ "excerpt": "The nutrition topics that fall between chapters but reliably score: 2020 ICMR-NIN requirements, vitamin deficiencies, vitamin A doses, malnutrition and food toxins.",
+ "body": "Nutrition is scattered across Preventive and Social Medicine and Paediatrics (and parts of General Medicine), so it tends to fall between chapters during revision. Yet it produces dependable UPSC CMS questions: deficiency diseases, requirement figures, malnutrition criteria, food toxins and programme doses. One fact makes many older notes unreliable: India's nutrient requirements were revised by ICMR-National Institute of Nutrition (ICMR-NIN) in 2020, and several familiar numbers changed.\n\n## Nutrient requirements: the ICMR-NIN 2020 numbers\n\n### EAR versus RDA\n\nThe 2020 report defines two values. The estimated average requirement (EAR) is the median of the requirement distribution; the recommended dietary allowance (RDA) sits at its upper end and covers almost everyone. EARs are roughly 80% of RDAs. ICMR-NIN now recommends the EAR for judging population adequacy and planning diets, and the RDA for addressing deficiency. Because many foods are now fortified, tolerable upper limits were also defined.\n\n### Energy and protein\n\n| Group (reference weight) | Energy: sedentary / moderate / heavy work | Protein RDA |\n|---|---|---|\n| Adult man (65 kg) | 2,110 / 2,710 / 3,470 kcal/day | 0.83 g/kg/day (54 g/day) |\n| Adult woman (55 kg) | 1,660 / 2,130 / 2,720 kcal/day | 0.83 g/kg/day (45.7 g/day) |\n| Pregnancy | +350 kcal/day | +9.5 g (2nd trimester), +22 g (3rd trimester) |\n| Lactation, 0-6 months | +600 kcal/day | +16.9 g |\n| Lactation, 6-12 months | +520 kcal/day | +13.2 g |\n\nThe protein RDA fell from 1.0 g/kg/day in 2010 to 0.83 g/kg/day (EAR 0.66), with 1 g/kg/day still advised for people on cereal-based diets with low-quality protein. Adult energy needs fell because Indian studies showed lower energy costs of activity (the sedentary physical activity level was revised from 1.53 to 1.40) and lower basal metabolic rates. The recommended cereal-legume-milk ratio changed from 11:1:3 to 3:1:2.5, a new protein-quality index (DIAAS) was introduced, and visible fat (cooking oil) should be limited to 20-50 g a day, not more than 27 g on a 2,000 kcal diet.\n\n### Selected micronutrients (2020 RDA)\n\n| Nutrient | Men | Women |\n|---|---|---|\n| Calcium | 1,000 mg (600 mg in 2010) | 1,000 mg |\n| Iron | 19 mg | 29 mg |\n| Iodine | 150 µg | 150 µg |\n| Folate | 300 µg | 220 µg |\n| Vitamin B12 | 2.2 µg | 2.2 µg |\n| Vitamin C | 80 mg | 65 mg |\n| Vitamin A | 1,000 µg | 840 µg |\n| Vitamin D | 600 IU | 600 IU |\n\n## Vitamin deficiencies: the exam table\n\n| Vitamin | Deficiency | Discriminating features |\n|---|---|---|\n| A | Night blindness, xerophthalmia | Bitot spots, keratomalacia, severe measles |\n| B1 (thiamine) | Beriberi, Wernicke-Korsakoff syndrome | Dry: symmetrical polyneuropathy, calf tenderness; wet: high-output heart failure; infantile: heart failure and aphonia in breastfed infants of deficient mothers |\n| B2 (riboflavin) | Ariboflavinosis | Angular stomatitis, cheilosis, magenta tongue |\n| B3 (niacin) | Pellagra | Photosensitive dermatitis (Casal necklace), diarrhoea, dementia, death if untreated |\n| B6 (pyridoxine) | Neuropathy, sideroblastic anaemia | Isoniazid therapy; seizures in infants |\n| Folate | Megaloblastic anaemia | Neural tube defects when deficient around conception |\n| B12 | Megaloblastic anaemia | Subacute combined degeneration of the cord |\n| C | Scurvy | Perifollicular haemorrhages, corkscrew hairs, bleeding gums; subperiosteal bleeding in infants |\n| D | Rickets, osteomalacia | Low phosphate, high alkaline phosphatase, raised PTH |\n| K | Bleeding | Prolonged prothrombin time; vitamin K at birth prevents haemorrhagic disease of the newborn |\n\nThree clinical rules recur. Give thiamine before glucose to anyone at risk, because glucose can precipitate Wernicke encephalopathy; MSD Manual lists ophthalmoplegia, nystagmus, ataxia and confusion, with confabulation and recent-memory loss in Korsakoff psychosis. Pellagra follows maize-based diets (niacin bound in maize is poorly absorbed, and maize protein is low in tryptophan); classic Indian teaching adds jowar, whose high leucine content interferes with niacin metabolism, along with Hartnup disease and carcinoid syndrome. Treat pellagra with nicotinamide, which does not cause flushing.\n\n### Vitamin A in more depth\n\nWHO defines subclinical deficiency as serum retinol below 0.70 µmol/L (below 0.35 µmol/L is severe), and a prevalence of 20% or more in preschool children is a severe public health problem. The clinical spectrum runs from night blindness through Bitot spots and corneal xerosis to keratomalacia.\n\n| WHO xerophthalmia grade | Finding |\n|---|---|\n| XN | Night blindness |\n| X1A, X1B | Conjunctival xerosis; Bitot spots |\n| X2 | Corneal xerosis |\n| X3A, X3B | Corneal ulceration or keratomalacia, less or more than one-third of the cornea |\n| XS, XF | Corneal scar; xerophthalmic fundus |\n\nTreatment doses (MSD, following WHO) are 200,000 IU for children aged 12 months or more, 100,000 IU at 6-11 months and 50,000 IU under 6 months, given on day 1, day 2 and again at least 2 weeks later. India's prophylaxis schedule is 100,000 IU at 9 months with the measles-rubella vaccine, then 200,000 IU every 6 months to 5 years. Pregnant women should not exceed 10,000 IU a day because high doses can harm the fetus.\n\n## Minerals and trace elements\n\n| Element | Deficiency or excess | Exam hook |\n|---|---|---|\n| Iron | Microcytic hypochromic anaemia | The most common nutritional cause of anaemia (WHO) |\n| Iodine | Goitre, hypothyroidism, cretinism | Universal salt iodisation under the national iodine programme |\n| Zinc | Growth failure, diarrhoea, dermatitis | Acrodermatitis enteropathica is an inherited zinc-absorption defect |\n| Selenium | Keshan disease (cardiomyopathy) | Also Kashin-Beck disease |\n| Copper | Anaemia, neutropenia | Menkes disease (kinky hair) |\n| Fluoride | Caries when low; fluorosis when high | Dental fluorosis is endemic in parts of India |\n\n## Protein-energy malnutrition\n\n| Feature | Marasmus | Kwashiorkor |\n|---|---|---|\n| Typical age | Infants and very young children | Older children, often after early weaning |\n| Oedema | Absent | Peripheral and periorbital, from low albumin |\n| Appearance | Severe wasting of fat and muscle, loose skin folds | Protuberant abdomen, enlarged liver |\n| Skin and hair | Thin skin | Pigmentary and peeling (flaky-paint) skin changes; sparse hair with a “flag sign” |\n| Behaviour | Hungry | Apathetic, irritable when handled |\n\nWHO describes wasting as low weight-for-height, stunting as low height-for-age and underweight as low weight-for-age; in 2022, 149 million children under 5 were stunted and 45 million wasted. In children aged 6-59 months, severe acute malnutrition is diagnosed by weight-for-height below -3 SD, mid-upper arm circumference below 115 mm or bilateral pitting oedema. Treatment proceeds from stabilisation to rehabilitation, and refeeding must be slow because insulin drives phosphate into cells, causing hypophosphataemia, arrhythmias and seizures (refeeding syndrome).\n\n## Food toxins: the classic PSM pairs\n\n| Condition | Toxin and source | Key feature |\n|---|---|---|\n| Lathyrism | BOAA in khesari dal (Lathyrus sativus) | Spastic paraplegia |\n| Epidemic dropsy | Sanguinarine from argemone oil adulterating mustard oil | Oedema, glaucoma |\n| Aflatoxicosis | Aflatoxin from Aspergillus flavus in groundnuts and maize | Liver damage, hepatocellular carcinoma |\n| Endemic ascites | Pyrrolizidine alkaloids from Crotalaria seeds | Hepatic veno-occlusive disease |\n| Ergotism | Claviceps purpurea on cereals | Gangrene, convulsions |\n\n## Programmes worth knowing\n\nUnder Anemia Mukt Bharat (2018), prophylactic iron and folic acid is given by age group: biweekly syrup for children aged 6-59 months, weekly tablets for children aged 5-9, adolescents and women of reproductive age, and daily tablets in pregnancy and lactation, alongside deworming and testing. Vitamin A prophylaxis and universal salt iodisation complete the core micronutrient programmes. Doses change with programme revisions, so learn them from the current guidelines.\n\n## Key takeaways\n\n- ICMR-NIN 2020 cut the adult protein RDA to 0.83 g/kg/day and raised the calcium RDA to 1,000 mg; iron is 19 mg for men and 29 mg for women.\n- Reference adults weigh 65 kg (men) and 55 kg (women); pregnancy adds 350 kcal a day.\n- Thiamine goes before glucose; Wernicke features ophthalmoplegia, nystagmus, ataxia and confusion.\n- Pellagra follows maize (and, in Indian teaching, jowar) diets; treat with nicotinamide.\n- Vitamin A treatment is given on days 1 and 2 and at least 2 weeks later; deficiency is serum retinol below 0.70 µmol/L.\n- Kwashiorkor has oedema and marasmus does not; SAM means WHZ below -3, MUAC below 115 mm or bilateral oedema.\n- Learn the toxin pairs: lathyrism with khesari dal, epidemic dropsy with argemone oil.\n\n## How UPSC CMS asks this\n\nRequirement figures, food toxins, malnutrition classification and programmes belong to Preventive and Social Medicine (Paper II); severe acute malnutrition, rickets and vitamin A belong to Paediatrics, and Wernicke encephalopathy, B12 deficiency and pellagra to General Medicine (Paper I).\n\n- **Matching items**: vitamins with deficiency diseases, toxins with foods, and xerophthalmia grades with findings.\n- **True or false statements**: “kwashiorkor is characterised by oedema” (true); “marasmus shows fatty liver” (false).\n- **Numbers**: the protein and iron RDAs, pregnancy energy addition, vitamin A doses and the MUAC cut-off.\n- **Trap 1**: older question banks still use the 2010 values (protein 1 g/kg/day, calcium 600 mg). If both appear among the options, prefer the 2020 figure unless the stem refers to older guidance.\n- **Trap 2**: treatment and prophylaxis doses of vitamin A are different questions.\n- **Trap 3**: acrodermatitis enteropathica is inherited; dietary zinc deficiency causes a similar rash but is a separate condition.",
+ "faqs": [
+  {
+   "q": "What are the most important vitamin deficiencies to know?",
+   "a": "Vitamin A (night blindness, xerophthalmia), B1 (beriberi, Wernicke-Korsakoff), B3 (pellagra), B6 (neuropathy, sideroblastic anaemia), B12 and folate (megaloblastic anaemia, with subacute combined degeneration in B12 deficiency), C (scurvy), D (rickets) and K (bleeding)."
+  },
+  {
+   "q": "What are the current Indian protein and iron requirements?",
+   "a": "The ICMR-NIN 2020 report sets the adult protein RDA at 0.83 g/kg/day (EAR 0.66), down from 1.0 in 2010, and the iron RDA at 19 mg/day for men and 29 mg/day for women. Calcium is 1,000 mg/day for adults."
+  },
+  {
+   "q": "How are nutritional topics tested in UPSC CMS?",
+   "a": "Through matching deficiency diseases and food toxins, statements about marasmus and kwashiorkor, requirement figures and programme doses. Most of it sits in Preventive and Social Medicine and Paediatrics."
+  },
+  {
+   "q": "How do marasmus and kwashiorkor differ?",
+   "a": "Marasmus is severe wasting without oedema, usually in infants and very young children. Kwashiorkor shows oedema from low albumin, a protuberant abdomen with an enlarged liver, skin and hair changes and apathy, usually in older children after weaning."
+  },
+  {
+   "q": "What is the treatment dose of vitamin A for xerophthalmia?",
+   "a": "200,000 IU for children aged 12 months or more, 100,000 IU at 6-11 months and 50,000 IU under 6 months, given on day 1, day 2 and again at least 2 weeks later."
+  },
+  {
+   "q": "Is nutrition important for NEET PG as well?",
+   "a": "Yes. Nutrition appears in Biochemistry, Paediatrics and PSM in NEET PG, with similar questions on deficiency syndromes, vitamin functions and nutrition programmes."
+  }
+ ],
+ "references": [
+  {
+   "label": "A Brief Note on Nutrient Requirements for Indians, the RDA and the EAR, ICMR-NIN 2020 - ICMR-National Institute of Nutrition",
+   "url": "https://www.nin.res.in/rdabook/brief_note.pdf"
+  },
+  {
+   "label": "Vitamin A deficiency - Nutrition Landscape Information System, World Health Organization",
+   "url": "https://www.who.int/data/nutrition/nlis/info/vitamin-a-deficiency"
+  },
+  {
+   "label": "Vitamin A Deficiency - MSD Manual Professional Edition",
+   "url": "https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/vitamin-a-deficiency"
+  },
+  {
+   "label": "Thiamine Deficiency - MSD Manual Professional Edition",
+   "url": "https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/thiamin-deficiency"
+  },
+  {
+   "label": "Niacin Deficiency - MSD Manual Professional Edition",
+   "url": "https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/niacin-deficiency"
+  },
+  {
+   "label": "Protein-Energy Undernutrition - MSD Manual Professional Edition",
+   "url": "https://www.msdmanuals.com/professional/nutritional-disorders/undernutrition/protein-energy-undernutrition-peu"
+  },
+  {
+   "label": "Malnutrition (fact sheet) - World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/malnutrition"
+  },
+  {
+   "label": "Anaemia (fact sheet) - World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/anaemia"
+  }
+ ],
+ "notes": "Replaced the outdated requirement figures (iron 15-20 mg, protein 0.8-1 g/kg) with the ICMR-NIN 2020 values and added the XN to XF grading, the vitamin A doses, a marasmus-kwashiorkor table and food-toxin pairs. Not verified in this session and worth checking: the xerophthalmia grade table, the India vitamin A prophylaxis schedule, the SAM cut-offs (WHO), the food-toxin and trace-element rows (standard Park's teaching) and the Anemia Mukt Bharat age groups (the AMB website did not render); doses were deliberately left out of the AMB paragraph.",
+ "sources_checked": [
+  "https://www.nin.res.in/RDA_short_Report_2020.html",
+  "https://anemiamuktbharat.info/",
+  "https://www.ncbi.nlm.nih.gov/books/NBK482360/",
+  "https://www.nin.res.in/",
+  "https://www.nin.res.in/RDA_short_Report_2024.html",
+  "https://www.nin.res.in/rdabook/brief_note.pdf",
+  "https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/vitamin-a-deficiency",
+  "https://www.who.int/news-room/fact-sheets/detail/malnutrition",
+  "https://www.who.int/news-room/fact-sheets/detail/anaemia",
+  "https://www.who.int/data/nutrition/nlis/info/vitamin-a-deficiency",
+  "https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/thiamin-deficiency",
+  "https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/niacin-deficiency",
+  "https://www.msdmanuals.com/professional/nutritional-disorders/undernutrition/protein-energy-undernutrition-peu"
+ ],
+ "ai_assisted": true
+}

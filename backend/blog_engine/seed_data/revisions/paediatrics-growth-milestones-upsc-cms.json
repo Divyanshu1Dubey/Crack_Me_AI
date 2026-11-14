@@ -1,0 +1,81 @@
+{
+ "slug": "paediatrics-growth-milestones-upsc-cms",
+ "title": "Paediatric Growth and Developmental Milestones for UPSC CMS",
+ "description": "Growth and development for UPSC CMS: weight, length and head circumference norms, Weech's formulas, WHO charts, milestone table and red flags.",
+ "excerpt": "Weight, length and head circumference norms, Weech's formulas, WHO and IAP charts, a domain-wise milestone table, why textbook and CDC ages differ, and red flags.",
+ "body": "Growth and development questions are among the most predictable in Paediatrics: an age to match with a milestone, a weight to check against a formula, a head circumference that is too small, or a child who has lost skills. The difficulty is that sources quote different ages. Indian textbooks such as Ghai give typical (median) ages, WHO describes windows of normal achievement, and the CDC checklists revised in 2022 list what most children can do by a given age, which is later than the median. This guide gives the growth figures and milestone ages used in Indian exams, explains why sources differ, and lists the red flags that should prompt evaluation.\n\n## Physical growth\n\n### Weight\n\n- A term newborn loses about 5-8% of birth weight in the first few days and regains it by about 2 weeks; Indian texts allow up to 10%.\n- After that, weight rises by about 25-30 g a day until 3 months.\n- Birth weight (about 3 kg in a term Indian baby) doubles by about 5 months, triples by 1 year and nearly quadruples by 2 years.\n- From 2 years to puberty, children gain about 2 kg a year.\n\nWeech's formulas are the usual exam shortcut:\n\n| Age | Expected weight (kg) |\n|---|---|\n| 3-12 months | (age in months + 9) / 2 |\n| 1-6 years | (age in years x 2) + 8 |\n| 7-12 years | (age in years x 7 - 5) / 2 |\n\n### Length and height\n\nAverage length is about 50 cm at birth and rises by about 25 cm in the first year, to about 75 cm. Growth slows to about 12 cm in the second year (about 87 cm at 2 years), then 6-7 cm a year until the pubertal spurt. Birth length roughly doubles by 4-5 years (about 100 cm) and triples by about 13 years (about 150 cm). For 2-12 years, Weech's formula gives height in cm as (age in years x 6) + 77.\n\nThe upper segment to lower segment ratio is about 1.7 at birth, 1.3 at 3 years and 1.0 by 7-10 years. A persistently high ratio suggests short-limbed dwarfism or hypothyroidism; a low ratio suggests long-limbed conditions such as Marfan syndrome.\n\n### Head circumference\n\n| Age | Typical head circumference |\n|---|---|\n| Birth | 33-35 cm |\n| 3 months | about 40 cm |\n| 6 months | about 43 cm |\n| 1 year | about 45-46 cm |\n| 2 years | about 47-48 cm |\n\nHead growth is fastest in early infancy: about 2 cm a month for the first 3 months, 1 cm a month from 3 to 6 months and 0.5 cm a month from 6 to 12 months. The brain reaches about 75% of adult size by 1 year and about 80% by 3 years. Microcephaly is a head circumference more than 2 standard deviations (some texts use 3) below the mean for age and sex; macrocephaly is more than 2 above it.\n\n### Fontanelles and teeth\n\nThe posterior fontanelle closes by about 2-4 months and the anterior fontanelle between about 12 and 18 months. A large or late-closing anterior fontanelle suggests rickets, hypothyroidism, hydrocephalus or raised intracranial pressure; early closure suggests craniosynostosis or microcephaly. The first teeth, usually lower central incisors, erupt at about 6 months. Typical counts are 6 teeth at 12 months, 12 at 18 months, 16 at 2 years and all 20 deciduous teeth by about 2.5 years, a pattern approximated by the rule that teeth equal age in months minus 6. Permanent teeth replace them between 5 and 13 years.\n\n## Growth charts\n\nThe WHO Child Growth Standards, built from the Multicentre Growth Reference Study, cover children up to 5 years (60 completed months) for weight-for-age, length or height-for-age, weight-for-length or height, BMI-for-age, head circumference, arm circumference and skinfolds, plus velocity standards and motor milestones. WHO also publishes a growth reference for 5-19 years. In India, the Indian Academy of Pediatrics (2015) recommends the WHO standards below 5 years and its revised IAP charts for 5-18 years. Children are classified by z-scores or percentiles rather than raw values; BMI itself can be worked out at /tools/bmi-calculator, but a child's BMI must be read against BMI-for-age charts.\n\n| WHO indicator (under 5) | Below -2 SD | Below -3 SD |\n|---|---|---|\n| Weight-for-length/height | Wasting (moderate) | Severe wasting |\n| Length/height-for-age | Stunting | Severe stunting |\n| Weight-for-age | Underweight | Severely underweight |\n\nSevere acute malnutrition in children aged 6-59 months is a weight-for-height below -3 SD, a mid-upper arm circumference below 11.5 cm, or bilateral pitting oedema.\n\n## Developmental milestones\n\nDevelopment proceeds cephalocaudally (head control before sitting before walking) and from proximal to distal (gross before fine), and the sequence is more reliable than the timing. Milestones are grouped into gross motor, fine motor (fine motor-adaptive), language and personal-social domains. Always use corrected age, chronological age minus the weeks born early, for preterm infants until about 2 years.\n\n| Age | Gross motor | Fine motor and adaptive | Language | Social |\n|---|---|---|---|---|\n| 6-8 weeks | Lifts head briefly prone | Follows objects | Coos | Social smile |\n| 3 months | Holds head steady when supported upright | Hands open, holds a rattle placed in hand | Laughs, coos | Recognises mother |\n| 5-6 months | Rolls over; sits with support | Reaches and grasps with whole hand | Babbles (monosyllables) | Enjoys mirror; begins stranger wariness |\n| 7-9 months | Sits without support; crawls; pulls to stand | Transfers objects; immature pincer and raking grasp | Bisyllables (mama, baba) without meaning | Stranger and separation anxiety; waves bye-bye |\n| 12 months | Stands alone; walks with one hand held or a few steps | Mature pincer grasp; releases on request | 1-2 meaningful words; mama or dada for parents | Plays pat-a-cake; object permanence established |\n| 15-18 months | Walks well; climbs stairs holding on; runs stiffly | Tower of 3-4 cubes; scribbles | About 10 words; points to show interest | Feeds with spoon; imitates chores |\n| 2 years | Runs well; walks up and down stairs, two feet per step; kicks a ball | Tower of 6-7 cubes; circular scribble | Two-word phrases; 50 or more words | Parallel play; indicates toilet needs |\n| 3 years | Rides a tricycle; climbs stairs with alternate feet | Copies a circle; tower of 9 cubes | Simple sentences; holds a conversation | Knows age and sex; shares toys |\n| 4 years | Hops on one foot; alternate feet going downstairs | Copies a cross | Tells a story; asks many questions | Cooperative play; goes to toilet alone |\n| 5 years | Skips | Copies a triangle | Fluent speech; names colours | Dresses without help |\n\nTextbooks place alternating feet on stairs between 3 and 4 years; learn the version your main text uses. Hand preference is not established before about 18 months; a clear preference earlier suggests weakness of the other side, as in hemiplegic cerebral palsy.\n\n### Why the ages differ between sources\n\n- Indian textbooks and the MSD Manual quote median ages, the age at which about half of children achieve a skill; MSD, for example, places sitting without support at 7 months and a few independent steps at 12 months.\n- WHO's Motor Development Study described windows of achievement for six gross motor milestones, including sitting without support and walking alone, and showed wide normal variation across countries.\n- The CDC checklists (revised in 2022) list what most children can do by an age, so they sit later than medians: sitting without support at 9 months; pulling to stand, cruising, a thumb-finger pincer grasp and calling a parent mama or dada at 1 year; walking without support, scribbling and trying three or more words at 18 months; and running, kicking a ball and putting two words together at 2 years.\n\nFor exam questions written from Indian textbooks, answer with the typical age; for questions about when to worry, think in terms of the upper limit.\n\n## Red flags and assessment\n\nRefer for detailed evaluation if any of these is present:\n\n- No social smile by about 3 months.\n- No head control by about 4-5 months.\n- Not sitting without support by 9 months.\n- Not walking alone by 18 months.\n- No meaningful words by about 16-18 months, or no two-word phrases by 2 years.\n- Hand preference before 18 months.\n- Any loss of previously acquired skills (regression), at any age.\n\nThe developmental quotient is developmental age divided by chronological age x 100; a DQ below 70 indicates delay. Global developmental delay means significant delay in two or more domains in a child under 5. Screening tools include the Denver Developmental Screening Test II, the Indian Trivandrum Developmental Screening Chart, the Ages and Stages Questionnaire and, for autism, the M-CHAT at 18-24 months. Every child with delayed speech needs a hearing assessment first. In India, developmental delay is one of the 4 Ds screened under Rashtriya Bal Swasthya Karyakram, with referral to District Early Intervention Centres.\n\n## Key takeaways\n\n- Weight doubles by about 5 months, triples by 1 year and nearly quadruples by 2 years; from 2 years children gain about 2 kg a year.\n- Length is about 50 cm at birth, 75 cm at 1 year and about 100 cm at 4-5 years.\n- Head circumference is about 35 cm at birth, 45-46 cm at 1 year and 47-48 cm at 2 years; the anterior fontanelle closes at 12-18 months.\n- Social smile at 6-8 weeks, head control at 3 months, sitting without support at 6-8 months, walking at about 12-13 months.\n- Pincer grasp matures at 12 months; two-word phrases come at about 2 years.\n- Circle at 3, cross at 4, triangle at 5 years.\n- Not walking by 18 months, hand preference before 18 months and any regression are red flags.\n- WHO standards are used below 5 years; IAP 2015 charts for 5-18 years in India.\n\n## How UPSC CMS asks this\n\nGrowth and development belong to the Paediatrics section of Paper I (24 questions), and growth monitoring and malnutrition also appear in Preventive and Social Medicine in Paper II. Typical stems give a child's skills and ask for the age, give an age and ask which milestone is abnormal, ask the expected weight of a 4-year-old (16 kg by Weech's formula), or describe a 2-year-old who has stopped speaking and ask for the next step. With one-third negative marking, the safest approach is to learn one consistent table and to know the red flag ages.\n\nCommon traps:\n\n- Placing the social smile at 3 months instead of 6-8 weeks.\n- Treating the CDC 9-month or 18-month checklist ages as median ages.\n- Using chronological instead of corrected age for a preterm baby.\n- Accepting hand preference at 12 months as normal.\n- Overestimating head circumference at 1 year (about 45-46 cm, not 47-48 cm).\n- Ignoring regression because the child is still within the age window for a milestone.",
+ "faqs": [
+  {
+   "q": "When does a baby double and triple its birth weight?",
+   "a": "Birth weight doubles by about 5 months, triples by 1 year and nearly quadruples by 2 years. After 2 years, children gain about 2 kg a year until puberty."
+  },
+  {
+   "q": "What is the normal head circumference at 1 year?",
+   "a": "About 45-46 cm, up from 33-35 cm at birth. Head circumference grows fastest in the first 3 months, about 2 cm a month, and reaches about 47-48 cm by 2 years."
+  },
+  {
+   "q": "At what age should a child sit and walk without support?",
+   "a": "Most children sit without support by 6-8 months and walk alone at about 12-13 months. Not sitting by 9 months or not walking by 18 months needs evaluation."
+  },
+  {
+   "q": "Why do CDC milestone ages look later than textbook ages?",
+   "a": "The 2022 CDC checklists list what most children can do by a given age, whereas Indian textbooks quote typical or median ages. For example, CDC lists sitting without support at 9 months, while the median is about 6-7 months."
+  },
+  {
+   "q": "Which growth charts are used for Indian children?",
+   "a": "WHO Child Growth Standards are used from birth to 5 years, and the Indian Academy of Pediatrics (2015) recommends its revised IAP charts for 5-18 years. Children are classified by z-scores or percentiles."
+  },
+  {
+   "q": "What are the red flags in development?",
+   "a": "No social smile by about 3 months, no head control by 4-5 months, not sitting by 9 months, not walking by 18 months, no two-word phrases by 2 years, early hand preference, and any loss of skills at any age."
+  }
+ ],
+ "references": [
+  {
+   "label": "Physical Growth of Infants and Children - MSD Manual Professional Edition (Merck & Co.)",
+   "url": "https://www.msdmanuals.com/professional/pediatrics/growth-and-development/physical-growth-of-infants-and-children"
+  },
+  {
+   "label": "Childhood Development - MSD Manual Professional Edition (Merck & Co.)",
+   "url": "https://www.msdmanuals.com/professional/pediatrics/growth-and-development/childhood-development"
+  },
+  {
+   "label": "Child growth standards - World Health Organization",
+   "url": "https://www.who.int/tools/child-growth-standards"
+  },
+  {
+   "label": "CDC's Developmental Milestones - Learn the Signs. Act Early. (Centers for Disease Control and Prevention)",
+   "url": "https://www.cdc.gov/act-early/milestones/index.html"
+  },
+  {
+   "label": "Milestones by 9 Months - Learn the Signs. Act Early. (Centers for Disease Control and Prevention)",
+   "url": "https://www.cdc.gov/act-early/milestones/9-months.html"
+  },
+  {
+   "label": "Milestones by 1 Year - Learn the Signs. Act Early. (Centers for Disease Control and Prevention)",
+   "url": "https://www.cdc.gov/act-early/milestones/1-year.html"
+  },
+  {
+   "label": "Milestones by 18 Months - Learn the Signs. Act Early. (Centers for Disease Control and Prevention)",
+   "url": "https://www.cdc.gov/act-early/milestones/18-months.html"
+  },
+  {
+   "label": "Milestones by 2 Years - Learn the Signs. Act Early. (Centers for Disease Control and Prevention)",
+   "url": "https://www.cdc.gov/act-early/milestones/2-years.html"
+  }
+ ],
+ "notes": "Shortened the title; corrected the social smile (6-8 weeks, not 3 months), walking alone (12-13 months, with 18 months as the red flag), two-word phrases (about 2 years, not 18 months), head circumference at 1 and 2 years and the '90% adult at 2 years' claim, and removed the unsupported 200 and 1000 word counts. Weech's formulas, the head circumference table, fontanelle timings, segment ratios, WHO malnutrition cut-offs and the IAP 2015 chart recommendation are standard textbook or WHO values (the IAP PDF could not be read);",
+ "sources_checked": [
+  "https://www.msdmanuals.com/professional/pediatrics/growth-and-development/physical-growth-of-infants-and-children",
+  "https://www.msdmanuals.com/professional/pediatrics/growth-and-development/childhood-development",
+  "https://www.who.int/tools/child-growth-standards/standards/motor-development-milestones",
+  "https://www.who.int/tools/child-growth-standards",
+  "https://www.cdc.gov/act-early/milestones/index.html",
+  "https://www.indianpediatrics.net/jan2015/47.pdf",
+  "https://www.cdc.gov/act-early/milestones/9-months.html",
+  "https://www.cdc.gov/act-early/milestones/1-year.html",
+  "https://www.cdc.gov/act-early/milestones/2-years.html",
+  "https://www.cdc.gov/act-early/milestones/18-months.html"
+ ],
+ "ai_assisted": true
+}

@@ -358,6 +358,26 @@ class BundledRevisionFilesTests(SimpleTestCase):
                 self.assertIn(reference["url"], checked, f"{name}: a reference that was not fetched")
 
 
+class BundledRevisionsImportTests(TestCase):
+    """What release.sh does: every bundled rewrite matches a seeded post, validates, and is only proposed."""
+
+    def test_every_bundled_revision_imports_as_a_proposal(self):
+        records = load_revision_files()
+        if not records:
+            self.skipTest("no bundled revisions")
+        call_command("seed_blogs", stdout=io.StringIO())
+        before = {p.slug: (p.title, p.body) for p in BlogPost.objects.all()}
+        report = import_revisions(records, apply=True)
+        self.assertEqual(report.invalid, [])
+        self.assertEqual(report.missing, [])
+        self.assertEqual(len(report.created), len(records))
+        self.assertTrue(all(r.ai_assisted for r in BlogPostRevision.objects.all()))
+        self.assertEqual({p.slug: (p.title, p.body) for p in BlogPost.objects.all()}, before)  # nothing published
+        # A second deploy proposes nothing new.
+        again = import_revisions(records, apply=True)
+        self.assertEqual((again.created, sorted(again.unchanged)), ([], sorted(report.created)))
+
+
 class FeedbackTests(TestCase):
     def setUp(self):
         self.post = make_post()

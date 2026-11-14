@@ -1,0 +1,83 @@
+{
+ "slug": "emergency-medicine-upsc-cms-quick-reference",
+ "title": "Emergency Medicine Quick Reference for UPSC CMS: ACLS and ATLS",
+ "description": "2025 BLS and ALS algorithms, arrest drug doses, post-arrest targets, the ATLS primary survey and time-critical chest and trauma emergencies for UPSC CMS.",
+ "excerpt": "A quick reference to the 2025 resuscitation guidelines, arrhythmia drugs, post-ROSC targets, the ATLS primary survey, chest emergencies and burns fluids for UPSC CMS.",
+ "body": "Resuscitation and trauma questions are about sequence and numbers: what comes first, which drug, what dose and when. This quick reference uses the 2025 resuscitation guidelines, as published by Resuscitation Council UK on 27 October 2025 and adapted from the European Resuscitation Council's 2025 guidelines, together with current trauma teaching. Many Indian ACLS courses follow American Heart Association algorithms, which differ in a few details; those differences are flagged so that a question set from either tradition does not catch you out.\n\n## Basic life support\n\nTreat anyone who is unresponsive with absent or abnormal breathing, including agonal gasping, as being in cardiac arrest. The 2025 UK guidance asks rescuers to call for help for any unresponsive person, without first confirming abnormal breathing.\n\n| Element | 2025 standard |\n|---|---|\n| Hand position | Lower half of the sternum |\n| Depth | At least 5 cm but not more than 6 cm |\n| Rate | 100-120 per minute, with full recoil |\n| Ratio | 30 compressions to 2 breaths if trained; otherwise continuous compressions |\n| Defibrillator | Use an AED as soon as one arrives; restart compressions immediately after the shock |\n\n## The cardiac arrest algorithm\n\n| Step | Shockable (VF, pulseless VT) | Non-shockable (PEA, asystole) |\n|---|---|---|\n| Electrical therapy | Single shock, then 2 minutes of CPR before the rhythm check | No shock |\n| Adrenaline 1 mg IV or IO | After the third shock, then every 3-5 minutes | As soon as possible, then every 3-5 minutes |\n| Antiarrhythmic | Amiodarone 300 mg after three shocks and 150 mg after five; lidocaine 100 mg (then 50 mg) if amiodarone is unavailable | None |\n| Refractory rhythm | After three failed shocks, consider moving pads to an antero-posterior position; dual sequential defibrillation is not routine | Search harder for a reversible cause |\n\nAHA algorithms, which many Indian courses use, give epinephrine after the second shock and use 1 mg doses of atropine for bradycardia, so check which tradition a question follows. Atropine has no role in asystole or PEA in either system.\n\n### Reversible causes\n\nThe European list has four Hs and four Ts: hypoxia; hypovolaemia; hypo- or hyperkalaemia and other metabolic causes; hypothermia or hyperthermia; thrombosis (coronary or pulmonary); tension pneumothorax; tamponade; and toxins. The AHA version lists hydrogen ion (acidosis) separately and splits thrombosis into coronary and pulmonary, giving five of each. Older lists that add hypoglycaemia and trauma explain the variants you will see in question banks.\n\n### Quality during CPR\n\nMinimise pauses in compressions. Where invasive monitoring exists, the UK guidance cites a diastolic pressure of at least 30 mmHg and an end-tidal CO2 of at least 3.3 kPa (25 mmHg) as physiological targets.\n\n## After return of spontaneous circulation\n\n| Target | 2025 UK post-resuscitation guidance |\n|---|---|\n| Oxygen | Titrate to SpO2 94-98% (PaO2 10-13 kPa); avoid both hypoxaemia and hyperoxaemia |\n| Carbon dioxide | Normocapnia, PaCO2 4.7-6.0 kPa (35-45 mmHg) |\n| Blood pressure | Mean arterial pressure above 60-65 mmHg; systolic above 100 mmHg |\n| Temperature | Actively prevent fever (37.5 degrees C or below) for 36-72 hours in comatose patients |\n| Coronary angiography | Immediate for ST elevation or high suspicion of coronary occlusion |\n| Prognostication | Not before 72 hours, once sedatives and other confounders are excluded |\n\n## Peri-arrest arrhythmias\n\n### Bradycardia\n\nLook for adverse features: shock, syncope, myocardial ischaemia and heart failure. The 2025 UK guidance gives atropine 500 micrograms IV, repeated every 3-5 minutes to a total of 3 mg. If atropine fails, or the risk of asystole is high (Mobitz II block, complete heart block with broad QRS complexes, recent asystole or ventricular pauses), move to transcutaneous pacing, with an adrenaline or isoprenaline infusion as a bridge and transvenous pacing to follow.\n\n### Tachycardia\n\n- **Unstable**: synchronised cardioversion. The UK guidance suggests 120-150 J for the first shock in VT with a pulse and a maximum-output first shock in atrial fibrillation. If cardioversion fails, give amiodarone 300 mg IV over 10-20 minutes (or procainamide 10-15 mg/kg, maximum 1 g, over 20 minutes) and try again.\n- **Stable, regular, narrow complex**: vagal manoeuvres first, then adenosine as a rapid IV bolus of 6 mg followed by 12 mg if needed. Avoid AV-nodal blockers in pre-excited atrial fibrillation.\n- **Stable, broad complex**: treat as VT unless proven otherwise, seek expert help and use amiodarone.\n\n## The ATLS primary survey\n\nThe American College of Surgeons updated ATLS to its 11th edition in 2025. The principle is unchanged: find and treat immediate threats to life in order, before attending to dramatic but non-lethal injuries.\n\n| Step | Look for | Immediate action |\n|---|---|---|\n| Catastrophic bleeding | Limb haemorrhage not controlled by pressure | Tourniquet |\n| A: Airway | Blood, teeth, tongue, oedema, haematoma | Clear and secure, with cervical spine motion restriction until injury is excluded |\n| B: Breathing | Tension or open pneumothorax, flail chest, massive haemothorax | Decompress, seal, drain, ventilate |\n| C: Circulation | Shock, sources of bleeding, E-FAST findings | Two large-bore lines, early blood or blood components, tranexamic acid within 3 hours |\n| D: Disability | GCS, pupils, glucose | GCS below 8 suggests coma; consider intubation |\n| E: Exposure | Hidden injuries | Log-roll, full exposure, prevent hypothermia |\n\nSome trauma systems write the first row into the mnemonic as xABCDE or (C)ABCDE. Whatever the version, catastrophic external bleeding is controlled immediately. Score consciousness with the [Glasgow Coma Scale](/tools/glasgow-coma-scale-calculator); its lowest possible score is 3.\n\n## Time-critical chest and trauma emergencies\n\n| Condition | Key clues | First action |\n|---|---|---|\n| Tension pneumothorax | Hypotension, reduced breath sounds and hyper-resonance on one side, distended neck veins, late tracheal deviation away | Treat on clinical grounds without waiting for an X-ray: needle decompression, then chest drain |\n| Cardiac tamponade | Beck's triad (hypotension, raised JVP, muffled heart sounds), pulsus paradoxus | Pericardiocentesis or surgical drainage |\n| Aortic dissection | Tearing chest or interscapular pain, pulse deficit or limb BP difference, new aortic regurgitation murmur | CT angiography (or TEE); IV beta-blocker to systolic 120 mmHg or less and heart rate 60-80; Stanford type A to surgery |\n| Massive pulmonary embolism | Shock with right ventricular strain | Thrombolysis if no contraindication; use the [Wells score](/tools/wells-score-pe-calculator) in stable patients |\n| Major burns | Partial- and full-thickness burns above 10% TBSA | IV fluids by the Parkland formula, titrated to urine output |\n\nTwo details need care. For needle decompression, MSD Manual's trauma chapter describes a 14-gauge needle in the 5th intercostal space at the midaxillary line, the site favoured in current trauma teaching, while its pneumothorax chapter still gives the traditional 2nd intercostal space in the midclavicular line; know both. For dissection, Stanford type B (distal to the left subclavian artery) is managed medically unless complicated, when endovascular repair is used.\n\n### Burns fluids\n\nThe Parkland formula gives 4 mL x weight in kg x %TBSA of Ringer's lactate over the first 24 hours from the time of the burn, not from arrival, with half in the first 8 hours. Count only partial- and full-thickness burns; superficial burns are excluded. Titrate to urine output of 0.5 mL/kg/hour in adults and 1 mL/kg/hour in children under 30 kg. A 60 kg adult with 40% burns therefore needs about 9,600 mL in 24 hours, 4,800 mL of it in the first 8 hours. The [burns TBSA calculator](/tools/burns-tbsa-calculator) applies the rule of nines.\n\n## Key takeaways\n\n- Compressions 5-6 cm deep at 100-120 per minute, 30:2, with an AED as early as possible.\n- In shockable arrest, adrenaline 1 mg after the third shock (second shock in AHA algorithms) and amiodarone 300 mg after three shocks; in non-shockable arrest, adrenaline as soon as possible.\n- Post-ROSC: SpO2 94-98%, normocapnia, MAP above 60-65 mmHg, fever prevention and no prognosis before 72 hours.\n- Bradycardia: atropine 500 micrograms to a maximum of 3 mg in UK and European guidance, 1 mg doses in AHA algorithms, then pacing.\n- ATLS: control catastrophic bleeding, then airway with cervical spine protection, breathing, circulation, disability and exposure.\n- Tension pneumothorax is a clinical diagnosis: decompress first, image later.\n- Parkland fluid runs from the time of the burn, half in the first 8 hours.\n\n## How UPSC CMS asks this\n\nCardiac arrest and arrhythmias sit in General Medicine (Paper I), paediatric resuscitation in Paediatrics, and trauma, chest injuries and burns in Surgery, which includes traumatology (Paper II).\n\n- **First-step questions**: the first action for an unresponsive patient, or the first priority in polytrauma (airway with cervical spine protection, after catastrophic bleeding).\n- **Drug and dose**: adrenaline 1 mg in arrest, amiodarone 300 mg for refractory VF, atropine for symptomatic bradycardia but not asystole.\n- **Eponymous triads**: Beck's triad for tamponade, Cushing's triad (hypertension, bradycardia, irregular breathing) for raised intracranial pressure.\n- **Calculations**: Parkland volumes and GCS totals.\n- **Trap 1**: ordering a chest X-ray before decompressing a tension pneumothorax.\n- **Trap 2**: timing Parkland fluid from hospital arrival, or counting superficial burns in the TBSA.\n- **Trap 3**: guideline variants for the adrenaline timing, the atropine dose and the decompression site. Read the options; usually only one fits either version.",
+ "faqs": [
+  {
+   "q": "What is the cardiac arrest algorithm?",
+   "a": "Start CPR at 30:2 and attach a defibrillator. For VF or pulseless VT, give single shocks with 2 minutes of CPR between them, adrenaline 1 mg after the third shock and amiodarone 300 mg after three shocks; for PEA or asystole, give adrenaline 1 mg as soon as possible and every 3-5 minutes while treating reversible causes."
+  },
+  {
+   "q": "What are the Hs and Ts?",
+   "a": "The European list is hypoxia, hypovolaemia, hypo- or hyperkalaemia and other metabolic causes, and hypo- or hyperthermia; plus thrombosis, tension pneumothorax, tamponade and toxins. The AHA version adds hydrogen ion (acidosis) and splits thrombosis into coronary and pulmonary."
+  },
+  {
+   "q": "What is the ATLS primary survey?",
+   "a": "Control catastrophic external bleeding, then assess and treat Airway with cervical spine protection, Breathing, Circulation with haemorrhage control, Disability (GCS, pupils, glucose) and Exposure with prevention of hypothermia."
+  },
+  {
+   "q": "What is the atropine dose for symptomatic bradycardia?",
+   "a": "UK and European 2025 guidance gives 500 micrograms IV, repeated every 3-5 minutes to a total of 3 mg, while AHA algorithms use 1 mg doses. If atropine fails or the risk of asystole is high, move to pacing."
+  },
+  {
+   "q": "Where is a tension pneumothorax decompressed?",
+   "a": "Current trauma teaching uses a 14-gauge needle in the 5th intercostal space at the midaxillary line; the traditional site is the 2nd intercostal space in the midclavicular line. Either way, decompress on clinical grounds and follow with a chest drain."
+  },
+  {
+   "q": "How is fluid calculated in major burns?",
+   "a": "The Parkland formula gives 4 mL x kg x %TBSA (partial and full thickness only) over 24 hours from the time of the burn, half in the first 8 hours. Adjust to a urine output of 0.5 mL/kg/hour in adults and 1 mL/kg/hour in children under 30 kg."
+  }
+ ],
+ "references": [
+  {
+   "label": "Adult basic life support Guidelines (2025 Resuscitation Guidelines) - Resuscitation Council UK",
+   "url": "https://www.resus.org.uk/library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines"
+  },
+  {
+   "label": "Adult advanced life support Guidelines (2025 Resuscitation Guidelines) - Resuscitation Council UK",
+   "url": "https://www.resus.org.uk/library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines"
+  },
+  {
+   "label": "Post-resuscitation care Guidelines (2025 Resuscitation Guidelines) - Resuscitation Council UK",
+   "url": "https://www.resus.org.uk/library/2025-resuscitation-guidelines/post-resuscitation-care-guidelines"
+  },
+  {
+   "label": "Pneumothorax - MSD Manual Professional Edition",
+   "url": "https://www.msdmanuals.com/professional/pulmonary-disorders/mediastinal-and-pleural-disorders/pneumothorax"
+  },
+  {
+   "label": "Advanced Trauma Life Support (ATLS) - American College of Surgeons",
+   "url": "https://www.facs.org/quality-programs/trauma/education/advanced-trauma-life-support/"
+  },
+  {
+   "label": "Approach to the Trauma Patient - MSD Manual Professional Edition",
+   "url": "https://www.msdmanuals.com/professional/injuries-poisoning/approach-to-the-trauma-patient/approach-to-the-trauma-patient"
+  },
+  {
+   "label": "Aortic Dissection - MSD Manual Professional Edition",
+   "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/diseases-of-the-aorta-and-its-branches/aortic-dissection"
+  },
+  {
+   "label": "Burns - MSD Manual Professional Edition",
+   "url": "https://www.msdmanuals.com/professional/injuries-poisoning/burns/burns"
+  }
+ ],
+ "notes": "Updated to the 2025 RCUK/ERC guidelines; corrected the atropine dose (the old body gave 0.5 mg without saying which guideline) and the Hs and Ts list (hypoglycaemia and trauma are not in current lists), and replaced the placeholder AHA and ATLS 10th edition links. The AHA 2025 pages were blocked (403), so the AHA details (epinephrine after the second shock, atropine 1 mg) and the adenosine 6 mg then 12 mg regimen come from standard teaching and should be checked against the AHA 2025 adult ALS algorithm by a doctor.",
+ "sources_checked": [
+  "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines",
+  "https://www.facs.org/quality-programs/trauma/education/advanced-trauma-life-support/",
+  "https://cprguidelines.eu/",
+  "https://www.erc.edu/science-research/guidelines/guidelines-2025/guidelines-2025-english",
+  "https://www.resuscitationjournal.com/article/S0300-9572(25)00265-5/fulltext",
+  "https://www.resus.org.uk/library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines",
+  "https://www.resus.org.uk/library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+  "https://www.resus.org.uk/library/2025-resuscitation-guidelines/post-resuscitation-care-guidelines",
+  "https://www.msdmanuals.com/professional/injuries-poisoning/approach-to-the-trauma-patient/approach-to-the-trauma-patient",
+  "https://www.msdmanuals.com/professional/pulmonary-disorders/mediastinal-and-pleural-disorders/pneumothorax",
+  "https://www.msdmanuals.com/professional/cardiovascular-disorders/diseases-of-the-aorta-and-its-branches/aortic-dissection",
+  "https://www.msdmanuals.com/professional/injuries-poisoning/burns/burns"
+ ],
+ "ai_assisted": true
+}

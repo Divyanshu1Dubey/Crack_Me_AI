@@ -1,0 +1,80 @@
+{
+ "slug": "medicine-gastroenterology-upsc-cms",
+ "title": "Gastroenterology for UPSC CMS: Ulcers, IBD, Liver and Pancreas",
+ "description": "Gastroenterology for UPSC CMS: peptic ulcer and H. pylori, UC vs Crohn disease, cirrhosis and its complications, hepatitis B serology, acute pancreatitis.",
+ "excerpt": "Peptic ulcer and current H. pylori therapy, UC versus Crohn disease, cirrhosis complications with cut-offs, hepatitis B serology and Atlanta-based pancreatitis care.",
+ "body": "Gastroenterology questions in UPSC CMS lean heavily on comparisons and cut-offs: duodenal versus gastric ulcer, ulcerative colitis versus Crohn disease, an ascitic neutrophil count, a hepatitis B serology panel or the criteria for severe pancreatitis. Several of these areas have changed in recent guidelines, particularly H. pylori treatment and pancreatitis fluid therapy, so this guide flags where textbook answers and current practice differ.\n\n## Peptic ulcer disease\n\n### Causes and presentation\n\nH. pylori is responsible for about 90% of duodenal ulcers and 70-90% of gastric ulcers; NSAIDs are the second commonest cause. Corticosteroids (especially with NSAIDs), bisphosphonates, potassium chloride, smoking and, rarely, Zollinger-Ellison syndrome (a gastrin-secreting tumour causing multiple ulcers that can extend into the jejunum, diagnosed by serum gastrin) also contribute.\n\n| Feature | Duodenal ulcer | Gastric ulcer |\n|---|---|---|\n| Frequency | About four times commoner | Less common |\n| Usual site | Duodenal bulb | Lesser curvature |\n| Pain | 2-3 hours after meals, nocturnal, relieved by food | 15-30 minutes after meals |\n| Weight | May increase | Often falls |\n| Malignancy | Practically never | Must be biopsied and healing confirmed |\n\n### Complications\n\n- **Bleeding:** the commonest complication; a posterior duodenal ulcer can erode the gastroduodenal artery.\n- **Perforation:** typically an anterior duodenal ulcer, with sudden severe pain, board-like rigidity and free gas under the diaphragm; treated surgically, usually by omental patch repair.\n- **Gastric outlet obstruction:** projectile non-bilious vomiting with hypochloraemic, hypokalaemic metabolic alkalosis and paradoxical aciduria.\n- **Penetration:** often into the pancreas, with pain radiating to the back.\n\nAlarm features needing early endoscopy include unintended weight loss, progressive dysphagia, overt bleeding, iron deficiency anaemia, recurrent vomiting and a family history of upper gastrointestinal cancer.\n\n### H. pylori testing and treatment\n\nThe urea breath test and stool antigen test are the preferred non-invasive tests; rapid urease testing, histology and culture use biopsies. Serology cannot distinguish active from past infection and is not used to confirm cure. Stop proton pump inhibitors for at least 2 weeks and antibiotics for at least 4 weeks before testing to avoid false negatives.\n\nThe classic textbook regimen is triple therapy: a PPI with clarithromycin and amoxicillin (or metronidazole). Rising clarithromycin resistance has changed practice. Current guidance favours 14 days of bismuth quadruple therapy (PPI, bismuth, tetracycline and metronidazole) and reserves clarithromycin triple therapy for areas of known low resistance in patients without prior macrolide exposure; vonoprazan-based regimens are an alternative. Confirm eradication with a breath or stool test. Eradication also matters beyond ulcers: H. pylori is a group 1 carcinogen for gastric cancer and is found in over 75% of gastric MALT lymphomas, which may regress after treatment.\n\n## Inflammatory bowel disease\n\n| Feature | Ulcerative colitis | Crohn disease |\n|---|---|---|\n| Extent | Rectum, extending proximally without gaps | Mouth to anus; terminal ileum and right colon commonest; skip lesions |\n| Depth | Mucosa and submucosa | Transmural |\n| Histology | Crypt abscesses, no granulomas | Non-caseating granulomas (up to a third) |\n| Typical complications | Toxic megacolon, colorectal cancer, primary sclerosing cholangitis | Strictures, fistulas, perianal disease, abscesses |\n| Smoking | Associated with milder disease | Worsens disease and recurrence |\n| Imaging | Lead-pipe colon, pseudopolyps | Cobblestoning, string sign |\n| Surgery | Curative (proctocolectomy with ileal pouch) | For complications, not curative |\n\nUlcerative colitis presents as proctitis in 30-60%, left-sided colitis in 16-45% and pancolitis in 14-35% of patients. p-ANCA is positive in 60-70% of UC, but serology is not routinely used to separate the two diseases. Faecal calprotectin helps exclude IBD, since very few people with a low value have it. In India, intestinal tuberculosis and amoebiasis must be excluded before labelling Crohn disease or colitis, because immunosuppression can be disastrous in tuberculosis.\n\nTreatment follows a ladder. Aminosalicylates (5-ASA) induce and maintain remission in mild to moderate UC. Corticosteroids induce remission but are never used for maintenance. Thiopurines (azathioprine, 6-mercaptopurine) and methotrexate are steroid-sparing. Biologics (infliximab, adalimumab, vedolizumab, ustekinumab) and oral JAK inhibitors such as upadacitinib treat moderate to severe disease; infliximab is preferred for perianal and fistulising Crohn disease.\n\n## Liver disease\n\n### Cirrhosis: causes and scoring\n\nAlcohol, hepatitis B and C, and metabolic dysfunction-associated steatotic liver disease (formerly NAFLD) are the main causes; others include autoimmune hepatitis, primary biliary cholangitis, primary sclerosing cholangitis, haemochromatosis, Wilson disease, alpha-1 antitrypsin deficiency, Budd-Chiari syndrome and chronic right heart failure.\n\nThe Child-Pugh score uses bilirubin, albumin, prothrombin time, ascites and encephalopathy to grade cirrhosis as A, B or C, with approximate one-year survival of 100%, 80% and 45%; you can practise it with the [Child-Pugh calculator](/tools/child-pugh-calculator). MELD (bilirubin, creatinine and INR, now usually with sodium as MELD-Na) predicts three-month mortality and guides transplant allocation.\n\n### Complications\n\n| Complication | Key facts | Management |\n|---|---|---|\n| Ascites | SAAG of 1.1 g/dL or more indicates portal hypertension | Salt restriction, spironolactone with or without furosemide, large-volume paracentesis with albumin |\n| Spontaneous bacterial peritonitis | Ascitic neutrophils above 250 per microlitre; mostly Gram-negative enteric organisms | IV third-generation cephalosporin; albumin if creatinine, urea or bilirubin is raised; long-term prophylaxis after an episode |\n| Variceal bleeding | At least 20% mortality at 6 weeks | Vasoactive drug, antibiotics, endoscopic band ligation; non-selective beta-blocker or banding for prevention |\n| Hepatic encephalopathy | Precipitated by bleeding, constipation, infection, dehydration, hypokalaemia, sedatives | Lactulose to 2-3 soft stools a day, add rifaximin; no protein restriction |\n| Hepatorenal syndrome | Functional renal failure from splanchnic vasodilation | Terlipressin with albumin; transplant |\n| Hepatocellular carcinoma | Commonest primary liver cancer | Ultrasound surveillance every 6 months |\n\nIn hepatic encephalopathy, a normal ammonia level makes the diagnosis unlikely, but treatment decisions rest on the clinical picture, not the ammonia value. Protein intake of about 1.2-1.5 g/kg/day is advised; protein restriction worsens outcomes.\n\n### Hepatitis B serology\n\n| HBsAg | Anti-HBc | Anti-HBs | Interpretation |\n|---|---|---|---|\n| Positive | IgM positive | Negative | Acute infection |\n| Positive | IgG positive | Negative | Chronic infection |\n| Negative | IgG positive | Positive | Past infection, immune |\n| Negative | Negative | Positive | Vaccinated |\n| Negative | IgM positive | Negative | Window period |\n\nHBeAg marks active replication and high infectivity. For hepatitis C, a positive antibody test is confirmed with HCV RNA, and pan-genotypic direct-acting antivirals cure most patients in about 12 weeks. India's National Viral Hepatitis Control Programme, launched on World Hepatitis Day in 2018, offers free diagnosis and treatment with the goal of eliminating hepatitis C as a public health threat by 2030.\n\n## Acute pancreatitis\n\n### Causes and diagnosis\n\nGallstones (about 35-40%) and alcohol (about 17-25%) dominate; others are hypertriglyceridaemia (usually above 1,000 mg/dL), drugs such as azathioprine and valproate, post-ERCP pancreatitis, and idiopathic cases (10-20%). The revised Atlanta classification needs two of three: typical abdominal pain, serum lipase or amylase at least three times the upper limit of normal, and characteristic imaging. Enzyme levels do not correlate with severity.\n\n### Severity and scoring\n\n| Revised Atlanta class | Definition |\n|---|---|\n| Mild | No organ failure, no local or systemic complications |\n| Moderately severe | Transient organ failure (under 48 hours) or local or systemic complications |\n| Severe | Persistent organ failure beyond 48 hours |\n\nBISAP gives one point each for urea above 25 mg/dL, impaired mental status, SIRS, age over 60 and pleural effusion; a score of 3-5 carries mortality above 15%. Ranson and APACHE II need 48 hours of data, and persistent SIRS beyond 48 hours predicts higher mortality.\n\n### Management\n\n- **Imaging:** ultrasound in everyone to look for gallstones; contrast CT only if the diagnosis is uncertain or the patient fails to improve by 48-72 hours, not routinely at admission.\n- **Fluids:** moderate, goal-directed resuscitation, preferably with Ringer's lactate; the WATERFALL trial found that aggressive fluids caused more overload without benefit.\n- **Nutrition:** start early oral or enteral feeding within 24-48 hours; parenteral nutrition only if enteral feeding fails.\n- **Antibiotics:** not for prophylaxis in sterile necrosis; only for confirmed or strongly suspected infection.\n- **Biliary disease:** urgent ERCP for cholangitis; cholecystectomy during the same admission for mild gallstone pancreatitis.\n\nLate complications include pseudocysts and walled-off necrosis, infected necrosis, splenic artery pseudoaneurysm and splenic vein thrombosis.\n\n## Key takeaways\n\n- H. pylori causes most peptic ulcers; current first-line therapy is 14-day bismuth quadruple therapy where clarithromycin resistance is high.\n- Stop PPIs 2 weeks and antibiotics 4 weeks before a breath or stool test; never use serology to confirm cure.\n- UC is continuous and mucosal; Crohn disease is transmural with skip lesions and granulomas.\n- SAAG of 1.1 g/dL or more means portal hypertension; ascitic neutrophils above 250 per microlitre mean SBP.\n- Lactulose and rifaximin treat hepatic encephalopathy, without protein restriction.\n- Severe pancreatitis means organ failure persisting beyond 48 hours; avoid early CT, aggressive fluids and prophylactic antibiotics.\n\n## How UPSC CMS asks this\n\nIn Paper I, General Medicine tests H. pylori diagnosis and regimens, UC versus Crohn features, ascitic fluid interpretation, Child-Pugh components, hepatitis B serology and Atlanta criteria, often as a short vignette (a cirrhotic patient with fever and ascitic neutrophils of 400 per microlitre). In Paper II, Surgery covers perforation, gastric outlet obstruction and pancreatitis complications, and Preventive and Social Medicine covers hepatitis B vaccination and the viral hepatitis programme.\n\nCommon traps:\n\n- Choosing serology to confirm H. pylori eradication.\n- Testing for H. pylori while the patient is still on a PPI.\n- Reversing the smoking associations of UC and Crohn disease.\n- Treating a high amylase as a marker of severity.\n- Picking protein restriction for hepatic encephalopathy.\n- Reading SAAG as a transudate-exudate test; it reflects portal pressure.",
+ "faqs": [
+  {
+   "q": "What is the first-line treatment for H. pylori now?",
+   "a": "Current guidance favours 14 days of bismuth quadruple therapy (PPI, bismuth, tetracycline, metronidazole). Clarithromycin-based triple therapy is reserved for areas of known low clarithromycin resistance in patients without prior macrolide exposure."
+  },
+  {
+   "q": "Which tests confirm H. pylori eradication?",
+   "a": "The urea breath test or stool antigen test, done at least 4 weeks after antibiotics and 2 weeks after stopping PPIs. Serology is unsuitable because antibodies persist after cure."
+  },
+  {
+   "q": "How do ulcerative colitis and Crohn disease differ?",
+   "a": "UC starts in the rectum and spreads continuously with mucosal inflammation, while Crohn disease can affect any part of the gut with transmural, skip lesions, granulomas, fistulas and strictures. Smoking is linked with milder UC but worsens Crohn disease."
+  },
+  {
+   "q": "What ascitic fluid findings diagnose spontaneous bacterial peritonitis?",
+   "a": "An ascitic neutrophil (PMN) count above 250 per microlitre in a patient with cirrhosis and ascites, which justifies starting an IV third-generation cephalosporin."
+  },
+  {
+   "q": "What defines severe acute pancreatitis?",
+   "a": "Under the revised Atlanta classification, organ failure persisting for more than 48 hours. Transient organ failure or local complications make it moderately severe."
+  },
+  {
+   "q": "Should protein be restricted in hepatic encephalopathy?",
+   "a": "No. About 1.2-1.5 g/kg/day of protein is advised, with lactulose titrated to 2-3 soft stools a day and rifaximin added when needed."
+  }
+ ],
+ "references": [
+  {
+   "label": "Peptic Ulcer Disease - StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK534792/"
+  },
+  {
+   "label": "Helicobacter Pylori - StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK534233/"
+  },
+  {
+   "label": "Ulcerative Colitis - StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK459282/"
+  },
+  {
+   "label": "Crohn Disease - StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK436021/"
+  },
+  {
+   "label": "Hepatic Cirrhosis - StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK482419/"
+  },
+  {
+   "label": "Spontaneous Bacterial Peritonitis - StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK448208/"
+  },
+  {
+   "label": "Hepatic Encephalopathy - StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK430869/"
+  },
+  {
+   "label": "Acute Pancreatitis - StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK482468/"
+  }
+ ],
+ "notes": "Retitled (removed the redundant 'Medicine'), expanded the body, and updated the H. pylori answer from 14-day triple therapy to bismuth quadruple therapy as current first-line where clarithromycin resistance is high, while keeping the classic triple regimen as the textbook answer. The hepatitis B serology table, variceal bleed and hepatorenal syndrome management, and the NVHCP details (2018 launch, 2030 hepatitis C goal) come from standard teaching because the NVHCP site failed to load, so an editor should verify them; the SBP StatPearls chapter used is marked archived.",
+ "sources_checked": [
+  "https://www.ncbi.nlm.nih.gov/sites/books/NBK534233/",
+  "https://www.ncbi.nlm.nih.gov/sites/books/NBK534792/",
+  "https://www.ncbi.nlm.nih.gov/sites/books/NBK482468/",
+  "https://www.ncbi.nlm.nih.gov/sites/books/NBK459282/",
+  "https://www.ncbi.nlm.nih.gov/sites/books/NBK482419/",
+  "https://nvhcp.mohfw.gov.in/",
+  "https://www.ncbi.nlm.nih.gov/sites/books/NBK448208/",
+  "https://www.ncbi.nlm.nih.gov/sites/books/NBK436021/",
+  "https://www.ncbi.nlm.nih.gov/sites/books/NBK430869/"
+ ],
+ "ai_assisted": true
+}

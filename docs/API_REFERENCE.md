@@ -869,6 +869,35 @@ filled `website` honeypot stores nothing) and e-mails a confirmation link (at mo
 token; a confirmation after unsubscribing is void). The e-mailed links open `/newsletter/confirm?token=…` and
 `/newsletter/unsubscribe?token=…`, which call these on a click.
 
+**Blog editorial workflow** (`blog_engine/editorial.py`, `editorial_views.py`, 2026-11-14):
+* Posts carry `editorial_status` (Researching, Draft, Source verified, Awaiting medical review, Medically reviewed,
+  Editorial approved, Published, Needs update, Archived; always in step with `is_published`: a live post is
+  Published or Needs update), `article_type` (20 formats, `editorial_options.py`), `ai_assisted`, and read-only
+  `medical_review` (`{slug, name, qualifications, specialty, registration, profile_url, reviewed_on}` or null) and
+  `medical_review_state` (`none` / `current` / `out_of_date` / `hidden`). A PATCH of `editorial_status` follows
+  `check_status_change` (400 under `editorial_status`: Medically reviewed needs a recorded review; a live post is
+  unpublished before a pre-publication status). A `revision_log` line may have `kind` `correction` or `review`; a
+  `review` line is written only by the review action (a typed one is refused).
+* `POST /api/blog/posts/<id>/medical-review/` (blog admin) `{reviewer: <MedicalReviewer id>, reviewed_on: 'YYYY-MM-DD',
+  confirm: true}` records a doctor's review of the post's current text (400: reviewer not verified / consenting /
+  active, a future date, no confirm); `DELETE` removes it. The review is shown only while the post still has the
+  reviewed title, body, FAQs and references.
+* `GET /api/blog/reviewers/` (`/<slug>/`): public = verified, consenting, active reviewers with the posts they
+  currently review; blog admins see every reviewer (never `verification_notes`).
+* Proposed revisions (blog admin): `GET /api/blog/revisions/` (`?status=proposed|applied|rejected|superseded|reverted`,
+  `?post=<id>`, `?search=`), `GET /api/blog/revisions/<id>/` (with `content`, `current`, `previous_content`,
+  `sources_checked`), `GET /api/blog/revisions/counts/`, `POST .../<id>/apply/ | reject/ | revert/` `{note?}` (409 for
+  a revision not in the right state, or a revert after a later edit). Apply copies title, description, excerpt,
+  body, FAQs and references into the post, keeps the previous text, sets `ai_assisted` for an AI-assisted revision and
+  adds `note` (or a default) to the public revision history. `manage.py import_blog_revisions --apply` (release.sh)
+  loads `seed_data/revisions/<slug>.json` as proposals, once per post and text.
+* Reader feedback: public `POST /api/blog/feedback/` `{slug, helpful: bool, reason?: inaccurate|outdated|unclear|missing|other,
+  comment? (≤1000), website (honeypot)}` → `201` (anonymous: no account, IP or e-mail stored; throttle scope
+  `blog_feedback`, default 30/hour; 404 for a draft or unknown slug). Blog admins: `GET /api/blog/feedback-reports/`
+  (`?helpful=`, `?resolved=`), `GET .../summary/` (yes / no / open per post), `POST .../<id>/resolve/`.
+  `GET /api/blog/posts/facets/` adds `editorial_statuses`, `article_types`, `proposed_revisions`, `medically_reviewed`
+  and `feedback`.
+
 **Blog** (`blog_engine`): public `GET /api/blog/posts/catalog/` (every published post with a body, unpaginated;
 what the public pages read), `GET /api/blog/posts/`, `GET /api/blog/posts/by-slug/<slug>/` (published only for
 non-admins; throttle `blog_read`). Admin role or staff: create / update / delete,

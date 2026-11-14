@@ -580,6 +580,12 @@ notification's link and presses "Verify & publish"; students see the listing whi
 and the last date has not passed, with "Verified <date>" and the official notification linked. Both links must be on
 an official recruitment site. Nothing is scraped or generated.
 
+Public, server-rendered pages (2026-11-14): `/government-doctor-jobs/openings` lists the verified openings and
+`/government-doctor-jobs/openings/<id>` shows one with schema.org JobPosting structured data (no salary object or
+employment type: the listing has none), reading the same public API on the server (`frontend/src/lib/publicJobs.ts`,
+hourly ISR). An opening the API stops listing (expired, withdrawn, verification lapsed) is a 404. Both are in the
+sitemap.
+
 ### APIs
 | Method | Path | Description |
 |---|---|---|
@@ -684,6 +690,23 @@ rows server-side with ISR.
    caller's backend profile is an admin, then expires the `blog` fetch tag and re-renders `/blog` and the post, so
    the live site shows the change on the next visit (otherwise within ~2 × `BLOG_REVALIDATE_SECONDS` = 10 min). An
    unpublished post's address is a 404 for visitors and a draft preview for admins.
+
+### Editorial workflow (2026-11-14)
+- **Statuses and types**: `editorial_status` (nine states; Published / Needs update for live posts only, Medically
+  reviewed only with a recorded review) and `article_type` (20 formats, shown as a badge) are set in the editor's
+  "Editorial workflow" section; the status follows the Published checkbox.
+- **Medical review**: a `MedicalReviewer` exists only after the owner checked identity and registration and the doctor
+  agreed to be named. The editor's "Medical review" panel records a review of the saved text; the article then shows
+  "Medically reviewed by …" (byline, sidebar, JSON-LD `reviewedBy` / `lastReviewed`, `/blog/reviewer/<slug>`) until
+  the text changes. Without one, the disclaimer says the version has not been reviewed by a named doctor.
+- **Proposed revisions**: rewrites wait at `/admin/blog/revisions` (`BlogPostRevision`): read the proposal rendered
+  as the article, compare title / description / excerpt, open the writer's sources and notes, tick "I have read it
+  and checked its references", Apply (or Reject; Revert later while nobody edited the post). Bundled rewrites in
+  `backend/blog_engine/seed_data/revisions/` are imported by `release.sh` as proposals and never published by a deploy.
+- **AI disclosure**: an applied AI-assisted revision sets `ai_assisted`; the byline says "AI-assisted research,
+  edited by the CrackCMS team" (editorial policy §AI-assisted research).
+- **Reader features**: reading-progress bar, "Save for later" (`/blog/saved`, this browser only), "Was this article
+  helpful?" with "Report an error" (`BlogFeedback`; editors read and resolve at `/admin/blog/feedback`).
 
 ### Not lossless
 Marks over exactly the same text have one nesting in the editor's document: `[**x**](/y)` is written back as

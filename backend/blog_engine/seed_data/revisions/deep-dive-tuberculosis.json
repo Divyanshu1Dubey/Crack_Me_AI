@@ -1,0 +1,79 @@
+{
+ "slug": "deep-dive-tuberculosis",
+ "title": "Tuberculosis for UPSC CMS: NTEP Regimens, MDR-TB and BCG Explained",
+ "description": "TB for UPSC CMS: NTEP's daily 2HRZE/4HRE regimen, NAAT-first diagnosis, MDR, pre-XDR and XDR definitions, BPaLM and BDLLfxC, and BCG facts.",
+ "excerpt": "Why India adds ethambutol to the continuation phase, how WHO now defines XDR-TB, the six-month BPaLM and BDLLfxC regimens, and the TB facts both CMS papers test.",
+ "body": "Tuberculosis is one of the few topics examined in both UPSC CMS papers. General Medicine in Paper I asks about diagnosis, drug toxicity and extrapulmonary TB, and Preventive & Social Medicine in Paper II asks about the national programme, BCG and prevention. The stakes in India are real: WHO's tuberculosis fact sheet (November 2026) estimates that 10.6 million people fell ill with TB worldwide in 2025 and 1.13 million died, and that India alone accounts for about a quarter of all cases. This article follows current Indian guidance (the National TB Elimination Programme, NTEP), not the older RNTCP categories that many question banks still use.\n\n## The programme: from RNTCP to NTEP\n\n### Timeline worth remembering\n\n| Year | Milestone |\n|---|---|\n| 1962 | National TB Programme launched |\n| 1997 | Revised National TB Control Programme (RNTCP) scaled up with the DOTS strategy, after pilots from 1993 |\n| 2012 | TB made a notifiable disease, including cases treated in the private sector |\n| 2017 | National Strategic Plan set the goal of ending TB in India by 2025, five years ahead of the SDG target of 2030 |\n| 2020 | RNTCP renamed the National TB Elimination Programme (NTEP) |\n| 2022 | Pradhan Mantri TB Mukt Bharat Abhiyaan: Ni-kshay Mitra community support for patients |\n| 2024 | Six-month BPaLM regimen for drug-resistant TB approved for national rollout |\n\n### How the programme works today\n\nEvery case is notified on the Ni-kshay portal. Diagnosis and drugs are free, and NTEP fixed-dose combinations (FDCs) can also be supplied to patients treated in the private sector. Patients get a treatment supporter and a monthly direct-benefit nutrition payment under the Ni-kshay Poshan Yojana. The old thrice-weekly intermittent regimen has been replaced by daily treatment, and the old \"Category II\" retreatment regimen, which added streptomycin, has been withdrawn because it led to poor outcomes and amplified drug resistance.\n\n## Diagnosis under NTEP\n\n### Who to test\n\nTest anyone with presumptive TB: cough for two weeks or more, fever, significant weight loss, night sweats, haemoptysis, or an abnormal chest X-ray. People living with HIV, close contacts and other high-risk groups are screened more actively.\n\n### Which test\n\n- **NAAT first:** a cartridge-based (CBNAAT, Xpert) or chip-based (Truenat, developed in India) nucleic acid amplification test detects *M. tuberculosis* and rifampicin resistance in one step. NTEP aims for universal drug-susceptibility testing, so rifampicin resistance is ruled out before a standard first-line regimen is fixed.\n- **Line probe assay and liquid culture** test further for isoniazid and fluoroquinolone resistance and guide drug-resistant regimens.\n- **Smear microscopy** is cheap but less sensitive. It remains useful for follow-up.\n- **Tuberculin skin test and IGRA** detect infection, not disease. Neither is used to diagnose active TB in adults.\n\n### Definitions you must get exactly right (WHO, 2021)\n\n| Term | Definition |\n|---|---|\n| Rifampicin-resistant (RR) TB | Resistant to rifampicin, with or without other resistance |\n| MDR-TB | Resistant to at least isoniazid **and** rifampicin |\n| Pre-XDR-TB | MDR/RR-TB that is also resistant to any fluoroquinolone |\n| XDR-TB | MDR/RR-TB resistant to any fluoroquinolone **plus** at least one other Group A drug (bedaquiline or linezolid) |\n\nThe 2021 definition of XDR-TB no longer mentions injectable drugs. Older options such as \"resistance to amikacin, kanamycin or capreomycin\" belong to the pre-2021 definition.\n\n## Treating drug-sensitive TB\n\n### The NTEP regimen: 2HRZE / 4HRE\n\nIndia's regimen differs from the WHO textbook \"2HRZE/4HR\" in one important way. **Ethambutol continues in the continuation phase** because isoniazid resistance is high in India: about 13% of new cases, according to NTEP.\n\n- **Intensive phase:** 8 weeks (56 daily doses) of isoniazid, rifampicin, pyrazinamide and ethambutol.\n- **Continuation phase:** 16 weeks (112 daily doses) of isoniazid, rifampicin and ethambutol. Only pyrazinamide stops.\n- The same regimen is used when drug sensitivity cannot be established. Pyridoxine 10 mg a day can be added.\n\n| Weight band | Intensive phase: 4-FDC tablets (H75 R150 Z400 E275) | Continuation phase: 3-FDC tablets (H75 R150 E275) |\n|---|---|---|\n| 25-34 kg | 2 | 2 |\n| 35-49 kg | 3 | 3 |\n| 50-64 kg | 4 | 4 |\n| 65-75 kg | 5 | 5 |\n| Above 75 kg | 6 | 6 |\n\nThe target doses are isoniazid 5 mg/kg, rifampicin 10 mg/kg, pyrazinamide 25 mg/kg and ethambutol 15 mg/kg daily. If a patient gains more than 5 kg and crosses into the next weight band, move them to the higher band.\n\n### Longer treatment for certain sites\n\n- **TB meningitis (adults):** 2 months of HRZE (or HRZS), then at least 10 months of HRE, giving about 12 months in all. Add corticosteroids: dexamethasone 0.4 mg/kg/day, tapered over a total of 8-12 weeks.\n- **CNS and skeletal TB:** NTEP extends the continuation phase. For children with osteoarticular TB the regimen is 2HRZE plus 10HRE.\n- **Disseminated disease or slow response:** the treating physician can extend treatment case by case.\n- **Children:** those weighing less than 39 kg get paediatric weight bands, with dispersible HRZ (50/75/150) and HR (50/75) tablets plus separate ethambutol 100 mg.\n\n### First-line drug toxicity\n\n| Drug | Classic adverse effect | Exam note |\n|---|---|---|\n| Isoniazid | Peripheral neuropathy, hepatitis | Pyridoxine prevents the neuropathy; slow acetylators are at higher risk |\n| Rifampicin | Hepatitis, orange-red body fluids, flu-like syndrome | Potent enzyme inducer: reduces the effect of oral contraceptives, warfarin and many antiretrovirals |\n| Pyrazinamide | Hepatotoxicity, hyperuricaemia, arthralgia | Can precipitate gout |\n| Ethambutol | Retrobulbar optic neuritis (reduced acuity, red-green colour defect) | Check vision at baseline and on follow-up |\n| Streptomycin | Ototoxicity (vestibular), nephrotoxicity | Avoid in pregnancy |\n\n## Drug-resistant TB\n\n### Regimens in 2026\n\n- **BPaLM, 6 months:** bedaquiline, pretomanid, linezolid and moxifloxacin. WHO prioritised it in 2022, and India approved it for national rollout in 2024. If fluoroquinolone resistance is documented (pre-XDR), moxifloxacin is dropped and the regimen becomes BPaL.\n- **BDLLfxC, 6 months:** bedaquiline, delamanid, linezolid, levofloxacin and clofazimine. WHO added it in April 2025 as an all-oral option for MDR/RR-TB with or without fluoroquinolone resistance.\n- **Modified 9-month all-oral regimens:** recommended by WHO when fluoroquinolone resistance has been excluded.\n- **Longer individualised regimens (18-20 months):** reserved for patients who are not eligible for the shorter regimens.\n\n### Second-line toxicities that are tested\n\n- **QT prolongation:** bedaquiline, delamanid, clofazimine and fluoroquinolones. ECG monitoring is mandatory; the [QTc calculator](/tools/qtc-calculator) shows how the correction works.\n- **Linezolid:** bone marrow suppression, peripheral and optic neuropathy, lactic acidosis.\n- **Clofazimine:** reddish-brown skin discoloration.\n- **Fluoroquinolones:** tendinopathy and dysglycaemia, in addition to QT effects.\n\n## Prevention\n\n### BCG\n\nBCG is part of the Universal Immunization Programme, which lists \"severe form of childhood tuberculosis\" among the diseases it protects against. It is given at birth, or as early as possible up to one year of age, as an intradermal injection in the left upper arm: 0.1 mL, or 0.05 mL in infants under one month. BCG protects young children against severe forms of TB such as tuberculous meningitis and miliary TB. Its protection against adult pulmonary TB is limited and variable, and revaccination is not recommended.\n\n### TB preventive treatment and infection control\n\nTB preventive treatment (TPT) stops infection progressing to disease. It is offered to people living with HIV and to household contacts once active TB has been ruled out. The usual options are 6 months of daily isoniazid (6H) or 12 weekly doses of isoniazid with rifapentine (3HP). Contacts of MDR-TB patients are considered for a fluoroquinolone-based regimen. Cough hygiene, ventilation and rapid diagnosis cut transmission. Nutrition support matters because undernutrition is a major driver of TB in India.\n\n## Key takeaways\n\n- RNTCP is now NTEP (since 2020); treatment is daily, weight-banded FDCs, and Category II is gone.\n- India's drug-sensitive regimen is 2HRZE/4HRE: ethambutol continues because of about 13% isoniazid resistance in new cases.\n- TB meningitis: 2HRZE plus at least 10 months of HRE, with dexamethasone.\n- NAAT (CBNAAT or Truenat) first, aiming for universal drug-susceptibility testing.\n- MDR means isoniazid plus rifampicin resistance. Pre-XDR adds a fluoroquinolone. XDR adds a fluoroquinolone plus bedaquiline or linezolid.\n- Six-month all-oral regimens (BPaLM, and since 2025 BDLLfxC) have replaced most long, injectable-based MDR-TB treatment.\n- BCG prevents severe childhood TB, not adult pulmonary TB.\n\n## How UPSC CMS asks this\n\nIn Paper I (Medicine), expect drug-toxicity matches (optic neuritis with ethambutol, peripheral neuropathy with isoniazid, orange urine with rifampicin, hyperuricaemia with pyrazinamide), the test of choice for a patient with presumptive TB, the management of TB meningitis, and what defines MDR or XDR. In Paper II (PSM), expect programme facts: the year of renaming to NTEP, DOTS and daily FDCs, notification, Ni-kshay schemes, BCG timing, dose and route, and the purpose of preventive treatment.\n\nCommon traps:\n\n- Choosing \"2HRZE/4HR\" when the question asks for the Indian programme regimen\n- Using the pre-2021 XDR definition with injectables\n- Saying BCG prevents adult pulmonary TB\n- Mixing up ethambutol optic neuritis with linezolid optic neuropathy\n- Forgetting that Category II retreatment no longer exists\n\nWhen a stem says \"as per NTEP\", answer with current Indian guidance even if an older textbook says otherwise.",
+ "faqs": [
+  {
+   "q": "What is the NTEP regimen for drug-sensitive TB?",
+   "a": "2HRZE/4HRE: 8 weeks of isoniazid, rifampicin, pyrazinamide and ethambutol, then 16 weeks of isoniazid, rifampicin and ethambutol, given daily as weight-band fixed-dose combinations. Ethambutol continues because about 13% of new cases in India have isoniazid resistance."
+  },
+  {
+   "q": "What is the difference between MDR, pre-XDR and XDR-TB?",
+   "a": "MDR-TB is resistance to at least isoniazid and rifampicin. Pre-XDR adds resistance to any fluoroquinolone, and XDR (WHO 2021) adds resistance to a fluoroquinolone plus at least one more Group A drug, bedaquiline or linezolid."
+  },
+  {
+   "q": "How long is tuberculous meningitis treated?",
+   "a": "Under NTEP, adults receive 2 months of HRZE (or HRZS) followed by at least 10 months of HRE, about 12 months in total, with dexamethasone tapered over 8-12 weeks."
+  },
+  {
+   "q": "What is the BPaLM regimen?",
+   "a": "A 6-month all-oral regimen of bedaquiline, pretomanid, linezolid and moxifloxacin for MDR/RR-TB, prioritised by WHO in 2022 and approved for rollout in India in 2024. Without moxifloxacin (BPaL) it is used for fluoroquinolone-resistant disease."
+  },
+  {
+   "q": "Does BCG prevent tuberculosis?",
+   "a": "BCG, given at birth or as early as possible up to one year, protects young children against severe forms such as TB meningitis and miliary TB. Its protection against adult pulmonary TB is limited and variable."
+  },
+  {
+   "q": "When was RNTCP renamed NTEP?",
+   "a": "The Revised National TB Control Programme was renamed the National TB Elimination Programme in 2020, reflecting India's goal of ending TB."
+  }
+ ],
+ "references": [
+  {
+   "label": "Tuberculosis: fact sheet, World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+  },
+  {
+   "label": "Standard Treatment Workflow: Drug Sensitive-TB Treatment as per NTEP (March 2022), ICMR and Department of Health Research, MoHFW",
+   "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1725964686_2_ntep_18032022.pdf"
+  },
+  {
+   "label": "Chapter 4: Treatment of Tuberculosis (paediatric TB guidelines, draft), National TB Elimination Programme",
+   "url": "https://ntep.in/node/507"
+  },
+  {
+   "label": "WHO announces updated definitions of extensively drug-resistant tuberculosis (27 January 2021), World Health Organization",
+   "url": "https://www.who.int/news/item/27-01-2021-who-announces-updated-definitions-of-extensively-drug-resistant-tuberculosis"
+  },
+  {
+   "label": "WHO announces landmark changes in treatment of drug-resistant tuberculosis (15 April 2025), World Health Organization",
+   "url": "https://www.who.int/news/item/15-04-2025-who-announces-landmark-changes-in-treatment-of-drug-resistant-tuberculosis"
+  },
+  {
+   "label": "WHO consolidated guidelines on tuberculosis: module 4: treatment and care (2025), World Health Organization",
+   "url": "https://www.who.int/publications/i/item/9789240107243"
+  },
+  {
+   "label": "Yadav S. BPaLM regimen against drug-resistant tuberculosis in India: a need of the hour, Cureus 2024, PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11445631"
+  },
+  {
+   "label": "Immunization (Universal Immunization Programme), National Health Mission, MoHFW",
+   "url": "https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=824&lid=220"
+  }
+ ],
+ "notes": "Rewritten. The title is corrected: there are no 'NCZ guidelines', and RNTCP is now NTEP. The regimen is corrected to India's 2HRZE/4HRE (the old text said 4HR), 'BPaL is the latest' is replaced with BPaLM and WHO's 2025 BDLLfxC, and the WHO 2021 XDR definition is added. Editor to check: the Ni-kshay Poshan amount is deliberately not stated (it could not be verified); TPT regimens, BCG dose and the 1962/1997/2012/2017/2022 timeline are standard programme facts that were not re-fetched; the web-search quota ran out before an official NTEP page on the BPaLM rollout could be found, so that claim rests on a 2024 Cureus editorial.",
+ "sources_checked": [
+  "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+  "https://ntep.in/node/507",
+  "https://icmr.gov.in/icmrobject/uploads/STWs/1725964686_2_ntep_18032022.pdf",
+  "https://www.who.int/publications/i/item/9789240107243",
+  "https://www.who.int/news/item/15-04-2025-who-announces-landmark-changes-in-treatment-of-drug-resistant-tuberculosis",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC11445631",
+  "https://www.who.int/news/item/27-01-2021-who-announces-updated-definitions-of-extensively-drug-resistant-tuberculosis",
+  "https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=824&lid=220"
+ ],
+ "ai_assisted": true
+}
