@@ -126,6 +126,17 @@ class StatusTests(TestCase):
         bad = [{"date": "2026-11-01", "note": "x", "kind": "secret"}]
         self.assertEqual(self.admin.patch(f"/api/blog/posts/{post.id}/", {"revision_log": bad}, format="json")
                          .status_code, 400)
+        # A "Medical review" line cannot be typed in; one the review action wrote can be kept.
+        fake = [{"date": "2026-11-01", "note": "Medically reviewed by Dr Nobody.", "kind": "review"}]
+        response = self.admin.patch(f"/api/blog/posts/{post.id}/", {"revision_log": fake}, format="json")
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("review action", str(response.data["revision_log"]))
+        post.refresh_from_db()
+        post.revision_log = post.revision_log + fake
+        post.save()  # as record_medical_review writes it
+        kept = post.revision_log
+        response = self.admin.patch(f"/api/blog/posts/{post.id}/", {"revision_log": kept}, format="json")
+        self.assertEqual(response.status_code, 200, response.data)
 
 
 class MedicalReviewTests(TestCase):
@@ -220,7 +231,8 @@ class RevisionTests(TestCase):
                 "body": "## Definition\n\n" + "Expanded referenced text. " * 300,
                 "faqs": [{"q": "What haemoglobin defines anaemia in pregnancy?", "a": "Below 11 g/dL (WHO)."}],
                 "references": [{"label": "WHO guideline", "url": "https://www.who.int/example"}],
-                "notes": "Check the dose table.", "sources_checked": ["https://www.who.int/example"], **extra}
+                "notes": "Check the dose table.", "sources_checked": ["https://www.who.int/example"],
+                "ai_assisted": True, **extra}
 
     def test_import_is_a_dry_run_by_default_and_imports_each_text_once(self):
         self.write("anaemia-in-pregnancy.json", self.record())
@@ -272,6 +284,7 @@ class RevisionTests(TestCase):
         self.post.refresh_from_db()
         self.assertEqual(self.post.title, "Anaemia in pregnancy: a complete guide")
         self.assertTrue(self.post.is_published)
+        self.assertTrue(self.post.ai_assisted)  # disclosed on the article
         self.assertGreater(self.post.body_word_count, 600)
         self.assertEqual(self.post.revision_log[-1]["note"], "Article rewritten and expanded, with references.")
         self.assertEqual(self.post.date_modified, timezone.localdate().isoformat())
@@ -285,6 +298,7 @@ class RevisionTests(TestCase):
         self.assertEqual(response.status_code, 200, response.data)
         self.post.refresh_from_db()
         self.assertEqual(self.post.title, "Anaemia in pregnancy")
+        self.assertFalse(self.post.ai_assisted)
         self.assertEqual(self.post.faqs, [{"q": "Old?", "a": "Old."}])
         self.assertEqual(self.post.revision_log[-1]["note"], "Reverted to the previous version of the article.")
 

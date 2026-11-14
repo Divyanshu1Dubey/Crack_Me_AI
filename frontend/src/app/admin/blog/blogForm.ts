@@ -21,7 +21,8 @@ export type Difficulty = 'beginner' | 'intermediate' | 'advanced';
 export interface FaqRow { q: string; a: string }
 export interface TocRow { id: string; label: string }
 export interface ReferenceRow { label: string; url: string; published: string }
-export interface RevisionRow { date: string; note: string }
+/** kind: '' (an update), 'correction', or 'review' (added only by the medical-review action). */
+export interface RevisionRow { date: string; note: string; kind: string }
 
 /** Everything the editor edits, as the inputs hold it. */
 export interface BlogFormState {
@@ -86,7 +87,7 @@ export const FIELD_LABELS: Record<string, string> = {
 
 // Kept in step with backend/blog_engine/serializers.py.
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-export const RESERVED_SLUGS: ReadonlySet<string> = new Set(['category', 'tag', 'author', 'feed', 'feed-xml', 'og', 'page', 'opengraph-image']);
+export const RESERVED_SLUGS: ReadonlySet<string> = new Set(['category', 'tag', 'author', 'feed', 'feed-xml', 'og', 'page', 'opengraph-image', 'saved', 'reviewer']);
 const ANCHOR_PATTERN = /^[a-z0-9][a-z0-9_-]*$/;
 const EVENT_NAME_PATTERN = /^[a-z][a-z0-9_]{0,63}$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -192,7 +193,7 @@ export function formFromPost(post: Partial<BlogPostAdmin>): BlogFormState {
         faqs: list(post.faqs, (f) => ({ q: str(f.q), a: str(f.a) })),
         toc: list(post.toc, (t) => ({ id: str(t.id), label: str(t.label) })),
         references: list(post.references, (r) => ({ label: str(r.label), url: str(r.url), published: str(r.published) })),
-        revisionLog: list(post.revision_log, (e) => ({ date: str(e.date), note: str(e.note) })),
+        revisionLog: list(post.revision_log, (e) => ({ date: str(e.date), note: str(e.note), kind: str((e as { kind?: unknown }).kind) })),
         body: str(post.body), prelude: str(post.prelude), outro: str(post.outro),
         pinned: post.pinned === true, trending: post.trending === true, isPublished: post.is_published === true,
     };
@@ -305,7 +306,9 @@ export function formToPayload(form: BlogFormState): { payload: Partial<BlogPostA
         faqs,
         toc,
         references: references.map((r) => ({ label: r.label, ...(r.url ? { url: r.url } : {}), ...(r.published ? { published: r.published } : {}) })),
-        revision_log: revisionLog,
+        revision_log: revisionLog.map(({ date, note, kind }) => ({
+            date, note, ...(kind === 'correction' || kind === 'review' ? { kind } : {}),
+        })),
         body,
         prelude: form.prelude.trim(),
         outro: form.outro.trim(),

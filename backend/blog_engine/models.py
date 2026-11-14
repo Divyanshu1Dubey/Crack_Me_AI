@@ -132,6 +132,10 @@ class BlogPost(models.Model):
         help_text="Where the post is in the editorial workflow. Always agrees with is_published "
                   "(synced_status): a live post is Published or Needs update.")
     article_type = models.CharField(max_length=32, choices=ARTICLE_TYPE_CHOICES, blank=True, default="")
+    ai_assisted = models.BooleanField(
+        default=False,
+        help_text="The text was drafted with AI-assisted research (shown on the article). Set when an AI-assisted "
+                  "revision is applied; editors may set it for their own posts.")
     medical_reviewer = models.ForeignKey(
         MedicalReviewer, null=True, blank=True, on_delete=models.PROTECT, related_name="reviewed_posts",
         help_text="Set only through the medical-review action, by an admin, after a real review.")
@@ -298,6 +302,7 @@ class BlogPostRevision(models.Model):
                                         help_text="The post's values of the same fields when it was applied.")
     notes = models.TextField(blank=True, default="", help_text="What changed and what an editor should check.")
     sources_checked = models.JSONField(default=list, blank=True)
+    ai_assisted = models.BooleanField(default=False, help_text="Drafted with AI-assisted research.")
     word_count = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     decided_at = models.DateTimeField(null=True, blank=True)

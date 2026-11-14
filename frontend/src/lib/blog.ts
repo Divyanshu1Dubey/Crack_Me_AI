@@ -17,6 +17,7 @@ import {
     normalizeApiBaseUrl,
 } from '@/lib/apiBase';
 import { countBlogWords, formatPostDate, readingMinutes, readingTimeLabel, slugifyHeading } from '@/lib/blogText';
+import { medicalReviewFromRecord, type MedicalReview } from '@/lib/blogEditorial';
 
 import cmsLast5Days from '@/content/blog/upsc-cms-last-5-days-strategy';
 import cmsNeetPgLastWeek from '@/content/blog/cms-and-neet-pg-last-week-shared-revision';
@@ -185,6 +186,9 @@ import psmCommunityMedicine from '@/content/blog/psm-community-medicine-upsc-cms
  *                      editorial copy refresh; `dateModified` is the
  *                      last touched timestamp surfaced in JSON-LD.
  */
+/** A revision-history line: an update (no kind), a correction, or a recorded medical review. */
+export type RevisionKind = 'correction' | 'review';
+
 export interface BlogPost {
     /** URL slug, e.g. `upsc-cms-last-5-days-strategy` */
     slug: string;
@@ -250,7 +254,7 @@ export interface BlogPost {
      *  post AND emitted as `citation[]` in Article JSON-LD. */
     references: { label: string; url?: string; published?: string }[];
     /** Revision log (oldest → newest). Surfaced in the post footer. */
-    revisionLog?: { date: string; note: string }[];
+    revisionLog?: { date: string; note: string; kind?: RevisionKind }[];
     /** Full markdown body. */
     body: string;
     /** Optional React snippet shown at the very top of the post. */
@@ -260,6 +264,12 @@ export interface BlogPost {
     /** "Pinned" / "Trending" flags surfaced on the hub cards. */
     pinned?: boolean;
     trending?: boolean;
+    /** Editorial format (lib/blogEditorial.ts ARTICLE_TYPES); from the API only. */
+    articleType?: string;
+    /** Drafted with AI-assisted research (disclosed in the byline); from the API only. */
+    aiAssisted?: boolean;
+    /** A doctor's review of this exact text, by a verified reviewer; absent when there is none. */
+    medicalReview?: MedicalReview;
 }
 
 /**
@@ -766,7 +776,7 @@ export interface BlogPostRecord {
     faqs: { q: string; a: string }[];
     toc: { id: string; label: string }[];
     references: { label: string; url?: string; published?: string }[];
-    revision_log: { date: string; note: string }[];
+    revision_log: { date: string; note: string; kind?: RevisionKind }[];
     body: string;
     prelude: string;
     outro: string;
@@ -892,7 +902,14 @@ export function postFromRecord(input: unknown): BlogPost | null {
     const dateModified = text(r.date_modified) || datePublished;
     const relatedExamPaths = textList(r.related_exam_paths).filter((p) => safeLinkTarget(p).startsWith('/'));
     const revisionLog = objectList(r.revision_log)
-        .map((e) => ({ date: text(e.date), note: text(e.note) }))
+        .map((e) => {
+            const kind = text(e.kind);
+            return {
+                date: text(e.date),
+                note: text(e.note),
+                ...(kind === 'correction' || kind === 'review' ? { kind: kind as RevisionKind } : {}),
+            };
+        })
         .filter((e) => e.note);
     return {
         slug,
@@ -935,6 +952,9 @@ export function postFromRecord(input: unknown): BlogPost | null {
         outro: text(r.outro) || undefined,
         pinned: r.pinned === true,
         trending: r.trending === true,
+        ...(text(r.article_type) ? { articleType: text(r.article_type) } : {}),
+        ...(r.ai_assisted === true ? { aiAssisted: true } : {}),
+        ...(medicalReviewFromRecord(r.medical_review) ? { medicalReview: medicalReviewFromRecord(r.medical_review) } : {}),
     };
 }
 
@@ -1102,5 +1122,53 @@ export async function loadBlogPost(slug: string): Promise<BlogPost | null> {
             return status === 404 ? null : postFromRecord(data);
         },
         staticPost,
+    )).value;
+}
+
+/** A doctor who reviews articles, as GET /api/blog/reviewers/<slug>/ lists them (verified and consenting only). */
+export interface MedicalReviewerProfile {
+    slug: string;
+    name: string;
+    qualifications: string;
+    specialty: string;
+    registration: string;
+    bio: string;
+    profileUrl: string;
+    verifiedOn: string;
+    reviewedPosts: { slug: string; title: string; reviewedOn: string }[];
+}
+
+export function reviewerFromRecord(input: unknown): MedicalReviewerProfile | null {
+    const r = plainObject(input);
+    if (!r || r.is_public !== true) return null;
+    const slug = text(r.slug).trim();
+    const name = text(r.name).trim();
+    if (!slug || !name) return null;
+    const profileUrl = text(r.profile_url).trim();
+    return {
+        slug,
+        name,
+        qualifications: text(r.qualifications),
+        specialty: text(r.specialty),
+        registration: text(r.registration),
+        bio: text(r.bio),
+        profileUrl: /^https:\/\/\S+$/i.test(profileUrl) ? profileUrl : '',
+        verifiedOn: text(r.identity_verified_on),
+        reviewedPosts: objectList(r.reviewed_posts)
+            .map((p) => ({ slug: text(p.slug), title: text(p.title), reviewedOn: text(p.reviewed_on) }))
+            .filter((p) => p.slug && p.title),
+    };
+}
+
+/** A public reviewer profile, or null (unknown, not verified or not consenting, or the API is unreachable). */
+export async function loadMedicalReviewer(slug: string): Promise<MedicalReviewerProfile | null> {
+    if (!LOOKUP_SLUG.test(slug)) return null;
+    return (await readLive(
+        `the reviewer ${slug}`,
+        async () => {
+            const { status, data } = await blogApiGet(`/blog/reviewers/${encodeURIComponent(slug)}/`);
+            return status === 404 ? null : reviewerFromRecord(data);
+        },
+        () => null,
     )).value;
 }

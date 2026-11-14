@@ -46,7 +46,9 @@ export { CALLOUT_KINDS, CALLOUT_LABELS, type CalloutKind } from '@/lib/blogText'
 export const CALLOUT_MARKER = /^[ \t]*\[!(note|tip|important|warning|caution)\]/i;
 
 /** Ids the post page itself uses; a heading never takes them. */
-export const RESERVED_PAGE_IDS: readonly string[] = ['start-reading', 'post-body', 'main-content'];
+export const RESERVED_PAGE_IDS: readonly string[] = [
+    'start-reading', 'post-body', 'main-content', 'article-feedback', 'article-feedback-heading', 'blog-tools-heading',
+];
 const ANCHOR_ID = /^[a-z0-9][a-z0-9_-]*$/;
 
 /** How markdown is read: shared by the renderer and the editor's markdown reader. */

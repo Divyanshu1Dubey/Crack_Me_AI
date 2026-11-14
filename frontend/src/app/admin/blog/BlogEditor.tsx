@@ -398,9 +398,12 @@ export default function BlogEditor({ postId, categories, onSaved, onClose }: Blo
                     columns={[{ key: 'label', label: 'Reference', wide: true }, { key: 'url', label: 'Link (optional)', type: 'url' },
                         { key: 'published', label: 'Published (optional)' }]}
                     onChange={(rows) => set('references', rows)} />
-                <RowsEditor legend="Revision log" hint="Shown at the end of the post, oldest first."
-                    rows={form.revisionLog} blank={{ date: todayIso(), note: '' }} addLabel="Add revision" error={errors.revisionLog}
-                    columns={[{ key: 'date', label: 'Date', type: 'date' }, { key: 'note', label: 'What changed', wide: true }]}
+                <RowsEditor legend="Revision log" hint="Shown at the end of the post, oldest first. Mark a fix of an error as a Correction; medical reviews are added by the review action only."
+                    rows={form.revisionLog} blank={{ date: todayIso(), note: '', kind: '' }} addLabel="Add revision" error={errors.revisionLog}
+                    columns={[{ key: 'date', label: 'Date', type: 'date' },
+                        { key: 'kind', label: 'Kind', options: [{ value: '', label: 'Update' }, { value: 'correction', label: 'Correction' },
+                            { value: 'review', label: 'Medical review (recorded)', disabled: true }] },
+                        { key: 'note', label: 'What changed', wide: true }]}
                     onChange={(rows) => set('revisionLog', rows)} />
             </div>
 

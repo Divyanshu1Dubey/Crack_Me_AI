@@ -38,8 +38,10 @@ export const authors: Record<string, AuthorProfile> = {
         name: 'CrackCMS Editorial Team',
         credential: 'Editorial team — CrackCMS',
         role: 'Clinical Content Editors, CrackCMS',
+        // Only what the team does: no claim that every article was checked for clinical accuracy. A doctor's
+        // review is shown per article, and only when one was recorded (blog_engine/editorial.py).
         bio:
-            'The CrackCMS editorial team reviews every article for clinical accuracy, syllabus fit and exam relevance, following our editorial and medical-review policies, and writes the way we wished someone had written for us.',
+            'The CrackCMS editorial team writes and updates these articles from standard textbooks, national programme guidelines and official exam documents, lists the sources it used, and corrects errors readers report. An article names a medical reviewer only when a doctor has reviewed that version.',
         expertise: [
             'UPSC CMS',
             'NEET PG',

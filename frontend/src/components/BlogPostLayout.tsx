@@ -11,10 +11,16 @@ import {
     MessageCircle,
     Share2,
     ShieldAlert,
+    Sparkles,
+    Stethoscope,
     User,
 } from 'lucide-react';
 import { relatedToolsForPost } from '@/lib/medcalc/blogLinks';
+import { articleTypeLabel } from '@/lib/blogEditorial';
 import NewsletterSignup from '@/components/blog/NewsletterSignup';
+import ArticleFeedback from '@/components/blog/ArticleFeedback';
+import ReadingProgress from '@/components/blog/ReadingProgress';
+import SaveArticleButton from '@/components/blog/SaveArticleButton';
 import { TwitterIcon } from '@/components/icons/BrandIcons';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -88,21 +94,22 @@ function shouldEmitMedicalWebPage(post: BlogPost): boolean {
  * page" list built from its `##` headings, FAQ accordion, related posts, and
  * Giscus comments. Admins get an "Edit post" bar (client-side, backend role).
  *
- * EEAT signals emitted:
- *   • Article (or MedicalWebPage) JSON-LD with citation[] + reviewedBy
- *   • Person JSON-LD for author + reviewer
- *   • speakable[] xpaths for voice assistants
- *   • Visible "Reviewed by …" badge in the byline (an editorial review: no
- *     reviewer profile is a confirmed doctor; see /medical-review-policy)
- *   • References section rendered at the bottom + revision log
- *   • Author profile link to `/blog/author/<slug>` (when archive exists)
+ * Trust signals (only what is true; see blog_engine/editorial.py):
+ *   • Article (or MedicalWebPage) JSON-LD with citation[]; reviewedBy / lastReviewed only for a recorded
+ *     medical review by a verified reviewer of this exact text (post.medicalReview)
+ *   • Person JSON-LD for the author
+ *   • The doctor's review line in the byline only with such a review; otherwise the disclaimer says the
+ *     article has not been reviewed by a named doctor. "AI-assisted research" when post.aiAssisted.
+ *   • References section + revision history (updates, corrections, reviews)
+ *   • "Was this helpful?" / "Report an error" (ArticleFeedback), reading progress, save for later
  */
 export function BlogPostLayout({ post }: BlogPostLayoutProps) {
     const canonical = `/blog/${post.slug}`;
     const related = getRelatedPosts(post, 2);
     const tools = relatedToolsForPost(post);
     const author = getAuthor(post.authorId);
-    const reviewer = post.reviewedBy ? getAuthor(post.reviewedBy) : null;
+    const review = post.medicalReview;
+    const typeLabel = articleTypeLabel(post.articleType);
     const medicalPage = shouldEmitMedicalWebPage(post);
 
     const jsonLd = graphSchema([
@@ -114,8 +121,9 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
             dateModified: post.dateModified,
             authorName: author.name,
             authorUrl: `${siteUrl}/blog/author/${author.slug}`,
-            reviewedByName: reviewer?.name,
-            reviewedByCredential: reviewer?.credential,
+            reviewedByName: review?.name,
+            reviewedByCredential: review?.qualifications,
+            lastReviewed: review?.reviewedOn,
             citations: post.references,
             speakable: ['#start-reading .blog-article h2:first-of-type', '.blog-excerpt'],
             medicalPageType: medicalPage,
@@ -154,6 +162,7 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
     return (
         <>
             <StructuredData id={`blog-schema-${post.slug}`} data={jsonLd} />
+            <ReadingProgress targetId="post-body" />
             <BlogAnalytics
                 slug={post.slug}
                 category={post.category}
@@ -190,6 +199,11 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                                     {post.subcategory}
                                 </Badge>
                             ) : null}
+                            {typeLabel ? (
+                                <span className="inline-flex items-center rounded-full border border-border bg-card px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground" data-article-type={post.articleType}>
+                                    {typeLabel}
+                                </span>
+                            ) : null}
                             <span
                                 className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${difficultyColor(post.difficulty)}`}
                             >
@@ -220,11 +234,21 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                                 </Link>
                                 <span className="text-muted-foreground/80">· {author.credential}</span>
                             </span>
-                            {reviewer ? (
-                                <span className="inline-flex items-center gap-1.5">
-                                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                                    Reviewed by{' '}
-                                    <strong className="text-foreground">{reviewer.name}</strong>
+                            {review ? (
+                                <span className="inline-flex items-center gap-1.5" data-medical-review="current">
+                                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                                    Medically reviewed by{' '}
+                                    <Link href={`/blog/reviewer/${review.slug}`} className="font-semibold text-foreground hover:underline">
+                                        {review.name}
+                                    </Link>
+                                    {review.qualifications ? <span className="text-muted-foreground/80">· {review.qualifications}</span> : null}
+                                    <span className="text-muted-foreground/80">· {formatPostDate(review.reviewedOn)}</span>
+                                </span>
+                            ) : null}
+                            {post.aiAssisted ? (
+                                <span className="inline-flex items-center gap-1.5" data-ai-assisted="true">
+                                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                                    <Link href="/editorial-policy#ai-assistance" className="hover:underline">AI-assisted research, edited by the CrackCMS team</Link>
                                 </span>
                             ) : null}
                             <span className="inline-flex items-center gap-1.5">
@@ -312,6 +336,7 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                                         <MessageCircle aria-hidden="true" /> WhatsApp
                                     </a>
                                     <CopyLinkButton url={shareUrl} slug={post.slug} />
+                                    <SaveArticleButton slug={post.slug} title={post.title} />
                                 </div>
                             </div>
 
@@ -343,8 +368,8 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                                         References & further reading
                                     </h2>
                                     <p className="text-xs text-muted-foreground mb-4">
-                                        Every clinical claim in this article is anchored to a primary source.
-                                        Click through to verify, and use the same habit in your revision.
+                                        The sources this article draws on. Open them to check the details and for
+                                        further reading; where a guideline has been revised, the newer version applies.
                                     </p>
                                     <ol className="space-y-2 text-sm">
                                         {post.references.map((ref, i) => (
@@ -377,10 +402,15 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                                     </h2>
                                     <ul className="space-y-2 text-xs text-muted-foreground">
                                         {post.revisionLog.map((entry, i) => (
-                                            <li key={`${entry.date}-${i}`} className="leading-relaxed">
+                                            <li key={`${entry.date}-${i}`} className="leading-relaxed" data-revision-kind={entry.kind ?? 'update'}>
                                                 <strong className="text-foreground font-semibold">
                                                     {formatPostDate(entry.date)} —
                                                 </strong>{' '}
+                                                {entry.kind === 'correction' ? (
+                                                    <span className="mr-1 rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Correction</span>
+                                                ) : entry.kind === 'review' ? (
+                                                    <span className="mr-1 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Medical review</span>
+                                                ) : null}
                                                 {entry.note}
                                             </li>
                                         ))}
@@ -399,6 +429,8 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                                 </div>
                             ) : null}
 
+                            <ArticleFeedback slug={post.slug} />
+
                             {/* Medical disclaimer and corrections (every article) */}
                             <aside className="mt-10 flex gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5 text-sm text-muted-foreground" aria-label="Medical disclaimer">
                                 <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
@@ -408,11 +440,18 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                                         This article explains medicine for students and doctors preparing for examinations. It is not
                                         medical advice for any person; clinical decisions follow current guidelines and a clinician&apos;s judgement.
                                     </p>
+                                    <p data-review-status={review ? 'doctor-reviewed' : 'not-doctor-reviewed'}>
+                                        {review ? (
+                                            <>Medically reviewed by {review.name}{review.qualifications ? ` (${review.qualifications})` : ''} on {formatPostDate(review.reviewedOn)}; the review covers the version you are reading.</>
+                                        ) : (
+                                            <>Written and maintained by the CrackCMS editorial team from the sources listed above. This version has not been reviewed by a named doctor.</>
+                                        )}
+                                    </p>
                                     <p>
                                         How we write and check articles: <Link href="/editorial-policy" className="font-medium text-foreground underline">editorial policy</Link>,{' '}
                                         <Link href="/medical-review-policy" className="font-medium text-foreground underline">medical review policy</Link>,{' '}
                                         <Link href="/disclaimer" className="font-medium text-foreground underline">disclaimer</Link>.
-                                        Spotted an error? <Link href="/contact" className="font-medium text-foreground underline">Report it</Link> and we will correct it and note the change in the revision history.
+                                        Spotted an error? <a href="#article-feedback" className="font-medium text-foreground underline">Report it</a> (or <Link href="/contact" className="font-medium text-foreground underline">contact us</Link>) and we will correct it and note the change in the revision history.
                                     </p>
                                 </div>
                             </aside>
@@ -523,14 +562,18 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                                     </Link>
                                 </div>
 
-                                {reviewer && reviewer.slug !== author.slug ? (
-                                    <div className="rounded-2xl border border-border bg-card p-5">
-                                        <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
-                                            Reviewed by
+                                {review ? (
+                                    <div className="rounded-2xl border border-emerald-500/30 bg-card p-5">
+                                        <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-2">
+                                            <Stethoscope className="h-4 w-4 text-emerald-600" aria-hidden="true" /> Medically reviewed by
                                         </h2>
-                                        <p className="text-sm font-semibold text-foreground">{reviewer.name}</p>
-                                        <p className="text-xs text-muted-foreground">{reviewer.credential}</p>
-                                        <p className="mt-3 text-xs text-muted-foreground leading-relaxed">{reviewer.bio}</p>
+                                        <p className="text-sm font-semibold text-foreground">{review.name}</p>
+                                        {review.qualifications ? <p className="text-xs text-muted-foreground">{review.qualifications}</p> : null}
+                                        {review.specialty ? <p className="text-xs text-muted-foreground">{review.specialty}</p> : null}
+                                        <p className="mt-2 text-xs text-muted-foreground">Reviewed {formatPostDate(review.reviewedOn)}</p>
+                                        <Link href={`/blog/reviewer/${review.slug}`} className="mt-3 inline-flex items-center text-xs font-bold text-primary hover:underline">
+                                            Reviewer profile →
+                                        </Link>
                                     </div>
                                 ) : null}
 

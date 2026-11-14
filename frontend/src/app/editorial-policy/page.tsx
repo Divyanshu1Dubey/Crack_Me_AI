@@ -16,7 +16,7 @@ export default function EditorialPolicyPage() {
         <LegalLayout
             title={title}
             description={description}
-            lastUpdated="November 1, 2026"
+            lastUpdated="November 14, 2026"
             canonical={canonical}
             schemaType="MedicalWebPage"
         >
@@ -33,8 +33,30 @@ export default function EditorialPolicyPage() {
                 <li>UPSC CMS previous-year questions are transcribed from the question papers UPSC publishes. NEET PG and INI-CET questions are mostly memory-based recalls, as those papers are not publicly released.</li>
                 <li>Practice questions from the AI question generator are created on demand by AI, are not reviewed before you see them, and are not added to the previous-year banks.</li>
                 <li>Explanations cite standard textbooks (Harrison, Robbins, Bailey &amp; Love, Ghai, Park, Nelson, Goodman &amp; Gilman, Katzung).</li>
-                <li>Articles and guides are cross-checked against current guidelines (NMC, WHO, ICMR, NICE, AAP) before publication.</li>
+                <li>Articles list the sources they draw on (WHO, Indian national programme and ministry pages, NCBI Bookshelf, peer-reviewed papers); readers can open each one.</li>
             </ul>
+
+            <h2 id="articles">Blog articles: how an article moves to publication</h2>
+            <p>
+                Every article has an editorial status: Researching, Draft, Source verified, Awaiting medical review,
+                Medically reviewed, Editorial approved, Published, Needs update or Archived. New material stays in draft
+                until an editor publishes it; nothing is published automatically. A rewrite of a live article is a
+                proposed revision that an editor previews and applies, and every applied change is listed in the
+                article&apos;s revision history, with corrections marked as such.
+            </p>
+            <h3 id="ai-assistance">AI-assisted research</h3>
+            <p>
+                Some articles were drafted with AI-assisted research: the draft was written from sources that were opened
+                and listed, then checked and edited by the CrackCMS team before publication. Those articles say
+                &quot;AI-assisted research&quot; under the title. AI is never named as an author or a reviewer.
+            </p>
+            <h3>Medical review of articles</h3>
+            <p>
+                An article names a medical reviewer only when a doctor whose identity, qualifications and registration
+                CrackCMS has checked, and who agreed to be named, reviewed that version. The review is shown with its
+                date; when the article changes afterwards, the review is no longer shown until it is reviewed again.
+                An article without a named reviewer says so in its disclaimer.
+            </p>
 
             <h2>2. Medical Review</h2>
             <p>
@@ -84,6 +106,8 @@ export default function EditorialPolicyPage() {
             <p>
                 Verified corrections are published within 7 days. When a report is accepted, the learner
                 who sent it receives bonus AI tokens and can be told by e-mail that it was resolved.
+                On blog articles, use &quot;Report an error&quot; at the end of the article; a correction is
+                noted in that article&apos;s revision history.
             </p>
 
             <h2>8. Community Contributions</h2>

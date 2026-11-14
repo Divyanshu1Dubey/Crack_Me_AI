@@ -17,7 +17,7 @@ export default function MedicalReviewPage() {
         <LegalLayout
             title={title}
             description={description}
-            lastUpdated="November 1, 2026"
+            lastUpdated="November 14, 2026"
             canonical={canonical}
             schemaType="MedicalWebPage"
         >
@@ -44,6 +44,16 @@ export default function MedicalReviewPage() {
                 <li><strong>Verified badge</strong> — questions the team has checked show a &quot;Verified by Admin&quot; badge in the question bank.</li>
                 <li><strong>Revision history</strong> — every admin edit to a question keeps a snapshot of the previous version, so a change can be traced and undone.</li>
             </ol>
+
+            <h2>Blog articles</h2>
+            <p>
+                Articles are written and maintained by the CrackCMS editorial team from the sources each article lists.
+                An article shows &quot;Medically reviewed by&quot; only when a doctor reviewed that exact version: the
+                reviewer&apos;s identity, qualifications and registration are checked by CrackCMS first, the reviewer
+                agrees to be named, and the review date is shown. If the article is edited afterwards, the review is no
+                longer displayed until the doctor reviews the new version. Articles without such a review say that they
+                have not been reviewed by a named doctor.
+            </p>
 
             <h2>Disclosure of AI Involvement</h2>
             <p>

@@ -195,12 +195,15 @@ def apply_revision(revision_id: int, user=None, note: str = "") -> BlogPostRevis
     post = BlogPost.objects.select_for_update().get(pk=revision.post_id)
     values = _validated_content(post, revision.content)
     previous = {name: copy.deepcopy(getattr(post, name)) for name in REVISION_FIELDS}
+    previous["ai_assisted"] = post.ai_assisted  # restored by revert_revision
     today = timezone.localdate().isoformat()
     for name, value in values.items():
         setattr(post, name, value)
     post.revision_log = list(post.revision_log or []) + [{"date": today, "note": (note or "").strip() or DEFAULT_APPLY_NOTE}]
     post.date_modified = today
     post.updated_at = today
+    if revision.ai_assisted:
+        post.ai_assisted = True
     if post.editorial_status == "needs_update":
         post.editorial_status = "published"
     post.save()
@@ -234,6 +237,8 @@ def revert_revision(revision_id: int, user=None, note: str = "") -> BlogPostRevi
     for name in REVISION_FIELDS:
         if name in revision.previous_content:
             setattr(post, name, copy.deepcopy(revision.previous_content[name]))
+    if isinstance(revision.previous_content.get("ai_assisted"), bool):
+        post.ai_assisted = revision.previous_content["ai_assisted"]
     today = timezone.localdate().isoformat()
     post.revision_log = list(post.revision_log or []) + [{"date": today, "note": (note or "").strip() or REVERT_NOTE}]
     post.date_modified = today
@@ -246,7 +251,7 @@ def revert_revision(revision_id: int, user=None, note: str = "") -> BlogPostRevi
 
 # ── bundled proposals (manage.py import_blog_revisions) ────────────────────
 
-RECORD_KEYS = set(REVISION_FIELDS) | {"slug", "notes", "sources_checked", "source"}
+RECORD_KEYS = set(REVISION_FIELDS) | {"slug", "notes", "sources_checked", "source", "ai_assisted"}
 
 
 @dataclass
@@ -316,5 +321,6 @@ def import_revisions(records, *, apply: bool) -> ImportReport:
                 post=post, source=source, content=full, content_hash=digest,
                 notes=str(record.get("notes") or "")[:4000],
                 sources_checked=[str(url) for url in sources][:50] if isinstance(sources, list) else [],
+                ai_assisted=record.get("ai_assisted") is True,
                 word_count=count_words(full["body"]))
     return report

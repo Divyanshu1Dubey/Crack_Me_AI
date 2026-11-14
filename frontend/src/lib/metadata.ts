@@ -192,6 +192,7 @@ export function articleSchema({
     authorUrl,
     reviewedByName,
     reviewedByCredential,
+    lastReviewed,
     citations,
     speakable,
     medicalPageType = false,
@@ -206,6 +207,8 @@ export function articleSchema({
     authorUrl?: string;
     reviewedByName?: string;
     reviewedByCredential?: string;
+    /** ISO date of a recorded medical review (MedicalWebPage `lastReviewed`); only with reviewedByName. */
+    lastReviewed?: string;
     citations?: { label: string; url?: string; published?: string }[];
     speakable?: string[];
     /** If true, emits @type `MedicalWebPage` (extends `WebPage` with
@@ -247,6 +250,7 @@ export function articleSchema({
             name: reviewedByName,
             ...(reviewedByCredential ? { hasCredential: reviewedByCredential } : {}),
         };
+        if (lastReviewed) schema.lastReviewed = lastReviewed;
     }
 
     if (citations && citations.length > 0) {

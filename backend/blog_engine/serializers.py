@@ -28,7 +28,8 @@ SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 ANCHOR_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 EVENT_NAME_RE = re.compile(r"^[a-z][a-z0-9_]{0,63}$")
 # Paths under /blog/ that are other pages, not posts.
-RESERVED_SLUGS = frozenset({"category", "tag", "author", "feed", "feed-xml", "og", "page", "opengraph-image"})
+RESERVED_SLUGS = frozenset({"category", "tag", "author", "feed", "feed-xml", "og", "page", "opengraph-image",
+                            "saved", "reviewer"})
 MAX_ITEMS = 200
 MAX_TAGS = 40
 MAX_TAG_LENGTH = 80
@@ -147,6 +148,7 @@ class BlogPostSerializer(_BodyStatsFields, _EditorialFields, serializers.ModelSe
             "is_published",
             "editorial_status",
             "article_type",
+            "ai_assisted",
             "medical_review",
             "medical_review_state",
             "created_at",
@@ -301,6 +303,10 @@ class BlogPostSerializer(_BodyStatsFields, _EditorialFields, serializers.ModelSe
         return references
 
     def validate_revision_log(self, value):
+        # A "review" line is written by the medical-review action (blog_engine.editorial.record_medical_review);
+        # an editor may keep, reorder or delete one, never type a new one.
+        recorded = {(e.get("date"), e.get("note")) for e in (getattr(self.instance, "revision_log", None) or [])
+                    if isinstance(e, dict) and e.get("kind") == "review"}
         log = []
         for i, item in enumerate(_items(value, {"date", "note", "kind"})):
             day = _text(item, "date", "the date", i)
@@ -310,6 +316,9 @@ class BlogPostSerializer(_BodyStatsFields, _EditorialFields, serializers.ModelSe
             kind = _text(item, "kind", "the kind", i, required=False)
             if kind and kind not in REVISION_KINDS:
                 raise serializers.ValidationError(f"Item {i + 1}: the kind is one of {', '.join(REVISION_KINDS)}.")
+            if kind == "review" and (entry["date"], entry["note"]) not in recorded:
+                raise serializers.ValidationError(
+                    f"Item {i + 1}: a medical review is recorded with the review action, not typed into the history.")
             if kind and kind != "update":
                 entry["kind"] = kind
             log.append(entry)
@@ -365,6 +374,7 @@ class BlogPostListSerializer(_BodyStatsFields, _EditorialFields, serializers.Mod
             "is_published",
             "editorial_status",
             "article_type",
+            "ai_assisted",
             "medical_review",
             "medical_review_state",
             "is_stub",

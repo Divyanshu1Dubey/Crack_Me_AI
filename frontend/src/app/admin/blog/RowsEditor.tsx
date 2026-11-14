@@ -10,6 +10,8 @@ export interface RowColumn<R> {
     placeholder?: string;
     multiline?: boolean;
     type?: 'text' | 'date' | 'url';
+    /** A select instead of a text input; a disabled option is shown for rows that have it but cannot be chosen. */
+    options?: { value: string; label: string; disabled?: boolean }[];
     /** Grid width on wide screens. */
     wide?: boolean;
 }
@@ -65,7 +67,14 @@ export default function RowsEditor<R extends Record<string, string>>({
                                         <label htmlFor={id} className="mb-0.5 block text-xs text-muted-foreground">
                                             {column.label} {index + 1}
                                         </label>
-                                        {column.multiline ? (
+                                        {column.options ? (
+                                            <select id={id} value={row[column.key] ?? ''} className={INPUT}
+                                                onChange={(e) => update(index, column.key, e.target.value)}>
+                                                {column.options.map((option) => (
+                                                    <option key={option.value} value={option.value} disabled={option.disabled}>{option.label}</option>
+                                                ))}
+                                            </select>
+                                        ) : column.multiline ? (
                                             <textarea {...common} rows={3}
                                                 onChange={(e) => update(index, column.key, e.target.value)} />
                                         ) : (

@@ -52,7 +52,7 @@ class BlogPostRevisionSerializer(serializers.ModelSerializer):
         model = BlogPostRevision
         fields = ["id", "post", "post_slug", "post_title", "post_is_published", "post_word_count", "post_category",
                   "status", "source", "title", "word_count", "references_count", "faqs_count", "notes",
-                  "created_at", "decided_at", "decided_by_name", "decision_note"]
+                  "ai_assisted", "created_at", "decided_at", "decided_by_name", "decision_note"]
         read_only_fields = fields
 
     def get_title(self, obj) -> str:

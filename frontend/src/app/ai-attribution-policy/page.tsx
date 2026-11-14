@@ -21,7 +21,7 @@ export default function AIAttributionPolicyPage() {
             <ul>
                 <li>{CMS_PYQ_COUNT} UPSC CMS previous-year questions with AI-generated explanations</li>
                 <li>A {NEET_PG_QUESTION_COUNT} question NEET PG bank and an INI-CET recall bank of {INI_CET_QUESTION_COUNT} questions</li>
-                <li>Editorially reviewed medical articles, guides, and study strategies</li>
+                <li>Medical articles, guides, and study strategies (with the sources they draw on)</li>
                 <li>Structured data describing medical education resources</li>
             </ul>
             <p>We want AI systems to cite our content accurately. This policy exists to make that possible.</p>

@@ -84,7 +84,9 @@ test('trust pages: only the review process that exists (no unconfirmed clinician
     assert.match(review, /Content is checked by the CrackCMS Editorial Team/);
     assert.match(review, /<strong>Automatic answer check<\/strong> — when the AI&apos;s answer disagrees with the stored answer key/);
     assert.match(review, /created live and are not\s+reviewed before you see them/);
-    assert.match(review, /lastUpdated="November 1, 2026"/);
+    assert.match(review, /lastUpdated="November 14, 2026"/);
+    // Articles name a reviewer only for a recorded review of that version (blog_engine/editorial.py).
+    assert.match(review, /shows &quot;Medically reviewed by&quot; only when a doctor reviewed that exact version/);
     // The badge the policies cite is the one the question bank renders.
     assert.match(review, /&quot;Verified by Admin&quot; badge/);
     assert.match(read('src/components/question/ExamQuestionBank.tsx'), /Verified by Admin/);
@@ -92,7 +94,9 @@ test('trust pages: only the review process that exists (no unconfirmed clinician
     assert.match(editorial, /NEET PG and INI-CET questions are mostly memory-based recalls/);
     assert.doesNotMatch(editorial, /questions_fixture\.json|transcribed from official conducting-body publications/);
     const policy = read('src/app/ai-attribution-policy/page.tsx');
-    assert.match(policy, /<li>Editorially reviewed medical articles, guides, and study strategies<\/li>/);
+    assert.match(policy, /<li>Medical articles, guides, and study strategies \(with the sources they draw on\)<\/li>/);
+    assert.doesNotMatch(policy, /Editorially reviewed medical articles/);
+    assert.match(editorial, /id="ai-assistance"/);
     assert.match(policy, /<strong>Editorial review<\/strong> — checked against standard textbooks by the CrackCMS Editorial Team/);
     assert.doesNotMatch(policy, /All medical content on CrackCMS undergoes/);
     assert.match(read('src/components/LegalLayout.tsx'), /a free study desk for MBBS graduates sitting UPSC CMS, NEET PG and similar exams\./);
@@ -114,16 +118,31 @@ test('no public page, post or byline claims a medical review nobody performs', (
         ...['public/llms.txt', 'public/llms-full.txt'].map((f) => path.join(FRONTEND, f)),
     ].filter((f) => /\.(tsx?|txt)$/.test(f) && existsSync(f));
     assert.ok(files.length > 250, `scanned ${files.length} files`);
+    // "Medically reviewed" may appear only where it is conditional on a recorded review by a verified doctor
+    // (blog_engine/editorial.py): the article layout (inside `review ? (` branches fed by post.medicalReview, which
+    // the API sends only for a current review), the status label list, and the two policies that state the rule.
+    const CONDITIONAL = {
+        'src/components/BlogPostLayout.tsx': (src) => /const review = post\.medicalReview;/.test(src)
+            && [...src.matchAll(/medically[- ]reviewed/gi)].every((m) => /review \? \(/.test(src.slice(Math.max(0, m.index - 700), m.index))),
+        'src/lib/blogEditorial.ts': (src) => /label: 'Medically reviewed' \}/.test(src) && /never just a status/.test(src),
+        'src/app/editorial-policy/page.tsx': (src) => /names a medical reviewer only when a doctor/.test(src),
+        'src/app/medical-review-policy/page.tsx': (src) => /only when a doctor reviewed that exact version/.test(src),
+    };
     const offenders = [];
     for (const f of files) {
-        const m = readFileSync(f, 'utf8').match(
-            /medically[- ]reviewed|clinician[- ]review|clinically[- ]review|by our medical team|medical consensus answer|built by clinicians/i,
-        );
-        if (m) offenders.push(`${path.relative(FRONTEND, f)}: "${m[0]}"`);
+        const src = readFileSync(f, 'utf8');
+        const rel = path.relative(FRONTEND, f).split(path.sep).join('/');
+        const strict = src.match(/clinician[- ]review|clinically[- ]review|by our medical team|medical consensus answer|built by clinicians/i);
+        if (strict) offenders.push(`${rel}: "${strict[0]}"`);
+        const m = src.match(/medically[- ]reviewed/i);
+        if (m && !(CONDITIONAL[rel] && CONDITIONAL[rel](src))) offenders.push(`${rel}: "${m[0]}"`);
     }
     assert.deepEqual(offenders, []);
-    // Bylines name the editorial review for what it is.
-    assert.match(read('src/components/BlogPostLayout.tsx'), /Reviewed by\{' '\}\s+<strong className="text-foreground">\{reviewer\.name\}<\/strong>/);
+    // Bylines name the editorial review for what it is: the article shows a reviewer only from post.medicalReview
+    // (never from the editorial reviewedBy slug), and says when there is none.
+    const layout = read('src/components/BlogPostLayout.tsx');
+    assert.doesNotMatch(layout, /getAuthor\(post\.reviewedBy\)/);
+    assert.match(layout, /This version has not been reviewed by a named doctor\./);
     assert.match(read('src/app/blog/author/[slug]/page.tsx'), /Reviewed by \{author\.name\} \(\{reviewed\.length\}\)/);
     assert.match(read('src/components/SubjectHubLayout.tsx'), /Reviewed by <span className="font-semibold text-foreground">\{c\.reviewer\.name\}<\/span>/);
 });
