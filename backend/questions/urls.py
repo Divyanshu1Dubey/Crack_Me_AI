@@ -2,6 +2,7 @@ from django.urls import path, include
 from django.http import HttpRequest, HttpResponse
 from rest_framework.routers import DefaultRouter
 from . import views
+from .views_daily import DailyQuestionView
 
 router = DefaultRouter()
 router.register(r'subjects', views.SubjectViewSet)
@@ -43,6 +44,8 @@ urlpatterns = [
     path('discussions/', views.DiscussionListCreateView.as_view(), name='discussion-list'),
     # Chat AI Assistant
     path('chat/', views.ChatAssistantView.as_view(), name='chat-assistant'),
+    # Public "UPSC CMS question of the day" (official-key questions only; questions/views_daily.py).
+    path('daily/', DailyQuestionView.as_view(), name='question-daily'),
     # Bug #P0-2 (2026-07-25): prod /media/recall_images/ 404s because
     # static(MEDIA_URL, ...) is DEBUG-only in crack_cms/urls.py AND the
     # render container doesn't ship the local PNGs in git. This view

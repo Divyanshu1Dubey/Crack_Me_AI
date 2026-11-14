@@ -71,6 +71,7 @@ export default function Footer() {
             title: 'Tools',
             links: [
                 { label: 'All Medical Calculators', href: '/tools' },
+                { label: 'CMS Question of the Day', href: '/daily-question' },
                 { label: 'BMI (Indian cut-offs)', href: '/tools/bmi-calculator' },
                 { label: 'eGFR (CKD-EPI 2021)', href: '/tools/egfr-calculator' },
                 { label: 'Glasgow Coma Scale', href: '/tools/glasgow-coma-scale-calculator' },
