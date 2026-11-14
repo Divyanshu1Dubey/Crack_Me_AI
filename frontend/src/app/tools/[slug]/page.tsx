@@ -6,6 +6,7 @@ import ArticleFeedback from '@/components/blog/ArticleFeedback';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { buildGuideMetadata } from '@/components/GuideLayout';
 import CalculatorWidget from '@/components/tools/CalculatorWidget';
+import CalcPractice from '@/components/tools/CalcPractice';
 import ToolFavouriteButton from '@/components/tools/ToolFavouriteButton';
 import EmbedSnippet from '@/components/tools/EmbedSnippet';
 import DiagramFigure from '@/components/DiagramFigure';
@@ -111,6 +112,7 @@ export default async function CalculatorPage({ params }: PageProps) {
 
                 <main className="mx-auto max-w-5xl space-y-10 px-4 pb-16 sm:px-6">
                     <CalculatorWidget slug={slug} />
+                    <CalcPractice slug={slug} />
 
                     <aside className="flex gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm text-muted-foreground" aria-label="Disclaimer">
                         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
