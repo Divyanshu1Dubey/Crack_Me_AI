@@ -566,6 +566,24 @@ test('registry results of the 6.0 calculators', () => {
     assert.equal(get('vital-statistics-calculator', { type: 'sar', num: '6', den: '30' }).primary.value, '20');
 });
 
+test("each tool's practice button opens the UPSC CMS question bank on a subject the bank resolves", async () => {
+    const { resolveSubjectParam } = await import('../../src/components/question/practiceData.ts');
+    // The CMS subjects as the bank lists them (the resolver also accepts these slugs via its aliases).
+    const cmsSubjects = ['General Medicine', 'General Surgery', 'Obstetrics & Gynaecology', 'Paediatrics', 'Community Medicine']
+        .map((name, i) => ({ id: i + 1, name, count: 1 }));
+    let linked = 0;
+    for (const c of CALCULATORS) {
+        if (!c.practice) continue;
+        linked += 1;
+        const url = new URL(c.practice.href, 'https://www.cracklabs.app');
+        assert.equal(url.pathname, '/questions', `${c.slug}: practice link goes to the question bank`);
+        assert.equal(url.searchParams.get('exam'), 'cms', c.slug);
+        const subject = url.searchParams.get('subject');
+        if (subject) assert.ok(resolveSubjectParam(subject, cmsSubjects), `${c.slug}: subject "${subject}" resolves`);
+    }
+    assert.ok(linked >= 28, `${linked} tools link to practice`);
+});
+
 test('blog links for the added tools, and the articles a tool page lists', () => {
     const slugs = (post: Parameters<typeof relatedToolsForPost>[0]) => relatedToolsForPost(post).map((t) => t.slug);
     assert.deepEqual(slugs({ title: 'Acute kidney injury: prerenal or intrinsic?', category: 'General Medicine' }), ['fena-calculator']);

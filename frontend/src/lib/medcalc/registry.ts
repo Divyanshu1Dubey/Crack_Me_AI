@@ -1177,7 +1177,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'What does a PaCO₂ above the expected range mean?', a: 'The lungs are not removing enough CO₂: a respiratory acidosis coexists, for example from exhaustion, sedation or lung disease.' },
         ],
         related: ['delta-ratio-calculator', 'anion-gap-calculator', 'a-a-gradient-calculator'],
-        practice: { label: 'Practise medicine PYQs', href: '/practice' },
+        practice: { label: 'Practise medicine PYQs', href: '/questions?exam=cms&subject=general-medicine' },
     },
     {
         slug: 'delta-ratio-calculator',
@@ -1279,7 +1279,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'Why does hypoventilation leave the gradient normal?', a: 'The alveolar PCO₂ rises, so alveolar and arterial PO₂ fall together; the lung still transfers oxygen normally.' },
         ],
         related: ['pf-ratio-calculator', 'winters-formula-calculator'],
-        practice: { label: 'Practise physiology PYQs', href: '/practice' },
+        practice: { label: 'Practise medicine PYQs', href: '/questions?exam=cms&subject=general-medicine' },
     },
     {
         slug: 'pf-ratio-calculator',
@@ -1542,7 +1542,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'Which method suits atrial fibrillation?', a: 'Count the QRS complexes on the full 10-second strip and multiply by 6; the square methods need a regular rhythm.' },
         ],
         related: ['qtc-calculator', 'mean-arterial-pressure-calculator'],
-        practice: { label: 'Practise medicine PYQs', href: '/practice' },
+        practice: { label: 'Practise medicine PYQs', href: '/questions?exam=cms&subject=general-medicine' },
     },
     {
         slug: 'cha2ds2-vasc-calculator',
@@ -1635,7 +1635,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'What is the lowest possible GCS?', a: '3 (E1 V1 M1). There is no score of 0.' },
         ],
         related: ['qsofa-calculator', 'apgar-score-calculator'],
-        practice: { label: 'Practise UPSC CMS questions', href: '/practice' },
+        practice: { label: 'Practise UPSC CMS questions', href: '/questions?exam=cms' },
     },
     {
         slug: 'apgar-score-calculator',
@@ -1832,7 +1832,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         faqs: [{ q: 'What Bishop score is favourable?', a: 'More than 8 is favourable; 6 or less is unfavourable. Scores of 7 sit in between.' }],
         related: ['due-date-calculator', 'apgar-score-calculator'],
-        practice: { label: 'Practise obstetrics PYQs', href: '/practice' },
+        practice: { label: 'Practise obstetrics PYQs', href: '/questions?exam=cms&subject=obg' },
     },
     {
         slug: 'alvarado-score-calculator',
@@ -1860,7 +1860,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         faqs: [{ q: 'What does MANTRELS stand for?', a: 'Migration of pain, Anorexia, Nausea/vomiting, Tenderness in the right iliac fossa, Rebound, Elevated temperature, Leucocytosis and Shift to the left.' }],
         related: ['curb-65-calculator', 'burns-tbsa-calculator'],
-        practice: { label: 'Practise surgery PYQs', href: '/practice' },
+        practice: { label: 'Practise surgery PYQs', href: '/questions?exam=cms&subject=surgery' },
     },
     {
         slug: 'child-pugh-calculator',
@@ -1888,7 +1888,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         faqs: [{ q: 'What is the difference between Child-Pugh and MELD?', a: 'Child-Pugh adds five clinical and laboratory items into classes A–C; MELD is a continuous formula from bilirubin, INR and creatinine (and sodium in MELD-Na) used to rank transplant candidates.' }],
         related: ['meld-score-calculator', 'egfr-calculator', 'corrected-sodium-calculator'],
-        practice: { label: 'Practise medicine PYQs', href: '/practice' },
+        practice: { label: 'Practise medicine PYQs', href: '/questions?exam=cms&subject=general-medicine' },
     },
     {
         slug: 'meld-score-calculator',
@@ -1949,7 +1949,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'MELD or Child-Pugh?', a: 'Child-Pugh grades severity with clinical items; MELD is an objective laboratory score used to prioritise transplant candidates.' },
         ],
         related: ['child-pugh-calculator', 'egfr-calculator', 'medical-unit-converter'],
-        practice: { label: 'Practise medicine PYQs', href: '/practice' },
+        practice: { label: 'Practise medicine PYQs', href: '/questions?exam=cms&subject=general-medicine' },
     },
     {
         slug: 'burns-tbsa-calculator',
@@ -1976,7 +1976,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         faqs: [{ q: 'Why not use the rule of nines in children?', a: "A child's head is a larger and the legs a smaller share of the body than an adult's; the Lund and Browder chart adjusts the shares for age." }],
         related: ['body-surface-area-calculator', 'alvarado-score-calculator'],
-        practice: { label: 'Practise surgery PYQs', href: '/practice' },
+        practice: { label: 'Practise surgery PYQs', href: '/questions?exam=cms&subject=surgery' },
     },
     {
         slug: 'sensitivity-specificity-calculator',
@@ -2018,7 +2018,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'Which cell is which?', a: 'a = true positives, b = false positives, c = false negatives, d = true negatives (rows: test result; columns: disease).' },
         ],
         related: ['post-test-probability-calculator', 'relative-risk-odds-ratio-calculator', 'sample-size-calculator'],
-        practice: { label: 'Practise PSM questions', href: '/practice' },
+        practice: { label: 'Practise PSM questions', href: '/questions?exam=cms&subject=psm' },
     },
     {
         slug: 'post-test-probability-calculator',
@@ -2073,7 +2073,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'Is the post-test probability the same as the PPV?', a: 'For a positive result, yes, when the pre-test probability equals the prevalence of the population in which the PPV was measured.' },
         ],
         related: ['sensitivity-specificity-calculator', 'cohens-kappa-calculator', 'relative-risk-odds-ratio-calculator'],
-        practice: { label: 'Practise PSM questions', href: '/practice' },
+        practice: { label: 'Practise PSM questions', href: '/questions?exam=cms&subject=psm' },
     },
     {
         slug: 'relative-risk-odds-ratio-calculator',
@@ -2115,7 +2115,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'What does an NNT of 10 mean?', a: 'Ten people need the treatment for one extra person to benefit, compared with control, over the study period.' },
         ],
         related: ['sensitivity-specificity-calculator', 'vital-statistics-calculator'],
-        practice: { label: 'Practise PSM questions', href: '/practice' },
+        practice: { label: 'Practise PSM questions', href: '/questions?exam=cms&subject=psm' },
     },
     {
         slug: 'cohens-kappa-calculator',
@@ -2159,7 +2159,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'What does a negative kappa mean?', a: 'The observers agree less often than chance would predict, which usually points to a systematic difference between them.' },
         ],
         related: ['sensitivity-specificity-calculator', 'post-test-probability-calculator'],
-        practice: { label: 'Practise PSM questions', href: '/practice' },
+        practice: { label: 'Practise PSM questions', href: '/questions?exam=cms&subject=psm' },
     },
     {
         slug: 'mean-median-mode-sd-calculator',
@@ -2241,7 +2241,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'Why use 50% when the prevalence is unknown?', a: 'p × (1 − p) is largest at 0.5, so the sample is big enough whatever the true prevalence.' },
         ],
         related: ['mean-median-mode-sd-calculator', 'vital-statistics-calculator'],
-        practice: { label: 'Practise PSM questions', href: '/practice' },
+        practice: { label: 'Practise PSM questions', href: '/questions?exam=cms&subject=psm' },
     },
     {
         slug: 'vital-statistics-calculator',
@@ -2271,7 +2271,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'Which deaths count in the neonatal mortality rate?', a: 'Deaths in the first 28 completed days of life, per 1,000 live births.' },
         ],
         related: ['relative-risk-odds-ratio-calculator', 'sample-size-calculator'],
-        practice: { label: 'Practise PSM questions', href: '/practice' },
+        practice: { label: 'Practise PSM questions', href: '/questions?exam=cms&subject=psm' },
     },
     {
         slug: 'lights-criteria-calculator',
@@ -2308,7 +2308,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'What if the patient is on diuretics?', a: 'Diuresis concentrates pleural protein and LDH, so a cardiac transudate may meet the criteria; the albumin gradient helps then.' },
         ],
         related: ['saag-calculator', 'serum-osmolality-calculator'],
-        practice: { label: 'Practise medicine PYQs', href: '/practice' },
+        practice: { label: 'Practise medicine PYQs', href: '/questions?exam=cms&subject=general-medicine' },
     },
     {
         slug: 'saag-calculator',
@@ -2339,7 +2339,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'Why did SAAG replace the exudate–transudate concept for ascites?', a: 'Ascitic protein misclassified many cases; the albumin gradient reflects portal pressure directly and sorts causes more accurately.' },
         ],
         related: ['lights-criteria-calculator', 'child-pugh-calculator', 'meld-score-calculator'],
-        practice: { label: 'Practise medicine PYQs', href: '/practice' },
+        practice: { label: 'Practise medicine PYQs', href: '/questions?exam=cms&subject=general-medicine' },
     },
     {
         slug: 'mentzer-index-calculator',
@@ -2372,7 +2372,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'Can the Mentzer index diagnose thalassaemia?', a: 'No. It only suggests which test to do next; HbA₂ estimation by HPLC or electrophoresis confirms beta-thalassaemia trait.' },
         ],
         related: ['transferrin-saturation-calculator', 'reticulocyte-production-index-calculator'],
-        practice: { label: 'Practise paediatrics and medicine PYQs', href: '/practice' },
+        practice: { label: 'Practise paediatrics PYQs', href: '/questions?exam=cms&subject=paediatrics' },
     },
     {
         slug: 'ldl-cholesterol-friedewald-calculator',
@@ -2528,7 +2528,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         faqs: [{ q: 'What counts as a risk factor?', a: 'Hypercholesterolaemia, hypertension, diabetes, smoking (current or recent), a family history of premature coronary disease, and obesity.' }],
         related: ['ecg-heart-rate-calculator', 'qtc-calculator'],
-        practice: { label: 'Practise medicine PYQs', href: '/practice' },
+        practice: { label: 'Practise medicine PYQs', href: '/questions?exam=cms&subject=general-medicine' },
     },
     {
         slug: 'news2-calculator',
@@ -2590,7 +2590,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         faqs: [{ q: 'Why is Ranson still asked in exams?', a: 'It is the classic prognostic score with a memorable admission / 48-hour split, even though BISAP and the revised Atlanta criteria are used more today.' }],
         related: ['bisap-score-calculator', 'glasgow-blatchford-score-calculator'],
-        practice: { label: 'Practise surgery PYQs', href: '/practice' },
+        practice: { label: 'Practise surgery PYQs', href: '/questions?exam=cms&subject=surgery' },
     },
     {
         slug: 'bisap-score-calculator',
@@ -2617,7 +2617,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         faqs: [{ q: 'How is BISAP different from Ranson?', a: 'BISAP uses five bedside items available in the first 24 hours; Ranson needs 48 hours and eleven measurements.' }],
         related: ['ranson-criteria-calculator', 'qsofa-calculator'],
-        practice: { label: 'Practise surgery PYQs', href: '/practice' },
+        practice: { label: 'Practise surgery PYQs', href: '/questions?exam=cms&subject=surgery' },
     },
     {
         slug: 'glasgow-blatchford-score-calculator',
@@ -2644,7 +2644,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         faqs: [{ q: 'Glasgow–Blatchford or Rockall?', a: 'Glasgow–Blatchford is used before endoscopy; the full Rockall score needs endoscopic findings.' }],
         related: ['shock-index-calculator', 'child-pugh-calculator'],
-        practice: { label: 'Practise surgery PYQs', href: '/practice' },
+        practice: { label: 'Practise surgery PYQs', href: '/questions?exam=cms&subject=surgery' },
     },
     {
         slug: 'abcd2-score-calculator',
@@ -2672,7 +2672,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         faqs: [{ q: 'Is a low ABCD² score reassuring?', a: 'Not on its own: some low-score patients have significant disease (for example atrial fibrillation or carotid stenosis), which is why guidelines no longer triage by the score.' }],
         related: ['cha2ds2-vasc-calculator', 'glasgow-coma-scale-calculator'],
-        practice: { label: 'Practise medicine PYQs', href: '/practice' },
+        practice: { label: 'Practise medicine PYQs', href: '/questions?exam=cms&subject=general-medicine' },
     },
     {
         slug: 'rcri-calculator',
@@ -2701,7 +2701,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         faqs: [{ q: 'What is high-risk surgery in the RCRI?', a: 'Intraperitoneal, intrathoracic or suprainguinal vascular surgery.' }],
         related: ['cha2ds2-vasc-calculator', 'egfr-calculator'],
-        practice: { label: 'Practise surgery PYQs', href: '/practice' },
+        practice: { label: 'Practise surgery PYQs', href: '/questions?exam=cms&subject=surgery' },
     },
     {
         slug: 'pack-years-calculator',
@@ -2756,7 +2756,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         faqs: [{ q: 'What is R₀?', a: 'The average number of secondary cases one case produces in a fully susceptible population.' }],
         related: ['vital-statistics-calculator', 'sample-size-calculator'],
-        practice: { label: 'Practise PSM questions', href: '/practice' },
+        practice: { label: 'Practise PSM questions', href: '/questions?exam=cms&subject=psm' },
     },
     {
         slug: 'chi-square-test-calculator',
@@ -2797,7 +2797,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'Why one degree of freedom?', a: 'For a table with r rows and c columns, df = (r − 1)(c − 1), which is 1 for a 2×2 table.' },
         ],
         related: ['relative-risk-odds-ratio-calculator', 'confidence-interval-proportion-calculator'],
-        practice: { label: 'Practise PSM questions', href: '/practice' },
+        practice: { label: 'Practise PSM questions', href: '/questions?exam=cms&subject=psm' },
     },
     {
         slug: 'confidence-interval-proportion-calculator',
@@ -2830,7 +2830,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         faqs: [{ q: 'Why prefer the Wilson interval?', a: 'The textbook Wald interval can extend below 0% or above 100% and is too narrow with small samples or extreme proportions; the Wilson interval does not have these problems.' }],
         related: ['sample-size-calculator', 'chi-square-test-calculator'],
-        practice: { label: 'Practise PSM questions', href: '/practice' },
+        practice: { label: 'Practise PSM questions', href: '/questions?exam=cms&subject=psm' },
     },
     {
         slug: 'z-score-percentile-calculator',
@@ -2857,7 +2857,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         faqs: [{ q: 'What is the standard normal deviate?', a: 'Another name for the z-score: the distance of a value from the mean in units of standard deviation.' }],
         related: ['mean-median-mode-sd-calculator', 'confidence-interval-proportion-calculator'],
-        practice: { label: 'Practise PSM questions', href: '/practice' },
+        practice: { label: 'Practise PSM questions', href: '/questions?exam=cms&subject=psm' },
     },
     {
         slug: 'negative-marking-guess-calculator',
