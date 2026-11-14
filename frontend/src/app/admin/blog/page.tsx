@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ExternalLink, Eye, Loader2, Newspaper, Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
+import { ExternalLink, Eye, GitCompare, Loader2, MessageSquareWarning, Newspaper, Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth';
@@ -211,6 +212,17 @@ export default function AdminBlogPage() {
                     {facets && <span className="text-xs text-muted-foreground">{facets.total} posts · {facets.published} published · {facets.drafts} drafts</span>}
                 </div>
                 <div className="flex flex-wrap gap-2">
+                    <Link href="/admin/blog/revisions"
+                        className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-1.5 text-sm text-foreground hover:bg-accent">
+                        <GitCompare className="h-4 w-4" /> Proposed revisions
+                        {typeof facets?.proposed_revisions === 'number' && facets.proposed_revisions > 0
+                            ? <Badge variant="warning" className="ml-1">{facets.proposed_revisions}</Badge> : null}
+                    </Link>
+                    <Link href="/admin/blog/feedback"
+                        className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-1.5 text-sm text-foreground hover:bg-accent">
+                        <MessageSquareWarning className="h-4 w-4" /> Reader feedback
+                        {facets?.feedback && facets.feedback.open > 0 ? <Badge variant="warning" className="ml-1">{facets.feedback.open}</Badge> : null}
+                    </Link>
                     <a href="/blog" target="_blank" rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-1.5 text-sm text-foreground hover:bg-accent">
                         <ExternalLink className="h-4 w-4" /> View blog

@@ -175,6 +175,9 @@ class BlogPost(models.Model):
                 kwargs["update_fields"] = {*update_fields, "editorial_status"}
         if update_fields is None and not self.article_type:
             self.article_type = infer_article_type(self.category, self.subcategory, self.slug)
+        # "Medically reviewed" lasts only while the review covers the text (an edit after it waits for a new one).
+        if update_fields is None and self.editorial_status == "medically_reviewed" and not self.medical_review_is_current:
+            self.editorial_status = "awaiting_medical_review"
         super().save(*args, **kwargs)
 
     @property

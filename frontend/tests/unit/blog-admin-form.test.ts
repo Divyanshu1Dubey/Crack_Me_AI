@@ -60,6 +60,9 @@ const RECORD = {
     pinned: true,
     trending: false,
     is_published: true,
+    editorial_status: 'needs_update',
+    article_type: 'revision_notes',
+    ai_assisted: true,
     created_at: '2026-11-04T10:00:00Z',
     updated: '2026-11-04T10:00:00Z',
 };
@@ -84,8 +87,19 @@ test('the bundled static posts are valid forms too (a seeded post can be saved u
     }
 });
 
+test('the editorial status always agrees with the publish checkbox in the payload', () => {
+    const live = formToPayload({ ...formFromPost(RECORD), editorialStatus: 'draft' }).payload;
+    assert.equal(live.editorial_status, 'published');
+    const unpublished = formToPayload({ ...formFromPost(RECORD), isPublished: false }).payload;
+    assert.equal(unpublished.editorial_status, 'draft');
+    // A stored status that is not a known value reads as the synced default.
+    assert.equal(formFromPost({ ...RECORD, is_published: false, editorial_status: 'bogus' }).editorialStatus, 'draft');
+    assert.equal(formFromPost({ ...RECORD, is_published: false, editorial_status: 'source_verified' }).editorialStatus, 'source_verified');
+});
+
 test('a new post starts as a dated draft with the editorial byline', () => {
     const form = emptyBlogForm('2026-11-04', PROFILE);
+    assert.equal(form.editorialStatus, 'draft');
     assert.equal(form.isPublished, false);
     assert.equal(form.datePublished, '2026-11-04');
     assert.equal(form.author, 'CrackCMS Editorial Team');

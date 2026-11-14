@@ -195,7 +195,10 @@ class MedicalReviewTests(TestCase):
                                    {"reviewer": make_reviewer().id, "reviewed_on": "2026-11-10", "confirm": True},
                                    format="json")
         self.assertEqual(response.data["editorial_status"], "medically_reviewed")
-        # Now the status may be chosen, and publishing keeps the review.
+        # An edit after the review sends it back to "Awaiting medical review".
+        response = self.admin.patch(f"/api/blog/posts/{draft.id}/", {"body": BODY + "\n\nEdited."}, format="json")
+        self.assertEqual(response.data["editorial_status"], "awaiting_medical_review")
+        self.assertEqual(response.data["medical_review_state"], "out_of_date")
         response = self.admin.patch(f"/api/blog/posts/{draft.id}/", {"editorial_status": "editorial_approved"},
                                     format="json")
         self.assertEqual(response.data["editorial_status"], "editorial_approved")

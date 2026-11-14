@@ -36,6 +36,25 @@ export interface BlogPostAdmin extends BlogPostRecord {
     is_published: boolean;
     created_at: string;
     updated: string;
+    /** Editorial workflow (absent from an older API): lib/blogEditorial.ts. */
+    editorial_status?: string;
+    article_type?: string;
+    ai_assisted?: boolean;
+    /** The doctor's review shown on the article, or null. */
+    medical_review?: Record<string, unknown> | null;
+    /** none | current | out_of_date | hidden (reviewer not verified, consenting and active). */
+    medical_review_state?: 'none' | 'current' | 'out_of_date' | 'hidden';
+}
+
+/** GET /api/blog/reviewers/ as an admin: every reviewer, with whether articles may show them. */
+export interface MedicalReviewerAdmin {
+    id: number;
+    slug: string;
+    name: string;
+    qualifications: string;
+    specialty: string;
+    identity_verified_on: string | null;
+    is_public: boolean;
 }
 
 /** A row of the admin list (BlogPostListSerializer: no body or structured lists). */
@@ -80,7 +99,100 @@ export interface BlogFacets {
     thin?: number;
     thin_words?: number;
     categories: { name: string; count: number }[];
+    /** Editorial workflow totals (absent from an older API). */
+    editorial_statuses?: Record<string, number>;
+    article_types?: Record<string, number>;
+    proposed_revisions?: number;
+    medically_reviewed?: number;
+    feedback?: { yes: number; no: number; open: number };
 }
+
+export type RevisionStatus = 'proposed' | 'applied' | 'rejected' | 'superseded' | 'reverted';
+
+/** The article text a revision replaces (blog_engine.editorial.REVISION_FIELDS). */
+export interface RevisionContent {
+    title: string;
+    description: string;
+    excerpt: string;
+    body: string;
+    faqs: { q: string; a: string }[];
+    references: { label: string; url?: string; published?: string }[];
+}
+
+/** A row of GET /api/blog/revisions/. */
+export interface BlogRevisionRow {
+    id: number;
+    post: number;
+    post_slug: string;
+    post_title: string;
+    post_is_published: boolean;
+    post_word_count: number;
+    post_category: string;
+    status: RevisionStatus;
+    source: string;
+    title: string;
+    word_count: number;
+    references_count: number;
+    faqs_count: number;
+    notes: string;
+    ai_assisted: boolean;
+    created_at: string;
+    decided_at: string | null;
+    decided_by_name: string;
+    decision_note: string;
+}
+
+/** GET /api/blog/revisions/<id>/: the proposal with the post's current text. */
+export interface BlogRevisionDetail extends BlogRevisionRow {
+    content: RevisionContent;
+    previous_content: Partial<RevisionContent> | null;
+    sources_checked: string[];
+    current: RevisionContent;
+}
+
+/** A row of GET /api/blog/feedback-reports/. */
+export interface BlogFeedbackReport {
+    id: number;
+    post: number;
+    post_slug: string;
+    post_title: string;
+    helpful: boolean;
+    reason: string;
+    comment: string;
+    resolved: boolean;
+    created_at: string;
+}
+
+/**
+ * Editorial workflow (backend blog_engine/editorial_views.py), blog admins only:
+ *
+ *   revisions        GET  /api/blog/revisions/            (?status, ?post, ?search, ?page)
+ *   revision         GET  /api/blog/revisions/:id/
+ *   revisionCounts   GET  /api/blog/revisions/counts/
+ *   apply / reject / revert  POST /api/blog/revisions/:id/<action>/  {note}
+ *   feedback         GET  /api/blog/feedback-reports/     (?helpful, ?resolved, ?page)
+ *   feedbackSummary  GET  /api/blog/feedback-reports/summary/
+ *   resolveFeedback  POST /api/blog/feedback-reports/:id/resolve/
+ */
+export const blogEditorialAPI = {
+    revisions: (params: { status?: string; post?: number; search?: string; page?: number }) =>
+        api.get<{ count: number; results: BlogRevisionRow[] } | BlogRevisionRow[]>('/blog/revisions/', { params }),
+    revision: (id: number) => api.get<BlogRevisionDetail>(`/blog/revisions/${id}/`),
+    revisionCounts: () => api.get<Partial<Record<RevisionStatus, number>>>('/blog/revisions/counts/'),
+    apply: (id: number, note: string) => api.post<BlogRevisionDetail>(`/blog/revisions/${id}/apply/`, { note }),
+    reject: (id: number, note: string) => api.post<BlogRevisionDetail>(`/blog/revisions/${id}/reject/`, { note }),
+    revert: (id: number, note: string) => api.post<BlogRevisionDetail>(`/blog/revisions/${id}/revert/`, { note }),
+    feedback: (params: { helpful?: string; resolved?: string; page?: number }) =>
+        api.get<{ count: number; results: BlogFeedbackReport[] } | BlogFeedbackReport[]>('/blog/feedback-reports/', { params }),
+    feedbackSummary: () =>
+        api.get<{ post: number; slug: string; title: string; yes: number; no: number; open: number }[]>('/blog/feedback-reports/summary/'),
+    resolveFeedback: (id: number) => api.post<BlogFeedbackReport>(`/blog/feedback-reports/${id}/resolve/`),
+    reviewers: () => api.get<MedicalReviewerAdmin[]>('/blog/reviewers/'),
+    /** Record that `reviewer` reviewed the post's saved text on `reviewed_on` (confirm must be true). */
+    recordReview: (postId: number, body: { reviewer: number; reviewed_on: string; confirm: true }) =>
+        api.post<BlogPostAdmin>(`/blog/posts/${postId}/medical-review/`, body),
+    removeReview: (postId: number) => api.delete<BlogPostAdmin>(`/blog/posts/${postId}/medical-review/`),
+};
 
 export interface BlogListParams {
     page?: number;

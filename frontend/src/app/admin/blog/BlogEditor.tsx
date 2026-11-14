@@ -6,6 +6,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { authors } from '@/content/authors';
 import { blogAPI, blogApiOrigin, blogMediaUrl, type BlogPostAdmin } from '@/lib/blogAPI';
+import { ARTICLE_TYPES, statusChoices, syncedStatus, type EditorialStatus } from '@/lib/blogEditorial';
+import MedicalReviewPanel from './MedicalReviewPanel';
 import RowsEditor from './RowsEditor';
 import BodyEditor from './editor/BodyEditor';
 import {
@@ -80,6 +82,8 @@ export default function BlogEditor({ postId, categories, onSaved, onClose }: Blo
     const [slugTouched, setSlugTouched] = useState(Boolean(postId));
     const [coverBusy, setCoverBusy] = useState(false);
     const [coverError, setCoverError] = useState<string | null>(null);
+    // The saved post's medical review (recorded with its own action, never through the form).
+    const [review, setReview] = useState<Pick<BlogPostAdmin, 'medical_review' | 'medical_review_state'> | null>(null);
     const summaryRef = useRef<HTMLDivElement | null>(null);
     const coverInput = useRef<HTMLInputElement | null>(null);
     const deferredBody = useDeferredValue(form?.body ?? '');
@@ -94,6 +98,7 @@ export default function BlogEditor({ postId, categories, onSaved, onClose }: Blo
             setForm(loaded);
             setInitial(loaded);
             setSavedSlug(res.data.slug);
+            setReview({ medical_review: res.data.medical_review, medical_review_state: res.data.medical_review_state });
         } catch (err) {
             setLoadError(describeBlogError(err, 'loading the post'));
         }
@@ -196,6 +201,7 @@ export default function BlogEditor({ postId, categories, onSaved, onClose }: Blo
             setForm(saved);
             setInitial(saved);
             setSavedSlug(res.data.slug);
+            setReview({ medical_review: res.data.medical_review, medical_review_state: res.data.medical_review_state });
             setSlugTouched(true);
             // Refresh the public pages now (the post, its old address after a rename, /blog).
             let refreshed = false;
@@ -420,7 +426,12 @@ export default function BlogEditor({ postId, categories, onSaved, onClose }: Blo
                 <h2 id={id('visibility')} className="text-base font-semibold text-foreground">Visibility</h2>
                 <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm text-foreground">
                     <label className="flex items-center gap-2">
-                        <input type="checkbox" checked={form.isPublished} onChange={(e) => set('isPublished', e.target.checked)}
+                        <input type="checkbox" checked={form.isPublished}
+                            onChange={(e) => {
+                                const checked = e.target.checked;
+                                // The editorial status follows the checkbox (lib/blogEditorial.ts syncedStatus).
+                                setForm((prev) => (prev ? { ...prev, isPublished: checked, editorialStatus: syncedStatus(checked, prev.editorialStatus) } : prev));
+                            }}
                             aria-describedby={errors.isPublished ? `${id('isPublished')}-error` : undefined} />
                         Published (on /blog)
                     </label>
@@ -440,6 +451,33 @@ export default function BlogEditor({ postId, categories, onSaved, onClose }: Blo
                     admins, at its address.
                 </p>
             </section>
+
+            <section className="min-w-0 rounded-xl border border-border bg-card p-4" aria-labelledby={id('workflow')}>
+                <h2 id={id('workflow')} className="text-base font-semibold text-foreground">Editorial workflow</h2>
+                <div className="mt-3 grid min-w-0 gap-3 sm:grid-cols-2">
+                    <Field id={id('editorialStatus')} label="Status" error={errors.editorialStatus}
+                        hint={form.isPublished ? 'A live article is Published, or Needs update while a refresh is due.' : 'Untick Published above to take a live article off the site first. Medically reviewed needs a recorded review.'}>
+                        <select id={id('editorialStatus')} className={INPUT} value={form.editorialStatus}
+                            onChange={(e) => set('editorialStatus', e.target.value as EditorialStatus)}>
+                            {statusChoices(form.isPublished, review?.medical_review_state === 'current').map((s) => (
+                                <option key={s.value} value={s.value}>{s.label}</option>
+                            ))}
+                        </select>
+                    </Field>
+                    <Field id={id('articleType')} label="Article type" error={errors.articleType} hint="The format, shown as a badge on the article.">
+                        <select id={id('articleType')} className={INPUT} value={form.articleType} onChange={(e) => set('articleType', e.target.value)}>
+                            <option value="">Infer from the category</option>
+                            {ARTICLE_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+                        </select>
+                    </Field>
+                    <label className="flex items-start gap-2 text-sm text-foreground sm:col-span-2">
+                        <input type="checkbox" className="mt-1" checked={form.aiAssisted} onChange={(e) => set('aiAssisted', e.target.checked)} />
+                        <span>AI-assisted research (the article says &quot;AI-assisted research, edited by the CrackCMS team&quot;)</span>
+                    </label>
+                </div>
+            </section>
+
+            {postId ? <MedicalReviewPanel postId={postId} post={review} dirty={dirty} onChanged={load} /> : null}
 
             <div className="flex flex-wrap justify-end gap-2">
                 <Button type="button" variant="outline" onClick={close}>Cancel</Button>

@@ -13,6 +13,7 @@
  * the post already had.
  */
 import type { BlogPostAdmin } from '@/lib/blogAPI';
+import { EDITORIAL_STATUSES, syncedStatus, type EditorialStatus } from '@/lib/blogEditorial';
 import { blogToc } from '@/lib/blogMarkdown';
 import { countBlogWords, readingTimeLabel } from '@/lib/blogText';
 
@@ -61,6 +62,11 @@ export interface BlogFormState {
     pinned: boolean;
     trending: boolean;
     isPublished: boolean;
+    /** Agrees with isPublished (syncedStatus); lib/blogEditorial.ts. */
+    editorialStatus: EditorialStatus;
+    /** '' lets the server infer it from the category. */
+    articleType: string;
+    aiAssisted: boolean;
 }
 
 /** The field the API reports an error under, for each form field. */
@@ -72,6 +78,7 @@ export const FIELD_FOR_INPUT: Record<string, string> = {
     cta: 'primary_cta', relatedExamPaths: 'related_exam_paths',
     faqs: 'faqs', toc: 'toc', references: 'references', revisionLog: 'revision_log', body: 'body',
     prelude: 'prelude', outro: 'outro', isPublished: 'is_published',
+    editorialStatus: 'editorial_status', articleType: 'article_type', aiAssisted: 'ai_assisted',
 };
 
 /** Human labels for API field names (error summaries). */
@@ -83,6 +90,7 @@ export const FIELD_LABELS: Record<string, string> = {
     primary_cta: 'Call to action', related_exam_paths: 'Related pages', faqs: 'FAQs', toc: 'Table of contents',
     references: 'References', revision_log: 'Revision log', body: 'Body', prelude: 'Prelude', outro: 'Outro',
     is_published: 'Published', non_field_errors: 'Post', detail: 'Post', file: 'Image',
+    editorial_status: 'Editorial status', article_type: 'Article type', ai_assisted: 'AI-assisted',
 };
 
 // Kept in step with backend/blog_engine/serializers.py.
@@ -161,8 +169,11 @@ export function emptyBlogForm(today: string, profile?: AuthorOption): BlogFormSt
         ctaLabel: 'Practise UPSC CMS PYQs', ctaHref: '/questions?exam=cms', ctaEventName: 'blog_practice_intent', ctaEventParams: '',
         relatedExamPaths: '', faqs: [], toc: [], references: [], revisionLog: [],
         body: '', prelude: '', outro: '', pinned: false, trending: false, isPublished: false,
+        editorialStatus: 'draft', articleType: '', aiAssisted: false,
     };
 }
+
+const STATUS_VALUES: ReadonlySet<string> = new Set(EDITORIAL_STATUSES.map((s) => s.value));
 
 function str(value: unknown): string {
     return typeof value === 'string' ? value : '';
@@ -196,6 +207,9 @@ export function formFromPost(post: Partial<BlogPostAdmin>): BlogFormState {
         revisionLog: list(post.revision_log, (e) => ({ date: str(e.date), note: str(e.note), kind: str((e as { kind?: unknown }).kind) })),
         body: str(post.body), prelude: str(post.prelude), outro: str(post.outro),
         pinned: post.pinned === true, trending: post.trending === true, isPublished: post.is_published === true,
+        editorialStatus: syncedStatus(post.is_published === true,
+            STATUS_VALUES.has(str(post.editorial_status)) ? (str(post.editorial_status) as EditorialStatus) : 'draft'),
+        articleType: str(post.article_type), aiAssisted: post.ai_assisted === true,
     };
 }
 
@@ -315,6 +329,9 @@ export function formToPayload(form: BlogFormState): { payload: Partial<BlogPostA
         pinned: form.pinned,
         trending: form.trending,
         is_published: form.isPublished,
+        editorial_status: syncedStatus(form.isPublished, form.editorialStatus),
+        article_type: form.articleType,
+        ai_assisted: form.aiAssisted,
     };
     return { payload, errors };
 }
