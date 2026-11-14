@@ -149,6 +149,97 @@ export function gfrCategory(egfr: number): { stage: string; label: string } {
     return { stage: 'G5', label: 'Kidney failure' };
 }
 
+// ── Liver ────────────────────────────────────────────────────────────────────
+
+const clamp = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));
+
+/**
+ * MELD and MELD-Na as used for US liver allocation from 2016 (UNOS/OPTN):
+ * MELD(i) = 10 × (0.957 ln Cr + 0.378 ln bilirubin + 1.120 ln INR + 0.643), rounded; when MELD(i) > 11,
+ * MELD-Na = MELD(i) + 1.32 (137 − Na) − 0.033 MELD(i) (137 − Na). Values below 1.0 count as 1.0, creatinine is
+ * capped at 4.0 (4.0 after dialysis twice in the past week), sodium is bounded to 125–137, the score to 40.
+ */
+export function meldNa(creatinineMgDl: number, bilirubinMgDl: number, inr: number, sodium: number, dialysis = false) {
+    const cr = dialysis ? 4 : clamp(creatinineMgDl, 1, 4);
+    const bili = Math.max(1, bilirubinMgDl);
+    const i = Math.max(1, inr);
+    const na = clamp(sodium, 125, 137);
+    const meld = Math.round(10 * (0.957 * Math.log(cr) + 0.378 * Math.log(bili) + 1.12 * Math.log(i) + 0.643));
+    const withNa = meld > 11 ? meld + 1.32 * (137 - na) - 0.033 * meld * (137 - na) : meld;
+    return { meld: Math.min(40, meld), meldNa: Math.min(40, Math.round(withNa)), creatinineUsed: cr, sodiumUsed: na };
+}
+
+/**
+ * MELD 3.0 (Kim WR et al., Gastroenterology 2021): 1.33 (female) + 4.56 ln bili + 0.82 (137 − Na)
+ * − 0.24 (137 − Na) ln bili + 9.09 ln INR + 11.14 ln Cr + 1.85 (3.5 − albumin) − 1.83 (3.5 − albumin) ln Cr + 6,
+ * rounded. Bilirubin, INR and creatinine below 1.0 count as 1.0; creatinine is capped at 3.0 (3.0 on dialysis);
+ * sodium is bounded to 125–137 and albumin to 1.5–3.5 g/dL; the score is capped at 40.
+ */
+export function meld3(creatinineMgDl: number, bilirubinMgDl: number, inr: number, sodium: number, albuminGDl: number,
+    female: boolean, dialysis = false): number {
+    const lnCr = Math.log(dialysis ? 3 : clamp(creatinineMgDl, 1, 3));
+    const lnBili = Math.log(Math.max(1, bilirubinMgDl));
+    const lnInr = Math.log(Math.max(1, inr));
+    const na = 137 - clamp(sodium, 125, 137);
+    const alb = 3.5 - clamp(albuminGDl, 1.5, 3.5);
+    const value = (female ? 1.33 : 0) + 4.56 * lnBili + 0.82 * na - 0.24 * na * lnBili + 9.09 * lnInr
+        + 11.14 * lnCr + 1.85 * alb - 1.83 * alb * lnCr + 6;
+    return Math.min(40, Math.round(value));
+}
+
+// ── Units ────────────────────────────────────────────────────────────────────
+
+/**
+ * Conventional → SI factors (SI = conventional × factor), from each analyte's molar mass: glucose 180.16,
+ * creatinine 113.12, urea 60.06, urea nitrogen 28.01 (as urea), cholesterol 386.65, triglycerides 885.7 (as
+ * triolein), calcium 40.08, magnesium 24.31, phosphorus 30.97, bilirubin 584.66, uric acid 168.11 g/mol.
+ */
+export const LAB_UNITS = [
+    { id: 'glucose', label: 'Glucose', conventional: 'mg/dL', si: 'mmol/L', factor: 0.0555 },
+    { id: 'creatinine', label: 'Creatinine', conventional: 'mg/dL', si: 'µmol/L', factor: 88.4 },
+    { id: 'urea', label: 'Urea', conventional: 'mg/dL', si: 'mmol/L', factor: 0.1665 },
+    { id: 'bun', label: 'Blood urea nitrogen (BUN)', conventional: 'mg/dL', si: 'mmol/L urea', factor: 0.357 },
+    { id: 'cholesterol', label: 'Cholesterol (total, LDL or HDL)', conventional: 'mg/dL', si: 'mmol/L', factor: 0.02586 },
+    { id: 'triglycerides', label: 'Triglycerides', conventional: 'mg/dL', si: 'mmol/L', factor: 0.01129 },
+    { id: 'calcium', label: 'Calcium', conventional: 'mg/dL', si: 'mmol/L', factor: 0.2495 },
+    { id: 'magnesium', label: 'Magnesium', conventional: 'mg/dL', si: 'mmol/L', factor: 0.4114 },
+    { id: 'phosphate', label: 'Phosphate (as phosphorus)', conventional: 'mg/dL', si: 'mmol/L', factor: 0.3229 },
+    { id: 'bilirubin', label: 'Bilirubin', conventional: 'mg/dL', si: 'µmol/L', factor: 17.1 },
+    { id: 'uric', label: 'Uric acid', conventional: 'mg/dL', si: 'µmol/L', factor: 59.48 },
+    { id: 'albumin', label: 'Albumin or total protein', conventional: 'g/dL', si: 'g/L', factor: 10 },
+    { id: 'haemoglobin', label: 'Haemoglobin', conventional: 'g/dL', si: 'g/L', factor: 10 },
+] as const;
+
+export type LabUnitId = (typeof LAB_UNITS)[number]['id'];
+
+/** A lab value in the other unit system. */
+export function convertLab(id: LabUnitId, value: number, direction: 'toSi' | 'toConventional'): number {
+    const unit = LAB_UNITS.find((u) => u.id === id);
+    if (!unit) return NaN;
+    return direction === 'toSi' ? value * unit.factor : value / unit.factor;
+}
+
+/** Urea (mg/dL) to urea nitrogen, BUN (mg/dL): × 28.01 / 60.06. */
+export const ureaToBun = (ureaMgDl: number): number => (ureaMgDl * 28.01) / 60.06;
+
+/** HbA1c: IFCC (mmol/mol) = (NGSP % − 2.15) × 10.929 (the IFCC–NGSP master equation). */
+export const hba1cToIfcc = (ngspPercent: number): number => (ngspPercent - 2.15) * 10.929;
+export const hba1cToNgsp = (ifccMmolMol: number): number => ifccMmolMol / 10.929 + 2.15;
+
+export const celsiusToFahrenheit = (c: number): number => (c * 9) / 5 + 32;
+export const fahrenheitToCelsius = (f: number): number => ((f - 32) * 5) / 9;
+
+// ── Growth ───────────────────────────────────────────────────────────────────
+
+/**
+ * Mid-parental (target) height by Tanner's method: (father + mother ± 13) / 2 cm, +13 for a boy and −13 for a
+ * girl, with a target range of about ± 8.5 cm.
+ */
+export function midParentalHeight(fatherCm: number, motherCm: number, sex: 'male' | 'female') {
+    const target = (fatherCm + motherCm + (sex === 'male' ? 13 : -13)) / 2;
+    return { target, low: target - 8.5, high: target + 8.5 };
+}
+
 // ── Cardiovascular ───────────────────────────────────────────────────────────
 
 /** Mean arterial pressure (mmHg): DBP + (SBP − DBP) / 3. */

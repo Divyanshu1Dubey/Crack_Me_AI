@@ -77,6 +77,47 @@ test('kidney function: Cockcroft-Gault, CKD-EPI 2021 and KDIGO categories', () =
     assert.equal(f.gfrCategory(10).stage, 'G5');
 });
 
+test('MELD, MELD-Na and MELD 3.0 with the published bounds', () => {
+    // All values at their lower bounds: ln(1) = 0, so MELD = round(10 × 0.643) = 6 and MELD 3.0 = 6 (male).
+    assert.deepEqual(f.meldNa(0.5, 0.4, 0.9, 140), { meld: 6, meldNa: 6, creatinineUsed: 1, sodiumUsed: 137 });
+    assert.equal(f.meld3(0.5, 0.4, 0.9, 140, 4.0, false), 6);
+    assert.equal(f.meld3(0.5, 0.4, 0.9, 140, 4.0, true), 7); // 6 + 1.33, rounded
+    // Cr 2.0, bilirubin 3.0, INR 1.5, Na 130:
+    // MELD = round(10 × (0.957·ln2 + 0.378·ln3 + 1.120·ln1.5 + 0.643)) = round(21.757) = 22;
+    // MELD-Na = 22 + 1.32·7 − 0.033·22·7 = 26.158 → 26.
+    const r = f.meldNa(2.0, 3.0, 1.5, 130);
+    assert.equal(r.meld, 22);
+    assert.equal(r.meldNa, 26);
+    // MELD 3.0, female, albumin 2.5: 1.33 + 4.56·ln3 + 0.82·7 − 0.24·7·ln3 + 9.09·ln1.5 + 11.14·ln2 + 1.85·1 − 1.83·1·ln2 + 6 = 28.22 → 28.
+    assert.equal(f.meld3(2.0, 3.0, 1.5, 130, 2.5, true), 28);
+    // Dialysis sets creatinine to the cap (4.0 MELD-Na, 3.0 MELD 3.0); sodium is bounded to 125-137; scores cap at 40.
+    assert.equal(f.meldNa(1.2, 1, 1, 137, true).creatinineUsed, 4);
+    assert.equal(f.meld3(1.2, 1, 1, 137, 3.5, false, true), f.meld3(3.0, 1, 1, 137, 3.5, false));
+    assert.equal(f.meldNa(2.0, 3.0, 1.5, 110).sodiumUsed, 125);
+    assert.equal(f.meldNa(10, 40, 8, 120).meldNa, 40);
+    assert.equal(f.meld3(10, 40, 8, 120, 1.0, true), 40);
+});
+
+test('lab unit conversions, HbA1c and temperature', () => {
+    near(f.convertLab('glucose', 100, 'toSi'), 5.55, 0.001);
+    near(f.convertLab('glucose', 7, 'toConventional'), 126.1, 0.1);
+    near(f.convertLab('creatinine', 1, 'toSi'), 88.4, 1e-9);
+    near(f.convertLab('creatinine', 88.4, 'toConventional'), 1, 1e-9);
+    near(f.convertLab('cholesterol', 200, 'toSi'), 5.17, 0.01);
+    near(f.convertLab('bilirubin', 1, 'toSi'), 17.1, 1e-9);
+    near(f.convertLab('calcium', 10, 'toSi'), 2.495, 1e-9);
+    near(f.ureaToBun(30), 13.99, 0.01); // urea ÷ 2.14
+    near(f.hba1cToIfcc(6.5), 47.5, 0.1); // the 48 mmol/mol diagnostic threshold
+    near(f.hba1cToNgsp(48), 6.54, 0.01);
+    near(f.celsiusToFahrenheit(37), 98.6, 1e-9);
+    near(f.fahrenheitToCelsius(212), 100, 1e-9);
+});
+
+test("mid-parental height by Tanner's method", () => {
+    assert.deepEqual(f.midParentalHeight(175, 160, 'male'), { target: 174, low: 165.5, high: 182.5 });
+    assert.equal(f.midParentalHeight(175, 160, 'female').target, 161);
+});
+
 test('mean arterial pressure, pulse pressure and corrected QT', () => {
     near(f.meanArterialPressure(120, 80), 93.33, 0.01);
     assert.equal(f.pulsePressure(120, 80), 40);
@@ -232,6 +273,16 @@ test('registry results: values, errors and the score rules', () => {
     assert.equal(get('child-pugh-calculator', {}).items[0].value, 'Child-Pugh A');
     assert.equal(get('child-pugh-calculator', { bilirubin: '3', albumin: '3', inr: '2', ascites: '2' }).items[0].value, 'Child-Pugh C');
     assert.equal(get('burns-tbsa-calculator', { head: '1', frontTrunk: '0.5', perineum: '1' }).primary.value, '19');
+    const meld = get('meld-score-calculator', { creatinine: '2.0', bilirubin: '3.0', inr: '1.5', sodium: '130', albumin: '2.5', sex: 'female' });
+    assert.equal(meld.primary.value, '26');
+    assert.ok(meld.items.some((i: { label: string; value: string }) => /MELD 3\.0/.test(i.label) && i.value === '28'));
+    assert.equal(get('meld-score-calculator', { albumin: '' }).items.length, 1); // no MELD 3.0 without albumin
+    assert.equal(get('medical-unit-converter', { analyte: 'creatinine', direction: 'toConventional', value: '88.4' }).primary.value, '1');
+    assert.equal(get('medical-unit-converter', { analyte: 'glucose', value: '100' }).primary.value, '5.55');
+    assert.equal(get('medical-unit-converter', { analyte: 'hba1c', value: '6.5' }).primary.value, '48');
+    assert.equal(get('medical-unit-converter', { analyte: 'temperature', direction: 'toConventional', value: '37' }).primary.value, '98.6');
+    assert.ok(get('medical-unit-converter', { analyte: 'urea', value: '30' }).items[0].value.startsWith('14'));
+    assert.equal(get('mid-parental-height-calculator', { father: '175', mother: '160', sex: 'female' }).primary.value, '161');
 });
 
 test('blog articles link the tools of their topic, precise matches only', () => {

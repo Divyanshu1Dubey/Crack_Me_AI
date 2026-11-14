@@ -12,12 +12,12 @@ import type { CalcResult, CalculatorDef, CategoryId, Computed, InputDef, Values 
 export type { CalculatorDef, CategoryId } from './types';
 
 export const CATEGORIES: { id: CategoryId; title: string; blurb: string }[] = [
-    { id: 'body', title: 'Body measurements', blurb: 'BMI with Indian cut-offs, body surface area and dosing weights.' },
+    { id: 'body', title: 'Body measurements', blurb: 'BMI with Indian cut-offs, body surface area, dosing weights and mid-parental height.' },
     { id: 'pregnancy', title: 'Pregnancy dating', blurb: "Due date by Naegele's rule and gestational age." },
-    { id: 'labs', title: 'Labs & electrolytes', blurb: 'Corrected calcium and sodium, anion gap, osmolality.' },
+    { id: 'labs', title: 'Labs & electrolytes', blurb: 'Corrected calcium and sodium, anion gap, osmolality and a lab unit converter.' },
     { id: 'kidney', title: 'Kidney function', blurb: 'eGFR (CKD-EPI 2021) and Cockcroft-Gault creatinine clearance.' },
     { id: 'cardio', title: 'Cardiovascular', blurb: 'MAP, QTc and atrial fibrillation risk scores.' },
-    { id: 'scores', title: 'Clinical scores', blurb: 'GCS, APGAR, Bishop, CURB-65, Wells, Centor, qSOFA, Alvarado, Child-Pugh and burns area.' },
+    { id: 'scores', title: 'Clinical scores', blurb: 'GCS, APGAR, Bishop, CURB-65, Wells, Centor, qSOFA, Alvarado, Child-Pugh, MELD and burns area.' },
     { id: 'biostat', title: 'Biostatistics & PSM', blurb: 'Diagnostic tests, risk ratios, sample size and vital statistics.' },
     { id: 'study', title: 'Study tools', blurb: 'UPSC CMS score, study plan, revision dates, countdown and a focus timer.' },
 ];
@@ -330,6 +330,48 @@ const childPughInputs: InputDef[] = [
         { value: '1', label: 'None' }, { value: '2', label: 'Grade 1–2, or controlled with treatment' }, { value: '3', label: 'Grade 3–4, or refractory' }] },
 ];
 
+const meldInputs: InputDef[] = [
+    { kind: 'number', id: 'creatinine', label: 'Serum creatinine', unit: 'mg/dL', min: 0.1, max: 25, step: 0.01, help: 'µmol/L ÷ 88.4 = mg/dL.' },
+    { kind: 'number', id: 'bilirubin', label: 'Total bilirubin', unit: 'mg/dL', min: 0.1, max: 80, step: 0.1, help: 'µmol/L ÷ 17.1 = mg/dL.' },
+    { kind: 'number', id: 'inr', label: 'INR', min: 0.5, max: 20, step: 0.01 },
+    { kind: 'number', id: 'sodium', label: 'Serum sodium', unit: 'mEq/L', min: 100, max: 180, step: 0.1 },
+    { kind: 'number', id: 'albumin', label: 'Serum albumin', unit: 'g/dL', min: 0.5, max: 7, step: 0.1, optional: true, help: 'Optional: needed for MELD 3.0.' },
+    sexInput,
+    yes('dialysis', 'Dialysis at least twice, or 24 hours of continuous dialysis, in the past week'),
+];
+
+const UNIT_ANALYTES = [
+    ...F.LAB_UNITS.map((u) => ({ value: u.id as string, label: `${u.label} (${u.conventional} ↔ ${u.si})` })),
+    { value: 'hba1c', label: 'HbA1c (% ↔ mmol/mol)' },
+    { value: 'temperature', label: 'Body temperature (°F ↔ °C)' },
+];
+
+const unitInputs: InputDef[] = [
+    { kind: 'select', id: 'analyte', label: 'Test', options: UNIT_ANALYTES },
+    { kind: 'select', id: 'direction', label: 'Convert', options: [
+        { value: 'toSi', label: 'Conventional → SI (e.g. mg/dL → mmol/L)' },
+        { value: 'toConventional', label: 'SI → conventional (e.g. mmol/L → mg/dL)' },
+    ], help: 'HbA1c: % (NGSP) is conventional and mmol/mol (IFCC) SI; temperature: °F to °C counts as conventional to SI.' },
+    { kind: 'number', id: 'value', label: 'Value', min: 0, max: 100000, step: 0.01 },
+];
+
+const mphInputs: InputDef[] = [
+    { kind: 'number', id: 'father', label: "Father's height", unit: 'cm', min: 120, max: 230, step: 0.1 },
+    { kind: 'number', id: 'mother', label: "Mother's height", unit: 'cm', min: 120, max: 230, step: 0.1 },
+    { kind: 'select', id: 'sex', label: "Child's sex", options: [{ value: 'male', label: 'Boy' }, { value: 'female', label: 'Girl' }] },
+];
+
+/** A converted value to sensible precision: 2 decimals below 10, 1 below 100, whole numbers above. */
+const sig = (x: number) => fmt(x, Math.abs(x) < 10 ? 2 : Math.abs(x) < 100 ? 1 : 0);
+
+function meldBand(score: number): string {
+    if (score < 10) return 'Below 10';
+    if (score < 20) return '10–19';
+    if (score < 30) return '20–29';
+    if (score < 40) return '30–39';
+    return '40';
+}
+
 const BURN_REGIONS: [string, string, number][] = [
     ['head', 'Head and neck', 9], ['rightArm', 'Right arm', 9], ['leftArm', 'Left arm', 9],
     ['frontTrunk', 'Front of the trunk', 18], ['backTrunk', 'Back of the trunk', 18],
@@ -445,6 +487,44 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'When is adjusted body weight used?', a: 'For some drugs in people well above their ideal weight, a weight between ideal and actual is used; the 0.4 factor is the common convention.' },
         ],
         related: ['bmi-calculator', 'creatinine-clearance-calculator'],
+    },
+    {
+        slug: 'mid-parental-height-calculator',
+        title: 'Mid-parental (target) height calculator',
+        category: 'body',
+        summary: "A child's genetic target height and target range from the parents' heights by Tanner's method, with how to read it on growth charts.",
+        keywords: ['mid parental height calculator', 'target height', 'child height prediction', 'Tanner method', 'paediatric growth'],
+        inputs: mphInputs,
+        defaults: { father: '172', mother: '158', sex: 'male' },
+        compute: (v) => withNumbers(mphInputs, v, ['father', 'mother'], ({ father, mother }) => {
+            const sex = str(v, 'sex') === 'female' ? 'female' : 'male';
+            const r = F.midParentalHeight(father, mother, sex);
+            return {
+                primary: { label: 'Mid-parental (target) height', value: fmt(r.target, 1), unit: 'cm' },
+                items: [{ label: 'Target range (about ± 8.5 cm)', value: `${fmt(r.low, 1)} – ${fmt(r.high, 1)} cm` }],
+                steps: [`(${fmt(father, 1)} + ${fmt(mother, 1)} ${sex === 'male' ? '+' : '−'} 13) ÷ 2 = ${fmt(r.target, 1)} cm`],
+                notes: ["Plot the child's measured height on the WHO charts (under 5 years) or the IAP 2015 charts (5–18 years) and compare the centile with the target centile."],
+            };
+        }),
+        formula: ['Boy: (father + mother + 13) ÷ 2 cm · Girl: (father + mother − 13) ÷ 2 cm', 'Target range: about ± 8.5 cm around the mid-parental height'],
+        interpretation: [
+            "Most children reach an adult height inside their family's target range.",
+            "A child growing on a centile well below the parents' target centile, or crossing centiles downwards, is a reason for growth assessment.",
+        ],
+        limitations: [
+            'A genetic estimate: nutrition, illness and puberty timing change adult height.',
+            'Use measured, not reported, parental heights where possible.',
+            EDU,
+        ],
+        references: [
+            { text: "Tanner JM, Goldstein H, Whitehouse RH. Standards for children's height at ages 2-9 years allowing for heights of parents. Arch Dis Child. 1970.", pubmed: "Standards for children's height at ages 2-9 years allowing for heights of parents" },
+            { text: 'Khadilkar V, Yadav S, Agrawal KK, et al. Revised IAP growth charts for height, weight and body mass index for 5- to 18-year-old Indian children. Indian Pediatr. 2015.', pubmed: 'Revised IAP growth charts for height, weight and body mass index for 5- to 18-year-old Indian children' },
+        ],
+        faqs: [
+            { q: 'Why add or subtract 13 cm?', a: 'Men are on average about 13 cm taller than women, so the mother\'s height is adjusted up for a boy and the father\'s down for a girl before averaging.' },
+            { q: 'Is the target height a prediction?', a: 'It is a genetic target, not a prediction for one child: most children end within the target range, and bone-age methods predict an individual\'s height better.' },
+        ],
+        related: ['bmi-calculator', 'apgar-score-calculator'],
     },
     {
         slug: 'due-date-calculator',
@@ -616,6 +696,73 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'Is this pseudohyponatraemia?', a: 'No. Hyperglycaemia causes a true dilutional (translocational) fall in sodium; pseudohyponatraemia is a laboratory artefact from high lipids or proteins.' },
         ],
         related: ['serum-osmolality-calculator', 'anion-gap-calculator'],
+    },
+    {
+        slug: 'medical-unit-converter',
+        title: 'Medical lab unit converter (mg/dL ↔ mmol/L, µmol/L)',
+        category: 'labs',
+        summary: 'Converts glucose, creatinine, urea, BUN, lipids, calcium, bilirubin, uric acid, HbA1c and more between conventional and SI units.',
+        keywords: ['mg/dL to mmol/L', 'creatinine µmol/L to mg/dL', 'glucose conversion', 'SI unit converter', 'HbA1c mmol/mol'],
+        inputs: unitInputs,
+        defaults: { analyte: 'glucose', direction: 'toSi', value: '100' },
+        compute: (v) => withNumbers(unitInputs, v, ['value'], ({ value }) => {
+            const analyte = str(v, 'analyte') || 'glucose';
+            const toSi = str(v, 'direction') !== 'toConventional';
+            if (analyte === 'hba1c') {
+                const out = toSi ? F.hba1cToIfcc(value) : F.hba1cToNgsp(value);
+                if (out < 0) return { error: toSi ? 'An HbA1c below 2.15% has no IFCC value.' : 'Enter a value in mmol/mol.' };
+                return {
+                    primary: { label: toSi ? 'HbA1c (IFCC)' : 'HbA1c (NGSP)', value: toSi ? fmt(out, 0) : fmt(out, 1), unit: toSi ? 'mmol/mol' : '%' },
+                    steps: [toSi ? `(${fmt(value, 1)} − 2.15) × 10.929 = ${fmt(out, 1)}` : `${fmt(value, 1)} ÷ 10.929 + 2.15 = ${fmt(out, 2)}`],
+                    notes: ['6.5% (48 mmol/mol) is the usual HbA1c threshold for diagnosing diabetes.'],
+                };
+            }
+            if (analyte === 'temperature') {
+                const out = toSi ? F.fahrenheitToCelsius(value) : F.celsiusToFahrenheit(value);
+                return {
+                    primary: { label: 'Temperature', value: fmt(out, 1), unit: toSi ? '°C' : '°F' },
+                    steps: [toSi ? `(${fmt(value, 1)} − 32) × 5 ÷ 9 = ${fmt(out, 1)} °C` : `${fmt(value, 1)} × 9 ÷ 5 + 32 = ${fmt(out, 1)} °F`],
+                };
+            }
+            const unit = F.LAB_UNITS.find((u) => u.id === analyte) ?? F.LAB_UNITS[0];
+            const out = F.convertLab(unit.id, value, toSi ? 'toSi' : 'toConventional');
+            const [from, to] = toSi ? [unit.conventional, unit.si] : [unit.si, unit.conventional];
+            const items = [];
+            if (unit.id === 'urea') {
+                const ureaMg = toSi ? value : out;
+                items.push({ label: 'Same value as BUN (urea nitrogen)', value: `${sig(F.ureaToBun(ureaMg))} mg/dL` });
+            }
+            if (unit.id === 'bun') {
+                const bunMg = toSi ? value : out;
+                items.push({ label: 'Same value as urea', value: `${sig((bunMg * 60.06) / 28.01)} mg/dL` });
+            }
+            return {
+                primary: { label: unit.label, value: sig(out), unit: to },
+                items,
+                steps: [toSi ? `${fmt(value, 2)} ${from} × ${unit.factor} = ${sig(out)} ${to}` : `${fmt(value, 2)} ${from} ÷ ${unit.factor} = ${sig(out)} ${to}`],
+            };
+        }),
+        formula: [
+            'SI = conventional × factor; conventional = SI ÷ factor (factor = 10 ÷ molar mass for mg/dL → mmol/L)',
+            'Glucose 0.0555 · creatinine 88.4 · urea 0.1665 · BUN 0.357 · cholesterol 0.02586 · triglycerides 0.01129 · calcium 0.2495 · magnesium 0.4114 · phosphorus 0.3229 · bilirubin 17.1 · uric acid 59.48 · albumin and haemoglobin 10',
+            'HbA1c: IFCC (mmol/mol) = (NGSP % − 2.15) × 10.929',
+            'Urea (mg/dL) × 28.01 ÷ 60.06 = BUN (mg/dL)',
+        ],
+        interpretation: [
+            'Indian laboratories mostly report conventional units (mg/dL); many textbooks, guidelines and foreign papers use SI units.',
+            'Indian reports often give blood urea, while formulas such as osmolality use BUN: urea ÷ 2.14 = BUN.',
+        ],
+        limitations: ['Factors are rounded, so a round trip can differ in the last digit.', 'Reference ranges differ between laboratories; compare a result with its own report.', EDU],
+        references: [
+            { text: 'Young DS. Implementation of SI units for clinical laboratory data. Style specifications and conversion tables. Ann Intern Med. 1987.', pubmed: 'Implementation of SI units for clinical laboratory data style specifications and conversion tables' },
+            { text: 'Hoelzel W, Weykamp C, Jeppsson JO, et al. IFCC reference system for measurement of hemoglobin A1c in human blood and the national standardization schemes in the United States, Japan, and Sweden: a method-comparison study. Clin Chem. 2004.', pubmed: 'IFCC reference system for measurement of hemoglobin A1c in human blood national standardization schemes' },
+        ],
+        faqs: [
+            { q: 'How do I convert creatinine from µmol/L to mg/dL?', a: 'Divide by 88.4: 88 µmol/L is about 1.0 mg/dL.' },
+            { q: 'How do I convert glucose from mmol/L to mg/dL?', a: 'Multiply by about 18 (divide by 0.0555): 7.0 mmol/L is 126 mg/dL.' },
+            { q: 'Is urea the same as BUN?', a: 'No. BUN counts only the nitrogen in urea: urea (mg/dL) is about 2.14 times BUN.' },
+        ],
+        related: ['egfr-calculator', 'serum-osmolality-calculator', 'corrected-calcium-calculator'],
     },
     {
         slug: 'egfr-calculator',
@@ -1087,7 +1234,68 @@ export const CALCULATORS: CalculatorDef[] = [
             { text: 'Child CG, Turcotte JG. Surgery and portal hypertension. Major Probl Clin Surg. 1964.', pubmed: 'Child Turcotte Surgery and portal hypertension' },
         ],
         faqs: [{ q: 'What is the difference between Child-Pugh and MELD?', a: 'Child-Pugh adds five clinical and laboratory items into classes A–C; MELD is a continuous formula from bilirubin, INR and creatinine (and sodium in MELD-Na) used to rank transplant candidates.' }],
-        related: ['egfr-calculator', 'corrected-sodium-calculator'],
+        related: ['meld-score-calculator', 'egfr-calculator', 'corrected-sodium-calculator'],
+        practice: { label: 'Practise medicine PYQs', href: '/practice' },
+    },
+    {
+        slug: 'meld-score-calculator',
+        title: 'MELD score calculator (MELD-Na and MELD 3.0)',
+        category: 'scores',
+        summary: 'MELD, MELD-Na and MELD 3.0 scores of chronic liver disease from creatinine, bilirubin, INR, sodium and albumin, with the published bounds.',
+        keywords: ['MELD score calculator', 'MELD-Na', 'MELD 3.0', 'model for end-stage liver disease', 'liver transplant score'],
+        inputs: meldInputs,
+        defaults: { creatinine: '1.0', bilirubin: '1.0', inr: '1.0', sodium: '137', albumin: '3.5', sex: 'male', dialysis: false },
+        compute: (v) => withNumbers(meldInputs, v, ['creatinine', 'bilirubin', 'inr', 'sodium', 'albumin'], (x) => {
+            const { creatinine, bilirubin, inr, sodium } = x;
+            const albumin = (x as Record<string, number | undefined>).albumin;
+            const dialysis = flag(v, 'dialysis');
+            const r = F.meldNa(creatinine, bilirubin, inr, sodium, dialysis);
+            const items = [{ label: 'MELD (creatinine, bilirubin, INR)', value: fmt(r.meld, 0) }];
+            if (albumin !== undefined) {
+                items.push({ label: 'MELD 3.0 (adds sex and albumin)', value: fmt(F.meld3(creatinine, bilirubin, inr, sodium, albumin, sexOf(v) === 'female', dialysis), 0) });
+            }
+            return {
+                primary: { label: 'MELD-Na', value: fmt(r.meldNa, 0), unit: 'of 40' },
+                items,
+                interpretation: {
+                    level: r.meldNa < 10 ? 'normal' : r.meldNa < 20 ? 'caution' : 'high',
+                    text: `Band ${meldBand(r.meldNa)}: each higher band carries a higher 3-month mortality in cirrhosis.`,
+                },
+                steps: [
+                    `Values used: creatinine ${fmt(r.creatinineUsed, 2)} mg/dL${dialysis ? ' (set to 4.0 for dialysis)' : ''}, bilirubin ${fmt(Math.max(1, bilirubin), 2)}, INR ${fmt(Math.max(1, inr), 2)}, sodium ${fmt(r.sodiumUsed, 0)}`,
+                    `MELD = 10 × (0.957 ln Cr + 0.378 ln bilirubin + 1.120 ln INR + 0.643) = ${fmt(r.meld, 0)}`,
+                    r.meld > 11 ? `MELD-Na = MELD + 1.32 (137 − Na) − 0.033 × MELD × (137 − Na) = ${fmt(r.meldNa, 0)}` : 'MELD of 11 or less: no sodium adjustment',
+                ],
+                notes: albumin === undefined ? ['Add albumin for MELD 3.0, the score US liver allocation adopted in 2023.'] : [],
+            };
+        }),
+        formula: [
+            'MELD = 10 × (0.957 ln creatinine + 0.378 ln bilirubin + 1.120 ln INR + 0.643), rounded',
+            'MELD-Na = MELD + 1.32 × (137 − Na) − 0.033 × MELD × (137 − Na), when MELD > 11',
+            'MELD 3.0 = 1.33 (female) + 4.56 ln bili + 0.82 (137 − Na) − 0.24 (137 − Na) ln bili + 9.09 ln INR + 11.14 ln Cr + 1.85 (3.5 − alb) − 1.83 (3.5 − alb) ln Cr + 6',
+            'Bounds: creatinine, bilirubin and INR below 1.0 count as 1.0; creatinine at most 4.0 (MELD-Na) or 3.0 (MELD 3.0), and that value on dialysis; sodium 125–137; albumin 1.5–3.5 g/dL; scores capped at 40',
+        ],
+        interpretation: [
+            'Scores run from 6 to 40; a higher score means a higher risk of death within about 3 months in chronic liver disease.',
+            'The score ranks adults waiting for a liver transplant; it was first built to predict survival after TIPS.',
+        ],
+        limitations: [
+            'For adults and children aged 12 and over; younger children use the PELD score.',
+            'INR and creatinine vary between laboratories, and creatinine overestimates kidney function in sarcopenia.',
+            EDU,
+        ],
+        references: [
+            { text: 'Kamath PS, Wiesner RH, Malinchoc M, et al. A model to predict survival in patients with end-stage liver disease. Hepatology. 2001.', pubmed: 'A model to predict survival in patients with end-stage liver disease' },
+            { text: 'Kim WR, Biggins SW, Kremers WK, et al. Hyponatremia and mortality among patients on the liver-transplant waiting list. N Engl J Med. 2008.', pubmed: 'Hyponatremia and mortality among patients on the liver-transplant waiting list' },
+            { text: 'Kim WR, Mannalithara A, Heimbach JK, et al. MELD 3.0: the Model for End-Stage Liver Disease updated for the modern era. Gastroenterology. 2021.', pubmed: 'MELD 3.0 Model for End-stage Liver Disease updated for the modern era' },
+            { text: 'Wiesner R, Edwards E, Freeman R, et al. Model for end-stage liver disease (MELD) and allocation of donor livers. Gastroenterology. 2003.', pubmed: 'Model for end-stage liver disease (MELD) and allocation of donor livers' },
+        ],
+        faqs: [
+            { q: 'Why does sodium matter?', a: 'Low sodium in cirrhosis predicts death independently of the original MELD; MELD-Na adds it, bounded between 125 and 137 mEq/L.' },
+            { q: 'What changed in MELD 3.0?', a: 'MELD 3.0 adds female sex and albumin, refits the coefficients and caps creatinine at 3.0 mg/dL; it is meant to reduce the disadvantage women had with MELD-Na.' },
+            { q: 'MELD or Child-Pugh?', a: 'Child-Pugh grades severity with clinical items; MELD is an objective laboratory score used to prioritise transplant candidates.' },
+        ],
+        related: ['child-pugh-calculator', 'egfr-calculator', 'medical-unit-converter'],
         practice: { label: 'Practise medicine PYQs', href: '/practice' },
     },
     {
