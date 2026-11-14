@@ -9,7 +9,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import FAQSection from '@/components/FAQSection';
 import AdSense from '@/components/AdSense';
 import PartnerAd from '@/components/PartnerAd';
-import { jsonLdString } from '@/lib/metadata';
+import { jsonLdString, DEFAULT_OG_IMAGES } from '@/lib/metadata';
 
 export interface StrategyWeek {
     week: number;
@@ -47,7 +47,7 @@ export function buildStrategyMetadata(c: StrategyContent, path: string): Metadat
         title,
         description: c.description,
         alternates: { canonical: path, languages: { 'en-IN': path } },
-        openGraph: { type: 'article', url: path, title, description: c.description, siteName },
+        openGraph: { images: DEFAULT_OG_IMAGES, type: 'article', url: path, title, description: c.description, siteName },
         twitter: { card: 'summary_large_image', title, description: c.description },
         robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
     };

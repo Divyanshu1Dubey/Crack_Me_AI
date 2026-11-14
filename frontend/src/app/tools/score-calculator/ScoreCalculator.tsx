@@ -48,7 +48,7 @@ export default function ScoreCalculator() {
 
     return (
         <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-            <h3 className="text-xl font-bold">UPSC CMS Score Calculator 2026</h3>
+            <h2 className="text-xl font-bold">UPSC CMS Score Calculator 2026</h2>
             <p className="mt-2 text-sm text-muted-foreground">
                 Estimate your UPSC CMS score using the official marking: {CMS_MARKING_LABEL} per question
                 ({UPSC_CMS_PATTERN.papers[0].marks} marks for {UPSC_CMS_PATTERN.papers[0].questions} questions per paper,

@@ -64,7 +64,7 @@ export default function CategoryRankFilter() {
 
   return (
     <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-      <h3 className="text-xl font-bold">Category Rank Filter 2026</h3>
+      <h2 className="text-xl font-bold">Category Rank Filter 2026</h2>
       <p className="mt-2 text-sm text-muted-foreground">
         Enter your category-wise rank and select your category to see how that rank maps across
         General, EWS, OBC, SC, ST, and PwBD categories. Estimate selection chances based on

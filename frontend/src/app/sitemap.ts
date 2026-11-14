@@ -11,64 +11,73 @@ import {
     MIN_INDEXABLE_TAG_POSTS,
     authorSlugsOf,
     categoriesOf,
+    categoryToSlug,
     loadBlogCatalog,
     postLastModified,
+    tagToSlug,
     tagsOf,
+    type BlogPost,
 } from '@/lib/blog';
 
 // The blog entries follow the published posts in the database (/admin/blog),
 // like the blog pages (BLOG_REVALIDATE_SECONDS).
 export const revalidate = 300;
 
+/**
+ * Dates are never invented: <lastmod> appears only where a real change date exists (a post's modified or published
+ * date, the newest such date of a listing's posts, an opening's verification date). Pages defined in code have no
+ * reliable change date, so they carry none (search engines then use their own crawl signals).
+ */
+const INVALID_DATE = new Date(Number.NaN);
+const dated = (d: Date | undefined) => (d && !Number.isNaN(d.getTime()) ? { lastModified: d } : {});
+
+function newestPostDate(list: BlogPost[]): Date | undefined {
+    let newest: Date | undefined;
+    for (const post of list) {
+        const d = postLastModified(post, INVALID_DATE);
+        if (!Number.isNaN(d.getTime()) && (!newest || d > newest)) newest = d;
+    }
+    return newest;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const now = new Date();
     const [blogPosts, jobs] = await Promise.all([loadBlogCatalog(), loadVerifiedJobs()]);
 
     // Verified openings ([] when there are none or the API is unreachable): each has its own page.
     const jobRoutes = jobs.map((job) => ({
         url: `${siteUrl}${jobPath(job)}`,
-        lastModified: new Date(job.verifiedAt ?? job.postedAt),
+        ...dated(new Date(job.verifiedAt ?? job.postedAt)),
         changeFrequency: 'daily' as const,
         priority: 0.7,
     }));
 
     // Programmatic year-PYQ routes — keep in sync with PyqYearLandingLayout data.
     const yearRoutes = getAllCmsYears().map((year) => ({
-        url: `${siteUrl}/cms/pyq/${year}`,
-        lastModified: now,
-        changeFrequency: 'monthly' as const,
+        url: `${siteUrl}/cms/pyq/${year}`,        changeFrequency: 'monthly' as const,
         priority: 0.85,
     }));
 
     // Programmatic subject-hub routes
     const subjectRoutes = getAllCmsSubjects().map((slug) => ({
-        url: `${siteUrl}/cms/subject/${slug}`,
-        lastModified: now,
-        changeFrequency: 'monthly' as const,
+        url: `${siteUrl}/cms/subject/${slug}`,        changeFrequency: 'monthly' as const,
         priority: 0.85,
     }));
 
     // Programmatic cutoff routes
     const cutoffRoutes = getAllCmsCutoffYears().map((year) => ({
-        url: `${siteUrl}/cms/cutoff/${year}`,
-        lastModified: now,
-        changeFrequency: 'yearly' as const,
+        url: `${siteUrl}/cms/cutoff/${year}`,        changeFrequency: 'yearly' as const,
         priority: 0.8,
     }));
 
     // Programmatic book deep-dive routes
     const bookRoutes = getAllCmsBookSlugs().map((slug) => ({
-        url: `${siteUrl}/cms/books/${slug}`,
-        lastModified: now,
-        changeFrequency: 'monthly' as const,
+        url: `${siteUrl}/cms/books/${slug}`,        changeFrequency: 'monthly' as const,
         priority: 0.8,
     }));
 
     // Programmatic strategy routes
     const strategyRoutes = getAllCmsStrategySlugs().map((slug) => ({
-        url: `${siteUrl}/cms/strategy/${slug}`,
-        lastModified: now,
-        changeFrequency: 'monthly' as const,
+        url: `${siteUrl}/cms/strategy/${slug}`,        changeFrequency: 'monthly' as const,
         priority: 0.8,
     }));
 
@@ -79,9 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { url: `${siteUrl}/neet-pg/vs-usmle`, priority: 0.85 },
         { url: `${siteUrl}/fmge/vs-next`, priority: 0.85 },
     ].map((r) => ({
-        url: r.url,
-        lastModified: now,
-        changeFrequency: 'monthly' as const,
+        url: r.url,        changeFrequency: 'monthly' as const,
         priority: r.priority,
     }));
 
@@ -92,35 +99,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { url: `${siteUrl}/cms/books`, priority: 0.8 },
         { url: `${siteUrl}/cms/strategy`, priority: 0.8 },
     ].map((r) => ({
-        url: r.url,
-        lastModified: now,
-        changeFrequency: 'weekly' as const,
+        url: r.url,        changeFrequency: 'weekly' as const,
         priority: r.priority,
     }));
 
-    // Blog hub + every published post + category + author archive + RSS feed
+    // Blog hub + every published post + category, tag and author archives. A listing's date is the newest real date
+    // of the posts it lists. The RSS feed is not a page: crawlers find it through the blog's alternate link.
     const blogRoutes = [
         {
             url: `${siteUrl}/blog`,
-            lastModified: now,
+            ...dated(newestPostDate(blogPosts)),
             changeFrequency: 'weekly' as const,
             priority: 0.85,
         },
-        {
-            url: `${siteUrl}/blog/feed.xml`,
-            lastModified: now,
-            changeFrequency: 'daily' as const,
-            priority: 0.5,
-        },
         ...blogPosts.map((p) => ({
             url: `${siteUrl}/blog/${p.slug}`,
-            lastModified: postLastModified(p, now),
+            ...dated(postLastModified(p, INVALID_DATE)),
             changeFrequency: 'weekly' as const,
             priority: 0.85,
         })),
         ...categoriesOf(blogPosts).map((c) => ({
             url: `${siteUrl}/blog/category/${c.slug}`,
-            lastModified: now,
+            ...dated(newestPostDate(blogPosts.filter((p) => categoryToSlug(p.category) === c.slug))),
             changeFrequency: 'weekly' as const,
             priority: 0.7,
         })),
@@ -130,14 +130,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             .filter((t) => t.count >= MIN_INDEXABLE_TAG_POSTS)
             .map((t) => ({
                 url: `${siteUrl}/blog/tag/${t.slug}`,
-                lastModified: now,
+                ...dated(newestPostDate(blogPosts.filter((p) => p.tags.some((tag) => tagToSlug(tag) === t.slug)))),
                 changeFrequency: 'weekly' as const,
                 priority: 0.6,
             })),
         // Author archive pages — crawlable author profile nodes
         ...authorSlugsOf(blogPosts).map((slug) => ({
             url: `${siteUrl}/blog/author/${slug}`,
-            lastModified: now,
+            ...dated(newestPostDate(blogPosts.filter((p) => p.authorId === slug || p.reviewedBy === slug))),
             changeFrequency: 'monthly' as const,
             priority: 0.65,
         })),
@@ -224,9 +224,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ];
 
     const staticEntries = publicRoutes.map((r) => ({
-        url: `${siteUrl}${r.path}`,
-        lastModified: now,
-        changeFrequency: r.changeFrequency,
+        url: `${siteUrl}${r.path}`,        changeFrequency: r.changeFrequency,
         priority: r.priority,
     }));
 

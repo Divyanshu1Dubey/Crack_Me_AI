@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { siteName, siteUrl } from '@/lib/seo';
 import { getAllCmsYears } from '@/lib/pyqYearData';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { DEFAULT_OG_IMAGES } from '@/lib/metadata';
 
 export const metadata: Metadata = {
     title: 'UPSC CMS Previous Year Questions (PYQs) by Year — 2020-2024',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
         'Practise UPSC CMS previous year questions from 2020 to 2024. Year-wise PYQ papers with subject-wise filters, published cutoffs, and AI explanations.',
     alternates: { canonical: '/cms/pyq', languages: { 'en-IN': '/cms/pyq' } },
     openGraph: {
+        images: DEFAULT_OG_IMAGES,
         type: 'website',
         url: '/cms/pyq',
         title: 'UPSC CMS Previous Year Questions (PYQs) by Year | CrackCMS',

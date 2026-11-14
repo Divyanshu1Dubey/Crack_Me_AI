@@ -13,7 +13,7 @@ export default function PyqAttemptAnalyzer() {
 
     return (
         <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-            <h3 className="text-xl font-bold">PYQ Attempt Analyzer</h3>
+            <h2 className="text-xl font-bold">PYQ Attempt Analyzer</h2>
             <p className="mt-2 text-sm text-muted-foreground">
                 Analyze your previous year question performance. Enter topic-wise attempt data to get topic mastery percentages,
                 identify improvement areas, and get recommendations for focused revision.

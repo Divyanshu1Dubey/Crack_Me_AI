@@ -60,12 +60,23 @@ test('the sitemap lists exactly the published catalog posts, their categories, i
         assert.deepEqual(paths.filter((p) => p.startsWith('/blog/tag/')), ['/blog/tag/renal'],
             `only tags with ${MIN_INDEXABLE_TAG_POSTS}+ posts`);
         assert.ok(paths.includes('/blog/author/crackcms-editorial'));
+        // Dates are never invented: a lastModified, when present, is a real date; pages defined in code have none.
         for (const entry of entries) {
+            if (entry.lastModified === undefined) continue;
             const modified = entry.lastModified instanceof Date ? entry.lastModified : new Date(String(entry.lastModified));
             assert.ok(!isNaN(modified.getTime()), `${entry.url} has a valid lastModified`);
         }
+        for (const path of ['/', '/tools', '/cms', '/about']) {
+            const entry = entries.find((e) => new URL(e.url).pathname === path);
+            assert.ok(entry, `${path} is listed`);
+            assert.equal(entry?.lastModified, undefined, `${path} claims no change date`);
+        }
         const first = entries.find((e) => e.url === `${SITE}/blog/admin-written-post`);
         assert.equal((first?.lastModified as Date).toISOString().slice(0, 10), '2026-11-02');
+        // The blog hub carries the newest real date of its posts.
+        const hub = entries.find((e) => e.url === `${SITE}/blog`);
+        assert.equal((hub?.lastModified as Date).toISOString().slice(0, 10), '2026-11-02');
+        assert.ok(!paths.includes('/blog/feed.xml'), 'the RSS feed is not a page');
     });
 });
 

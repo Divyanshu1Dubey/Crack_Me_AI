@@ -83,7 +83,7 @@ export default function EligibilityChecker() {
 
     return (
         <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-            <h3 className="text-xl font-bold">UPSC CMS {examYear} Eligibility Checker</h3>
+            <h2 className="text-xl font-bold">UPSC CMS {examYear} Eligibility Checker</h2>
             <p className="mt-2 text-sm text-muted-foreground">Answer the questions below to check if you are eligible for UPSC CMS {examYear}. Age is worked out as on 1 August {examYear}, the reference date used in the UPSC CMS notice — confirm it in the {examYear} notification.</p>
 
             <div className="mt-6 space-y-5">

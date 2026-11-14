@@ -10,6 +10,7 @@ import type { Metadata } from 'next';
 import { ExamMicrosite } from '@/components/exams/ExamMicrosite';
 import { EXAM_CONFIGS } from '@/app/exams/_data';
 import { NEET_PG_QUESTION_COUNT } from '@/lib/bankStats';
+import { DEFAULT_OG_IMAGES } from '@/lib/metadata';
 
 export const metadata: Metadata = {
   title: 'NEET PG — Recall PYQs, Mocks & AI Tutor',
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
   // Same exam as /neet-pg: point search engines at the main landing page.
   alternates: { canonical: '/neet-pg' },
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: 'NEET PG Preparation | CrackCMS',
     description:
       `${NEET_PG_QUESTION_COUNT} NEET PG questions · 19 PG subjects · High-yield topic maps · AI tutor.`,

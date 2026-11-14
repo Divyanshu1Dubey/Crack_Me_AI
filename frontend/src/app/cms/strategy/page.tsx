@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { siteName, siteUrl } from '@/lib/seo';
 import { getAllCmsStrategySlugs, ALL_STRATEGIES } from '@/lib/strategyData';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { DEFAULT_OG_IMAGES } from '@/lib/metadata';
 
 export const metadata: Metadata = {
     title: 'UPSC CMS Study Plans — 6-Month, 3-Month, Last-Week',
     description: 'UPSC CMS study plans from the CrackCMS editorial team. Choose your timeline — 6 months, 3 months, or last-week revision — and follow a precise day-by-day schedule.',
     alternates: { canonical: '/cms/strategy', languages: { 'en-IN': '/cms/strategy' } },
-    openGraph: { type: 'website', url: '/cms/strategy', title: 'UPSC CMS Study Plans | CrackCMS', siteName },
+    openGraph: { images: DEFAULT_OG_IMAGES, type: 'website', url: '/cms/strategy', title: 'UPSC CMS Study Plans | CrackCMS', siteName },
     twitter: { card: 'summary_large_image', title: 'UPSC CMS Study Plans | CrackCMS' },
     robots: { index: true, follow: true },
 };

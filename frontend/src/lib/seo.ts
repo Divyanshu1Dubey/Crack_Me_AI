@@ -18,6 +18,16 @@ export const siteDescription =
 export const defaultOgImage = "/brand/og-image.png";
 export const defaultOgImageSize = { width: 1200, height: 630 } as const;
 
+/**
+ * The default social image for a metadata object that builds its own `openGraph`: a page's `openGraph` replaces the
+ * inherited one entirely, image included, so such pages must name an image (scripts/seo-audit.mjs reports the gap).
+ * Defined here, not in lib/metadata.ts: seo.ts re-exports from metadata.ts, so a value metadata.ts computed at
+ * import time would read this module before it is initialised.
+ */
+export const DEFAULT_OG_IMAGES = [
+  { url: `${siteUrl}${defaultOgImage}`, width: defaultOgImageSize.width, height: defaultOgImageSize.height, alt: siteName },
+];
+
 export const seoKeywords = [
   "UPSC CMS preparation",
   "UPSC CMS online coaching",

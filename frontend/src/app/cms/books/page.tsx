@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { siteName, siteUrl } from '@/lib/seo';
 import { getAllCmsBookSlugs, CMS_BOOKS } from '@/lib/bookDeepDiveData';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { DEFAULT_OG_IMAGES } from '@/lib/metadata';
 
 export const metadata: Metadata = {
     title: 'Best Books for UPSC CMS — Subject-wise Book Recommendations',
     description: 'Top book recommendations for UPSC CMS by subject — Harrison, Bailey & Love, Park PSM, Ghai Paediatrics, Dutta OBG. Edition guide + reading schedules.',
     alternates: { canonical: '/cms/books', languages: { 'en-IN': '/cms/books' } },
-    openGraph: { type: 'website', url: '/cms/books', title: 'Best Books for UPSC CMS | CrackCMS', siteName },
+    openGraph: { images: DEFAULT_OG_IMAGES, type: 'website', url: '/cms/books', title: 'Best Books for UPSC CMS | CrackCMS', siteName },
     twitter: { card: 'summary_large_image', title: 'Best Books for UPSC CMS | CrackCMS' },
     robots: { index: true, follow: true },
 };

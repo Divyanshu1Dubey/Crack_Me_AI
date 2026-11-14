@@ -53,7 +53,7 @@ export default function CMSVsINICETPage() {
 
                     <div className="mt-8 grid gap-6 sm:grid-cols-2">
                         <div className="rounded-2xl border border-border bg-card p-6">
-                            <h3 className="text-lg font-bold">Choose UPSC CMS if…</h3>
+                            <h2 className="text-lg font-bold">Choose UPSC CMS if…</h2>
                             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                                 <li>You want a stable government job from day one (₹80k-₹1.2L)</li>
                                 <li>You prefer job security, pension, and government perks over clinical practice</li>
@@ -62,7 +62,7 @@ export default function CMSVsINICETPage() {
                             </ul>
                         </div>
                         <div className="rounded-2xl border border-border bg-card p-6">
-                            <h3 className="text-lg font-bold">Choose INI-CET if…</h3>
+                            <h2 className="text-lg font-bold">Choose INI-CET if…</h2>
                             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                                 <li>You want an MD/MS from AIIMS, PGI, JIPMER, NIMHANS, or SCTIMST</li>
                                 <li>You want academic, research, or superspecialisation track</li>

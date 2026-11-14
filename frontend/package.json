@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint src",
     "test:unit": "node --import ./tests/unit/register-ts-alias.mjs --test \"tests/unit/*.test.mjs\" \"tests/unit/*.test.ts\"",
-    "icons:download": "node scripts/download-icons.mjs icons/icons-manifest.json public/icons/custom"
+    "icons:download": "node scripts/download-icons.mjs icons/icons-manifest.json public/icons/custom",
+    "seo:audit": "node scripts/seo-audit.mjs"
   },
   "dependencies": {
     "@datadog/browser-logs": "^6.33.0",

@@ -81,7 +81,7 @@ export default function CutoffAnalyzer() {
 
     return (
         <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-            <h3 className="text-xl font-bold">UPSC CMS Cutoff Analyzer {firstYear}–{latestYear} + Next-Cycle Estimate</h3>
+            <h2 className="text-xl font-bold">UPSC CMS Cutoff Analyzer {firstYear}–{latestYear} + Next-Cycle Estimate</h2>
             <p className="mt-2 text-sm text-muted-foreground">
                 See how the approximate written cutoff (out of {CUTOFF_MAX_MARKS}) has moved across categories and get a simple
                 trend-based estimate for the next cycle. Values are the approximate ranges published on our cutoff pages —

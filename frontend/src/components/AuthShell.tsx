@@ -53,9 +53,9 @@ export default function AuthShell({
               <Badge variant="secondary" className="mb-4 rounded-full border border-border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.11em]">
                 {badge}
               </Badge>
-              <h2 className="text-2xl font-bold tracking-tight text-foreground">
+              <h1 className="text-2xl font-bold tracking-tight text-foreground">
                 {title}
-              </h2>
+              </h1>
               <p className="mt-2 text-sm text-muted-foreground">
                 {description}
               </p>

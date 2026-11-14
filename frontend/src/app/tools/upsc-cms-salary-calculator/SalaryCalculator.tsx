@@ -44,7 +44,7 @@ export default function SalaryCalculator() {
 
     return (
         <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-            <h3 className="text-xl font-bold">UPSC CMS Salary Calculator 2026</h3>
+            <h2 className="text-xl font-bold">UPSC CMS Salary Calculator 2026</h2>
             <p className="mt-2 text-sm text-muted-foreground">Estimate your in-hand salary as a UPSC CMS Medical Officer. Adjust the parameters below to see your approximate monthly and annual take-home pay.</p>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">

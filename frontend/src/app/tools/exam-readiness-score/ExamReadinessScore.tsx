@@ -104,7 +104,7 @@ export default function ExamReadinessScore() {
 
     return (
         <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-            <h3 className="text-xl font-bold">UPSC CMS Exam Readiness Score</h3>
+            <h2 className="text-xl font-bold">UPSC CMS Exam Readiness Score</h2>
             <p className="mt-2 text-sm text-muted-foreground">
                 Fill in your preparation details to get a personalised readiness score and actionable advice.
             </p>

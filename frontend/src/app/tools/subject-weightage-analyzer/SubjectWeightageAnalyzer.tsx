@@ -37,7 +37,7 @@ export default function SubjectWeightageAnalyzer() {
 
     return (
         <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-            <h3 className="text-xl font-bold">UPSC CMS Subject Weightage Analyzer</h3>
+            <h2 className="text-xl font-bold">UPSC CMS Subject Weightage Analyzer</h2>
             <p className="mt-2 text-sm text-muted-foreground">
                 How the {rows.reduce((a, r) => a + r.questions, 0)} UPSC CMS questions are split by subject, and how many
                 study hours each subject earns if you split your week by weightage.

@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { siteName, siteUrl } from '@/lib/seo';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import FAQSection from '@/components/FAQSection';
-import { jsonLdString } from '@/lib/metadata';
+import { jsonLdString, DEFAULT_OG_IMAGES } from '@/lib/metadata';
 
 export interface BookChapter {
     number: number;
@@ -49,7 +49,7 @@ export function buildBookDeepDiveMetadata(c: BookDeepDiveContent, path: string):
         title,
         description,
         alternates: { canonical: path, languages: { 'en-IN': path } },
-        openGraph: { type: 'article', url: path, title, description, siteName },
+        openGraph: { images: DEFAULT_OG_IMAGES, type: 'article', url: path, title, description, siteName },
         twitter: { card: 'summary_large_image', title, description },
         robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
     };

@@ -34,6 +34,9 @@ export function buildOgImage(path = defaultOgImage): string {
     return `${siteUrl}${path.startsWith("/") ? "" : "/"}${path}`;
 }
 
+/** The default social image for metadata objects that build their own `openGraph` (lib/seo.ts). */
+export { DEFAULT_OG_IMAGES } from "@/lib/seo";
+
 /**
  * Factory for a standard page-level Next.js Metadata object.
  * Use for any public route. Title auto-uses the global template from layout.

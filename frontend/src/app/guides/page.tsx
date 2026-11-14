@@ -5,13 +5,14 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { siteName, siteUrl } from '@/lib/seo';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import { jsonLdString } from '@/lib/metadata';
+import { jsonLdString, DEFAULT_OG_IMAGES } from '@/lib/metadata';
 
 export const metadata: Metadata = {
     title: 'Medical Exam Preparation Guides — UPSC CMS, NEET PG, INI-CET',
     description: 'In-depth prep guides for UPSC CMS, NEET PG, INI-CET, FMGE, USMLE, and Medical Officer exams, from the CrackCMS editorial team.',
     alternates: { canonical: '/guides', languages: { 'en-IN': '/guides' } },
     openGraph: {
+        images: DEFAULT_OG_IMAGES,
         type: 'website',
         url: '/guides',
         title: 'Medical Exam Preparation Guides — UPSC CMS, NEET PG, INI-CET | CrackCMS',

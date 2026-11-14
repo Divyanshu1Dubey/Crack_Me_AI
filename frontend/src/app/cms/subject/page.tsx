@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { siteName, siteUrl } from '@/lib/seo';
 import { getAllCmsSubjects } from '@/lib/subjectHubData';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { DEFAULT_OG_IMAGES } from '@/lib/metadata';
 
 export const metadata: Metadata = {
     title: 'UPSC CMS Subject Hubs — Medicine, Surgery, OBG, PSM, Paediatrics',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
         'Subject-wise UPSC CMS preparation. PYQs, high-yield topics, and book recommendations for General Medicine, Surgery, Paediatrics, OBG, PSM, ENT, Ophthalmology, Anaesthesia and Orthopaedics.',
     alternates: { canonical: '/cms/subject', languages: { 'en-IN': '/cms/subject' } },
     openGraph: {
+        images: DEFAULT_OG_IMAGES,
         type: 'website',
         url: '/cms/subject',
         title: 'UPSC CMS Subject Hubs | CrackCMS',

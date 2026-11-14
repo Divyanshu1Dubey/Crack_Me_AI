@@ -22,6 +22,7 @@
 import type { Metadata } from 'next';
 import NeetPgLanding from '@/components/neet-pg/NeetPgLanding';
 import { NEET_PG_QUESTION_COUNT } from '@/lib/bankStats';
+import { DEFAULT_OG_IMAGES } from '@/lib/metadata';
 
 export const metadata: Metadata = {
   title: `NEET PG 2026 — ${NEET_PG_QUESTION_COUNT} Questions · 19 Subjects · AI Tutor`,
@@ -39,6 +40,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: 'https://www.cracklabs.app/neet-pg' },
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: 'NEET PG 2026 Preparation | CrackCMS',
     description:
       `${NEET_PG_QUESTION_COUNT} NEET PG questions · 19 PG subjects · Image-rich recalls · AI tutor · Full mocks.`,

@@ -101,7 +101,7 @@ export default function StudyPlanBuilder() {
 
     return (
         <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-            <h3 className="text-xl font-bold">Personalised Study Plan Builder</h3>
+            <h2 className="text-xl font-bold">Personalised Study Plan Builder</h2>
             <p className="mt-2 text-sm text-muted-foreground">Enter your details below to generate a custom study plan for your target exam.</p>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">

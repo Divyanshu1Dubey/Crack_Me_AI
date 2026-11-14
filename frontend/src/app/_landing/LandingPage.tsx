@@ -1210,7 +1210,7 @@ export default function LandingPage() {
                       <div key={i} className="flex gap-3 rounded-2xl border-2 border-border/60 bg-muted/20 p-4">
                         <item.icon className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                         <div>
-                          <h4 className="font-bold text-sm text-foreground">{item.title}</h4>
+                          <h3 className="font-bold text-sm text-foreground">{item.title}</h3>
                           <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
                         </div>
                       </div>

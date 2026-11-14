@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { siteName, siteUrl } from '@/lib/seo';
-import { jsonLdString, stripBrandSuffix } from '@/lib/metadata';
+import { jsonLdString, stripBrandSuffix, DEFAULT_OG_IMAGES } from '@/lib/metadata';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { ArrowLeft, CalendarDays, FileText, ShieldCheck } from 'lucide-react';
 
@@ -50,6 +50,7 @@ export function buildLegalMetadata({
             },
         },
         openGraph: {
+            images: DEFAULT_OG_IMAGES,
             type: 'article',
             url: canonical,
             title,

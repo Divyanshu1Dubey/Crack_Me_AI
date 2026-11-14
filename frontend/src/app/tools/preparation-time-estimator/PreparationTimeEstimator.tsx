@@ -111,7 +111,7 @@ export default function PreparationTimeEstimator() {
 
     return (
         <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-            <h3 className="text-xl font-bold">UPSC CMS Preparation Time Estimator</h3>
+            <h2 className="text-xl font-bold">UPSC CMS Preparation Time Estimator</h2>
             <p className="mt-2 text-sm text-muted-foreground">
                 Estimate how many months you need to prepare for UPSC CMS based on your current level, target rank, daily study hours, and subjects. This is a data-driven estimate — adapt as you progress.
             </p>
@@ -193,7 +193,7 @@ export default function PreparationTimeEstimator() {
                     </div>
 
                     <div className="rounded-xl border border-border bg-background p-5">
-                        <h4 className="text-sm font-bold mb-3">Personalised Tips</h4>
+                        <h3 className="text-sm font-bold mb-3">Personalised Tips</h3>
                         <ul className="space-y-2">
                             {result.tips.map((tip, i) => (
                                 <li key={i} className="flex gap-2 text-sm text-muted-foreground">

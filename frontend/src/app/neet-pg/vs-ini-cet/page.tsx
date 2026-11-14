@@ -53,7 +53,7 @@ export default function NEETPGVsINICETPage() {
 
                     <div className="mt-8 grid gap-6 sm:grid-cols-2">
                         <div className="rounded-2xl border border-border bg-card p-6">
-                            <h3 className="text-lg font-bold">Choose NEET PG if…</h3>
+                            <h2 className="text-lg font-bold">Choose NEET PG if…</h2>
                             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                                 <li>You want MD/MS seats across all medical colleges in India</li>
                                 <li>You prefer a broader, more predictable exam pattern</li>
@@ -62,7 +62,7 @@ export default function NEETPGVsINICETPage() {
                             </ul>
                         </div>
                         <div className="rounded-2xl border border-border bg-card p-6">
-                            <h3 className="text-lg font-bold">Choose INI-CET if…</h3>
+                            <h2 className="text-lg font-bold">Choose INI-CET if…</h2>
                             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                                 <li>You want a PG seat at AIIMS, PGI, JIPMER, NIMHANS, SCTIMST</li>
                                 <li>You thrive on conceptual, image-based questions</li>
