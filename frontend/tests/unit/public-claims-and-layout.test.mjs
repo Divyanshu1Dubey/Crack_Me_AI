@@ -1,7 +1,8 @@
 // Regression tests for the wave-2 public-site fixes: one data-backed bank
 // figure everywhere, honest INI-CET / FMGE / USMLE / gov-jobs copy, the
 // /neet-pg subject grid and year tiles, the shared public nav, blog CTAs,
-// links and reviewers, CMS marking in blog posts, the CMS service predictor,
+// links and reviewers, CMS marking and the pen-and-paper (OMR) exam mode in
+// pages and blog posts, the CMS service predictor,
 // PostHog re-opt-in, consent copy, and the generated brand icons.
 // Run (from frontend/): node --import ./tests/unit/register-ts-alias.mjs --test "tests/unit/*.test.mjs"
 import { test } from 'node:test';
@@ -19,6 +20,7 @@ const seo = await import('../../src/lib/seo.ts');
 const meta = await import('../../src/lib/metadata.ts');
 const blog = await import('../../src/lib/blog.ts');
 const ep = await import('../../src/lib/examPatterns.ts');
+const exams = await import('../../src/app/exams/_data.ts');
 const neet = await import('../../src/components/neet-pg/neetPgLandingData.ts');
 const nav = await import('../../src/components/publicNavRoutes.ts');
 const toc = await import('../../src/components/blogToc.ts');
@@ -183,8 +185,41 @@ test('blog: question-bank links use parameters the bank reads; internal links re
     assert.deepEqual(problems, []);
 });
 
-test('blog: UPSC CMS posts use the real marking (one-third of 2.08) and the CBT format', () => {
-    for (const post of blog.getAllPosts().filter((p) => /upsc-cms|cms-/.test(p.slug))) {
+// UPSC CMS is a pen-and-paper exam: the cover of the official CMS 2026 Paper I
+// test booklet (series A, B, C or D) tells candidates to mark every response
+// on a separate OMR answer sheet and hand in only that sheet. The site called
+// it computer-based until 2026-11-14. NEET PG, INI-CET, FMGE, NExT, USMLE and
+// the AIIMS / ESIC / RRB recruitment tests are computer-based, so a CBT word
+// next to one of them is fine.
+const CBT_CLAIM = /computer[- ]based|\bCBT\b|\bCBE\b|\bon[- ]?screen\b|question palette|\bon (a|the) computer\b|online (exam|mode)|test software/i;
+const NO_OMR_CLAIM = /\bno (OMR|answer[- ]sheet|answer-transfer)|\bwithout (an )?OMR|\bnot (a )?pen-and-paper/i;
+const OTHER_EXAM = /NEET|INI-?CET|FMGE|\bNExT\b|USMLE|AIIMS|JIPMER|PGIMER|ESIC|RRB/i;
+// "CBT vs OMR" compares the formats; CBT is also cognitive behavioural therapy.
+const NOT_A_MODE_CLAIM = /\b(CBT|computer[- ]based) vs\.? (OMR|pen-and-paper)\b|SSRI|therap|psycho/i;
+
+/** Sentences (or lines) of `text` that call the UPSC CMS written exam computer-based. Questions are not claims. */
+function cmsModeClaims(text) {
+    return text.split(/(?<=[.!?])\s+|\r?\n/)
+        .map((s) => s.trim())
+        .filter((s) => s && !s.endsWith('?') && (CBT_CLAIM.test(s) || NO_OMR_CLAIM.test(s))
+            && !OTHER_EXAM.test(s) && !NOT_A_MODE_CLAIM.test(s));
+}
+
+test('the exam-mode guard catches the old computer-based wording', () => {
+    for (const s of ['The exam is **CBT**, not pen-and-paper.', 'UPSC CMS is a computer-based test, so there is no OMR sheet.',
+        'both papers are answered on a computer at the exam centre', 'Select each answer on screen as you go',
+        'Two papers on the same day, both Computer-Based Test (CBT).', "tags: ['Speed', 'CBT']"]) {
+        assert.equal(cmsModeClaims(s).length, 1, s);
+    }
+    for (const s of ['NEET PG is a computer-based test (CBT).', 'Mistake #3: Ignoring the exam interface (CBT vs OMR)',
+        'Treatment: SSRIs + CBT.', 'Is UPSC CMS a computer-based test?', 'UPSC CMS is a pen-and-paper exam with an OMR answer sheet.']) {
+        assert.deepEqual(cmsModeClaims(s), [], s);
+    }
+});
+
+test('blog: UPSC CMS posts use the real marking (one-third of 2.08) and the pen-and-paper (OMR) format', () => {
+    const cmsPosts = blog.getAllPosts().filter((p) => /upsc-cms|cms-/.test(p.slug));
+    for (const post of cmsPosts) {
         const text = `${post.title}\n${post.description}\n${post.body}\n${JSON.stringify(post.faqs ?? [])}`;
         assert.doesNotMatch(text, /\+3\s*\/\s*-1|CSAT|-1 Mark per Wrong/i, post.slug);
     }
@@ -194,28 +229,62 @@ test('blog: UPSC CMS posts use the real marking (one-third of 2.08) and the CBT 
     assert.match(nm.body, /\| 25% \| 0\.00 \|/, 'a blind guess has zero expected value');
     assert.doesNotMatch(nm.body, /-0\.00/);
     const omr = blog.getPostBySlug('omr-filling-mistakes-upsc-cms');
-    assert.match(omr.body, /computer-based test/);
-    assert.doesNotMatch(blog.getPostBySlug('time-management-upsc-cms-paper').body, /OMR Bubbling|Paper I \(General Medicine \+ Surgery\)/);
+    assert.match(omr.body, /^> \*\*Correction \(Nov 2026\):\*\* UPSC CMS is a pen-and-paper exam\./);
+    assert.match(omr.faqs[0].a, /^Yes\. UPSC CMS is a pen-and-paper exam/);
+    const tm = blog.getPostBySlug('time-management-upsc-cms-paper');
+    assert.match(tm.body, /## OMR Answer Sheet Tactics/);
+    assert.doesNotMatch(tm.body, /Paper I \(General Medicine \+ Surgery\)/);
+    assert.match(blog.getPostBySlug('upsc-cms-last-5-days-strategy').body, /Practise the OMR routine/);
+    assert.ok(blog.getPostBySlug('upsc-cms-2026-official-notification-guide').toc.some((t) => t.label === 'Exam pattern (pen-and-paper, two papers)'));
 
-    // No OMR-sheet advice for UPSC CMS unless the same sentence says there is
-    // none ("no OMR sheet", "not pen-and-paper"). A stray "do not skip" in the
-    // sentence does not count. The OMR-mistakes post is about pen-and-paper
-    // exams (its CBT banner is checked above).
-    const OMR = /pen-and-paper OMR|OMR (sheet|transfer)|transfer sheet|pencil \+ eraser|erasures? on OMR|\bbubbl/i;
-    const SAYS_NONE = /\bno (OMR|answer[- ]sheet|answer-transfer|transfer)|\bnot (a )?pen-and-paper|\bwithout (an )?OMR/i;
+    // No CMS post calls the written exam computer-based or says it has no OMR
+    // sheet, and a wrong answer costs one-third of 2.08 marks, not "-0.33 per wrong".
     const offenders = [];
-    for (const post of blog.getAllPosts().filter((p) => /upsc-cms|cms-/.test(p.slug) && p.slug !== omr.slug)) {
-        const text = [post.title, post.description, post.excerpt, post.body ?? '', ...(post.faqs ?? []).flatMap((f) => [f.q, f.a])].join('\n');
-        for (const sentence of text.split(/(?<=[.!?])\s+|\n/)) {
-            const s = sentence.trim();
-            if (!s || s.endsWith('?')) continue;
-            if (OMR.test(s) && !SAYS_NONE.test(s)) offenders.push(`${post.slug}: ${s.slice(0, 100)}`);
-            // One-third of 2.08 marks, not "-0.33 per wrong".
-            if (/[-–−]\s?0\.33 per wrong/i.test(s)) offenders.push(`${post.slug}: ${s.slice(0, 100)}`);
+    for (const post of cmsPosts) {
+        const text = [post.title, post.description, post.excerpt, post.body ?? '', ...(post.tags ?? []),
+            ...(post.toc ?? []).map((t) => t.label), ...(post.faqs ?? []).flatMap((f) => [f.q, f.a])].join('\n');
+        for (const s of cmsModeClaims(text)) offenders.push(`${post.slug}: ${s.slice(0, 100)}`);
+        for (const s of text.split(/(?<=[.!?])\s+|\n/)) {
+            if (/[-–−]\s?0\.33 per wrong/i.test(s)) offenders.push(`${post.slug}: ${s.trim().slice(0, 100)}`);
         }
     }
+    assert.ok(cmsPosts.length > 50, `checked ${cmsPosts.length} CMS posts`);
     assert.deepEqual(offenders, []);
-    assert.match(blog.getPostBySlug('upsc-cms-last-5-days-strategy').body, /Practise the CBT review flow/);
+});
+
+test('no CMS page, data file or llms text calls the UPSC CMS written exam computer-based', () => {
+    // Whole files about CMS: any computer-based wording is a claim about CMS.
+    const CMS_ONLY = /^(src\/app\/cms\/|src\/app\/guides\/upsc-cms|src\/lib\/cutoffData\.ts$|public\/llms(-full)?\.txt$)/;
+    // The INI-CET column and card of /cms/vs-ini-cet.
+    const OTHER_EXAM_TEXT = { 'src/app/cms/vs-ini-cet/page.tsx': [/>CBT \(online\)</g, /AI tutor and CBT-style mocks/g] };
+    const offenders = [];
+    let cmsOnly = 0;
+    for (const file of PUBLIC_SOURCES) {
+        const rel = path.relative(FRONTEND, file).split(path.sep).join('/');
+        if (!existsSync(file) || rel.startsWith('src/content/')) continue; // posts: the blog test above
+        let text = readFileSync(file, 'utf8');
+        for (const re of OTHER_EXAM_TEXT[rel] ?? []) text = text.replace(re, '');
+        const only = CMS_ONLY.test(rel);
+        if (only) cmsOnly += 1;
+        for (const s of cmsModeClaims(text)) {
+            // Elsewhere, only a sentence that names CMS is about CMS.
+            if (only || /\bCMS\b|UPSC_CMS|Combined Medical/.test(s)) offenders.push(`${rel}: ${s.slice(0, 120)}`);
+        }
+    }
+    assert.ok(cmsOnly >= 10, `scanned ${cmsOnly} CMS-only files`);
+    assert.deepEqual(offenders, []);
+    // Mode values come from the shared constant (exam-patterns-and-tools.test.mjs pins it).
+    assert.match(read('src/app/cms/page.tsx'), /\{ label: 'Mode', value: UPSC_CMS_PATTERN\.mode \}/);
+    assert.match(read('src/app/cms/vs-ini-cet/page.tsx'), />\{UPSC_CMS_PATTERN\.mode\}<\/td>/);
+    assert.equal(exams.EXAM_CONFIGS.cms.pattern.type, `${ep.UPSC_CMS_PATTERN.mode} + Personality Test`);
+    // The UPSC CMS block of the multi-exam Medical Officer guide.
+    const mo = read('src/app/guides/medical-officer-jobs/page.tsx');
+    const start = mo.indexOf('<h3>UPSC CMS');
+    const cmsBlock = mo.slice(start, mo.indexOf('<h3>', start + 1));
+    assert.match(cmsBlock, /pen-and-paper test with an OMR answer sheet/);
+    assert.deepEqual(cmsModeClaims(cmsBlock), []);
+    // The homepage simulator card sits under "mimic UPSC CMS exam conditions".
+    assert.doesNotMatch(read('src/app/_landing/LandingPage.tsx'), /actual test software|Realistic CBT/);
 });
 
 test('blog: social images use the generated per-post card, never a missing /blog/og file', () => {

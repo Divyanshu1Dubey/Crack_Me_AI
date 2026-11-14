@@ -25,7 +25,7 @@ const content: ExamLandingContent = {
         { number: CMS_PYQ_COUNT, label: 'UPSC CMS PYQs' },
     ],
     pattern: [
-        { label: 'UPSC CMS', value: '240 MCQs, 2 papers, one-third negative marking (CBT)' },
+        { label: 'UPSC CMS', value: '240 MCQs, 2 papers, one-third negative marking (pen-and-paper, OMR answer sheet)' },
         { label: 'State PSC MO', value: '100-200 MCQs, 60-120 min, varies by state' },
         { label: 'AIIMS / PGIMER MO', value: 'CBT 100 MCQs, 90 min' },
         { label: 'ESIC IMO Gr-II', value: 'CBT 100 MCQs, 60 min' },

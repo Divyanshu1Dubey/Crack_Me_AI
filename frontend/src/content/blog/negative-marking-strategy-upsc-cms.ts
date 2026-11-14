@@ -18,7 +18,7 @@ const exWrong = 30;
 const post: BlogPost = {
     slug: 'negative-marking-strategy-upsc-cms',
     title: 'Negative Marking Strategy for UPSC CMS: When to Attempt, Skip or Guess (One-Third Penalty per Wrong Answer)',
-    description: `Negative marking strategy for UPSC CMS (+${fmt(c)} / −${fmt(p)} per question) — when to attempt, skip, or guess. Expected-value analysis of the one-third penalty in the computer-based test.`,
+    description: `Negative marking strategy for UPSC CMS (+${fmt(c)} / −${fmt(p)} per question) — when to attempt, skip, or guess. Expected-value analysis of the one-third penalty in the pen-and-paper (OMR) exam.`,
     excerpt: `Negative marking strategy for UPSC CMS (+${fmt(c)} / −${fmt(p)}) — when to attempt, skip, or guess, and why eliminating even one option makes a guess worth it.`,
     coverImage: '/blog/og/negative-marking-strategy-cover.png',
     category: 'Exam Strategy',
@@ -30,8 +30,8 @@ const post: BlogPost = {
     author: 'CrackCMS Editorial Team',
     authorRole: 'Clinical Content Editors, CrackCMS',
     datePublished: '2026-09-19',
-    dateModified: '2026-11-01',
-    updatedAt: '2026-11-01',
+    dateModified: '2026-11-14',
+    updatedAt: '2026-11-14',
     readingTime: '7 min',
     wordCount: 2000,
     primaryCta: { label: 'Try Score Calculator', href: '/tools/score-calculator' },
@@ -50,7 +50,8 @@ const post: BlogPost = {
     references: [],
     revisionLog: [
         { date: '2026-09-19', note: 'Initial publication' },
-        { date: '2026-11-01', note: 'Corrected the marking scheme to the UPSC CMS notice (one-third of 2.08 per wrong answer, both papers, computer-based test) and recomputed the expected values.' },
+        { date: '2026-11-01', note: 'Corrected the marking scheme to the UPSC CMS notice (one-third of 2.08 per wrong answer, both papers) and recomputed the expected values.' },
+        { date: '2026-11-14', note: 'Corrected the exam mode: UPSC CMS is a pen-and-paper exam with an OMR answer sheet, as the cover of the official 2026 test booklet shows; the earlier note here called it computer-based. Rewrote the marking and review tips for paper.' },
     ],
     body: `## UPSC CMS Marking Scheme
 
@@ -60,7 +61,7 @@ Both papers follow the same rule. Each paper has ${paper.questions} questions fo
 - Wrong answer: **one-third** of that, about **−${fmt(p)}**
 - Unanswered: **0**
 
-The exam is a computer-based test, so you mark answers on screen as you go.
+The exam is pen-and-paper: you shade each answer on a separate OMR answer sheet, so budget time for bubbling your final choices.
 
 ## Expected Value Analysis
 
@@ -79,11 +80,11 @@ The one-third penalty is designed so that blind guessing on a four-option questi
 
 1. Can I eliminate 2 or more options? -> Guess
 2. Can I eliminate 1 option? -> Guess (the expected value is positive, though small)
-3. Can I eliminate 0? -> Mark for review and move on
+3. Can I eliminate 0? -> Note the question number on your rough sheet and move on
 
 ## Practical Tips
 
-Use the last 10 minutes for reviewing questions marked for review. Never change an answer unless you find a definite error in your reasoning.`,
+Use the last 10 minutes for the questions you noted for review, and check that every answer you chose is shaded against the right question number on the OMR sheet. Never change an answer unless you find a definite error in your reasoning.`,
     prelude: undefined,
     outro: undefined,
     pinned: false,

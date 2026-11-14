@@ -5,6 +5,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import { ArrowRight } from 'lucide-react';
 import Script from 'next/script';
 import { CMS_PYQ_COUNT } from '@/lib/bankStats';
+import { UPSC_CMS_PATTERN } from '@/lib/examPatterns';
 
 export const metadata: Metadata = {
     title: 'UPSC CMS vs INI-CET — Which is Better for MD/MS After MBBS?',
@@ -89,7 +90,7 @@ export default function CMSVsINICETPage() {
                                 <tr><td className="border border-border px-4 py-3 font-semibold">Frequency</td><td className="border border-border px-4 py-3">Once a year (Aug)</td><td className="border border-border px-4 py-3">Twice a year (Jan + Jul)</td></tr>
                                 <tr><td className="border border-border px-4 py-3 font-semibold">Pattern</td><td className="border border-border px-4 py-3">240 MCQs, 2 papers, 2 hrs each, 500 written marks + 100-mark Personality Test</td><td className="border border-border px-4 py-3">200 MCQs, 1 paper, 3 hours, 200 marks</td></tr>
                                 <tr><td className="border border-border px-4 py-3 font-semibold">Negative marking</td><td className="border border-border px-4 py-3">One-third of the question's marks (≈ −0.69 of +2.08)</td><td className="border border-border px-4 py-3">One-third of a mark (−1/3 of +1)</td></tr>
-                                <tr><td className="border border-border px-4 py-3 font-semibold">Mode</td><td className="border border-border px-4 py-3">Computer-Based Test (CBT)</td><td className="border border-border px-4 py-3">CBT (online)</td></tr>
+                                <tr><td className="border border-border px-4 py-3 font-semibold">Mode</td><td className="border border-border px-4 py-3">{UPSC_CMS_PATTERN.mode}</td><td className="border border-border px-4 py-3">CBT (online)</td></tr>
                                 <tr><td className="border border-border px-4 py-3 font-semibold">Outcome</td><td className="border border-border px-4 py-3">Medical Officer / GDMO post</td><td className="border border-border px-4 py-3">MD/MS seat at INIs</td></tr>
                                 <tr><td className="border border-border px-4 py-3 font-semibold">Starting income</td><td className="border border-border px-4 py-3">₹80k-₹1.2L from day one</td><td className="border border-border px-4 py-3">₹90k-₹1.1L stipend during residency</td></tr>
                                 <tr><td className="border border-border px-4 py-3 font-semibold">Long-term earnings</td><td className="border border-border px-4 py-3">₹1.5L-₹2L (govt peak)</td><td className="border border-border px-4 py-3">₹5L-₹50L+ (clinical + academic)</td></tr>

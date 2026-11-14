@@ -33,8 +33,8 @@ const post: BlogPost = {
     author: 'CrackCMS Editorial Team',
     authorRole: 'Clinical Content Editors, CrackCMS',
     datePublished: '2026-08-03',
-    dateModified: '2026-08-03',
-    updatedAt: '2026-08-03',
+    dateModified: '2026-11-14',
+    updatedAt: '2026-11-14',
     readingTime: '13 min',
     toc: [
         { id: 'why-cms-is-not-neet-pg', label: 'Why CMS ≠ NEET PG (and why that matters)' },
@@ -74,6 +74,7 @@ const post: BlogPost = {
     ],
     revisionLog: [
         { date: '2026-08-03', note: 'Initial publication. Strategy aligned with the 2026 cycle.' },
+        { date: '2026-11-14', note: 'Corrected the mock-test advice: UPSC CMS is a pen-and-paper exam with an OMR answer sheet, so the simulator gives realistic timing, not the exam format. The diagnostic mock is two papers of 120 questions (the post said 250 questions, the marks of one paper).' },
     ],
     faqs: [
         {
@@ -128,7 +129,7 @@ The right preparation strategy for UPSC CMS is therefore *not* the NEET PG strat
 
 Before the plan starts, spend **one day** doing these five things:
 
-1. **Take a diagnostic mock.** Sit a 250-question, timed CMS mock on the [CrackCMS Simulator](/simulator). Don't prep for it. Just see where you stand. (CrackCMS users: use "Diagnostic 1".)
+1. **Take a diagnostic mock.** Sit a full, timed CMS mock (two papers of 120 questions, two hours each) on the [CrackCMS Simulator](/simulator). Don't prep for it. Just see where you stand. (CrackCMS users: use "Diagnostic 1".)
 2. **Score it by subject.** Find your subject-wise split. If Medicine is below 50%, the plan below will fix it. If PSM is below 30%, you need extra PSM time in month 1.
 3. **Make a topic-weakness list.** The mock's "topic analysis" tells you which *topics* you missed, not just subjects. Keep this list — you will use it in month 5.
 4. **Decide your daily budget.** 2, 4, or 6 hours/day. The plan below has variants for each.
@@ -202,7 +203,7 @@ By the end of Month 4 you will know your weakest topics — and crucially, you w
 
 ### Week-by-week
 
-- **Week 1** — Full-length CMS mock every other day (3 mocks). Score each. Use the CrackCMS [Simulator](/simulator) for realistic CBT conditions.
+- **Week 1** — Full-length CMS mock every other day (3 mocks). Score each. Use the CrackCMS [Simulator](/simulator) for realistic timed conditions.
 - **Week 2** — Subject tests: 50 questions each on Medicine, Surgery, OBG, PSM, Paediatrics. Identify the subject where you are weakest.
 - **Week 3** — **Weak-area mop-up.** Re-read + re-PYQ every topic where your mock score was below 60%. This is where the diagnostic from Step 0 pays off.
 - **Week 4** — Two more full-length mocks (CMS 2017 + CMS 2019). Score targets: **≥ 290/600** for General category, **≥ 280** for OBC/EWS, **≥ 245** for SC/ST.

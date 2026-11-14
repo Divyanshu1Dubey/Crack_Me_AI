@@ -21,7 +21,7 @@ def run():
             "name": "UPSC CMS",
             "conducting_body": "UPSC",
             "vacancies": "1,358 vacancies (854 Cat-I, 494 Cat-II)",
-            "exam_pattern_summary": "CBT 2x250 marks + 100-mark Personality Test",
+            "exam_pattern_summary": "Pen-and-paper (OMR) 2x250 marks + 100-mark Personality Test",
             "source_url": "https://upsc.gov.in"
         }
     )

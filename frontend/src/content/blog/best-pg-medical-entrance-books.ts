@@ -33,8 +33,8 @@ const post: BlogPost = {
     author: 'CrackCMS Editorial Team',
     authorRole: 'Clinical Content Editors, CrackCMS',
     datePublished: '2026-08-06',
-    dateModified: '2026-08-06',
-    updatedAt: '2026-08-06',
+    dateModified: '2026-11-14',
+    updatedAt: '2026-11-14',
     readingTime: '12 min',
     toc: [
         { id: 'why-this-list', label: 'Why this list (and how every book on it is verified)' },
@@ -76,6 +76,7 @@ const post: BlogPost = {
     ],
     revisionLog: [
         { date: '2026-08-06', note: 'Initial publication. Every book listed has been cross-referenced against UPSC CMS / NEET PG / INI-CET previous-year questions on the CrackCMS PYQ archive.' },
+        { date: '2026-11-14', note: 'Described the simulator mocks as online mocks: UPSC CMS itself is a pen-and-paper exam with an OMR answer sheet.' },
     ],
     faqs: [
         {
@@ -256,7 +257,7 @@ The textbook is the *foundation*. The PYQ bank + mock simulator are the *crammin
 | Resource | What it covers | Use it for |
 |---|---|---|
 | **CrackCMS PYQ archive** ([/questions](/questions)) | UPSC CMS + NEET PG + INI-CET PYQs, tagged by subject + topic + year | Solving previous-year questions after every chapter read |
-| **CrackCMS Simulator** ([/simulator](/simulator)) | Full-length CBT mocks with realistic timing + negative marking | Mock tests in the last 30–60 days |
+| **CrackCMS Simulator** ([/simulator](/simulator)) | Full-length online mocks with realistic timing + negative marking | Mock tests in the last 30–60 days |
 | **CrackCMS AI Tutor** ([/ai-tutor](/ai-tutor)) | Explains every PYQ answer with the underlying textbook reference | Doubts + on-demand explanations |
 | **NBE / AIIMS / UPSC official PYQs** | The actual previous-year papers | Final-week sanity check |
 

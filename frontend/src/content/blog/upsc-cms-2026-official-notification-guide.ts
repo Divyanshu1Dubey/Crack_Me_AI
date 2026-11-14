@@ -37,13 +37,13 @@ const post: BlogPost = {
     author: 'CrackCMS Editorial Team',
     authorRole: 'Clinical Content Editors, CrackCMS',
     datePublished: '2026-07-30',
-    dateModified: '2026-11-01',
-    updatedAt: '2026-11-01',
+    dateModified: '2026-11-14',
+    updatedAt: '2026-11-14',
     readingTime: '9 min',
     toc: [
         { id: 'upsc-cms-2026-key-dates', label: 'UPSC CMS 2026 — key dates at a glance' },
         { id: 'vacancies', label: 'Vacancies: 1,358 Medical Officer posts' },
-        { id: 'exam-pattern', label: 'Exam pattern (CBT, two papers)' },
+        { id: 'exam-pattern', label: 'Exam pattern (pen-and-paper, two papers)' },
         { id: 'eligibility', label: 'Eligibility — nationality, degree, age' },
         { id: 'syllisbus-overview', label: 'Syllabus overview' },
         { id: 'admit-card', label: 'Admit card' },
@@ -80,11 +80,12 @@ const post: BlogPost = {
     revisionLog: [
         { date: '2026-07-30', note: 'Initial publication. Dates, vacancies, pattern, and eligibility verified against the official UPSC CMS 2026 notification page on upsc.gov.in.' },
         { date: '2026-11-01', note: 'Added a status note: the written exam was held on 02 August 2026; result and personality-test dates are on upsc.gov.in.' },
+        { date: '2026-11-14', note: 'Corrected the exam mode: the 2026 papers were pen-and-paper, with a printed test booklet (series A–D) and a separate OMR answer sheet, as the cover of the official Paper I test booklet shows.' },
     ],
     faqs: [
         {
             q: 'When was the UPSC CMS 2026 exam?',
-            a: 'The UPSC Combined Medical Services Examination 2026 was held on 02 August 2026 (Sunday), conducted as a Computer-Based Test (CBT) on a single day — the date given in the official UPSC CMS 2026 notification on upsc.gov.in.',
+            a: 'The UPSC Combined Medical Services Examination 2026 was held on 02 August 2026 (Sunday) — the date given in the official UPSC CMS 2026 notification on upsc.gov.in. It was a single-day, pen-and-paper exam: a printed test booklet (series A, B, C or D) and a separate OMR answer sheet.',
         },
         {
             q: 'When was the UPSC CMS 2026 notification released?',
@@ -96,7 +97,7 @@ const post: BlogPost = {
         },
         {
             q: 'What is the UPSC CMS 2026 exam pattern?',
-            a: 'Two papers on the same day, both Computer-Based Test (CBT). Paper I: General Medicine and Paediatrics, 9:30 AM – 11:30 AM. Paper II: Surgery, Gynaecology & Obstetrics, and Preventive & Social Medicine, 2:00 PM – 4:00 PM. Total written marks: 500 (250 + 250). Personality Test: 100 marks.',
+            a: 'Two papers on the same day, both pen-and-paper: a printed test booklet (series A–D) and an OMR answer sheet. Paper I: General Medicine and Paediatrics, 9:30 AM – 11:30 AM. Paper II: Surgery, Gynaecology & Obstetrics, and Preventive & Social Medicine, 2:00 PM – 4:00 PM. Total written marks: 500 (250 + 250). Personality Test: 100 marks.',
         },
         {
             q: 'What is the eligibility for UPSC CMS 2026?',
@@ -154,9 +155,9 @@ The UPSC CMS 2026 notification advertises **1,358 Medical Officer posts** across
 
 ---
 
-## Exam pattern (CBT, two papers)
+## Exam pattern (pen-and-paper, two papers)
 
-The UPSC CMS 2026 exam is conducted as a **Computer-Based Test (CBT) on a single day**. The pattern is:
+The UPSC CMS 2026 exam is conducted as a **pen-and-paper test on a single day**: each paper comes as a printed test booklet (series A, B, C or D) with a separate OMR answer sheet. The pattern is:
 
 | Paper | Time | Subjects | Marks |
 |---|---|---|---|
@@ -168,7 +169,7 @@ The UPSC CMS 2026 exam is conducted as a **Computer-Based Test (CBT) on a single
 
 Key points to remember:
 
-- The exam is **CBT**, not pen-and-paper. There is no OMR transfer step.
+- The exam is **pen-and-paper**. You mark every response on the separate OMR answer sheet and hand in only the answer sheet; you may take the test booklet away.
 - Both papers are on the **same day** (02 August 2026).
 - The two papers are scheduled with a gap in the middle of the day.
 - The **total written marks = 500** (250 + 250). The Personality Test adds 100 marks.
@@ -246,7 +247,7 @@ If you find an error in this post, please [report it to our editorial team](/edi
 
 ### When is the UPSC CMS 2026 exam?
 
-The UPSC Combined Medical Services Examination 2026 is on **02 August 2026**, conducted as a Computer-Based Test (CBT) on a single day. Source: [upsc.gov.in](https://upsc.gov.in/examinations/combined-medical-services-examination).
+The UPSC Combined Medical Services Examination 2026 is on **02 August 2026**, on a single day, as a pen-and-paper test with an OMR answer sheet. Source: [upsc.gov.in](https://upsc.gov.in/examinations/combined-medical-services-examination).
 
 ### When was the UPSC CMS 2026 notification released?
 
@@ -258,7 +259,7 @@ The notification was released on **11 March 2026**, with the application window 
 
 ### What is the exam pattern?
 
-Two papers, CBT, same day. Paper I (General Medicine & Paediatrics) 9:30 AM – 11:30 AM. Paper II (Surgery, Gynaecology & Obstetrics, PSM) 2:00 PM – 4:00 PM. Written total = 500 marks (250 + 250). Personality Test = 100 marks.
+Two papers, pen-and-paper (OMR answer sheet), same day. Paper I (General Medicine & Paediatrics) 9:30 AM – 11:30 AM. Paper II (Surgery, Gynaecology & Obstetrics, PSM) 2:00 PM – 4:00 PM. Written total = 500 marks (250 + 250). Personality Test = 100 marks.
 
 ### What is the eligibility?
 

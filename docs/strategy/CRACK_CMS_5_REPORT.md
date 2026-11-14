@@ -12,7 +12,7 @@ lists what was not done and the decisions that belong to the owner.
 
 | Item | State (2026-11-14) |
 |---|---|
-| Branch | `feat/crack-cms-3-tools-blog`, 15 commits ahead of `origin/main` (`edc31f9`); **not pushed** (this machine has no git credentials for the worktree; the owner pushes) |
+| Branch | `feat/crack-cms-3-tools-blog`, 16 commits ahead of `origin/main` (`edc31f9`); **not pushed** (this machine has no git credentials for the worktree; the owner pushes) |
 | Pull request | not opened yet; the body is ready (`gh pr create` command in the final report) |
 | Production | not touched. Production runs `main` on Railway (`cracklabs` database). Nothing in this branch is live until the owner merges and deploys. |
 | Open from earlier work | the AI answer-key review ships with #84. Confirm the import after it is live with `python manage.py import_bundled_key_audit`; a dry run that says "already imported" means it is done. |
@@ -26,7 +26,8 @@ lists what was not done and the decisions that belong to the owner.
 | `8d886fe` | 10 calculators, "My tools" (saved + recent), related articles on tool pages, tool feedback (§5) |
 | `baff52f` | `/corrections` log, review-due reminders, sources and images policy, reference link check (§6) |
 | `3794d07` | content-and-trust metrics, official-source change monitor, filtered openings with a jobs e-mail sign-up (§7) |
-| this report | `CRACK_CMS_5_REPORT.md` and `docs/strategy/crack-cms-5/` (research) |
+| `83a9f5d` | `CRACK_CMS_5_REPORT.md` and `docs/strategy/crack-cms-5/` (research) |
+| last | UPSC CMS exam mode corrected site-wide to pen-and-paper (OMR), from the official 2026 test booklet (§9.3) |
 
 ## 2. Rules followed
 
@@ -43,7 +44,9 @@ lists what was not done and the decisions that belong to the owner.
   - The keyword file has no volumes.
   - The metrics panel shows Search Console as not connected.
 - **No payments or pricing changes.**
-- **Exam mode left as it is (CBT vs OMR).** It is still the owner's call (§9).
+- **Exam mode changed only on primary evidence.** The site called the UPSC CMS written exam computer-based. It was
+  corrected to pen-and-paper (OMR) only after reading the cover of UPSC's official CMS 2026 Paper I test booklet
+  (§9.3).
 
 ## 3. Technical SEO
 
@@ -229,13 +232,28 @@ longer show a points badge.
    - Clinical rewrites should be read by a doctor.
    - Replace the dead links named in 4 of them first.
    - Record a medical review only after a real one.
-3. **Exam mode (CBT or OMR).** The site says computer-based in about 57 sentences across 21 files, and a guard test
-   enforces it.
-   - **Evidence against:** the writers read the CMS 2026 notice and the 2 August 2026 booklet as pen-and-paper OMR.
-     The 5.0 research found UPSC's only computer-based CMS page last updated 27 Jun 2019 (`competitors.md`,
-     finding 8).
-   - **Action:** confirm from the notice or the admit card. Then change the files and the test together, and apply
-     the two dependent proposals.
+3. **Exam mode: resolved and corrected (pen-and-paper, OMR).**
+   - **Evidence:** the cover of UPSC's official CMS 2026 Paper I test booklet (Series A, 2 August 2026) tells
+     candidates to encode their Roll Number and Test Booklet Series (A, B, C or D) "in the OMR Answer Sheet", to mark
+     responses "ONLY on the separate Answer Sheet", and to hand in "only the Answer Sheet". The 5.0 research had also
+     found UPSC's only computer-based CMS page last updated in 2019.
+   - **What changed:**
+     - `UPSC_CMS_PATTERN.mode` (now "Pen-and-paper objective test (OMR answer sheet)").
+     - The CMS pages, guides and comparisons.
+     - `llms.txt`.
+     - The `/resources` guide.
+     - 9 static posts, with a dated revision line each, plus their seed copy.
+     - The notes of 3 proposals.
+     - The tests, which now fail if any CMS text calls the written exam computer-based.
+
+     NEET PG, INI-CET and FMGE stay computer-based.
+   - **Your check after deploy:** `seed_blogs` (run on every deploy) updates the 9 posts unless they were edited in
+     the admin. The release log names any it kept; correct those at `/admin/blog`, or run
+     `python manage.py seed_blogs --update --slug <slug>`.
+   - **Proposals:** the two dependent proposals (`time-management-upsc-cms-paper`, `omr-filling-mistakes-upsc-cms`) no
+     longer wait on this decision. They still need the editor's review like every proposal.
+   - **Not changed:** the AI knowledge-base note `backend/Medura_Train/web_knowledge/wiki_cms_overview.md` says CMSE
+     2014 introduced a computer-based mode. That is historical, and the RAG store is only rebuilt by `train_ai`.
 4. **UPSC CMS 2027 dates.** The research read UPSC's 2027 calendar (as on 20.05.2026): notification 03.03.2027, last
    date 23.03.2027, examination 18.07.2027 ([PDF](https://www.upsc.gov.in/sites/default/files/Calendar-Year-2027-Engl-200526_0.pdf)).
    The site has no 2027 date. Check the PDF, then publish a 2027 page with a countdown, labelled tentative until the
@@ -315,6 +333,6 @@ committed. Evidence and assumptions are kept apart in every file:
 - **Sending:** no e-mail, alert or campaign sent, and no sender built.
 - **Pages not built:** the official-facts register, the 2027 page, the Pratibha Setu hub and the DAF guide (the top
   research items). They need the owner's go-ahead and, for dates, a fresh check of UPSC's documents.
-- **Exam-mode text:** not changed (decision 3).
+- **2027 dates:** not published. UPSC's 2027 calendar was not downloaded, so its dates are still unverified here.
 - **Blocked URLs:** not checked by hand, and the dead links were not replaced (left to the editor with notes).
 - **Measurement:** no search, traffic or revenue figure (no data source).

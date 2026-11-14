@@ -26,7 +26,20 @@ test('UPSC CMS pattern matches the notice: 2 x 120 Qs, 250 marks each, 500 + 100
     assert.equal(p.writtenMarks, 500);
     assert.equal(p.personalityTestMarks, 100);
     assert.equal(p.totalMarks, 600);
-    assert.match(p.mode, /Computer-Based/);
+});
+
+test('UPSC CMS mode is pen-and-paper with an OMR answer sheet (the CMS 2026 test booklet), here and in the backend guide', () => {
+    const p = ep.UPSC_CMS_PATTERN;
+    assert.equal(p.mode, 'Pen-and-paper objective test (OMR answer sheet)');
+    assert.equal(p.modeShort, 'OMR');
+    // NEET PG, INI-CET and FMGE stay computer-based.
+    for (const other of [ep.NEET_PG_PATTERN, ep.INI_CET_PATTERN, ep.FMGE_PATTERN]) assert.equal(other.mode, 'Computer-Based Test (CBT)');
+    const src = readFileSync(fileURLToPath(new URL('../../src/lib/examPatterns.ts', import.meta.url)), 'utf8');
+    assert.match(src, /cover of the official CMS 2026\s+\* Paper I test booklet/);
+    assert.doesNotMatch(src, /Part I is a Computer Based Examination/);
+    // /resources renders the backend guide's mode (resources/views.py ExamGuideView).
+    const views = readFileSync(fileURLToPath(new URL('../../../backend/resources/views.py', import.meta.url)), 'utf8');
+    assert.equal(views.match(/'mode': '([^']*)'/)[1], p.mode);
 });
 
 test('CMS marking: +2.08 per correct, one-third (0.69) per wrong', () => {

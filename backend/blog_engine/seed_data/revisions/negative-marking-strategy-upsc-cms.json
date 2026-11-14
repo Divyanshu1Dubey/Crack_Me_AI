@@ -48,7 +48,7 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11368994/"
   }
  ],
- "notes": "Kept the correct expected-value figures and added the break-even derivation, a confidence table, a worked example, elimination tactics and evidence on answer changing and risk aversion; replaced 'never change an answer' with evidence-based advice. Removed the statement that CMS is computer-based because the UPSC site returned 403 in this session, so an editor may restore it after checking the current notice; title shortened to 70 characters.",
+ "notes": "Kept the correct expected-value figures and added the break-even derivation, a confidence table, a worked example, elimination tactics and evidence on answer changing and risk aversion; replaced 'never change an answer' with evidence-based advice. Removed the statement that CMS is computer-based (the UPSC site returned 403 in this session); on 2026-11-14 the official CMS 2026 test booklet confirmed a pen-and-paper exam with an OMR answer sheet, so the statement must not be restored; title shortened to 70 characters.",
  "sources_checked": [
   "https://www.upsc.gov.in/examinations/Combined%20Medical%20Services%20Examination%2C%202026",
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6806526/",

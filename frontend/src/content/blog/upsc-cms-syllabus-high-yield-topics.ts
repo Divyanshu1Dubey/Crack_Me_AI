@@ -36,8 +36,8 @@ const post: BlogPost = {
     author: 'CrackCMS Editorial Team',
     authorRole: 'Clinical Content Editors, CrackCMS',
     datePublished: '2026-08-01',
-    dateModified: '2026-08-01',
-    updatedAt: '2026-08-01',
+    dateModified: '2026-11-14',
+    updatedAt: '2026-11-14',
     readingTime: '16 min',
     toc: [
         { id: 'why-this-post', label: 'Why this post exists (and why syllabus alone is not enough)' },
@@ -80,11 +80,12 @@ const post: BlogPost = {
     ],
     revisionLog: [
         { date: '2026-08-01', note: 'Initial publication. Subject weightage derived from analysis of UPSC CMS PYQs 2014–2024 on the CrackCMS archive.' },
+        { date: '2026-11-14', note: 'Corrected the exam mode in the FAQ: both 2026 papers were pen-and-paper (a printed test booklet, series A–D, and an OMR answer sheet), as the cover of the official test booklet shows.' },
     ],
     faqs: [
         {
             q: 'How many papers are there in UPSC CMS 2026?',
-            a: 'Two papers on the same day, both Computer-Based Test (CBT). Paper I — General Medicine and Paediatrics (250 marks). Paper II — Surgery, Gynaecology & Obstetrics, and Preventive & Social Medicine (250 marks). Personality Test adds 100 marks.',
+            a: 'Two papers on the same day, both on paper: a printed test booklet (series A–D) and a separate OMR answer sheet. Paper I — General Medicine and Paediatrics (250 marks). Paper II — Surgery, Gynaecology & Obstetrics, and Preventive & Social Medicine (250 marks). Personality Test adds 100 marks.',
         },
         {
             q: 'Which subject has the highest weightage in UPSC CMS?',
@@ -369,7 +370,7 @@ This plan is intentionally tight. The point is not to learn everything — the p
 
 ### How many papers are there in UPSC CMS 2026?
 
-Two papers on the same day, both CBT. Paper I — General Medicine and Paediatrics (250 marks). Paper II — Surgery, Gynaecology & Obstetrics, and Preventive & Social Medicine (250 marks). Personality Test adds 100 marks.
+Two papers on the same day, both on paper: a printed test booklet (series A–D) and a separate OMR answer sheet. Paper I — General Medicine and Paediatrics (250 marks). Paper II — Surgery, Gynaecology & Obstetrics, and Preventive & Social Medicine (250 marks). Personality Test adds 100 marks.
 
 ### Which subject has the highest weightage in UPSC CMS?
 

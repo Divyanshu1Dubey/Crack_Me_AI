@@ -2,9 +2,9 @@ import type { BlogPost } from '@/lib/blog';
 
 const post: BlogPost = {
     slug: 'omr-filling-mistakes-upsc-cms',
-    title: '10 OMR Filling Mistakes in Pen-and-Paper Medical Exams (UPSC CMS Is Now Computer-Based)',
-    description: 'UPSC CMS is now a computer-based test with no OMR sheet. If you still sit a pen-and-paper (OMR) medical exam, these are the most common bubbling mistakes — skipped rows, misaligned answers, half-erased bubbles — and how to avoid each.',
-    excerpt: 'UPSC CMS is now computer-based, so there is no OMR sheet. For pen-and-paper medical exams, these are the OMR mistakes that cost marks — and how to avoid them.',
+    title: 'OMR Filling Mistakes to Avoid in UPSC CMS and Other Pen-and-Paper Medical Exams',
+    description: 'UPSC CMS is a pen-and-paper exam with an OMR answer sheet. These are the most common bubbling mistakes — skipped rows, misaligned answers, half-erased bubbles — and how to avoid each.',
+    excerpt: 'UPSC CMS is a pen-and-paper exam with an OMR answer sheet. These are the OMR mistakes that cost marks — and how to avoid them.',
     coverImage: '/blog/og/omr-mistakes-upsc-cms-cover.png',
     category: 'Exam Strategy',
     subcategory: 'Exam Day',
@@ -15,14 +15,14 @@ const post: BlogPost = {
     author: 'CrackCMS Editorial Team',
     authorRole: 'Clinical Content Editors, CrackCMS',
     datePublished: '2026-09-19',
-    dateModified: '2026-11-01',
-    updatedAt: '2026-11-01',
+    dateModified: '2026-11-14',
+    updatedAt: '2026-11-14',
     readingTime: '6 min',
     wordCount: 1800,
-    primaryCta: { label: 'Practice with Real Exam Interface', href: '/simulator' },
+    primaryCta: { label: 'Try a Timed Mock Test', href: '/simulator' },
     relatedExamPaths: ['/cms'],
     faqs: [
-        { q: 'Does UPSC CMS use an OMR sheet?', a: 'No. UPSC CMS is a computer-based test: you select each answer on screen and there is no OMR sheet to fill. The advice below applies to pen-and-paper (OMR) exams.' },
+        { q: 'Does UPSC CMS use an OMR sheet?', a: 'Yes. UPSC CMS is a pen-and-paper exam: in the 2026 examination each paper came as a printed test booklet (series A, B, C or D), and candidates marked every response on a separate OMR answer sheet, the only sheet they handed in. Check each year\'s notice and admit card for the exact instructions.' },
         { q: 'What is the most common OMR mistake?', a: 'The most common mistake is leaving OMR bubbling until the end. Candidates run out of time and leave questions blank despite knowing the answers. Bubble every 10-15 questions.' },
         { q: 'Can I change my OMR answer?', a: 'Yes — use a soft eraser to fully erase and then fill the new circle completely. A half-erased mark may be read as two answers (both wrong).' },
         { q: 'What if I skip a question number by mistake?', a: 'This is catastrophic — every subsequent answer shifts by one. Stay alert, and during the review pass, verify question numbers match before bubbling.' },
@@ -36,9 +36,10 @@ const post: BlogPost = {
     references: [],
     revisionLog: [
         { date: '2026-09-19', note: 'Initial publication' },
-        { date: '2026-11-01', note: 'Noted that UPSC CMS is a computer-based test with no OMR sheet; the advice applies to pen-and-paper exams.' },
+        { date: '2026-11-01', note: 'Added a note, since withdrawn, saying UPSC CMS had become computer-based with no OMR sheet.' },
+        { date: '2026-11-14', note: 'Corrected the exam mode: UPSC CMS is a pen-and-paper exam with an OMR answer sheet (in 2026 a printed test booklet, series A–D, and a separate answer sheet, as the cover of the official test booklet shows), so this advice applies to it. Title corrected: the post lists four mistakes, not ten.' },
     ],
-    body: `> **Update (Nov 2026):** UPSC CMS is a computer-based test (CBT) — there is no OMR sheet to fill. The mistakes below apply to pen-and-paper (OMR) exams. For UPSC CMS, practise the on-screen interface in the [exam simulator](/simulator) instead.
+    body: `> **Correction (Nov 2026):** UPSC CMS is a pen-and-paper exam. In 2026 each paper came as a printed test booklet (series A, B, C or D) with a separate OMR answer sheet, so the mistakes below apply to it; an earlier note on this page said otherwise. Where the instructions on your admit card or answer sheet differ from a tip here (for example on pens or erasers), follow them.
 
 ## Mistake 1: Bubbling at the Last Minute
 

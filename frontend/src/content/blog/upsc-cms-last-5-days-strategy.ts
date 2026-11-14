@@ -32,8 +32,8 @@ const post: BlogPost = {
     author: 'CrackCMS Editorial Team',
     authorRole: 'Clinical Content Editors, CrackCMS',
     datePublished: '2026-07-28',
-    dateModified: '2026-11-01',
-    updatedAt: '2026-11-01',
+    dateModified: '2026-11-14',
+    updatedAt: '2026-11-14',
     readingTime: '16 min',
     toc: [
         { id: 'what-toppers-do-differently', label: 'What toppers do differently' },
@@ -93,7 +93,8 @@ const post: BlogPost = {
     revisionLog: [
         { date: '2026-07-28', note: 'Initial publication' },
         { date: '2026-07-29', note: 'Added UPSC notification reference, AHA ACLS citation, NFHS-5 reference; clarified OMR transfer-step timing; replaced placeholder FAQ with full answers.' },
-        { date: '2026-11-01', note: 'UPSC CMS is a computer-based test: replaced the OMR transfer, pencil and erasure advice with on-screen review tactics; corrected the per-wrong-answer penalty and the section weights; credited the CrackCMS Editorial Team.' },
+        { date: '2026-11-01', note: 'Replaced the OMR transfer, pencil and erasure advice with on-screen review tactics, on the mistaken view that UPSC CMS had become computer-based; corrected the per-wrong-answer penalty and the section weights; credited the CrackCMS Editorial Team.' },
+        { date: '2026-11-14', note: 'Corrected the exam mode: UPSC CMS is a pen-and-paper exam with an OMR answer sheet, as the cover of the official 2026 test booklet shows; replaced the on-screen review tactics with an OMR routine in black ball-point pen.' },
     ],
     faqs: [
         {
@@ -161,7 +162,7 @@ Sit a full-length, timed, exam-condition mock. Use the [CMS simulator](/simulato
 
 - 120 Qs in 120 minutes.
 - No looking up anything between questions. *Flag = skip.*
-- Practise the CBT review flow: keep the last 10 minutes to check the question palette for unanswered or marked-for-review questions, exactly as you will on exam day. UPSC CMS is a computer-based test, so there is no answer sheet to transfer to.
+- Practise the OMR routine: as you answer, also shade a printed OMR-style sheet with a black ball-point pen, and keep the last 10 minutes to check for blank or shifted rows, exactly as you will on exam day. UPSC CMS is a pen-and-paper exam, so bubbling time comes out of your 120 minutes.
 
 ### Lunch (12:00 – 1:00 PM)
 
@@ -288,7 +289,7 @@ A landmark 2008 Sleep journal study (Walker et al.) showed memory consolidation 
 - [ ] Watch (no smart-watch). Transparent water bottle (≤ 500 ml).
 - [ ] 2 plain glucose biscuits + a banana for the break between Paper I and Paper II.
 - [ ] Reach centre **75 minutes** before reporting time. Late = disqualification.
-- [ ] Read every option once before you click. **Click = commit:** change an answer only for a concrete reason (a misread stem, a missed "NOT"), never on a vague doubt.
+- [ ] Read every option once before you shade a bubble. **Shade = commit:** settle your answer before you mark the OMR sheet, and change your choice only for a concrete reason (a misread stem, a missed "NOT"), never on a vague doubt.
 - [ ] When you sit down and panic hits: **box-breathe 4 times, sip water, recall the 7 patterns.** You are ready.
 
 ---

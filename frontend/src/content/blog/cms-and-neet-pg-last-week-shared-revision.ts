@@ -41,8 +41,8 @@ const post: BlogPost = {
     author: 'CrackCMS Editorial Team',
     authorRole: 'Clinical Content Editors, CrackCMS',
     datePublished: '2026-07-28',
-    dateModified: '2026-11-01',
-    updatedAt: '2026-11-01',
+    dateModified: '2026-11-14',
+    updatedAt: '2026-11-14',
     readingTime: '18 min',
     toc: [
         { id: 'why-this-post-is-different', label: 'Why this post is different' },
@@ -105,6 +105,7 @@ const post: BlogPost = {
         { date: '2026-07-28', note: 'Initial publication' },
         { date: '2026-07-29', note: 'Added NBE NEET-PG reference, Surviving Sepsis 2021 citation, NFHS-5 link; updated 25-topic table with current Surviving Sepsis hour-1 bundle; clarified OMR vs online transfer timing for CMS.' },
         { date: '2026-11-01', note: 'Credited the CrackCMS Editorial Team; described the AI provider rotation without a provider count.' },
+        { date: '2026-11-14', note: 'Corrected the exam interface section: UPSC CMS is a pen-and-paper exam with an OMR answer sheet, as the cover of the official 2026 test booklet shows; NEET PG is the computer-based one.' },
     ],
     faqs: [
         {
@@ -224,7 +225,7 @@ Passive reading collapses under exam stress. Every late-week hour must be **reca
 
 ### Mistake #3: Ignoring the exam interface (CBT vs OMR)
 
-Per the official UPSC CMS 2026 notification, the exam is **Computer-Based Test (CBT)**, not pen-and-paper OMR. Practise the CBT interface in the [CMS simulator](/simulator) — get familiar with the question palette, marking-for-review, and time-left indicator. NEET PG is also CBT — practise the same interface. Use the tutorial screen on NEET PG for free marks.
+The official UPSC CMS 2026 test booklet shows a **pen-and-paper** exam: each paper comes as a printed test booklet (series A–D) with a separate OMR answer sheet. In your CMS mocks, shade a printed OMR-style sheet with a black ball-point pen and budget time for bubbling. NEET PG is a computer-based test (CBT): get familiar with the question palette, marking-for-review and the time-left indicator in the [simulator](/simulator). Use the tutorial screen on NEET PG for free marks.
 
 ### Mistake #4: Not triaging by marks-weight
 

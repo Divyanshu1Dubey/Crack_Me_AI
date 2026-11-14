@@ -102,7 +102,7 @@ export const EXAM_CONFIGS: Record<ExamConfig['slug'], ExamConfig> = {
       badgeText: 'UPSC',
     },
     pattern: {
-      type: 'Computer-Based Test (CBT) + Personality Test',
+      type: `${UPSC_CMS_PATTERN.mode} + Personality Test`,
       totalMarks: '500 Written + 100 Interview',
       duration: '2 hours per paper',
       negativeMarking: '-1/3rd penalty for wrong answers',

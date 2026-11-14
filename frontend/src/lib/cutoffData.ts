@@ -28,7 +28,7 @@ export const CMS_CUTOFFS: Record<number, CutoffContent> = {
         faqs: [
             {
                 q: 'When was UPSC CMS 2026?',
-                a: 'The UPSC CMS 2026 written exam was scheduled for 02 August 2026 (CBT, single day). The official notification was released on 11 March 2026, and the application window closed on 31 March 2026.',
+                a: 'The UPSC CMS 2026 written exam was scheduled for 02 August 2026 (single day, on paper: a printed test booklet in series A–D and an OMR answer sheet). The official notification was released on 11 March 2026, and the application window closed on 31 March 2026.',
             },
             {
                 q: 'What is the UPSC CMS 2026 cutoff?',

@@ -14,7 +14,7 @@ const penalty = round2(CMS_PENALTY_PER_WRONG).toFixed(2);
 const [paper1, paper2] = UPSC_CMS_PATTERN.papers;
 
 const title = 'UPSC CMS Exam Pattern 2026 — Papers, Marks, Negative Marking, Subjects';
-const description = `Complete UPSC CMS 2026 exam pattern: ${UPSC_CMS_PATTERN.papers.length} computer-based papers, ${UPSC_CMS_PATTERN.totalQuestions} MCQs, ${UPSC_CMS_PATTERN.writtenMarks} written marks + ${UPSC_CMS_PATTERN.personalityTestMarks}-mark Personality Test, one-third negative marking. Subject-wise question distribution and marking scheme explained.`;
+const description = `Complete UPSC CMS 2026 exam pattern: ${UPSC_CMS_PATTERN.papers.length} pen-and-paper (OMR) papers, ${UPSC_CMS_PATTERN.totalQuestions} MCQs, ${UPSC_CMS_PATTERN.writtenMarks} written marks + ${UPSC_CMS_PATTERN.personalityTestMarks}-mark Personality Test, one-third negative marking. Subject-wise question distribution and marking scheme explained.`;
 const slug = 'cms-exam-pattern';
 
 export const metadata: Metadata = buildGuideMetadata({ title, description, slug, path: '/cms/exam-pattern' });
@@ -22,11 +22,11 @@ export const metadata: Metadata = buildGuideMetadata({ title, description, slug,
 const faqs = [
     {
         q: 'What is the UPSC CMS 2026 exam pattern?',
-        a: `UPSC CMS has two papers of ${paper1.questions} MCQs each (${UPSC_CMS_PATTERN.totalQuestions} in total), ${paper1.durationMinutes} minutes and ${paper1.marks} marks per paper (${UPSC_CMS_PATTERN.writtenMarks} written marks), conducted as a ${UPSC_CMS_PATTERN.mode}. Candidates who qualify then take a ${UPSC_CMS_PATTERN.personalityTestMarks}-mark Personality Test, for ${UPSC_CMS_PATTERN.totalMarks} marks in all.`,
+        a: `UPSC CMS has two papers of ${paper1.questions} MCQs each (${UPSC_CMS_PATTERN.totalQuestions} in total), ${paper1.durationMinutes} minutes and ${paper1.marks} marks per paper (${UPSC_CMS_PATTERN.writtenMarks} written marks), answered on paper: a printed test booklet (series A–D) and an OMR answer sheet. Candidates who qualify then take a ${UPSC_CMS_PATTERN.personalityTestMarks}-mark Personality Test, for ${UPSC_CMS_PATTERN.totalMarks} marks in all.`,
     },
     {
         q: 'Is UPSC CMS online or offline?',
-        a: `UPSC CMS Part I is a ${UPSC_CMS_PATTERN.mode}: both papers are answered on a computer at the exam centre. Check the admit card and the current notification on upsc.gov.in for the exact instructions.`,
+        a: 'Offline. UPSC CMS Part I is a pen-and-paper objective test: in the 2026 examination each paper came as a printed test booklet (series A, B, C or D), and candidates marked every answer on a separate OMR answer sheet, the only sheet they handed in. Check the admit card and the current notification on upsc.gov.in for the exact instructions.',
     },
     {
         q: 'How many marks per question in UPSC CMS?',
@@ -71,8 +71,8 @@ export default function CMSExamPatternPage() {
                         UPSC CMS Exam Pattern 2026
                     </h1>
                     <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-                        UPSC CMS Part I is a <strong>{UPSC_CMS_PATTERN.mode}</strong> with two papers of {paper1.questions} MCQs
-                        each, followed by a {UPSC_CMS_PATTERN.personalityTestMarks}-mark Personality Test. Here is the complete exam
+                        UPSC CMS Part I is a <strong>pen-and-paper objective test</strong> with two papers of {paper1.questions} MCQs
+                        each, answered on an OMR answer sheet, followed by a {UPSC_CMS_PATTERN.personalityTestMarks}-mark Personality Test. Here is the complete exam
                         pattern, marking scheme, subject-wise distribution, and negative marking rule for the 2026 cycle.
                     </p>
                 </section>

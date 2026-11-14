@@ -8,12 +8,17 @@
  * predictor assumed an 800-mark interview).
  *
  * UPSC CMS source: the "Plan of Examination" in the UPSC Combined Medical
- * Services Examination notice — Part I is a Computer Based Examination of
- * 500 marks (Paper I and Paper II, 250 marks and 120 questions each, two
- * hours each) and Part II is a Personality Test of 100 marks. A wrong answer
- * costs one-third of the marks assigned to that question; an unanswered
- * question costs nothing. Re-check each year's notice on upsc.gov.in before
- * changing a value here.
+ * Services Examination notice — Part I is the written part of 500 marks
+ * (Paper I and Paper II, 250 marks and 120 questions each, two hours each)
+ * and Part II is a Personality Test of 100 marks. A wrong answer costs
+ * one-third of the marks assigned to that question; an unanswered question
+ * costs nothing. The mode comes from the cover of the official CMS 2026
+ * Paper I test booklet (Series A): a pen-and-paper test, in which candidates
+ * encode their Roll Number and Test Booklet Series (A, B, C or D) on a
+ * separate OMR answer sheet, mark every response only on that sheet and hand
+ * in only the answer sheet. (This comment used to call Part I a "Computer
+ * Based Examination"; the booklet shows otherwise.) Re-check each year's
+ * notice on upsc.gov.in before changing a value here.
  *
  * Keep this file free of imports (it is unit-tested directly with Node).
  */
@@ -38,8 +43,8 @@ export const UPSC_CMS_PATTERN = {
     examName: 'UPSC CMS',
     fullName: 'UPSC Combined Medical Services Examination',
     conductingBody: 'Union Public Service Commission (UPSC)',
-    mode: 'Computer-Based Test (CBT)',
-    modeShort: 'CBT',
+    mode: 'Pen-and-paper objective test (OMR answer sheet)',
+    modeShort: 'OMR',
     papers: [
         {
             name: 'Paper I',

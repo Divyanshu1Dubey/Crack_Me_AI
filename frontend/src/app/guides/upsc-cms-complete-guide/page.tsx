@@ -25,7 +25,7 @@ const cutoffRows = Object.values(CMS_CUTOFFS)
 
 const faqs = [
     { q: 'What is the full form of UPSC CMS?', a: 'UPSC CMS stands for Union Public Service Commission Combined Medical Services Examination. It is conducted annually to recruit medical officers for central government services.' },
-    { q: 'How many papers are there in UPSC CMS?', a: 'UPSC CMS has two papers — Paper I (120 questions) and Paper II (120 questions), each of 120 minutes and 250 marks, taken as a Computer-Based Test.' },
+    { q: 'How many papers are there in UPSC CMS?', a: 'UPSC CMS has two papers — Paper I (120 questions) and Paper II (120 questions), each of 120 minutes and 250 marks, taken as a pen-and-paper (offline) objective test with an OMR answer sheet, as in the 2026 examination.' },
     { q: 'What is the negative marking in UPSC CMS?', a: 'One-third of the marks assigned to a question is deducted for each wrong answer. With 250 marks for 120 questions, a correct answer is worth about 2.08 marks and a wrong one costs about 0.69.' },
     { q: 'Can final-year MBBS students apply for UPSC CMS?', a: 'Yes, candidates appearing in the final year of MBBS can apply provisionally, provided they pass the exam before the personality test / document verification.' },
     { q: 'What is the salary of a UPSC CMS Medical Officer?', a: 'Central government Medical Officers appointed through UPSC CMS are paid Pay Level 10 (₹56,100 - ₹1,77,500) plus 20% NPA, HRA, and rural allowance.' },

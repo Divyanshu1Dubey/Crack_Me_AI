@@ -150,7 +150,9 @@ class ExamGuideView(APIView):
             'exam_name': 'UPSC Combined Medical Services (CMS) Examination',
             'conducting_body': 'Union Public Service Commission (UPSC)',
             'frequency': 'Once a year',
-            'mode': 'Computer-Based Examination (CBE)',
+            # Same wording as UPSC_CMS_PATTERN.mode (frontend/src/lib/examPatterns.ts): the CMS 2026
+            # test booklet has candidates mark every response on a separate OMR answer sheet.
+            'mode': 'Pen-and-paper objective test (OMR answer sheet)',
             'total_marks': 600,
             'eligibility': {
                 'qualification': 'MBBS degree from a recognized institution (final year students can apply provisionally)',

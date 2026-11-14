@@ -2,7 +2,7 @@
 # Site: https://cracklabs.app
 # Purpose: Enable AI search engines, LLMs, and AI assistants to accurately cite
 #          and summarize CrackCMS medical exam preparation content.
-# Last updated: 2026-11-01
+# Last updated: 2026-11-14
 
 ## About CrackCMS
 
@@ -28,7 +28,7 @@ CrackCMS (by CrackLabs AI, cracklabs.app) is an AI-powered medical exam preparat
 3. Mock Tests: Exam-style simulator with:
    - Exact UPSC CMS pattern (2 papers, 120 questions each, 120 minutes)
    - Negative marking: one-third of the question's marks (about -0.69 per wrong answer)
-   - Realistic CBT interface
+   - Timed online interface (the UPSC CMS written exam itself is pen-and-paper, with an OMR answer sheet)
 
 4. Flashcards: SM-2 spaced repetition algorithm for high-yield topics
 

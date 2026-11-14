@@ -17,7 +17,7 @@ CrackCMS (by CrackLabs AI) is an online preparation platform for Indian medical 
 
 | Learner | Typical need |
 |---|---|
-| UPSC CMS aspirant (final-year MBBS, intern or MBBS graduate) | Year-wise PYQ practice, CBT-style mock tests, explanations |
+| UPSC CMS aspirant (final-year MBBS, intern or MBBS graduate) | Year-wise PYQ practice, timed online mock tests, explanations |
 | NEET PG aspirant | Subject-wise practice on recall questions, image-based questions, revision |
 | INI-CET aspirant | Recall-question practice alongside NEET PG preparation |
 | FMGE, USMLE or Medical Officer aspirant | Guides, plus practice from the NEET PG bank (no dedicated bank yet) |
@@ -37,7 +37,7 @@ CrackCMS (by CrackLabs AI) is an online preparation platform for Indian medical 
 
 1. Question bank: filter by exam, year, subject and topic; bookmarks and discussions.
 2. Answers and explanations: the answer to every question, with its explanation and mnemonic where one is written. Free accounts see them for a free showcase of questions; premium plans unlock the whole bank.
-3. Mock tests and PYQ simulator: the UPSC CMS pattern (two papers of 120 questions and 120 minutes each, one-third negative marking) in a computer-based-test interface.
+3. Mock tests and PYQ simulator: the UPSC CMS pattern (two papers of 120 questions and 120 minutes each, one-third negative marking) as timed online tests. The real UPSC CMS papers are pen-and-paper, answered on an OMR answer sheet.
 4. AI tutor: chat, explanations and mnemonics. Requests rotate across several large-language-model providers, and answers are grounded in indexed textbook excerpts where available. If no provider is available, learners see a short "AI is unavailable right now" notice or an answer built from the indexed excerpts, and are not charged.
 5. Flashcards: SM-2 spaced repetition for high-yield facts.
 6. Analytics (free for every account): subject and topic accuracy, weak and strong topics, streaks and a predicted paper score.
@@ -55,7 +55,7 @@ CrackCMS (by CrackLabs AI) is an online preparation platform for Indian medical 
 
 ## 4. UPSC CMS facts used across the site
 
-- Conducted once a year by the Union Public Service Commission (UPSC). The written part is a computer-based test (CBT) of two papers.
+- Conducted once a year by the Union Public Service Commission (UPSC). The written part is a pen-and-paper (offline) objective test of two papers, answered on an OMR answer sheet, as in the 2026 examination; the mode is confirmed in each year's notice.
 - Paper I: General Medicine (96 questions) and Paediatrics (24). Paper II: Surgery, Gynaecology & Obstetrics, and Preventive & Social Medicine (40 each). 250 marks per paper, 500 written marks, plus a 100-mark Personality Test.
 - Negative marking: one-third of the marks for that question (about -0.69 of the 2.08 marks per question).
 - Age: below 32 years on 1 August of the exam year, with relaxations as per UPSC rules. There is no fixed limit on attempts within the age limit.

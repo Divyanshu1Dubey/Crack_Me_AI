@@ -33,6 +33,15 @@ class ExamGuideAttemptsTests(TestCase):
         # Anonymous visitors read it on /resources.
         self.assertEqual(self.client.get(reverse('exam-guide')).status_code, 200)
 
+    def test_mode_is_pen_and_paper(self):
+        # The CMS 2026 test booklet: responses go on a separate OMR answer sheet. The guide used to say
+        # 'Computer-Based Examination (CBE)'.
+        guide = self.client.get(reverse('exam-guide')).json()
+        self.assertEqual(guide['mode'], 'Pen-and-paper objective test (OMR answer sheet)')
+        body = json.dumps(guide).lower()
+        for stale in ('computer-based', 'computer based', '(cbe)', '(cbt)'):
+            self.assertNotIn(stale, body)
+
 
 class ResourceResolverTests(TestCase):
     def test_resolve_resource_path_falls_back_from_copy_prefix(self):

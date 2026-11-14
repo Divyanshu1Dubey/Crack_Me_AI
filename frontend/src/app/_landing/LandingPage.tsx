@@ -778,7 +778,7 @@ export default function LandingPage() {
                 <ul className="space-y-3 font-semibold text-foreground text-sm">
                   <li className="flex items-center gap-2.5">
                     <CheckCircle2 className="h-5 w-5 text-teal-500 shrink-0" />
-                    Realistic exam interface mimicking actual test software
+                    The real paper format: 120 questions and a 120-minute countdown per paper
                   </li>
                   <li className="flex items-center gap-2.5">
                     <CheckCircle2 className="h-5 w-5 text-teal-500 shrink-0" />
