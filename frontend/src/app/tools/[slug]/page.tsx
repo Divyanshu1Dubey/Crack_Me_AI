@@ -2,11 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AlertTriangle, ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
+import ArticleFeedback from '@/components/blog/ArticleFeedback';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { buildGuideMetadata } from '@/components/GuideLayout';
 import CalculatorWidget from '@/components/tools/CalculatorWidget';
+import ToolFavouriteButton from '@/components/tools/ToolFavouriteButton';
 import DiagramFigure from '@/components/DiagramFigure';
+import { loadBlogCatalog, type BlogPost } from '@/lib/blog';
 import { diagramsForTool } from '@/lib/diagrams';
+import { postsForTool } from '@/lib/medcalc/blogLinks';
 import { CALCULATORS, CATEGORIES, getCalculator, pubmedUrl } from '@/lib/medcalc/registry';
 import { toolCard, type ToolCard } from '@/lib/medcalc/catalog';
 import { jsonLdString } from '@/lib/metadata';
@@ -18,6 +22,18 @@ interface PageProps {
 
 // The UPSC CMS tools keep their own folders under app/tools/; this route serves the calculators of the registry.
 export const dynamicParams = false;
+// "Read more on this topic" follows the published posts, like the blog pages (BLOG_REVALIDATE_SECONDS; a literal,
+// because Next.js reads route segment config statically).
+export const revalidate = 300;
+
+/** Published articles on the tool's topic; none when the blog cannot be read (the page never fails for it). */
+async function articlesFor(slug: string): Promise<BlogPost[]> {
+    try {
+        return postsForTool(slug, await loadBlogCatalog(), 3);
+    } catch {
+        return [];
+    }
+}
 
 export function generateStaticParams() {
     return CALCULATORS.map((c) => ({ slug: c.slug }));
@@ -40,6 +56,7 @@ export default async function CalculatorPage({ params }: PageProps) {
     const url = `${siteUrl}/tools/${slug}`;
     const clinical = !['biostat', 'study'].includes(def.category);
     const related = def.related.map(toolCard).filter((t): t is ToolCard => Boolean(t));
+    const articles = await articlesFor(slug);
     const jsonLd = {
         '@context': 'https://schema.org',
         '@graph': [
@@ -86,6 +103,9 @@ export default async function CalculatorPage({ params }: PageProps) {
                     )}
                     <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">{def.title}</h1>
                     <p className="mt-3 max-w-3xl text-lg text-muted-foreground">{def.summary}</p>
+                    <div className="mt-4">
+                        <ToolFavouriteButton slug={slug} title={def.title} recordVisit />
+                    </div>
                 </header>
 
                 <main className="mx-auto max-w-5xl space-y-10 px-4 pb-16 sm:px-6">
@@ -166,6 +186,8 @@ export default async function CalculatorPage({ params }: PageProps) {
                                     </ol>
                                 </section>
                             )}
+
+                            <ArticleFeedback slug={slug} kind="tool" />
                         </article>
 
                         <aside className="space-y-6">
@@ -174,6 +196,21 @@ export default async function CalculatorPage({ params }: PageProps) {
                                     <span className="flex items-center gap-2"><BookOpen className="h-4 w-4 text-primary" aria-hidden="true" /> {def.practice.label}</span>
                                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                                 </Link>
+                            )}
+                            {articles.length > 0 && (
+                                <nav aria-label="Articles on this topic">
+                                    <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Read more on this topic</h2>
+                                    <ul className="mt-3 space-y-2">
+                                        {articles.map((post) => (
+                                            <li key={post.slug}>
+                                                <Link href={`/blog/${post.slug}`} className="block rounded-lg border border-border p-3 hover:bg-muted/40">
+                                                    <span className="block text-sm font-semibold text-foreground">{post.title}</span>
+                                                    {post.excerpt && <span className="mt-0.5 line-clamp-2 block text-xs text-muted-foreground">{post.excerpt}</span>}
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </nav>
                             )}
                             {related.length > 0 && (
                                 <nav aria-label="Related tools">

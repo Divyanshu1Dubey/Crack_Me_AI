@@ -92,6 +92,23 @@ export function trimester(totalDays: number): 1 | 2 | 3 {
     return 3;
 }
 
+/** Gestational age in completed days from the crown–rump length (mm), Robinson and Fleming (1975): 8.052 √CRL + 23.73. */
+export function gestationalAgeFromCrl(crlMm: number): number {
+    return Math.floor(8.052 * Math.sqrt(crlMm) + 23.73);
+}
+
+/**
+ * ACOG Committee Opinion 700 (2017): in the first trimester the due date follows the ultrasound when it differs from
+ * the LMP dating by more than 5 days before 9+0 weeks, or by more than 7 days from 9+0 to 13+6 weeks (by LMP).
+ * `null` from 14+0 weeks by LMP, where these limits no longer apply.
+ */
+export function acogRedate(lmpDays: number, ultrasoundDays: number): { redate: boolean; limit: number; difference: number } | null {
+    const difference = ultrasoundDays - lmpDays;
+    if (lmpDays >= 14 * 7) return null;
+    const limit = lmpDays < 9 * 7 ? 5 : 7;
+    return { redate: Math.abs(difference) > limit, limit, difference };
+}
+
 // ── Electrolytes and kidney ──────────────────────────────────────────────────
 
 /** Albumin-corrected calcium (mg/dL), Payne: Ca + 0.8 × (4.0 − albumin g/dL). */
@@ -147,6 +164,75 @@ export function gfrCategory(egfr: number): { stage: string; label: string } {
     if (egfr >= 30) return { stage: 'G3b', label: 'Moderately to severely decreased' };
     if (egfr >= 15) return { stage: 'G4', label: 'Severely decreased' };
     return { stage: 'G5', label: 'Kidney failure' };
+}
+
+/**
+ * Fractional excretion (%) of a solute X (sodium for FENa, urea for FEUrea):
+ * (urine X × plasma creatinine) ÷ (plasma X × urine creatinine) × 100. Each pair (X, creatinine) needs one unit.
+ */
+export function fractionalExcretion(urineX: number, plasmaX: number, urineCr: number, plasmaCr: number): number {
+    return ((urineX * plasmaCr) / (plasmaX * urineCr)) * 100;
+}
+
+// ── Blood gases and respiratory ──────────────────────────────────────────────
+
+/** Winter's formula (Albert, Dell and Winters, 1967): expected PaCO₂ in metabolic acidosis = 1.5 × HCO₃⁻ + 8 ± 2 mmHg. */
+export function wintersExpectedPaco2(hco3: number): { expected: number; low: number; high: number } {
+    const expected = 1.5 * hco3 + 8;
+    return { expected, low: expected - 2, high: expected + 2 };
+}
+
+/** A measured PaCO₂ against Winter's range: appropriate compensation, or a coexisting respiratory disorder. */
+export function wintersVerdict(paco2: number, hco3: number): 'appropriate' | 'respiratory-acidosis' | 'respiratory-alkalosis' {
+    const { low, high } = wintersExpectedPaco2(hco3);
+    if (paco2 > high) return 'respiratory-acidosis';
+    if (paco2 < low) return 'respiratory-alkalosis';
+    return 'appropriate';
+}
+
+/** Delta ratio (Δ anion gap ÷ Δ HCO₃⁻): (anion gap − normal gap) ÷ (normal HCO₃⁻ − HCO₃⁻); normal gap 12, HCO₃⁻ 24. */
+export function deltaRatio(anionGapValue: number, hco3: number, normalGap = 12, normalHco3 = 24): number {
+    return (anionGapValue - normalGap) / (normalHco3 - hco3);
+}
+
+/**
+ * The usual reading of the delta ratio in a high anion gap acidosis (Rastegar, 2007): below 1 a coexisting normal-gap
+ * acidosis (below 0.4 mostly normal-gap), 1–2 an uncomplicated high-gap acidosis, above 2 a coexisting metabolic
+ * alkalosis (or a pre-existing high bicarbonate).
+ */
+export function deltaRatioBand(ratio: number): 'normal-gap' | 'mixed' | 'high-gap' | 'with-alkalosis' {
+    if (ratio < 0.4) return 'normal-gap';
+    if (ratio < 1) return 'mixed';
+    if (ratio <= 2) return 'high-gap';
+    return 'with-alkalosis';
+}
+
+/** Alveolar PO₂ (mmHg), alveolar gas equation: FiO₂ × (Patm − PH₂O) − PaCO₂ ÷ R, PH₂O 47 mmHg at 37 °C, R 0.8. */
+export function alveolarPo2(fio2: number, paco2: number, patm = 760, ph2o = 47, rq = 0.8): number {
+    return fio2 * (patm - ph2o) - paco2 / rq;
+}
+
+/** Alveolar–arterial oxygen gradient (mmHg): PAO₂ − PaO₂. FiO₂ as a fraction (0.21–1). */
+export function aaGradient(fio2: number, pao2: number, paco2: number, patm = 760): number {
+    return alveolarPo2(fio2, paco2, patm) - pao2;
+}
+
+/** Room-air A–a gradient for age: Mellemgaard's (1966) mean 2.5 + 0.21 × age, and the bedside upper limit age ÷ 4 + 4. */
+export function expectedAaGradient(ageYears: number): { mean: number; upper: number } {
+    return { mean: 2.5 + 0.21 * ageYears, upper: ageYears / 4 + 4 };
+}
+
+/** PaO₂/FiO₂ ratio, FiO₂ as a fraction. */
+export function pfRatio(pao2: number, fio2: number): number {
+    return pao2 / fio2;
+}
+
+/** Oxygenation category of the Berlin ARDS definition (2012), on PEEP or CPAP ≥ 5 cmH₂O: ≤ 100, ≤ 200, ≤ 300. */
+export function berlinCategory(pf: number): 'severe' | 'moderate' | 'mild' | null {
+    if (pf <= 100) return 'severe';
+    if (pf <= 200) return 'moderate';
+    if (pf <= 300) return 'mild';
+    return null;
 }
 
 // ── Liver ────────────────────────────────────────────────────────────────────
@@ -229,6 +315,18 @@ export const hba1cToNgsp = (ifccMmolMol: number): number => ifccMmolMol / 10.929
 export const celsiusToFahrenheit = (c: number): number => (c * 9) / 5 + 32;
 export const fahrenheitToCelsius = (f: number): number => ((f - 32) * 5) / 9;
 
+// ── Blood ────────────────────────────────────────────────────────────────────
+
+/**
+ * Reticulocyte production index (Hillman and Finch): corrected count = reticulocyte % × haematocrit ÷ normal (45);
+ * RPI = corrected ÷ maturation time, 1.0 day at a haematocrit of 40% or more, 1.5 at 30–39, 2.0 at 20–29, 2.5 below 20.
+ */
+export function reticulocyteIndex(reticPercent: number, hct: number, normalHct = 45) {
+    const corrected = reticPercent * (hct / normalHct);
+    const maturation = hct >= 40 ? 1 : hct >= 30 ? 1.5 : hct >= 20 ? 2 : 2.5;
+    return { corrected, maturation, rpi: corrected / maturation };
+}
+
 // ── Growth ───────────────────────────────────────────────────────────────────
 
 /**
@@ -261,6 +359,17 @@ export function qtc(qtMs: number, heartRate: number): { bazett: number; frideric
         framingham: qtMs + 154 * (1 - rr),
         hodges: qtMs + 1.75 * (heartRate - 60),
     };
+}
+
+/**
+ * Heart rate (beats/min) from an ECG. Regular rhythm: one minute is 60 × speed mm of paper, so at 25 mm/s
+ * 300 ÷ large (5 mm) squares or 1,500 ÷ small (1 mm) squares between R waves; any rhythm: QRS complexes counted in a
+ * strip of `seconds` × 60 ÷ seconds.
+ */
+export function ecgHeartRate(method: 'large' | 'small' | 'count', value: number, paperSpeed = 25, seconds = 10): number {
+    if (method === 'large') return (60 * paperSpeed) / 5 / value;
+    if (method === 'small') return (60 * paperSpeed) / value;
+    return (value * 60) / seconds;
 }
 
 // ── Point scores (sum of the points of the items present) ───────────────────
@@ -371,6 +480,34 @@ export function sampleSizeProportion(p: number, d: number, confidence = 95, popu
 export function sampleSizeMean(sd: number, d: number, confidence = 95): number {
     const z = zFor(confidence);
     return Math.ceil((z * z * sd * sd) / (d * d));
+}
+
+/** Bayes' theorem with odds: post-test odds = pre-test odds × likelihood ratio (pre-test probability 0–1). */
+export function postTestProbability(pretest: number, likelihoodRatio: number) {
+    const preOdds = pretest / (1 - pretest);
+    const postOdds = preOdds * likelihoodRatio;
+    return { preOdds, postOdds, post: postOdds / (1 + postOdds) };
+}
+
+/**
+ * Cohen's kappa for two observers rating a yes/no finding: a both yes, b observer 1 yes and observer 2 no,
+ * c observer 1 no and observer 2 yes, d both no. κ = (pₒ − pₑ) ÷ (1 − pₑ).
+ */
+export function cohensKappa(a: number, b: number, c: number, d: number) {
+    const n = a + b + c + d;
+    const observed = (a + d) / n;
+    const chance = ((a + b) * (a + c) + (c + d) * (b + d)) / (n * n);
+    return { n, observed, chance, kappa: (observed - chance) / (1 - chance) };
+}
+
+/** Strength of agreement for a kappa (Landis and Koch, 1977). */
+export function kappaStrength(kappa: number): string {
+    if (kappa < 0) return 'Poor (less than chance)';
+    if (kappa <= 0.2) return 'Slight';
+    if (kappa <= 0.4) return 'Fair';
+    if (kappa <= 0.6) return 'Moderate';
+    if (kappa <= 0.8) return 'Substantial';
+    return 'Almost perfect';
 }
 
 /** Rate = numerator / denominator × multiplier (per 1,000, per 100,000, per cent). */

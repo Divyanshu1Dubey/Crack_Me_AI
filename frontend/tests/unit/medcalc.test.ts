@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import * as f from '../../src/lib/medcalc/formulas.ts';
 import { CALCULATORS, CATEGORIES, getCalculator, pubmedUrl, runCalculator } from '../../src/lib/medcalc/registry.ts';
 import { CMS_TOOLS, toolCard, toolCards } from '../../src/lib/medcalc/catalog.ts';
-import { relatedToolsForPost } from '../../src/lib/medcalc/blogLinks.ts';
+import { postsForTool, relatedToolsForPost } from '../../src/lib/medcalc/blogLinks.ts';
 
 const FRONTEND = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -197,6 +197,71 @@ test('rates, negative marking and spaced revision', () => {
         ['2026-11-15', '2026-11-17', '2026-11-21', '2026-11-28', '2026-12-14']);
 });
 
+test("blood gases: Winter's formula, delta ratio, alveolar gas equation, A–a gradient, P/F and Berlin", () => {
+    assert.deepEqual(f.wintersExpectedPaco2(12), { expected: 26, low: 24, high: 28 });
+    assert.equal(f.wintersVerdict(25, 12), 'appropriate');
+    assert.equal(f.wintersVerdict(28, 12), 'appropriate'); // the ± 2 range is inclusive
+    assert.equal(f.wintersVerdict(30, 12), 'respiratory-acidosis');
+    assert.equal(f.wintersVerdict(20, 12), 'respiratory-alkalosis');
+    near(f.deltaRatio(30, 10), 18 / 14, 1e-9); // (30 − 12) ÷ (24 − 10)
+    assert.equal(f.deltaRatioBand(0.3), 'normal-gap');
+    assert.equal(f.deltaRatioBand(0.8), 'mixed');
+    assert.equal(f.deltaRatioBand(1), 'high-gap');
+    assert.equal(f.deltaRatioBand(2), 'high-gap');
+    assert.equal(f.deltaRatioBand(2.5), 'with-alkalosis');
+    near(f.alveolarPo2(0.21, 40), 0.21 * 713 - 50, 1e-9); // 99.73 mmHg at sea level
+    near(f.alveolarPo2(0.21, 40, 630), 0.21 * 583 - 50, 1e-9); // lower barometric pressure
+    near(f.aaGradient(0.21, 90, 40), 9.73, 1e-9);
+    assert.deepEqual(f.expectedAaGradient(40), { mean: 2.5 + 0.21 * 40, upper: 14 });
+    assert.equal(f.pfRatio(80, 0.5), 160);
+    assert.equal(f.berlinCategory(100), 'severe');
+    assert.equal(f.berlinCategory(160), 'moderate');
+    assert.equal(f.berlinCategory(200), 'moderate');
+    assert.equal(f.berlinCategory(300), 'mild');
+    assert.equal(f.berlinCategory(301), null);
+});
+
+test('fractional excretion, reticulocyte index, ECG rate and CRL dating', () => {
+    near(f.fractionalExcretion(20, 140, 100, 2), 40 / 14000 * 100, 1e-12); // FENa 0.29%
+    near(f.fractionalExcretion(300, 60, 100, 2), 10, 1e-12); // FEUrea 10%
+    const r = f.reticulocyteIndex(6, 25);
+    near(r.corrected, 6 * 25 / 45, 1e-12);
+    assert.equal(r.maturation, 2);
+    near(r.rpi, 6 * 25 / 45 / 2, 1e-12);
+    assert.equal(f.reticulocyteIndex(6, 35).maturation, 1.5);
+    assert.equal(f.reticulocyteIndex(2, 40).maturation, 1);
+    assert.equal(f.reticulocyteIndex(10, 15).maturation, 2.5);
+    assert.equal(f.ecgHeartRate('large', 4), 75);
+    assert.equal(f.ecgHeartRate('small', 20), 75);
+    assert.equal(f.ecgHeartRate('large', 4, 50), 150);
+    assert.equal(f.ecgHeartRate('count', 12, 25, 10), 72);
+    assert.equal(f.ecgHeartRate('count', 7, 25, 6), 70);
+    assert.equal(f.gestationalAgeFromCrl(45), 77); // 77.7 days → 11+0, the start of ISUOG's 45–84 mm window
+    assert.equal(f.gestationalAgeFromCrl(84), 97); // 13+6, its end
+    assert.equal(f.gestationalAgeFromCrl(10), 49);
+    assert.deepEqual(f.acogRedate(60, 67), { redate: true, limit: 5, difference: 7 });
+    assert.deepEqual(f.acogRedate(70, 76), { redate: false, limit: 7, difference: 6 });
+    assert.equal(f.acogRedate(70, 78)!.redate, true);
+    assert.equal(f.acogRedate(100, 95), null);
+});
+
+test("post-test probability and Cohen's kappa", () => {
+    const p = f.postTestProbability(0.2, 5);
+    near(p.preOdds, 0.25, 1e-12);
+    near(p.postOdds, 1.25, 1e-12);
+    near(p.post, 1.25 / 2.25, 1e-12);
+    near(f.postTestProbability(0.5, 1).post, 0.5, 1e-12);
+    const k = f.cohensKappa(20, 5, 10, 15); // the classic example: pₒ 0.7, pₑ 0.5
+    near(k.observed, 0.7, 1e-12);
+    near(k.chance, 0.5, 1e-12);
+    near(k.kappa, 0.4, 1e-12);
+    assert.equal(f.kappaStrength(0.4), 'Fair');
+    assert.equal(f.kappaStrength(-0.1), 'Poor (less than chance)');
+    assert.equal(f.kappaStrength(0.2), 'Slight');
+    assert.equal(f.kappaStrength(0.61), 'Substantial');
+    assert.equal(f.kappaStrength(0.85), 'Almost perfect');
+});
+
 // ── the registry contract behind /tools/<slug> ──────────────────────────────
 
 test('every calculator has a unique slug, metadata, limitations, FAQs and sources', () => {
@@ -285,6 +350,79 @@ test('registry results: values, errors and the score rules', () => {
     assert.equal(get('mid-parental-height-calculator', { father: '175', mother: '160', sex: 'female' }).primary.value, '161');
 });
 
+test('registry results of the blood gas, kidney, blood, ECG, pregnancy and biostatistics additions', () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const get = (slug: string, values: Record<string, string | boolean> = {}): any => {
+        const def = getCalculator(slug)!;
+        return runCalculator(def, { ...def.defaults, ...values });
+    };
+    const winters = get('winters-formula-calculator');
+    assert.equal(winters.primary.value, '24–28');
+    assert.equal(winters.interpretation.level, 'info');
+    assert.match(get('winters-formula-calculator', { paco2: '35' }).interpretation.text, /respiratory acidosis/);
+    assert.ok(get('winters-formula-calculator', { hco3: '25' }).notes[0].includes('not low'));
+
+    assert.equal(get('delta-ratio-calculator').primary.value, '1.29');
+    assert.match(get('delta-ratio-calculator').interpretation.text, /^1 to 2/);
+    assert.match(get('delta-ratio-calculator', { hco3: '25' }).error, /below 24/);
+    assert.match(get('delta-ratio-calculator', { cl: '120' }).error, /not above/); // gap 10
+    assert.match(get('delta-ratio-calculator', { cl: '108', hco3: '10' }).interpretation.text, /^Below 1/); // gap 22: 10 ÷ 14
+
+    const aa = get('a-a-gradient-calculator');
+    assert.equal(aa.primary.value, '9.7');
+    assert.equal(aa.interpretation.level, 'normal');
+    assert.equal(get('a-a-gradient-calculator', { pao2: '60' }).interpretation.level, 'caution');
+    assert.equal(get('a-a-gradient-calculator', { fio2: '40' }).interpretation, undefined); // age values are for room air
+    assert.ok(get('a-a-gradient-calculator', { pao2: '150' }).notes.some((n: string) => /negative/.test(n)));
+
+    const pf = get('pf-ratio-calculator');
+    assert.equal(pf.primary.value, '160');
+    assert.match(pf.interpretation.text, /moderate/);
+    assert.equal(get('pf-ratio-calculator', { peep: false }).interpretation.level, 'info');
+    assert.equal(get('pf-ratio-calculator', { pao2: '45' }).interpretation.level, 'high'); // 90
+
+    const fena = get('fena-calculator');
+    assert.equal(fena.primary.value, '0.29%');
+    assert.match(fena.interpretation.text, /prerenal/);
+    const afterDiuretic = get('fena-calculator', { una: '80', diuretic: true, purea: '60', uurea: '300' });
+    assert.equal(afterDiuretic.items[0].value, '10%');
+    assert.match(afterDiuretic.interpretation.text, /^FEUrea 35% or less/);
+    assert.match(get('fena-calculator', { purea: '60' }).error, /both/);
+    assert.ok(get('fena-calculator', { ucr: '1.5' }).notes.some((n: string) => /mg\/dL/.test(n)));
+
+    const retic = get('reticulocyte-production-index-calculator');
+    assert.equal(retic.primary.value, '1.67');
+    assert.equal(retic.interpretation.level, 'caution');
+    assert.equal(get('reticulocyte-production-index-calculator', { hct: '46' }).interpretation, undefined);
+
+    assert.equal(get('post-test-probability-calculator').primary.value, '55.6%');
+    const ppv = { pretest: '10', mode: 'sesp', sens: '90', spec: '80' }; // = PPV at 10% prevalence: 0.09 ÷ 0.27
+    assert.equal(get('post-test-probability-calculator', ppv).primary.value, '33.3%');
+    assert.equal(get('post-test-probability-calculator', { ...ppv, result: 'negative' }).primary.value, '1.4%'); // 1 − NPV
+    assert.match(get('post-test-probability-calculator', { mode: 'sesp' }).error, /sensitivity/);
+
+    const kappa = get('cohens-kappa-calculator');
+    assert.equal(kappa.primary.value, '0.4');
+    assert.equal(kappa.items[0].value, 'Fair');
+    assert.match(get('cohens-kappa-calculator', { a: '10', b: '0', c: '0', d: '0' }).error, /undefined/);
+    assert.match(get('cohens-kappa-calculator', { a: '0', b: '0', c: '0', d: '0' }).error, /counts/);
+
+    assert.equal(get('ecg-heart-rate-calculator').primary.value, '75');
+    assert.equal(get('ecg-heart-rate-calculator', { method: 'count10', value: '12' }).primary.value, '72');
+    const fast = get('ecg-heart-rate-calculator', { speed: '50' });
+    assert.equal(fast.primary.value, '150');
+    assert.equal(fast.interpretation.level, 'caution');
+
+    const crl = get('crl-gestational-age-calculator');
+    assert.equal(crl.primary.value, '11 weeks 0 days');
+    const dated = get('crl-gestational-age-calculator', { scan: '2026-03-10', lmp: '2026-01-01' }); // LMP age 68 days, scan 77
+    assert.ok(dated.items.some((i: { value: string }) => /29 Sep/.test(i.value)), 'due date = scan + 203 days');
+    assert.equal(dated.interpretation.level, 'caution'); // 9 days apart, limit 7 after 9+0 weeks
+    assert.equal(get('crl-gestational-age-calculator', { scan: '2026-03-10', lmp: '2026-03-01' }).interpretation.level, 'caution');
+    assert.match(get('crl-gestational-age-calculator', { scan: '2026-01-01', lmp: '2026-03-10' }).error, /before/);
+    assert.ok(get('crl-gestational-age-calculator', { lmp: '2026-01-01' }).notes[0].includes('scan date'));
+});
+
 test('blog articles link the tools of their topic, precise matches only', () => {
     const slugs = (post: Parameters<typeof relatedToolsForPost>[0]) => relatedToolsForPost(post).map((t) => t.slug);
     assert.deepEqual(slugs({ title: 'Chronic kidney disease staging for UPSC CMS', category: 'General Medicine', tags: ['CKD'] }),
@@ -303,6 +441,50 @@ test('blog articles link the tools of their topic, precise matches only', () => 
         assert.ok(layout.includes(`href="${href}"`), href);
         assert.ok(existsSync(path.join(FRONTEND, 'src', 'app', href.slice(1), 'page.tsx')), `${href} page exists`);
     }
+});
+
+test('blog links for the added tools, and the articles a tool page lists', () => {
+    const slugs = (post: Parameters<typeof relatedToolsForPost>[0]) => relatedToolsForPost(post).map((t) => t.slug);
+    assert.deepEqual(slugs({ title: 'Acute kidney injury: prerenal or intrinsic?', category: 'General Medicine' }), ['fena-calculator']);
+    assert.deepEqual(slugs({ title: 'ABG interpretation made simple', category: 'Medicine', tags: ['acid-base'] }),
+        ['anion-gap-calculator', 'winters-formula-calculator', 'delta-ratio-calculator']);
+    assert.deepEqual(slugs({ title: 'ARDS: the Berlin definition', category: 'Medicine' }), ['pf-ratio-calculator', 'a-a-gradient-calculator']);
+    assert.deepEqual(slugs({ title: 'ECG basics for UPSC CMS', category: 'Medicine' }), ['ecg-heart-rate-calculator', 'qtc-calculator', 'score-calculator']);
+    assert.deepEqual(slugs({ title: 'Iron deficiency anaemia', category: 'Medicine' }), ['reticulocyte-production-index-calculator']);
+    assert.deepEqual(slugs({ title: 'The first trimester dating scan', category: 'Obstetrics' }), ['crl-gestational-age-calculator']);
+    assert.ok(slugs({ title: "Cohen's kappa and inter-observer agreement", category: 'Biostatistics' }).includes('cohens-kappa-calculator'));
+    assert.ok(slugs({ title: 'Likelihood ratios made easy', category: 'PSM' }).includes('post-test-probability-calculator'));
+    assert.deepEqual(slugs({ title: 'Standards of care and hazards at work', category: 'Mindset' }), []); // no "ards" inside words
+
+    const posts = [
+        { slug: 'old-abg', title: 'ABG basics', category: 'Medicine', datePublished: '2025-01-01' },
+        { slug: 'new-abg', title: 'Arterial blood gas interpretation', category: 'Medicine', datePublished: '2026-05-01' },
+        { slug: 'dka', title: 'Diabetic ketoacidosis', category: 'Medicine', tags: ['metabolic acidosis'], datePublished: '2026-06-01' },
+        { slug: 'electrolytes', title: 'Electrolytes', category: 'Medicine', datePublished: '2024-01-01' },
+        { slug: 'motivation', title: 'Stay motivated', category: 'Mindset' },
+    ];
+    assert.deepEqual(postsForTool('winters-formula-calculator', posts).map((p) => p.slug), ['dka', 'new-abg', 'old-abg']); // newest first
+    assert.deepEqual(postsForTool('winters-formula-calculator', posts, 2).map((p) => p.slug), ['dka', 'new-abg']);
+    // osmolality is 4th of the DKA article's tools but 2nd of the electrolytes article's: that one comes first
+    assert.deepEqual(postsForTool('serum-osmolality-calculator', posts).map((p) => p.slug), ['electrolytes', 'dka']);
+    assert.deepEqual(postsForTool('pomodoro-timer', posts), []);
+
+    const page = readFileSync(path.join(FRONTEND, 'src', 'app', 'tools', '[slug]', 'page.tsx'), 'utf8');
+    assert.match(page, /postsForTool\(slug, await loadBlogCatalog\(\), 3\)/);
+    assert.match(page, /<ArticleFeedback slug=\{slug\} kind="tool" \/>/);
+    assert.match(page, /<ToolFavouriteButton slug=\{slug\} title=\{def\.title\} recordVisit \/>/);
+    assert.match(page, /export const revalidate = 300;/);
+});
+
+test('the backend accepts feedback for exactly the tools of the catalog (blog_engine/tool_catalog.py)', () => {
+    const source = readFileSync(path.join(FRONTEND, '..', 'backend', 'blog_engine', 'tool_catalog.py'), 'utf8');
+    const block = (name: string) => {
+        const m = source.match(new RegExp(`${name} = frozenset\\(\\{([^}]*)\\}\\)`));
+        assert.ok(m, name);
+        return [...m![1].matchAll(/"([a-z0-9-]+)"/g)].map((x) => x[1]).sort();
+    };
+    assert.deepEqual(block('CALCULATOR_SLUGS'), CALCULATORS.map((c) => c.slug).sort(), 'calculators: update tool_catalog.py');
+    assert.deepEqual(block('CMS_TOOL_SLUGS'), CMS_TOOLS.map((t) => t.slug).sort(), 'UPSC CMS tools: update tool_catalog.py');
 });
 
 test('the sitemap lists /tools and every calculator; the footer links only existing tools', () => {

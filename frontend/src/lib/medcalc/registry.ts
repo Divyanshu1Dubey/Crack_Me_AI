@@ -13,12 +13,13 @@ export type { CalculatorDef, CategoryId } from './types';
 
 export const CATEGORIES: { id: CategoryId; title: string; blurb: string }[] = [
     { id: 'body', title: 'Body measurements', blurb: 'BMI with Indian cut-offs, body surface area, dosing weights and mid-parental height.' },
-    { id: 'pregnancy', title: 'Pregnancy dating', blurb: "Due date by Naegele's rule and gestational age." },
-    { id: 'labs', title: 'Labs & electrolytes', blurb: 'Corrected calcium and sodium, anion gap, osmolality and a lab unit converter.' },
-    { id: 'kidney', title: 'Kidney function', blurb: 'eGFR (CKD-EPI 2021) and Cockcroft-Gault creatinine clearance.' },
-    { id: 'cardio', title: 'Cardiovascular', blurb: 'MAP, QTc and atrial fibrillation risk scores.' },
+    { id: 'pregnancy', title: 'Pregnancy dating', blurb: "Due date by Naegele's rule, gestational age and dating by crown–rump length." },
+    { id: 'labs', title: 'Labs & electrolytes', blurb: 'Corrected calcium and sodium, anion gap, osmolality, reticulocyte index and a lab unit converter.' },
+    { id: 'respiratory', title: 'Blood gases & respiratory', blurb: "Winter's formula, the delta ratio, the A–a gradient and the P/F ratio (Berlin ARDS)." },
+    { id: 'kidney', title: 'Kidney function', blurb: 'eGFR (CKD-EPI 2021), Cockcroft-Gault creatinine clearance and fractional excretion (FENa, FEUrea).' },
+    { id: 'cardio', title: 'Cardiovascular', blurb: 'MAP, QTc, ECG heart rate and atrial fibrillation risk scores.' },
     { id: 'scores', title: 'Clinical scores', blurb: 'GCS, APGAR, Bishop, CURB-65, Wells, Centor, qSOFA, Alvarado, Child-Pugh, MELD and burns area.' },
-    { id: 'biostat', title: 'Biostatistics & PSM', blurb: 'Diagnostic tests, risk ratios, sample size and vital statistics.' },
+    { id: 'biostat', title: 'Biostatistics & PSM', blurb: "Diagnostic tests, post-test probability, Cohen's kappa, risk ratios, sample size and vital statistics." },
     { id: 'study', title: 'Study tools', blurb: 'UPSC CMS score, study plan, revision dates, countdown and a focus timer.' },
 ];
 
@@ -337,7 +338,7 @@ const meldInputs: InputDef[] = [
     { kind: 'number', id: 'sodium', label: 'Serum sodium', unit: 'mEq/L', min: 100, max: 180, step: 0.1 },
     { kind: 'number', id: 'albumin', label: 'Serum albumin', unit: 'g/dL', min: 0.5, max: 7, step: 0.1, optional: true, help: 'Optional: needed for MELD 3.0.' },
     sexInput,
-    yes('dialysis', 'Dialysis at least twice, or 24 hours of continuous dialysis, in the past week'),
+    yes('dialysis', 'Dialysis at least twice, or 24 hours of continuous dialysis, in the past week', 0),
 ];
 
 const UNIT_ANALYTES = [
@@ -360,6 +361,101 @@ const mphInputs: InputDef[] = [
     { kind: 'number', id: 'mother', label: "Mother's height", unit: 'cm', min: 120, max: 230, step: 0.1 },
     { kind: 'select', id: 'sex', label: "Child's sex", options: [{ value: 'male', label: 'Boy' }, { value: 'female', label: 'Girl' }] },
 ];
+
+const wintersInputs: InputDef[] = [
+    { kind: 'number', id: 'hco3', label: 'Bicarbonate (HCO₃⁻)', unit: 'mEq/L', min: 1, max: 40, step: 0.1 },
+    { kind: 'number', id: 'paco2', label: 'Measured PaCO₂', unit: 'mmHg', min: 5, max: 150, step: 0.1, optional: true,
+      help: 'Optional: checks whether the compensation is appropriate.' },
+];
+
+const deltaInputs: InputDef[] = [
+    { kind: 'number', id: 'na', label: 'Sodium', unit: 'mEq/L', min: 90, max: 200, step: 0.1 },
+    { kind: 'number', id: 'cl', label: 'Chloride', unit: 'mEq/L', min: 50, max: 160, step: 0.1 },
+    { kind: 'number', id: 'hco3', label: 'Bicarbonate', unit: 'mEq/L', min: 1, max: 60, step: 0.1 },
+    { kind: 'number', id: 'alb', label: 'Albumin', unit: 'g/dL', min: 0.5, max: 6, step: 0.1, optional: true,
+      help: 'Optional: corrects the anion gap for low albumin.' },
+    { kind: 'number', id: 'normal', label: 'Normal anion gap of your laboratory', unit: 'mEq/L', min: 3, max: 20, step: 0.1,
+      help: '12 is the traditional value; many modern analysers read lower.' },
+];
+
+const aaInputs: InputDef[] = [
+    { kind: 'number', id: 'fio2', label: 'Inspired oxygen (FiO₂)', unit: '%', min: 21, max: 100, step: 1, help: 'Room air is 21%.' },
+    { kind: 'number', id: 'pao2', label: 'Arterial PO₂ (PaO₂)', unit: 'mmHg', min: 20, max: 700, step: 0.1, help: 'kPa × 7.5 = mmHg.' },
+    { kind: 'number', id: 'paco2', label: 'Arterial PCO₂ (PaCO₂)', unit: 'mmHg', min: 5, max: 150, step: 0.1 },
+    { kind: 'number', id: 'age', label: 'Age', unit: 'years', min: 1, max: 110, step: 1, optional: true, help: 'Optional: gives the expected gradient.' },
+    { kind: 'number', id: 'patm', label: 'Barometric pressure', unit: 'mmHg', min: 350, max: 800, step: 1, optional: true,
+      help: 'Optional: leave empty for sea level (760 mmHg).' },
+];
+
+const pfInputs: InputDef[] = [
+    { kind: 'number', id: 'pao2', label: 'Arterial PO₂ (PaO₂)', unit: 'mmHg', min: 20, max: 700, step: 0.1, help: 'kPa × 7.5 = mmHg.' },
+    { kind: 'number', id: 'fio2', label: 'Inspired oxygen (FiO₂)', unit: '%', min: 21, max: 100, step: 1 },
+    yes('peep', 'On PEEP or CPAP of 5 cmH₂O or more', 0, 'The Berlin categories apply only then.'),
+];
+
+const fenaInputs: InputDef[] = [
+    { kind: 'number', id: 'pna', label: 'Plasma sodium', unit: 'mEq/L', min: 90, max: 200, step: 0.1 },
+    { kind: 'number', id: 'una', label: 'Urine sodium', unit: 'mEq/L', min: 1, max: 300, step: 0.1 },
+    { kind: 'number', id: 'pcr', label: 'Plasma creatinine', unit: 'mg/dL', min: 0.1, max: 25, step: 0.01, help: 'µmol/L ÷ 88.4 = mg/dL.' },
+    { kind: 'number', id: 'ucr', label: 'Urine creatinine', unit: 'mg/dL', min: 1, max: 1000, step: 0.1, help: 'µmol/L ÷ 88.4 = mg/dL.' },
+    { kind: 'number', id: 'purea', label: 'Plasma urea or BUN', unit: 'mg/dL', min: 1, max: 600, step: 0.1, optional: true,
+      help: 'Optional, for FEUrea: plasma and urine must both be urea or both BUN.' },
+    { kind: 'number', id: 'uurea', label: 'Urine urea or BUN', unit: 'mg/dL', min: 1, max: 20000, step: 1, optional: true },
+    yes('diuretic', 'Diuretic given in the past 24 hours', 0),
+];
+
+const reticInputs: InputDef[] = [
+    { kind: 'number', id: 'retic', label: 'Reticulocyte count', unit: '%', min: 0.1, max: 50, step: 0.1 },
+    { kind: 'number', id: 'hct', label: 'Haematocrit', unit: '%', min: 5, max: 70, step: 0.1, help: 'Roughly 3 × haemoglobin (g/dL) if only Hb is known.' },
+    { kind: 'number', id: 'normalHct', label: 'Normal haematocrit', unit: '%', min: 30, max: 55, step: 0.1, help: '45% by convention.' },
+];
+
+const postTestInputs: InputDef[] = [
+    { kind: 'number', id: 'pretest', label: 'Pre-test probability', unit: '%', min: 0.1, max: 99.9, step: 0.1,
+      help: 'Your estimate before the test, e.g. the prevalence in similar patients.' },
+    { kind: 'select', id: 'mode', label: 'Test described by', options: [
+        { value: 'lr', label: 'A likelihood ratio' }, { value: 'sesp', label: 'Sensitivity and specificity' }] },
+    { kind: 'number', id: 'lr', label: 'Likelihood ratio', min: 0.001, max: 1000, step: 0.01, optional: true },
+    { kind: 'number', id: 'sens', label: 'Sensitivity', unit: '%', min: 0.1, max: 99.9, step: 0.1, optional: true },
+    { kind: 'number', id: 'spec', label: 'Specificity', unit: '%', min: 0.1, max: 99.9, step: 0.1, optional: true },
+    { kind: 'select', id: 'result', label: 'Test result', options: [{ value: 'positive', label: 'Positive' }, { value: 'negative', label: 'Negative' }],
+      help: 'Used with sensitivity and specificity.' },
+];
+
+const kappaInputs: InputDef[] = [
+    { kind: 'number', id: 'a', label: 'Both observers: yes (a)', min: 0, max: 1e9, step: 1 },
+    { kind: 'number', id: 'b', label: 'Observer 1 yes, observer 2 no (b)', min: 0, max: 1e9, step: 1 },
+    { kind: 'number', id: 'c', label: 'Observer 1 no, observer 2 yes (c)', min: 0, max: 1e9, step: 1 },
+    { kind: 'number', id: 'd', label: 'Both observers: no (d)', min: 0, max: 1e9, step: 1 },
+];
+
+const ecgRateInputs: InputDef[] = [
+    { kind: 'select', id: 'method', label: 'Method', options: [
+        { value: 'large', label: 'Large squares between two R waves (regular rhythm)' },
+        { value: 'small', label: 'Small squares between two R waves (regular rhythm)' },
+        { value: 'count10', label: 'QRS complexes in a 10-second strip (any rhythm)' },
+        { value: 'count6', label: 'QRS complexes in 6 seconds (any rhythm)' }] },
+    { kind: 'number', id: 'value', label: 'Squares or QRS complexes', min: 0.5, max: 300, step: 0.1 },
+    { kind: 'select', id: 'speed', label: 'Paper speed', options: [{ value: '25', label: '25 mm/s (standard)' }, { value: '50', label: '50 mm/s' }],
+      help: 'Only changes the square methods.' },
+];
+
+const crlInputs: InputDef[] = [
+    { kind: 'number', id: 'crl', label: 'Crown–rump length (CRL)', unit: 'mm', min: 5, max: 84, step: 0.1,
+      help: 'CRL dating is used up to 84 mm (about 13+6 weeks).' },
+    { kind: 'date', id: 'scan', label: 'Date of the scan', optional: true, help: 'Optional: gives the due date.' },
+    { kind: 'date', id: 'lmp', label: 'First day of the last menstrual period', optional: true,
+      help: 'Optional, with the scan date: compares the two datings.' },
+];
+
+const weeksDays = (totalDays: number) => `${Math.floor(totalDays / 7)} weeks ${totalDays % 7} day${totalDays % 7 === 1 ? '' : 's'}`;
+
+const DELTA_BANDS: Record<ReturnType<typeof F.deltaRatioBand>, { level: 'info' | 'caution'; text: string }> = {
+    'normal-gap': { level: 'caution', text: 'Below 0.4: the acidosis is mostly a normal anion gap (hyperchloraemic) one.' },
+    mixed: { level: 'caution', text: 'Below 1: a high anion gap acidosis with a coexisting normal-gap acidosis.' },
+    'high-gap': { level: 'info', text: '1 to 2: an uncomplicated high anion gap acidosis.' },
+    'with-alkalosis': { level: 'caution', text: 'Above 2: a high anion gap acidosis with a coexisting metabolic alkalosis (or a high bicarbonate before it began).' },
+};
 
 /** A converted value to sensible precision: 2 decimals below 10, 1 below 100, whole numbers above. */
 const sig = (x: number) => fmt(x, Math.abs(x) < 10 ? 2 : Math.abs(x) < 100 ? 1 : 0);
@@ -569,7 +665,68 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'How does cycle length change the due date?', a: 'Ovulation happens about 14 days before the next period, so a longer cycle moves the due date later by the number of days over 28.' },
             { q: 'Is the due date exact?', a: 'No. It is an estimate; first-trimester ultrasound dating is more accurate than the last menstrual period.' },
         ],
-        related: ['apgar-score-calculator', 'exam-countdown'],
+        related: ['crl-gestational-age-calculator', 'apgar-score-calculator', 'exam-countdown'],
+    },
+    {
+        slug: 'crl-gestational-age-calculator',
+        title: 'Gestational age from crown–rump length (CRL) calculator',
+        category: 'pregnancy',
+        summary: 'Gestational age and due date from a first-trimester crown–rump length (Robinson and Fleming), with the ACOG rule for re-dating against the LMP.',
+        keywords: ['CRL gestational age calculator', 'crown rump length', 'dating scan', 'Robinson formula', 'first trimester dating'],
+        inputs: crlInputs,
+        defaults: { crl: '45', scan: '', lmp: '' },
+        compute: (v) => withNumbers(crlInputs, v, ['crl'], ({ crl }) => {
+            const ga = F.gestationalAgeFromCrl(crl);
+            const items = [{ label: 'Gestational age in days', value: fmt(ga, 0) }];
+            const steps = [`8.052 × √${fmt(crl, 1)} + 23.73 = ${fmt(8.052 * Math.sqrt(crl) + 23.73, 2)} days → ${ga} completed days`];
+            const notes: string[] = [];
+            let interpretation: CalcResult['interpretation'];
+            const scanRaw = str(v, 'scan');
+            const lmpRaw = str(v, 'lmp');
+            if (scanRaw) {
+                const scan = parseDate(scanRaw);
+                if (!scan) return { error: 'Enter a valid scan date.' };
+                const edd = F.addDays(scan, 280 - ga);
+                items.push({ label: 'Due date by this scan', value: day(edd) });
+                steps.push(`${day(scan)} + (280 − ${ga}) days = ${day(edd)}`);
+                if (lmpRaw) {
+                    const lmp = parseDate(lmpRaw);
+                    if (!lmp) return { error: 'Enter a valid date for the last menstrual period.' };
+                    const lmpDays = F.daysBetween(lmp, scan);
+                    if (lmpDays < 0) return { error: 'The scan date is before the last menstrual period.' };
+                    items.push({ label: 'Gestational age by LMP on the scan date', value: weeksDays(lmpDays) });
+                    const rule = F.acogRedate(lmpDays, ga);
+                    if (rule) {
+                        const by = `${Math.abs(rule.difference)} day${Math.abs(rule.difference) === 1 ? '' : 's'}`;
+                        interpretation = rule.redate
+                            ? { level: 'caution', text: `The scan differs from the LMP by ${by}, more than ACOG's ${rule.limit}-day limit at this age: the due date follows the scan.` }
+                            : { level: 'info', text: `The scan differs from the LMP by ${by}, within ACOG's ${rule.limit}-day limit at this age: keep the LMP due date.` };
+                    } else {
+                        notes.push("ACOG's first-trimester re-dating limits apply only up to 13 weeks 6 days by LMP.");
+                    }
+                }
+            } else if (lmpRaw) {
+                notes.push('Add the scan date to compare the scan with the LMP.');
+            }
+            return { primary: { label: 'Gestational age', value: weeksDays(ga) }, items, steps, notes, interpretation };
+        }),
+        formula: ['Gestational age (days) = 8.052 × √(CRL in mm) + 23.73  (Robinson and Fleming, 1975), in completed days',
+                  'Due date = scan date + (280 days − gestational age at the scan)',
+                  'ACOG: re-date by ultrasound when it differs from the LMP by more than 5 days before 9+0 weeks, or by more than 7 days from 9+0 to 13+6 weeks'],
+        interpretation: ['A first-trimester crown–rump length is the most accurate way to date a pregnancy, to within about 5 to 7 days.',
+            'Once a pregnancy is dated by an early scan, the due date is not changed by later scans.'],
+        limitations: ['Needs a CRL measured in a true midsagittal view; above 84 mm, date by the head circumference instead.',
+            'Other CRL charts (for example INTERGROWTH-21st) give slightly different ages for the same length.', EDU],
+        references: [
+            { text: 'Robinson HP, Fleming JE. A critical evaluation of sonar "crown-rump length" measurements. Br J Obstet Gynaecol. 1975.', pubmed: 'A critical evaluation of sonar crown-rump length measurements' },
+            { text: 'American College of Obstetricians and Gynecologists. Committee Opinion No. 700: Methods for Estimating the Due Date. Obstet Gynecol. 2017.', pubmed: 'Committee Opinion No 700 Methods for Estimating the Due Date' },
+            { text: 'Salomon LJ, Alfirevic Z, Bilardo CM, et al. ISUOG practice guidelines: performance of first-trimester fetal ultrasound scan. Ultrasound Obstet Gynecol. 2013.', pubmed: 'ISUOG practice guidelines: performance of first-trimester fetal ultrasound scan' },
+        ],
+        faqs: [
+            { q: 'Why is a dating scan more accurate than the LMP?', a: 'Cycle length and the day of ovulation vary and the date of the last period is often uncertain, while early embryonic growth varies little between pregnancies.' },
+            { q: 'When does the due date follow the scan?', a: "By ACOG's rule, when the CRL age differs from the LMP age by more than 5 days before 9+0 weeks, or by more than 7 days from 9+0 to 13+6 weeks." },
+        ],
+        related: ['due-date-calculator', 'apgar-score-calculator'],
     },
     {
         slug: 'corrected-calcium-calculator',
@@ -634,7 +791,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'What is a normal anion gap?', a: 'It depends on the laboratory method; many modern analysers give about 8–12 mEq/L without potassium. Use your laboratory\'s reference range.' },
             { q: 'Why correct the anion gap for albumin?', a: 'Albumin is the main unmeasured anion: each 1 g/dL fall in albumin lowers the gap by about 2.5 mEq/L.' },
         ],
-        related: ['serum-osmolality-calculator', 'corrected-calcium-calculator'],
+        related: ['delta-ratio-calculator', 'winters-formula-calculator', 'serum-osmolality-calculator'],
     },
     {
         slug: 'serum-osmolality-calculator',
@@ -765,6 +922,234 @@ export const CALCULATORS: CalculatorDef[] = [
         related: ['egfr-calculator', 'serum-osmolality-calculator', 'corrected-calcium-calculator'],
     },
     {
+        slug: 'reticulocyte-production-index-calculator',
+        title: 'Reticulocyte production index (corrected reticulocyte count) calculator',
+        category: 'labs',
+        summary: 'Corrected reticulocyte count and the reticulocyte production index (RPI) from the reticulocyte % and haematocrit, to judge the marrow response.',
+        keywords: ['reticulocyte production index', 'corrected reticulocyte count', 'RPI calculator', 'anaemia work-up', 'haemolysis'],
+        inputs: reticInputs,
+        defaults: { retic: '6', hct: '25', normalHct: '45' },
+        compute: (v) => withNumbers(reticInputs, v, ['retic', 'hct', 'normalHct'], ({ retic, hct, normalHct }) => {
+            const r = F.reticulocyteIndex(retic, hct, normalHct);
+            const anaemic = hct < normalHct;
+            const interpretation: CalcResult['interpretation'] = !anaemic ? undefined
+                : r.rpi >= 3 ? { level: 'info', text: 'RPI 3 or more: an appropriate marrow response, as after blood loss or in haemolysis.' }
+                : r.rpi < 2 ? { level: 'caution', text: 'RPI below 2: an inadequate marrow response for the degree of anaemia (a hypoproliferative anaemia or a maturation defect).' }
+                : { level: 'info', text: 'RPI 2 to 3: borderline; read it with the blood film, the absolute reticulocyte count and the clinical picture.' };
+            return {
+                primary: { label: 'Reticulocyte production index', value: fmt(r.rpi, 2) },
+                items: [
+                    { label: 'Corrected reticulocyte count', value: `${fmt(r.corrected, 2)}%` },
+                    { label: 'Maturation time used', value: `${fmt(r.maturation, 1)} day${r.maturation === 1 ? '' : 's'}` },
+                ],
+                steps: [`${fmt(retic, 1)}% × ${fmt(hct, 1)} ÷ ${fmt(normalHct, 1)} = ${fmt(r.corrected, 2)}%`,
+                        `${fmt(r.corrected, 2)} ÷ ${fmt(r.maturation, 1)} = ${fmt(r.rpi, 2)}`],
+                notes: anaemic ? [] : ['The haematocrit is not below normal: the correction and the index are meant for anaemia.'],
+                interpretation,
+            };
+        }),
+        formula: ['Corrected reticulocyte count = reticulocyte % × (haematocrit ÷ 45)',
+                  'RPI = corrected count ÷ maturation time: 1.0 day at a haematocrit of 40% or more, 1.5 at 30–39%, 2.0 at 20–29%, 2.5 below 20%'],
+        interpretation: ['An RPI of 3 or more suggests an appropriate marrow response, as after blood loss or in haemolysis.',
+            'Below 2 suggests an inadequate response: a hypoproliferative anaemia (iron deficiency, kidney disease, marrow failure) or a maturation defect (B12 or folate deficiency).',
+            'Textbooks put the cut-off between 2 and 3; read values in between with the blood film.'],
+        limitations: ['The maturation times are approximations (Hillman and Finch); an automated absolute reticulocyte count is an alternative.', EDU],
+        references: [
+            { text: 'Hillman RS, Finch CA. Erythropoiesis: normal and abnormal. Semin Hematol. 1967.', pubmed: 'Hillman Finch Erythropoiesis: normal and abnormal' },
+            { text: "Harrison's Principles of Internal Medicine (chapter on anaemia and polycythaemia). New York: McGraw Hill." },
+        ],
+        faqs: [
+            { q: 'Why correct the reticulocyte percentage?', a: 'It is a share of a reduced red cell mass, so anaemia alone makes it look higher; scaling to a normal haematocrit removes that effect.' },
+            { q: 'Why divide by a maturation time?', a: 'In anaemia, erythropoietin releases reticulocytes from the marrow early, so each one stays in the blood as a reticulocyte for longer and is counted on more days.' },
+        ],
+        related: ['medical-unit-converter', 'corrected-calcium-calculator'],
+    },
+    {
+        slug: 'winters-formula-calculator',
+        title: "Winter's formula calculator (expected PaCO₂ in metabolic acidosis)",
+        category: 'respiratory',
+        summary: "Expected PaCO₂ in a metabolic acidosis by Winter's formula (1.5 × HCO₃⁻ + 8 ± 2) and whether the measured PaCO₂ fits it.",
+        keywords: ["Winter's formula", 'expected PCO2 calculator', 'metabolic acidosis compensation', 'ABG interpretation'],
+        inputs: wintersInputs,
+        defaults: { hco3: '12', paco2: '26' },
+        compute: (v) => withNumbers(wintersInputs, v, ['hco3', 'paco2'], ({ hco3, paco2 }) => {
+            const w = F.wintersExpectedPaco2(hco3);
+            let interpretation: CalcResult['interpretation'];
+            if (paco2 !== undefined) {
+                const verdict = F.wintersVerdict(paco2, hco3);
+                interpretation = verdict === 'appropriate'
+                    ? { level: 'info', text: `A PaCO₂ of ${fmt(paco2)} mmHg is within the expected range: appropriate respiratory compensation.` }
+                    : verdict === 'respiratory-acidosis'
+                        ? { level: 'caution', text: `A PaCO₂ of ${fmt(paco2)} mmHg is above the expected range: a coexisting respiratory acidosis.` }
+                        : { level: 'caution', text: `A PaCO₂ of ${fmt(paco2)} mmHg is below the expected range: a coexisting respiratory alkalosis.` };
+            }
+            return {
+                primary: { label: 'Expected PaCO₂', value: `${fmt(w.low)}–${fmt(w.high)}`, unit: 'mmHg' },
+                items: [{ label: 'Centre of the range', value: `${fmt(w.expected)} mmHg` }],
+                steps: [`1.5 × ${fmt(hco3)} + 8 = ${fmt(w.expected)} mmHg, ± 2`],
+                notes: hco3 >= 22 ? ["A bicarbonate of 22 mEq/L or more is not low: Winter's formula applies only to a metabolic acidosis."] : [],
+                interpretation,
+            };
+        }),
+        formula: ['Expected PaCO₂ = 1.5 × HCO₃⁻ + 8 ± 2 mmHg'],
+        interpretation: ['Measured PaCO₂ within the range: appropriate respiratory compensation (a simple metabolic acidosis).',
+            'Above the range: a coexisting respiratory acidosis. Below the range: a coexisting respiratory alkalosis.',
+            'A rough check: in a compensated metabolic acidosis the PaCO₂ is close to the last two digits of the pH (pH 7.25, PaCO₂ about 25 mmHg).'],
+        limitations: ['Only for a primary metabolic acidosis; other primary disorders have their own expected compensation.',
+            'Respiratory compensation takes about 12 to 24 hours to develop fully.', EDU],
+        references: [
+            { text: 'Albert MS, Dell RB, Winters RW. Quantitative displacement of acid-base equilibrium in metabolic acidosis. Ann Intern Med. 1967.', pubmed: 'Quantitative displacement of acid-base equilibrium in metabolic acidosis' },
+            { text: 'Berend K, de Vries AP, Gans RO. Physiological approach to assessment of acid-base disturbances. N Engl J Med. 2014.', pubmed: 'Physiological approach to assessment of acid-base disturbances' },
+        ],
+        faqs: [
+            { q: "When is Winter's formula used?", a: 'Once the blood gas shows a primary metabolic acidosis (low pH and low bicarbonate): it gives the PaCO₂ that respiratory compensation should reach.' },
+            { q: 'What does a PaCO₂ above the expected range mean?', a: 'The lungs are not removing enough CO₂: a respiratory acidosis coexists, for example from exhaustion, sedation or lung disease.' },
+        ],
+        related: ['delta-ratio-calculator', 'anion-gap-calculator', 'a-a-gradient-calculator'],
+        practice: { label: 'Practise medicine PYQs', href: '/practice' },
+    },
+    {
+        slug: 'delta-ratio-calculator',
+        title: 'Delta ratio (delta gap) calculator for mixed acid-base disorders',
+        category: 'respiratory',
+        summary: 'Delta ratio of a high anion gap acidosis, (anion gap − 12) ÷ (24 − HCO₃⁻), to spot a coexisting normal-gap acidosis or metabolic alkalosis.',
+        keywords: ['delta ratio calculator', 'delta delta gap', 'delta gap', 'mixed acid base disorder', 'high anion gap metabolic acidosis'],
+        inputs: deltaInputs,
+        defaults: { na: '140', cl: '100', hco3: '10', alb: '', normal: '12' },
+        compute: (v) => withNumbers(deltaInputs, v, ['na', 'cl', 'hco3', 'alb', 'normal'], ({ na, cl, hco3, alb, normal }) => {
+            if (hco3 >= 24) return { error: 'The delta ratio needs a bicarbonate below 24 mEq/L (a metabolic acidosis).' };
+            const raw = F.anionGap(na, cl, hco3);
+            const gap = alb !== undefined ? F.albuminCorrectedAnionGap(raw, alb) : raw;
+            if (gap <= normal) {
+                return { error: `The anion gap (${fmt(gap)} mEq/L) is not above the normal ${fmt(normal)} mEq/L: the delta ratio is used only in a high anion gap acidosis.` };
+            }
+            const ratio = F.deltaRatio(gap, hco3, normal);
+            return {
+                primary: { label: 'Delta ratio', value: fmt(ratio, 2) },
+                items: [
+                    { label: alb !== undefined ? 'Albumin-corrected anion gap' : 'Anion gap', value: `${fmt(gap)} mEq/L` },
+                    { label: 'Rise in the anion gap', value: `${fmt(gap - normal)} mEq/L` },
+                    { label: 'Fall in bicarbonate', value: `${fmt(24 - hco3)} mEq/L` },
+                ],
+                steps: [`(${fmt(gap)} − ${fmt(normal)}) ÷ (24 − ${fmt(hco3)}) = ${fmt(gap - normal)} ÷ ${fmt(24 - hco3)} = ${fmt(ratio, 2)}`],
+                interpretation: DELTA_BANDS[F.deltaRatioBand(ratio)],
+            };
+        }),
+        formula: ['Anion gap = Na⁺ − (Cl⁻ + HCO₃⁻); with low albumin, + 2.5 × (4.0 − albumin g/dL)',
+                  'Delta ratio = (anion gap − 12) ÷ (24 − HCO₃⁻)'],
+        interpretation: ['Below 1: a coexisting normal anion gap acidosis (below 0.4, mostly normal-gap).',
+            '1 to 2: an uncomplicated high anion gap acidosis; lactic acidosis tends towards 1.6, diabetic ketoacidosis towards 1 because ketones are lost in the urine.',
+            'Above 2: a coexisting metabolic alkalosis (for example from vomiting), or a high bicarbonate before the acidosis began.'],
+        limitations: ['The normal anion gap and bicarbonate vary between people and laboratories, so values near the cut-offs need the clinical picture.', EDU],
+        references: [
+            { text: 'Rastegar A. Use of the ΔAG/ΔHCO3− ratio in the diagnosis of mixed acid-base disorders. J Am Soc Nephrol. 2007.', pubmed: 'Use of the DeltaAG/DeltaHCO3- ratio in the diagnosis of mixed acid-base disorders' },
+            { text: 'Kraut JA, Madias NE. Serum anion gap: its uses and limitations in clinical medicine. Clin J Am Soc Nephrol. 2007.', pubmed: 'Serum anion gap: its uses and limitations in clinical medicine' },
+        ],
+        faqs: [
+            { q: 'Why is the ratio often near 1 in diabetic ketoacidosis?', a: 'Ketoacid anions are excreted in the urine, so part of the high-gap acidosis is replaced by a normal-gap (hyperchloraemic) one, especially during treatment.' },
+            { q: 'Do I need the delta ratio in every acidosis?', a: 'No, only in a high anion gap metabolic acidosis, to look for a second metabolic disorder hidden behind the first.' },
+        ],
+        related: ['anion-gap-calculator', 'winters-formula-calculator', 'serum-osmolality-calculator'],
+    },
+    {
+        slug: 'a-a-gradient-calculator',
+        title: 'A–a gradient calculator (alveolar–arterial oxygen gradient)',
+        category: 'respiratory',
+        summary: 'Alveolar PO₂ by the alveolar gas equation and the A–a oxygen gradient, with the expected value for age and the P/F ratio.',
+        keywords: ['A-a gradient calculator', 'alveolar arterial gradient', 'alveolar gas equation', 'PAO2 calculator', 'causes of hypoxaemia'],
+        inputs: aaInputs,
+        defaults: { fio2: '21', pao2: '90', paco2: '40', age: '40', patm: '' },
+        compute: (v) => withNumbers(aaInputs, v, ['fio2', 'pao2', 'paco2', 'age', 'patm'], ({ fio2, pao2, paco2, age, patm }) => {
+            const pressure = patm ?? 760;
+            const alveolar = F.alveolarPo2(fio2 / 100, paco2, pressure);
+            const gradient = alveolar - pao2;
+            const items = [
+                { label: 'Alveolar PO₂ (PAO₂)', value: `${fmt(alveolar)} mmHg` },
+                { label: 'P/F ratio', value: fmt(F.pfRatio(pao2, fio2 / 100), 0) },
+            ];
+            const notes: string[] = [];
+            let interpretation: CalcResult['interpretation'];
+            if (gradient < 0) notes.push('A negative gradient is not physiological: check the FiO₂, the units and that the sample is arterial.');
+            if (age !== undefined) {
+                const expected = F.expectedAaGradient(age);
+                items.push({ label: 'Mean for age on room air', value: `${fmt(expected.mean)} mmHg` },
+                           { label: 'Bedside upper limit for age', value: `${fmt(expected.upper)} mmHg` });
+                if (fio2 > 21) {
+                    notes.push('The values for age are for room air; on supplemental oxygen the gradient is normally larger.');
+                } else if (gradient >= 0) {
+                    interpretation = gradient > expected.upper
+                        ? { level: 'caution', text: 'Raised for age: points to ventilation–perfusion mismatch, shunt or a diffusion defect.' }
+                        : { level: 'normal', text: 'Within the expected range for age: if the patient is hypoxaemic, think of hypoventilation or low inspired oxygen.' };
+                }
+            }
+            return {
+                primary: { label: 'A–a gradient', value: fmt(gradient), unit: 'mmHg' },
+                items,
+                steps: [`PAO₂ = ${fmt(fio2 / 100, 2)} × (${fmt(pressure, 0)} − 47) − ${fmt(paco2)} ÷ 0.8 = ${fmt(alveolar)} mmHg`,
+                        `A–a gradient = ${fmt(alveolar)} − ${fmt(pao2)} = ${fmt(gradient)} mmHg`],
+                notes,
+                interpretation,
+            };
+        }),
+        formula: ['PAO₂ = FiO₂ × (Patm − PH₂O) − PaCO₂ ÷ R  (PH₂O 47 mmHg at 37 °C, R 0.8; Patm 760 mmHg at sea level)',
+                  'A–a gradient = PAO₂ − PaO₂',
+                  'Room air, by age: mean ≈ 2.5 + 0.21 × age (Mellemgaard); bedside upper limit ≈ age ÷ 4 + 4 mmHg'],
+        interpretation: ['Hypoxaemia with a normal gradient: hypoventilation (high PaCO₂) or low inspired oxygen, as at altitude.',
+            'Hypoxaemia with a raised gradient: ventilation–perfusion mismatch, right-to-left shunt or a diffusion defect.',
+            'Breathing 100% oxygen corrects the hypoxaemia of V/Q mismatch and diffusion defects, but not that of a true shunt.'],
+        limitations: ['The values for age apply to room air; the gradient rises with the inspired oxygen fraction.',
+            'R = 0.8 is an assumption, and the FiO₂ of masks and nasal cannulae is only an estimate.', EDU],
+        references: [
+            { text: 'Curran-Everett D. A classic learning opportunity from Fenn, Rahn, and Otis (1946): the alveolar gas equation. Adv Physiol Educ. 2006.', pubmed: 'A classic learning opportunity from Fenn, Rahn, and Otis (1946): the alveolar gas equation' },
+            { text: 'Mellemgaard K. The alveolar-arterial oxygen difference: its size and components in normal man. Acta Physiol Scand. 1966.', pubmed: 'The alveolar-arterial oxygen difference: its size and components in normal man' },
+        ],
+        faqs: [
+            { q: 'What is a normal A–a gradient?', a: 'On room air it is small in the young and rises with age: on average about 2.5 + 0.21 × age mmHg, with a bedside upper limit of about age ÷ 4 + 4 mmHg.' },
+            { q: 'Why does hypoventilation leave the gradient normal?', a: 'The alveolar PCO₂ rises, so alveolar and arterial PO₂ fall together; the lung still transfers oxygen normally.' },
+        ],
+        related: ['pf-ratio-calculator', 'winters-formula-calculator'],
+        practice: { label: 'Practise physiology PYQs', href: '/practice' },
+    },
+    {
+        slug: 'pf-ratio-calculator',
+        title: 'P/F ratio calculator (PaO₂/FiO₂) with the Berlin ARDS categories',
+        category: 'respiratory',
+        summary: 'PaO₂/FiO₂ ratio from the arterial PO₂ and the inspired oxygen, with the oxygenation categories of the Berlin definition of ARDS.',
+        keywords: ['P/F ratio calculator', 'PaO2 FiO2 ratio', 'Berlin definition ARDS', 'ARDS severity', 'oxygenation index'],
+        inputs: pfInputs,
+        defaults: { pao2: '80', fio2: '50', peep: true },
+        compute: (v) => withNumbers(pfInputs, v, ['pao2', 'fio2'], ({ pao2, fio2 }) => {
+            const pf = F.pfRatio(pao2, fio2 / 100);
+            const category = F.berlinCategory(pf);
+            const interpretation: CalcResult['interpretation'] = !flag(v, 'peep')
+                ? { level: 'info', text: 'The Berlin ARDS categories apply only on PEEP or CPAP of 5 cmH₂O or more.' }
+                : category === 'severe' ? { level: 'high', text: 'P/F 100 or less: the severe ARDS range, if the other Berlin criteria are met.' }
+                : category === 'moderate' ? { level: 'caution', text: 'P/F above 100 and up to 200: the moderate ARDS range, if the other Berlin criteria are met.' }
+                : category === 'mild' ? { level: 'caution', text: 'P/F above 200 and up to 300: the mild ARDS range, if the other Berlin criteria are met.' }
+                : { level: 'normal', text: 'Above 300: outside the ARDS range of the Berlin definition.' };
+            return {
+                primary: { label: 'P/F ratio', value: fmt(pf, 0), unit: 'mmHg' },
+                steps: [`${fmt(pao2)} ÷ ${fmt(fio2 / 100, 2)} = ${fmt(pf, 0)}`],
+                interpretation,
+            };
+        }),
+        formula: ['P/F ratio = PaO₂ (mmHg) ÷ FiO₂ (as a fraction, e.g. 0.5)',
+                  'Berlin, on PEEP or CPAP ≥ 5 cmH₂O: mild 200 < P/F ≤ 300 · moderate 100 < P/F ≤ 200 · severe P/F ≤ 100'],
+        interpretation: ['A healthy adult breathing room air has a P/F ratio of roughly 400 to 500.',
+            'The ratio grades oxygenation only. ARDS also needs onset within a week of a known insult, bilateral opacities on chest imaging not fully explained by effusions, collapse or nodules, and respiratory failure not fully explained by cardiac failure or fluid overload.'],
+        limitations: ['The ratio changes with FiO₂ and PEEP in the same lung: compare values taken at similar settings.',
+            'A 2023 global definition of ARDS also accepts high-flow nasal oxygen and the SpO₂/FiO₂ ratio (Matthay et al., 2024).', EDU],
+        references: [
+            { text: 'ARDS Definition Task Force; Ranieri VM, Rubenfeld GD, Thompson BT, et al. Acute respiratory distress syndrome: the Berlin Definition. JAMA. 2012.', pubmed: 'Acute respiratory distress syndrome: the Berlin Definition' },
+            { text: 'Matthay MA, Arabi Y, Arroliga AC, et al. A new global definition of acute respiratory distress syndrome. Am J Respir Crit Care Med. 2024.', pubmed: 'A New Global Definition of Acute Respiratory Distress Syndrome' },
+        ],
+        faqs: [
+            { q: 'Does a low P/F ratio mean ARDS?', a: 'No. Any cause of hypoxaemia lowers it; ARDS also needs the timing, imaging and origin criteria of the Berlin definition.' },
+            { q: 'Why is FiO₂ written as a fraction?', a: 'The ratio uses FiO₂ from 0.21 to 1.0: a PaO₂ of 80 mmHg on 50% oxygen gives 80 ÷ 0.5 = 160.' },
+        ],
+        related: ['a-a-gradient-calculator', 'qsofa-calculator'],
+    },
+    {
         slug: 'egfr-calculator',
         title: 'eGFR calculator (CKD-EPI 2021, race-free)',
         category: 'kidney',
@@ -824,7 +1209,61 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'Why multiply by 0.85 for women?', a: 'Cockcroft and Gault estimated that women have about 15% less muscle mass, and so lower creatinine production, at the same weight.' },
             { q: 'Which weight should I enter?', a: 'The original study used actual body weight; many references use ideal or adjusted weight in obesity. Follow the drug\'s guidance.' },
         ],
-        related: ['egfr-calculator', 'ideal-body-weight-calculator'],
+        related: ['egfr-calculator', 'ideal-body-weight-calculator', 'fena-calculator'],
+    },
+    {
+        slug: 'fena-calculator',
+        title: 'FENa calculator (fractional excretion of sodium, and of urea)',
+        category: 'kidney',
+        summary: 'Fractional excretion of sodium (FENa) and, optionally, of urea (FEUrea) from paired urine and plasma values, as used in acute kidney injury.',
+        keywords: ['FENa calculator', 'fractional excretion of sodium', 'FEUrea', 'prerenal vs ATN', 'acute kidney injury'],
+        inputs: fenaInputs,
+        defaults: { pna: '140', una: '20', pcr: '2', ucr: '100', purea: '', uurea: '', diuretic: false },
+        compute: (v) => withNumbers(fenaInputs, v, ['pna', 'una', 'pcr', 'ucr', 'purea', 'uurea'], ({ pna, una, pcr, ucr, purea, uurea }) => {
+            if ((purea === undefined) !== (uurea === undefined)) return { error: 'For FEUrea enter both the plasma and the urine urea (or leave both empty).' };
+            const fena = F.fractionalExcretion(una, pna, ucr, pcr);
+            const diuretic = flag(v, 'diuretic');
+            const items = [];
+            const notes: string[] = [];
+            let feurea: number | undefined;
+            if (purea !== undefined && uurea !== undefined) {
+                feurea = F.fractionalExcretion(uurea, purea, ucr, pcr);
+                items.push({ label: 'FEUrea', value: `${fmt(feurea, 1)}%` });
+            }
+            if (ucr <= pcr) notes.push('Urine creatinine is normally many times the plasma value: check that both are in mg/dL.');
+            if (diuretic) notes.push('Diuretics raise sodium excretion and can push FENa above 1% in a prerenal state; FEUrea is less affected.');
+            const useUrea = diuretic && feurea !== undefined;
+            const interpretation: CalcResult['interpretation'] = useUrea
+                ? (feurea! <= 35 ? { level: 'info', text: 'FEUrea 35% or less: consistent with a prerenal cause.' }
+                    : feurea! > 50 ? { level: 'caution', text: 'FEUrea above 50%: consistent with intrinsic renal injury such as acute tubular necrosis.' }
+                    : { level: 'info', text: 'FEUrea between 35% and 50%: indeterminate.' })
+                : fena < 1 ? { level: 'info', text: 'FENa below 1%: consistent with a prerenal cause (the tubules are conserving sodium).' }
+                : fena > 2 ? { level: 'caution', text: 'FENa above 2%: consistent with intrinsic renal injury such as acute tubular necrosis.' }
+                : { level: 'info', text: 'FENa between 1% and 2%: indeterminate.' };
+            return {
+                primary: { label: 'FENa', value: `${fmt(fena, 2)}%` },
+                items,
+                steps: [`(${fmt(una)} × ${fmt(pcr, 2)}) ÷ (${fmt(pna)} × ${fmt(ucr)}) × 100 = ${fmt(fena, 2)}%`],
+                notes,
+                interpretation,
+            };
+        }),
+        formula: ['FENa (%) = (urine Na × plasma creatinine) ÷ (plasma Na × urine creatinine) × 100',
+                  'FEUrea (%) = (urine urea × plasma creatinine) ÷ (plasma urea × urine creatinine) × 100'],
+        interpretation: ['In oliguric acute kidney injury, FENa below 1% suggests a prerenal cause and above 2% acute tubular necrosis or another intrinsic injury.',
+            'FEUrea of 35% or less suggests a prerenal cause; it is the more useful index after diuretics.'],
+        limitations: ['FENa can be below 1% in some intrinsic injuries (contrast nephropathy, rhabdomyolysis, acute glomerulonephritis, early obstruction) and above 1% in prerenal states with chronic kidney disease or diuretics.',
+            'Take the urine and blood samples at about the same time, and read the result with the urine output and the clinical picture.', EDU],
+        references: [
+            { text: 'Espinel CH. The FENa test: use in the differential diagnosis of acute renal failure. JAMA. 1976.', pubmed: 'The FENa test. Use in the differential diagnosis of acute renal failure' },
+            { text: 'Miller TR, Anderson RJ, Linas SL, et al. Urinary diagnostic indices in acute renal failure: a prospective study. Ann Intern Med. 1978.', pubmed: 'Urinary diagnostic indices in acute renal failure: a prospective study' },
+            { text: 'Carvounis CP, Nisar S, Guro-Razuman S. Significance of the fractional excretion of urea in the differential diagnosis of acute renal failure. Kidney Int. 2002.', pubmed: 'Significance of the fractional excretion of urea in the differential diagnosis of acute renal failure' },
+        ],
+        faqs: [
+            { q: 'Why is FENa low in prerenal kidney injury?', a: 'Poor renal perfusion activates the renin–angiotensin–aldosterone system, and tubules that still work reabsorb almost all the filtered sodium.' },
+            { q: 'When is FEUrea better than FENa?', a: 'After diuretics, which increase sodium excretion; urea reabsorption is affected much less.' },
+        ],
+        related: ['egfr-calculator', 'creatinine-clearance-calculator', 'serum-osmolality-calculator'],
     },
     {
         slug: 'mean-arterial-pressure-calculator',
@@ -889,7 +1328,50 @@ export const CALCULATORS: CalculatorDef[] = [
         faqs: [
             { q: 'Which QTc formula is best?', a: 'Bazett is the most used but over-corrects at high heart rates and under-corrects at low ones; Fridericia and Framingham perform better at rates outside 60–100/min.' },
         ],
-        related: ['mean-arterial-pressure-calculator', 'cha2ds2-vasc-calculator'],
+        related: ['ecg-heart-rate-calculator', 'mean-arterial-pressure-calculator', 'cha2ds2-vasc-calculator'],
+    },
+    {
+        slug: 'ecg-heart-rate-calculator',
+        title: 'ECG heart rate calculator (300, 1,500 and 6-second methods)',
+        category: 'cardio',
+        summary: 'Heart rate from an ECG: 300 ÷ large squares or 1,500 ÷ small squares between R waves, or the QRS complexes in a 6- or 10-second strip.',
+        keywords: ['ECG heart rate calculation', '300 rule ECG', '1500 method', 'heart rate from ECG', 'ECG interpretation'],
+        inputs: ecgRateInputs,
+        defaults: { method: 'large', value: '4', speed: '25' },
+        compute: (v) => withNumbers(ecgRateInputs, v, ['value'], ({ value }) => {
+            const method = str(v, 'method') || 'large';
+            const speed = str(v, 'speed') === '50' ? 50 : 25;
+            const counting = method === 'count10' || method === 'count6';
+            const seconds = method === 'count6' ? 6 : 10;
+            const rate = counting ? F.ecgHeartRate('count', value, speed, seconds) : F.ecgHeartRate(method === 'small' ? 'small' : 'large', value, speed);
+            const perMinute = method === 'small' ? 60 * speed : (60 * speed) / 5;
+            const steps = counting
+                ? [`${fmt(value, 1)} QRS complexes × 60 ÷ ${seconds} s = ${fmt(rate, 0)}/min`]
+                : [`${perMinute.toLocaleString('en-IN')} ÷ ${fmt(value, 1)} ${method === 'small' ? 'small' : 'large'} squares = ${fmt(rate, 0)}/min`];
+            const notes = counting ? [] : ['The square methods assume a regular rhythm; for an irregular one, count the QRS complexes over 10 seconds.'];
+            if (rate < 20 || rate > 300) notes.push('This rate is outside the usual range: check the count and the paper speed.');
+            const interpretation: CalcResult['interpretation'] = rate < 60
+                ? { level: 'caution', text: 'Below 60/min: bradycardia in an adult at rest.' }
+                : rate > 100 ? { level: 'caution', text: 'Above 100/min: tachycardia in an adult at rest.' }
+                : { level: 'normal', text: '60–100/min: within the conventional adult resting range.' };
+            return { primary: { label: 'Heart rate', value: fmt(rate, 0), unit: 'beats/min' }, steps, notes, interpretation };
+        }),
+        formula: ['Regular rhythm at 25 mm/s: rate = 300 ÷ large squares between two R waves = 1,500 ÷ small squares',
+                  'Any rhythm: rate = QRS complexes in a 10-second strip × 6 (or in 6 seconds × 10)',
+                  'At 50 mm/s: 600 ÷ large squares, 3,000 ÷ small squares'],
+        interpretation: ['Adult resting heart rate: below 60/min is bradycardia and above 100/min tachycardia (the conventional limits).',
+            'For an R wave on a heavy line, the next heavy lines read 300, 150, 100, 75, 60 and 50/min.'],
+        limitations: ['The square methods need a regular rhythm; use the count method in atrial fibrillation or with frequent ectopics.', EDU],
+        references: [
+            { text: 'Kligfield P, Gettes LS, Bailey JJ, et al. Recommendations for the standardization and interpretation of the electrocardiogram: part I. Circulation. 2007.', pubmed: 'Recommendations for the standardization and interpretation of the electrocardiogram: part I' },
+            { text: 'Hampton JR. The ECG Made Easy. Elsevier (Churchill Livingstone).' },
+        ],
+        faqs: [
+            { q: 'Why 300 and 1,500?', a: 'At 25 mm/s one minute is 1,500 mm of paper: 1,500 small (1 mm) squares or 300 large (5 mm) squares.' },
+            { q: 'Which method suits atrial fibrillation?', a: 'Count the QRS complexes on the full 10-second strip and multiply by 6; the square methods need a regular rhythm.' },
+        ],
+        related: ['qtc-calculator', 'mean-arterial-pressure-calculator'],
+        practice: { label: 'Practise medicine PYQs', href: '/practice' },
     },
     {
         slug: 'cha2ds2-vasc-calculator',
@@ -1364,7 +1846,62 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'Why is PPV low when a disease is rare?', a: 'Most positives then come from the large disease-free group (false positives), even when specificity is high.' },
             { q: 'Which cell is which?', a: 'a = true positives, b = false positives, c = false negatives, d = true negatives (rows: test result; columns: disease).' },
         ],
-        related: ['relative-risk-odds-ratio-calculator', 'sample-size-calculator'],
+        related: ['post-test-probability-calculator', 'relative-risk-odds-ratio-calculator', 'sample-size-calculator'],
+        practice: { label: 'Practise PSM questions', href: '/practice' },
+    },
+    {
+        slug: 'post-test-probability-calculator',
+        title: 'Post-test probability calculator (likelihood ratios, Bayes)',
+        category: 'biostat',
+        summary: "Post-test probability of disease from the pre-test probability and a likelihood ratio, or from a test's sensitivity and specificity.",
+        keywords: ['post-test probability calculator', 'likelihood ratio', 'Fagan nomogram', "Bayes' theorem", 'pre-test probability'],
+        inputs: postTestInputs,
+        defaults: { pretest: '20', mode: 'lr', lr: '5', sens: '', spec: '', result: 'positive' },
+        compute: (v) => withNumbers(postTestInputs, v, ['pretest', 'lr', 'sens', 'spec'], ({ pretest, lr, sens, spec }) => {
+            let ratio: number;
+            const steps: string[] = [];
+            if (str(v, 'mode') === 'sesp') {
+                if (sens === undefined || spec === undefined) return { error: 'Enter both the sensitivity and the specificity.' };
+                const positive = str(v, 'result') !== 'negative';
+                ratio = positive ? (sens / 100) / (1 - spec / 100) : (1 - sens / 100) / (spec / 100);
+                steps.push(positive
+                    ? `LR+ = ${fmt(sens / 100, 3)} ÷ (1 − ${fmt(spec / 100, 3)}) = ${fmt(ratio, 2)}`
+                    : `LR− = (1 − ${fmt(sens / 100, 3)}) ÷ ${fmt(spec / 100, 3)} = ${fmt(ratio, 3)}`);
+            } else {
+                if (lr === undefined) return { error: 'Enter the likelihood ratio.' };
+                ratio = lr;
+            }
+            const r = F.postTestProbability(pretest / 100, ratio);
+            steps.push(`Pre-test odds = ${fmt(pretest / 100, 3)} ÷ ${fmt(1 - pretest / 100, 3)} = ${fmt(r.preOdds, 3)}`,
+                       `Post-test odds = ${fmt(r.preOdds, 3)} × ${fmt(ratio, 3)} = ${fmt(r.postOdds, 3)}`,
+                       `Post-test probability = ${fmt(r.postOdds, 3)} ÷ (1 + ${fmt(r.postOdds, 3)}) = ${pct(r.post)}`);
+            return {
+                primary: { label: 'Post-test probability', value: pct(r.post) },
+                items: [
+                    { label: 'Likelihood ratio used', value: fmt(ratio, 3) },
+                    { label: 'Pre-test odds', value: fmt(r.preOdds, 3) },
+                    { label: 'Post-test odds', value: fmt(r.postOdds, 3) },
+                    { label: 'Change in probability', value: `${fmt((r.post - pretest / 100) * 100, 1)} percentage points` },
+                ],
+                steps,
+            };
+        }),
+        formula: ['Pre-test odds = p ÷ (1 − p) · Post-test odds = pre-test odds × likelihood ratio',
+                  'Post-test probability = post-test odds ÷ (1 + post-test odds)',
+                  'LR+ = sensitivity ÷ (1 − specificity) · LR− = (1 − sensitivity) ÷ specificity'],
+        interpretation: ['Likelihood ratios above 10 or below 0.1 usually change the probability a lot; between 0.5 and 2 they hardly change it.',
+            'With the prevalence as the pre-test probability, a positive result gives the PPV and a negative result gives 1 − NPV.'],
+        limitations: ['The pre-test probability is an estimate, and likelihood ratios from one study may not apply to a different population.', EDU],
+        references: [
+            { text: 'Fagan TJ. Nomogram for Bayes theorem (letter). N Engl J Med. 1975.', pubmed: 'Fagan Nomogram for Bayes theorem' },
+            { text: 'Deeks JJ, Altman DG. Diagnostic tests 4: likelihood ratios. BMJ. 2004.', pubmed: 'Diagnostic tests 4: likelihood ratios' },
+            { text: "Jaeschke R, Guyatt GH, Sackett DL. Users' guides to the medical literature. III. How to use an article about a diagnostic test. B. What are the results and will they help me in caring for my patients? JAMA. 1994.", pubmed: "Users' guides to the medical literature III How to use an article about a diagnostic test B What are the results" },
+        ],
+        faqs: [
+            { q: 'What is the pre-test probability?', a: 'Your estimate that the patient has the disease before the test: the prevalence among similar patients, adjusted for the history and examination.' },
+            { q: 'Is the post-test probability the same as the PPV?', a: 'For a positive result, yes, when the pre-test probability equals the prevalence of the population in which the PPV was measured.' },
+        ],
+        related: ['sensitivity-specificity-calculator', 'cohens-kappa-calculator', 'relative-risk-odds-ratio-calculator'],
         practice: { label: 'Practise PSM questions', href: '/practice' },
     },
     {
@@ -1407,6 +1944,50 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'What does an NNT of 10 mean?', a: 'Ten people need the treatment for one extra person to benefit, compared with control, over the study period.' },
         ],
         related: ['sensitivity-specificity-calculator', 'vital-statistics-calculator'],
+        practice: { label: 'Practise PSM questions', href: '/practice' },
+    },
+    {
+        slug: 'cohens-kappa-calculator',
+        title: "Cohen's kappa calculator (inter-observer agreement)",
+        category: 'biostat',
+        summary: "Cohen's kappa for two observers rating a yes/no finding: observed and chance agreement with the Landis and Koch strength of agreement.",
+        keywords: ["Cohen's kappa calculator", 'kappa statistic', 'inter-observer agreement', 'inter-rater reliability', 'observer variation'],
+        inputs: kappaInputs,
+        defaults: { a: '20', b: '5', c: '10', d: '15' },
+        compute: (v) => withNumbers(kappaInputs, v, ['a', 'b', 'c', 'd'], ({ a, b, c, d }) => {
+            if (a + b + c + d === 0) return { error: 'Enter the counts of the 2×2 table.' };
+            const k = F.cohensKappa(a, b, c, d);
+            if (k.chance >= 1) return { error: 'Kappa is undefined when both observers put every case in the same category.' };
+            const strength = F.kappaStrength(k.kappa);
+            return {
+                primary: { label: "Cohen's kappa", value: fmt(k.kappa, 3) },
+                items: [
+                    { label: 'Strength of agreement (Landis and Koch)', value: strength },
+                    { label: 'Observed agreement (pₒ)', value: pct(k.observed) },
+                    { label: 'Agreement expected by chance (pₑ)', value: pct(k.chance) },
+                    { label: 'Cases rated (n)', value: fmt(k.n, 0) },
+                ],
+                steps: [`pₒ = (${a} + ${d}) ÷ ${k.n} = ${fmt(k.observed, 3)}`,
+                        `pₑ = [(${a + b} × ${a + c}) + (${c + d} × ${b + d})] ÷ ${k.n}² = ${fmt(k.chance, 3)}`,
+                        `κ = (${fmt(k.observed, 3)} − ${fmt(k.chance, 3)}) ÷ (1 − ${fmt(k.chance, 3)}) = ${fmt(k.kappa, 3)}`],
+            };
+        }),
+        formula: ['Observed agreement pₒ = (a + d) ÷ n',
+                  'Chance agreement pₑ = [(a + b)(a + c) + (c + d)(b + d)] ÷ n²',
+                  'κ = (pₒ − pₑ) ÷ (1 − pₑ)'],
+        interpretation: ['Landis and Koch: below 0 poor, 0–0.20 slight, 0.21–0.40 fair, 0.41–0.60 moderate, 0.61–0.80 substantial, 0.81–1.00 almost perfect agreement.',
+            'Kappa is the agreement beyond what chance alone would give: 0 means chance-level agreement, 1 perfect agreement.'],
+        limitations: ['Kappa depends on how common the finding is: with very common or very rare findings it can be low despite high raw agreement.',
+            'For more than two categories or ordered grades, a weighted kappa is used.', EDU],
+        references: [
+            { text: 'Cohen J. A coefficient of agreement for nominal scales. Educ Psychol Meas. 1960.' },
+            { text: 'Landis JR, Koch GG. The measurement of observer agreement for categorical data. Biometrics. 1977.', pubmed: 'The measurement of observer agreement for categorical data' },
+        ],
+        faqs: [
+            { q: 'Why not just report the percentage agreement?', a: 'Two observers who guessed at random would still agree some of the time; kappa reports only the agreement beyond chance.' },
+            { q: 'What does a negative kappa mean?', a: 'The observers agree less often than chance would predict, which usually points to a systematic difference between them.' },
+        ],
+        related: ['sensitivity-specificity-calculator', 'post-test-probability-calculator'],
         practice: { label: 'Practise PSM questions', href: '/practice' },
     },
     {

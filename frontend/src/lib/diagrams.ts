@@ -49,7 +49,7 @@ export const DIAGRAMS: Diagram[] = [
         basis: [
             { text: 'Kligfield P, Gettes LS, Bailey JJ, et al. Recommendations for the standardization and interpretation of the electrocardiogram: part I. Circulation. 2007.', pubmed: 'Recommendations for the standardization and interpretation of the electrocardiogram part I' },
         ],
-        tools: ['qtc-calculator'], topics: ['ecg', 'electrocardiogram', 'qt interval', 'pr interval', 'arrhythmia'],
+        tools: ['qtc-calculator', 'ecg-heart-rate-calculator'], topics: ['ecg', 'electrocardiogram', 'qt interval', 'pr interval', 'arrhythmia'],
     },
     {
         id: 'oxyhaemoglobin-dissociation-curve',
@@ -61,7 +61,7 @@ export const DIAGRAMS: Diagram[] = [
         basis: [
             { text: 'Severinghaus JW. Simple, accurate equations for human blood O2 dissociation computations. J Appl Physiol. 1979.', pubmed: 'Simple, accurate equations for human blood O2 dissociation computations' },
         ],
-        tools: [], topics: ['oxygen dissociation', 'haemoglobin', 'hemoglobin', 'p50', 'bohr effect', 'oxygen transport'],
+        tools: ['a-a-gradient-calculator'], topics: ['oxygen dissociation', 'haemoglobin', 'hemoglobin', 'p50', 'bohr effect', 'oxygen transport'],
     },
     {
         id: 'normal-distribution',
@@ -84,7 +84,7 @@ export const DIAGRAMS: Diagram[] = [
             { text: 'Altman DG, Bland JM. Diagnostic tests 1: Sensitivity and specificity. BMJ. 1994.', pubmed: 'Diagnostic tests 1 sensitivity and specificity Altman Bland' },
             { text: 'Altman DG, Bland JM. Diagnostic tests 2: Predictive values. BMJ. 1994.', pubmed: 'Diagnostic tests 2 predictive values Altman Bland' },
         ],
-        tools: ['sensitivity-specificity-calculator'], topics: ['sensitivity', 'specificity', 'predictive value', 'screening test', 'likelihood ratio'],
+        tools: ['sensitivity-specificity-calculator', 'post-test-probability-calculator'], topics: ['sensitivity', 'specificity', 'predictive value', 'screening test', 'likelihood ratio'],
     },
     {
         id: 'levels-of-prevention',
@@ -138,7 +138,7 @@ export const DIAGRAMS: Diagram[] = [
             { text: 'Kraut JA, Madias NE. Serum anion gap: its uses and limitations in clinical medicine. Clin J Am Soc Nephrol. 2007.', pubmed: 'Serum anion gap: its uses and limitations in clinical medicine' },
             { text: 'Wrenn K. The delta (delta) gap: an approach to mixed acid-base disorders. Ann Emerg Med. 1990.', pubmed: 'The delta gap: an approach to mixed acid-base disorders' },
         ],
-        tools: ['anion-gap-calculator'], topics: ['acid-base', 'acid base', 'blood gas', 'anion gap', 'metabolic acidosis'],
+        tools: ['anion-gap-calculator', 'winters-formula-calculator', 'delta-ratio-calculator'], topics: ['acid-base', 'acid base', 'blood gas', 'anion gap', 'metabolic acidosis'],
     },
 ];
 

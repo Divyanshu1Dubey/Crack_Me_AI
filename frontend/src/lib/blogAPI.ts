@@ -163,6 +163,17 @@ export interface BlogFeedbackReport {
     created_at: string;
 }
 
+/** A row of GET /api/blog/tool-feedback-reports/ (answers about a /tools page). */
+export interface ToolFeedbackReport {
+    id: number;
+    tool_slug: string;
+    helpful: boolean;
+    reason: string;
+    comment: string;
+    resolved: boolean;
+    created_at: string;
+}
+
 /**
  * Editorial workflow (backend blog_engine/editorial_views.py), blog admins only:
  *
@@ -173,6 +184,7 @@ export interface BlogFeedbackReport {
  *   feedback         GET  /api/blog/feedback-reports/     (?helpful, ?resolved, ?page)
  *   feedbackSummary  GET  /api/blog/feedback-reports/summary/
  *   resolveFeedback  POST /api/blog/feedback-reports/:id/resolve/
+ *   toolFeedback / toolFeedbackSummary / resolveToolFeedback: the same under /api/blog/tool-feedback-reports/
  */
 export const blogEditorialAPI = {
     revisions: (params: { status?: string; post?: number; search?: string; page?: number }) =>
@@ -187,6 +199,11 @@ export const blogEditorialAPI = {
     feedbackSummary: () =>
         api.get<{ post: number; slug: string; title: string; yes: number; no: number; open: number }[]>('/blog/feedback-reports/summary/'),
     resolveFeedback: (id: number) => api.post<BlogFeedbackReport>(`/blog/feedback-reports/${id}/resolve/`),
+    toolFeedback: (params: { helpful?: string; resolved?: string; tool?: string; page?: number }) =>
+        api.get<{ count: number; results: ToolFeedbackReport[] } | ToolFeedbackReport[]>('/blog/tool-feedback-reports/', { params }),
+    toolFeedbackSummary: () =>
+        api.get<{ tool: string; yes: number; no: number; open: number }[]>('/blog/tool-feedback-reports/summary/'),
+    resolveToolFeedback: (id: number) => api.post<ToolFeedbackReport>(`/blog/tool-feedback-reports/${id}/resolve/`),
     reviewers: () => api.get<MedicalReviewerAdmin[]>('/blog/reviewers/'),
     /** Record that `reviewer` reviewed the post's saved text on `reviewed_on` (confirm must be true). */
     recordReview: (postId: number, body: { reviewer: number; reviewed_on: string; confirm: true }) =>

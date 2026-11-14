@@ -7,11 +7,15 @@ import { ArrowLeft, Check, Loader2, MessageSquareWarning, RefreshCw, ThumbsDown,
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth';
-import { blogEditorialAPI, type BlogFeedbackReport } from '@/lib/blogAPI';
+import { blogEditorialAPI, type BlogFeedbackReport, type ToolFeedbackReport } from '@/lib/blogAPI';
 import { FEEDBACK_REASONS } from '@/lib/blogEditorial';
+import { toolCard } from '@/lib/medcalc/catalog';
 import { describeBlogError } from '../blogForm';
 
-type Summary = { post: number; slug: string; title: string; yes: number; no: number; open: number };
+type Source = 'articles' | 'tools';
+/** One answer, articles and tools alike: where it points, what the reader said. */
+type Row = { id: number; href: string; title: string; editHref?: string; helpful: boolean; reason: string; comment: string; resolved: boolean; created_at: string };
+type SummaryRow = { key: string; href: string; title: string; yes: number; no: number; open: number };
 const FILTERS = [
     { value: 'open', label: 'Open reports' },
     { value: 'no', label: 'Not helpful' },
@@ -19,14 +23,21 @@ const FILTERS = [
     { value: 'all', label: 'All' },
 ] as const;
 
-/** Readers' "Was this helpful?" answers and error reports (anonymous: no account, IP or e-mail is stored). */
+const toolTitle = (slug: string) => toolCard(slug)?.title ?? slug;
+const fromArticle = (r: BlogFeedbackReport): Row => ({ ...r, href: `/blog/${r.post_slug}`, title: r.post_title,
+    editHref: `/admin/blog?edit=${encodeURIComponent(r.post_slug)}` });
+const fromTool = (r: ToolFeedbackReport): Row => ({ ...r, href: `/tools/${r.tool_slug}`, title: toolTitle(r.tool_slug) });
+const listOf = <T,>(data: { results: T[] } | T[] | undefined): T[] => (Array.isArray(data) ? data : data?.results ?? []);
+
+/** Readers' "Was this helpful?" answers and error reports on articles and tools (anonymous: no account, IP or e-mail). */
 export default function BlogFeedbackPage() {
     const router = useRouter();
     const { user, loading: authLoading, isAuthenticated } = useAuth();
     const isAdmin = !!user && (user.role === 'admin' || !!user.is_admin);
+    const [source, setSource] = useState<Source>('articles');
     const [filter, setFilter] = useState<(typeof FILTERS)[number]['value']>('open');
-    const [items, setItems] = useState<BlogFeedbackReport[]>([]);
-    const [summary, setSummary] = useState<Summary[]>([]);
+    const [items, setItems] = useState<Row[]>([]);
+    const [summary, setSummary] = useState<SummaryRow[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -36,22 +47,27 @@ export default function BlogFeedbackPage() {
         try {
             const params = filter === 'open' ? { resolved: 'false', helpful: 'false' }
                 : filter === 'no' ? { helpful: 'false' } : filter === 'yes' ? { helpful: 'true' } : {};
-            const [list, totals] = await Promise.all([blogEditorialAPI.feedback(params), blogEditorialAPI.feedbackSummary()]);
-            const data = list.data;
-            setItems(Array.isArray(data) ? data : data?.results ?? []);
-            setSummary(totals.data ?? []);
+            if (source === 'tools') {
+                const [list, totals] = await Promise.all([blogEditorialAPI.toolFeedback(params), blogEditorialAPI.toolFeedbackSummary()]);
+                setItems(listOf(list.data).map(fromTool));
+                setSummary((totals.data ?? []).map((r) => ({ ...r, key: r.tool, href: `/tools/${r.tool}`, title: toolTitle(r.tool) })));
+            } else {
+                const [list, totals] = await Promise.all([blogEditorialAPI.feedback(params), blogEditorialAPI.feedbackSummary()]);
+                setItems(listOf(list.data).map(fromArticle));
+                setSummary((totals.data ?? []).map((r) => ({ ...r, key: String(r.post), href: `/blog/${r.slug}` })));
+            }
         } catch (err) {
             setError(describeBlogError(err, 'loading reader feedback'));
         } finally {
             setLoading(false);
         }
-    }, [filter]);
+    }, [filter, source]);
 
     useEffect(() => { if (isAdmin) load(); }, [isAdmin, load]);
 
     const resolve = async (id: number) => {
         try {
-            await blogEditorialAPI.resolveFeedback(id);
+            await (source === 'tools' ? blogEditorialAPI.resolveToolFeedback(id) : blogEditorialAPI.resolveFeedback(id));
             await load();
         } catch (err) {
             setError(describeBlogError(err, 'marking the report handled'));
@@ -83,9 +99,20 @@ export default function BlogFeedbackPage() {
                     <Button variant="outline" size="sm" onClick={() => load()}><RefreshCw className="h-4 w-4" /> Refresh</Button>
                 </div>
             </div>
+            <div className="mb-3 inline-flex rounded-lg border border-border p-0.5" role="group" aria-label="Feedback on">
+                {(['articles', 'tools'] as const).map((s) => (
+                    <button key={s} type="button" aria-pressed={source === s} onClick={() => setSource(s)}
+                        className={`rounded-md px-3 py-1 text-sm ${source === s ? 'bg-primary text-primary-foreground' : 'hover:bg-accent'}`}>
+                        {s === 'articles' ? 'Articles' : 'Tools'}
+                    </button>
+                ))}
+            </div>
             <p className="mb-4 text-xs text-muted-foreground">
-                Answers to &quot;Was this article helpful?&quot; and &quot;Report an error&quot;. Fix what is wrong in the post
-                (mark the history line as a Correction), then mark the report handled.
+                {source === 'articles'
+                    ? <>Answers to &quot;Was this article helpful?&quot; and &quot;Report an error&quot;. Fix what is wrong in the post
+                        (mark the history line as a Correction), then mark the report handled.</>
+                    : <>Answers to &quot;Was this tool helpful?&quot;. A tool&apos;s formula, text and sources live in the code
+                        (frontend/src/lib/medcalc): fix it there with a test, then mark the report handled.</>}
             </p>
             <div className="mb-3 flex flex-wrap gap-1.5">
                 {FILTERS.map((f) => (
@@ -105,7 +132,7 @@ export default function BlogFeedbackPage() {
                     ) : items.map((item) => (
                         <li key={item.id} className="rounded-lg border border-border p-3 text-sm">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                                <Link href={`/blog/${item.post_slug}`} target="_blank" className="font-semibold hover:underline">{item.post_title}</Link>
+                                <Link href={item.href} target="_blank" className="font-semibold hover:underline">{item.title}</Link>
                                 <span className="text-xs text-muted-foreground">{new Date(item.created_at).toLocaleString('en-IN')}</span>
                             </div>
                             <p className="mt-1 flex flex-wrap items-center gap-1.5">
@@ -117,7 +144,7 @@ export default function BlogFeedbackPage() {
                             {item.comment ? <p className="mt-2 whitespace-pre-line text-foreground/90">{item.comment}</p> : null}
                             {!item.resolved && (!item.helpful || item.comment) ? (
                                 <div className="mt-2 flex flex-wrap gap-2">
-                                    <Link href={`/admin/blog?edit=${encodeURIComponent(item.post_slug)}`} className="rounded-md border border-border px-2.5 py-1 text-xs hover:bg-accent">Edit post</Link>
+                                    {item.editHref ? <Link href={item.editHref} className="rounded-md border border-border px-2.5 py-1 text-xs hover:bg-accent">Edit post</Link> : null}
                                     <Button size="sm" variant="outline" onClick={() => resolve(item.id)}><Check className="h-3.5 w-3.5" /> Mark handled</Button>
                                 </div>
                             ) : null}
@@ -125,13 +152,13 @@ export default function BlogFeedbackPage() {
                     ))}
                 </ul>
                 <aside className="lg:col-span-4">
-                    <h2 className="mb-2 text-sm font-semibold">By article</h2>
+                    <h2 className="mb-2 text-sm font-semibold">{source === 'tools' ? 'By tool' : 'By article'}</h2>
                     <table className="w-full text-xs">
-                        <thead><tr className="text-left text-muted-foreground"><th className="py-1">Article</th><th>Yes</th><th>No</th><th>Open</th></tr></thead>
+                        <thead><tr className="text-left text-muted-foreground"><th className="py-1">{source === 'tools' ? 'Tool' : 'Article'}</th><th>Yes</th><th>No</th><th>Open</th></tr></thead>
                         <tbody>
                             {summary.map((row) => (
-                                <tr key={row.post} className="border-t border-border">
-                                    <td className="py-1 pr-2"><Link href={`/blog/${row.slug}`} target="_blank" className="hover:underline">{row.title}</Link></td>
+                                <tr key={row.key} className="border-t border-border">
+                                    <td className="py-1 pr-2"><Link href={row.href} target="_blank" className="hover:underline">{row.title}</Link></td>
                                     <td>{row.yes}</td><td>{row.no}</td><td>{row.open}</td>
                                 </tr>
                             ))}

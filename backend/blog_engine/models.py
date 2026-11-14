@@ -342,3 +342,23 @@ class BlogFeedback(models.Model):
 
     def __str__(self):
         return f"{self.post.slug}: {'yes' if self.helpful else 'no'}"
+
+
+class ToolFeedback(models.Model):
+    """"Was this tool helpful?" on a /tools page (editorial_views.ToolFeedbackCreateView): anonymous, with no IP
+    address, account or e-mail. `tool_slug` is one of tool_catalog.TOOL_SLUGS."""
+
+    tool_slug = models.SlugField(max_length=80, db_index=True)
+    helpful = models.BooleanField()
+    reason = models.CharField(max_length=20, choices=FEEDBACK_REASON_CHOICES, blank=True, default="")
+    comment = models.TextField(blank=True, default="", max_length=FEEDBACK_COMMENT_MAX)
+    resolved = models.BooleanField(default=False, help_text="An editor has handled this report.")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Tool feedback"
+        verbose_name_plural = "Tool feedback"
+
+    def __str__(self):
+        return f"{self.tool_slug}: {'yes' if self.helpful else 'no'}"

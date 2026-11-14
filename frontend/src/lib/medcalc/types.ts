@@ -37,7 +37,7 @@ export interface Reference {
     pubmed?: string;
 }
 
-export type CategoryId = 'body' | 'pregnancy' | 'labs' | 'kidney' | 'cardio' | 'scores' | 'biostat' | 'study';
+export type CategoryId = 'body' | 'pregnancy' | 'labs' | 'respiratory' | 'kidney' | 'cardio' | 'scores' | 'biostat' | 'study';
 
 export interface CalculatorDef {
     slug: string;

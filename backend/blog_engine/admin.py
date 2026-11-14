@@ -8,6 +8,7 @@ from .models import (
     BlogSeedImport,
     MedicalReviewer,
     NewsletterSubscriber,
+    ToolFeedback,
     synced_status,
 )
 
@@ -51,6 +52,22 @@ class BlogFeedbackAdmin(admin.ModelAdmin):
     list_filter = ("helpful", "reason", "resolved")
     search_fields = ("post__slug", "comment")
     readonly_fields = ("post", "helpful", "reason", "comment", "created_at")
+    list_editable = ("resolved",)
+
+    def has_add_permission(self, request):
+        return False
+
+    @admin.display(description="Comment")
+    def short_comment(self, obj):
+        return (obj.comment[:80] + "…") if len(obj.comment) > 80 else obj.comment
+
+
+@admin.register(ToolFeedback)
+class ToolFeedbackAdmin(admin.ModelAdmin):
+    list_display = ("tool_slug", "helpful", "reason", "short_comment", "resolved", "created_at")
+    list_filter = ("helpful", "reason", "resolved")
+    search_fields = ("tool_slug", "comment")
+    readonly_fields = ("tool_slug", "helpful", "reason", "comment", "created_at")
     list_editable = ("resolved",)
 
     def has_add_permission(self, request):

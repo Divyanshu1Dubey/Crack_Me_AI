@@ -6,6 +6,8 @@ from .editorial_views import (
     BlogFeedbackViewSet,
     BlogPostRevisionViewSet,
     MedicalReviewerViewSet,
+    ToolFeedbackCreateView,
+    ToolFeedbackViewSet,
 )
 from .images import BlogImageServeView, BlogImageUploadView
 from .newsletter import NewsletterConfirmView, NewsletterSubscribeView, NewsletterUnsubscribeView
@@ -17,10 +19,12 @@ router.register(r"posts", BlogPostViewSet)
 router.register(r"revisions", BlogPostRevisionViewSet, basename="blog-revision")
 router.register(r"reviewers", MedicalReviewerViewSet, basename="blog-reviewer")
 router.register(r"feedback-reports", BlogFeedbackViewSet, basename="blog-feedback-report")
+router.register(r"tool-feedback-reports", ToolFeedbackViewSet, basename="tool-feedback-report")
 
 urlpatterns = [
-    # "Was this article helpful?" (public, anonymous, throttled).
+    # "Was this article helpful?" / "Was this tool helpful?" (public, anonymous, throttled).
     path("feedback/", BlogFeedbackCreateView.as_view(), name="blog-feedback"),
+    path("tool-feedback/", ToolFeedbackCreateView.as_view(), name="tool-feedback"),
     # Admin upload; the stored file is served publicly below (see blog_engine.images).
     path("images/", BlogImageUploadView.as_view(), name="blog-image-upload"),
     re_path(r"^images/(?P<name>\d{4}/\d{2}/[0-9a-f]{32}\.(?:png|jpg|gif|webp))$",

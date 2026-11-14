@@ -10,6 +10,10 @@
     GET  /api/blog/feedback-reports/          admin: answers (?post=<id>, ?helpful=, ?resolved=)
     POST /api/blog/feedback-reports/<id>/resolve/  admin
     GET  /api/blog/feedback-reports/summary/  admin: yes / no / open reports per post
+    POST /api/blog/tool-feedback/             public: {tool, helpful, reason?, comment?} for a /tools page (same rules)
+    GET  /api/blog/tool-feedback-reports/     admin: answers (?tool=<slug>, ?helpful=, ?resolved=)
+    POST /api/blog/tool-feedback-reports/<id>/resolve/  admin
+    GET  /api/blog/tool-feedback-reports/summary/  admin: yes / no / open reports per tool
 
 The medical review of a post is recorded with POST/DELETE /api/blog/posts/<id>/medical-review/ (views.py).
 """
@@ -24,7 +28,8 @@ from rest_framework.views import APIView
 
 from .editorial import REVISION_FIELDS, EditorialError, apply_revision, reject_revision, revert_revision
 from .editorial_options import FEEDBACK_COMMENT_MAX, FEEDBACK_REASON_CHOICES
-from .models import BlogFeedback, BlogPost, BlogPostRevision, MedicalReviewer
+from .models import BlogFeedback, BlogPost, BlogPostRevision, MedicalReviewer, ToolFeedback
+from .tool_catalog import TOOL_SLUGS
 from .views import BlogAdminPermission, is_blog_admin, public_posts
 
 
@@ -178,6 +183,22 @@ class BlogFeedbackSerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
 
+def _feedback_answer(data, what: str):
+    """(helpful, reason, comment) of a reader's answer about an article or a tool, or a 400 response."""
+    helpful = data.get("helpful")
+    if not isinstance(helpful, bool):
+        return Response({"detail": f"Say whether the {what} helped (true or false)."},
+                        status=status.HTTP_400_BAD_REQUEST)
+    reason = str(data.get("reason") or "").strip()
+    if reason and reason not in REASONS:
+        return Response({"detail": "Unknown reason."}, status=status.HTTP_400_BAD_REQUEST)
+    comment = str(data.get("comment") or "").strip()
+    if len(comment) > FEEDBACK_COMMENT_MAX:
+        return Response({"detail": f"Keep the comment under {FEEDBACK_COMMENT_MAX} characters."},
+                        status=status.HTTP_400_BAD_REQUEST)
+    return helpful, reason, comment
+
+
 class BlogFeedbackCreateView(APIView):
     """A reader's answer to "Was this helpful?" (optionally a reason and a comment). Anonymous: no session, token
     or IP address is stored, so an expired sign-in can never block it; ScopedRateThrottle limits it per address."""
@@ -192,17 +213,10 @@ class BlogFeedbackCreateView(APIView):
         if str(data.get("website") or "").strip():  # honeypot: a bot filled the hidden field
             return Response({"ok": True}, status=status.HTTP_201_CREATED)
         slug = str(data.get("slug") or "").strip()[:200]
-        helpful = data.get("helpful")
-        if not isinstance(helpful, bool):
-            return Response({"detail": "Say whether the article helped (true or false)."},
-                            status=status.HTTP_400_BAD_REQUEST)
-        reason = str(data.get("reason") or "").strip()
-        if reason and reason not in REASONS:
-            return Response({"detail": "Unknown reason."}, status=status.HTTP_400_BAD_REQUEST)
-        comment = str(data.get("comment") or "").strip()
-        if len(comment) > FEEDBACK_COMMENT_MAX:
-            return Response({"detail": f"Keep the comment under {FEEDBACK_COMMENT_MAX} characters."},
-                            status=status.HTTP_400_BAD_REQUEST)
+        answer = _feedback_answer(data, "article")
+        if isinstance(answer, Response):
+            return answer
+        helpful, reason, comment = answer
         post = public_posts(BlogPost.objects.all()).filter(slug=slug).first()
         if post is None:
             return Response({"detail": "Article not found."}, status=status.HTTP_404_NOT_FOUND)
@@ -244,3 +258,72 @@ class BlogFeedbackViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
                 .order_by("-no", "-open", "post__slug"))
         return Response([{"post": r["post_id"], "slug": r["post__slug"], "title": r["post__title"],
                           "yes": r["yes"], "no": r["no"], "open": r["open"]} for r in rows])
+
+
+# ── tool feedback ──────────────────────────────────────────────────────────
+
+
+class ToolFeedbackSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ToolFeedback
+        fields = ["id", "tool_slug", "helpful", "reason", "comment", "resolved", "created_at"]
+        read_only_fields = fields
+
+
+class ToolFeedbackCreateView(APIView):
+    """"Was this tool helpful?" on a /tools page: the same rules as article feedback (anonymous, honeypot, throttled
+    in the same per-address bucket), for the tools of tool_catalog.TOOL_SLUGS only."""
+
+    authentication_classes = []
+    permission_classes = [permissions.AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "blog_feedback"
+
+    def post(self, request):
+        data = request.data if isinstance(request.data, dict) else {}
+        if str(data.get("website") or "").strip():  # honeypot
+            return Response({"ok": True}, status=status.HTTP_201_CREATED)
+        tool = str(data.get("tool") or "").strip()[:80]
+        if tool not in TOOL_SLUGS:
+            return Response({"detail": "Tool not found."}, status=status.HTTP_404_NOT_FOUND)
+        answer = _feedback_answer(data, "tool")
+        if isinstance(answer, Response):
+            return answer
+        helpful, reason, comment = answer
+        ToolFeedback.objects.create(tool_slug=tool, helpful=helpful, reason=reason, comment=comment)
+        return Response({"ok": True}, status=status.HTTP_201_CREATED)
+
+
+class ToolFeedbackViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
+    """Blog admins read and resolve readers' answers about the tools."""
+
+    serializer_class = ToolFeedbackSerializer
+    queryset = ToolFeedback.objects.all()
+    permission_classes = [BlogAdminPermission]
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        params = self.request.query_params
+        tool = (params.get("tool") or "").strip()[:80]
+        if tool:
+            qs = qs.filter(tool_slug=tool)
+        for name in ("helpful", "resolved"):
+            value = (params.get(name) or "").strip().lower()
+            if value in ("true", "false"):
+                qs = qs.filter(**{name: value == "true"})
+        return qs
+
+    @action(detail=True, methods=["post"])
+    def resolve(self, request, pk=None):
+        item = self.get_object()
+        item.resolved = True
+        item.save(update_fields=["resolved"])
+        return Response(ToolFeedbackSerializer(item).data)
+
+    @action(detail=False, methods=["get"])
+    def summary(self, request):
+        rows = (ToolFeedback.objects.values("tool_slug")
+                .annotate(yes=Count("id", filter=Q(helpful=True)), no=Count("id", filter=Q(helpful=False)),
+                          open=Count("id", filter=Q(resolved=False) & (Q(helpful=False) | ~Q(comment=""))))
+                .order_by("-no", "-open", "tool_slug"))
+        return Response([{"tool": r["tool_slug"], "yes": r["yes"], "no": r["no"], "open": r["open"]} for r in rows])

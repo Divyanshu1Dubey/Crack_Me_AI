@@ -30,7 +30,7 @@ from blog_engine.editorial import (
     revision_hash,
 )
 from blog_engine.editorial_options import ARTICLE_TYPE_CHOICES, EDITORIAL_STATUS_CHOICES, infer_article_type
-from blog_engine.models import BlogFeedback, BlogPost, BlogPostRevision, MedicalReviewer
+from blog_engine.models import BlogFeedback, BlogPost, BlogPostRevision, MedicalReviewer, ToolFeedback
 
 User = get_user_model()
 BODY = "## Overview\n\n" + ("Real article text about anaemia in pregnancy. " * 40).strip()
@@ -411,6 +411,46 @@ class FeedbackTests(TestCase):
 
     def test_the_throttle_scope_has_a_rate(self):
         self.assertIn("blog_feedback", settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"])
+
+
+class ToolFeedbackTests(TestCase):
+    def setUp(self):
+        self.anon = client_for()
+
+    def send(self, **data):
+        return self.anon.post("/api/blog/tool-feedback/", {"tool": "anion-gap-calculator", **data}, format="json")
+
+    def test_readers_answer_about_known_tools_and_admins_resolve(self):
+        self.assertEqual(self.send(helpful=True).status_code, 201)
+        self.assertEqual(self.send(helpful=False, reason="inaccurate", comment="The corrected gap is off.").status_code, 201)
+        self.assertEqual(self.send(helpful="no").status_code, 400)
+        self.assertEqual(self.send(helpful=False, reason="spam").status_code, 400)
+        self.assertEqual(self.send(helpful=True, comment="x" * 1001).status_code, 400)
+        self.assertEqual(self.anon.post("/api/blog/tool-feedback/", {"tool": "not-a-tool", "helpful": True},
+                                        format="json").status_code, 404)
+        self.assertEqual(self.anon.post("/api/blog/tool-feedback/", {"tool": "score-calculator", "helpful": True},
+                                        format="json").status_code, 201)  # a UPSC CMS tool with its own page
+        self.assertEqual(self.send(helpful=True, website="http://spam").status_code, 201)  # honeypot: dropped
+        self.assertEqual(ToolFeedback.objects.count(), 3)
+
+        self.assertIn(self.anon.get("/api/blog/tool-feedback-reports/").status_code, (401, 403))
+        admin = client_for(User.objects.create_user(username="tool_fb_admin", password="x-Strong-Pass-1", role="admin"))
+        summary = admin.get("/api/blog/tool-feedback-reports/summary/").data
+        self.assertEqual(summary, [{"tool": "anion-gap-calculator", "yes": 1, "no": 1, "open": 1},
+                                   {"tool": "score-calculator", "yes": 1, "no": 0, "open": 0}])
+        listed = admin.get("/api/blog/tool-feedback-reports/", {"tool": "anion-gap-calculator", "helpful": "false"}).data
+        rows = listed["results"] if isinstance(listed, dict) else listed
+        self.assertEqual([r["comment"] for r in rows], ["The corrected gap is off."])
+        report = ToolFeedback.objects.get(helpful=False)
+        self.assertTrue(admin.post(f"/api/blog/tool-feedback-reports/{report.id}/resolve/").data["resolved"])
+        self.assertEqual(admin.get("/api/blog/tool-feedback-reports/summary/").data[0]["open"], 0)
+
+    def test_the_catalog_lists_calculators_and_cms_tools(self):
+        from blog_engine.tool_catalog import CALCULATOR_SLUGS, CMS_TOOL_SLUGS, TOOL_SLUGS
+
+        self.assertFalse(CALCULATOR_SLUGS & CMS_TOOL_SLUGS)
+        self.assertEqual(len(TOOL_SLUGS), len(CALCULATOR_SLUGS) + len(CMS_TOOL_SLUGS))
+        self.assertIn("winters-formula-calculator", TOOL_SLUGS)
 
 
 class ErrorsAreEditorErrorsTests(SimpleTestCase):

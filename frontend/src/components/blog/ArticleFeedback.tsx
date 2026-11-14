@@ -4,15 +4,18 @@ import { useState } from 'react';
 import { Flag, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { extractApiErrorMessage } from '@/lib/api';
 import { FEEDBACK_COMMENT_MAX, FEEDBACK_REASONS } from '@/lib/blogEditorial';
-import { sendArticleFeedback } from '@/lib/blogFeedbackAPI';
+import { sendArticleFeedback, sendToolFeedback } from '@/lib/blogFeedbackAPI';
 
 type Step = 'ask' | 'details' | 'sending' | 'sent' | 'error';
 
 /**
  * "Was this article helpful?" with a "Report an error" path (reason + comment). Answers are anonymous and go to
  * the editors at /admin/blog (feedback); a reported error is corrected and noted in the revision history.
+ * `kind="tool"` asks the same about a /tools page.
  */
-export default function ArticleFeedback({ slug }: { slug: string }) {
+export default function ArticleFeedback({ slug, kind = 'article' }: { slug: string; kind?: 'article' | 'tool' }) {
+    const sendFeedback = kind === 'tool' ? sendToolFeedback : sendArticleFeedback;
+    const sectionId = kind === 'tool' ? 'tool-feedback' : 'article-feedback';
     const [step, setStep] = useState<Step>('ask');
     const [helpful, setHelpful] = useState<boolean | null>(null);
     const [reason, setReason] = useState('');
@@ -23,7 +26,7 @@ export default function ArticleFeedback({ slug }: { slug: string }) {
     const send = async (answer: boolean, why = '', text = '') => {
         setStep('sending');
         try {
-            await sendArticleFeedback({ slug, helpful: answer, reason: why, comment: text, website });
+            await sendFeedback({ slug, helpful: answer, reason: why, comment: text, website });
             setStep('sent');
         } catch (err) {
             setMessage(extractApiErrorMessage(err) || 'Could not send your answer right now. Please try again.');
@@ -38,9 +41,9 @@ export default function ArticleFeedback({ slug }: { slug: string }) {
     };
 
     return (
-        <section id="article-feedback" className="mt-10 scroll-mt-24 rounded-2xl border border-border bg-card p-5 sm:p-6"
-                 aria-labelledby="article-feedback-heading" data-blog-feedback={step}>
-            <h2 id="article-feedback-heading" className="text-base font-bold text-foreground">Was this article helpful?</h2>
+        <section id={sectionId} className="mt-10 scroll-mt-24 rounded-2xl border border-border bg-card p-5 sm:p-6"
+                 aria-labelledby={`${sectionId}-heading`} data-blog-feedback={step}>
+            <h2 id={`${sectionId}-heading`} className="text-base font-bold text-foreground">Was this {kind} helpful?</h2>
             {step === 'sent' ? (
                 <p className="mt-2 text-sm text-emerald-700 dark:text-emerald-300" role="status">
                     Thank you. {helpful === false ? 'The editors read every report and correct what is wrong.' : 'It helps us decide what to write next.'}

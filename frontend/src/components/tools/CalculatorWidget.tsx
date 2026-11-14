@@ -39,9 +39,12 @@ function Field({ input, value, onChange }: { input: InputDef; value: string | bo
                     {input.label}
                     {help}
                 </span>
-                <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
-                    {(input.points ?? 1) > 0 ? '+' : ''}{input.points ?? 1}
-                </span>
+                {/* points: 0 marks a yes/no condition that is not a score item (no badge) */}
+                {input.points !== 0 && (
+                    <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
+                        {(input.points ?? 1) > 0 ? '+' : ''}{input.points ?? 1}
+                    </span>
+                )}
             </label>
         );
     }
