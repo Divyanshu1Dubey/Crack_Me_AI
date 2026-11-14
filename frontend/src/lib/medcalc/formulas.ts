@@ -174,6 +174,42 @@ export function fractionalExcretion(urineX: number, plasmaX: number, urineCr: nu
     return ((urineX * plasmaCr) / (plasmaX * urineCr)) * 100;
 }
 
+/**
+ * Light's criteria (Light et al., 1972): the effusion is an exudate if any one holds: pleural/serum protein > 0.5,
+ * pleural/serum LDH > 0.6, or pleural LDH > two-thirds of the upper limit of normal serum LDH.
+ */
+export function lightsCriteria(pleuralProtein: number, serumProtein: number, pleuralLdh: number, serumLdh: number, ldhUpperLimit: number) {
+    const proteinRatio = pleuralProtein / serumProtein;
+    const ldhRatio = pleuralLdh / serumLdh;
+    const ldhOfUpperLimit = pleuralLdh / ldhUpperLimit;
+    const met = [
+        proteinRatio > 0.5 ? 'protein ratio above 0.5' : '',
+        ldhRatio > 0.6 ? 'LDH ratio above 0.6' : '',
+        ldhOfUpperLimit > 2 / 3 ? 'pleural LDH above two-thirds of the upper limit of normal' : '',
+    ].filter(Boolean);
+    return { proteinRatio, ldhRatio, ldhOfUpperLimit, met, exudate: met.length > 0 };
+}
+
+/** Serum–ascites albumin gradient (g/dL): serum albumin − ascitic albumin, same day (Runyon et al., 1992). */
+export function saag(serumAlbumin: number, asciticAlbumin: number): number {
+    return serumAlbumin - asciticAlbumin;
+}
+
+/** Mentzer index (Mentzer, 1973): MCV (fL) ÷ red cell count (millions/µL). */
+export function mentzerIndex(mcvFl: number, rbcMillions: number): number {
+    return mcvFl / rbcMillions;
+}
+
+/** Friedewald LDL cholesterol: total − HDL − triglycerides ÷ 5 (mg/dL) or ÷ 2.2 (mmol/L). */
+export function friedewaldLdl(total: number, hdl: number, triglycerides: number, unit: 'mgdl' | 'mmol' = 'mgdl'): number {
+    return total - hdl - triglycerides / (unit === 'mmol' ? 2.2 : 5);
+}
+
+/** Transferrin saturation (%): serum iron ÷ total iron-binding capacity × 100 (both in the same unit). */
+export function transferrinSaturation(serumIron: number, tibc: number): number {
+    return (serumIron / tibc) * 100;
+}
+
 // ── Blood gases and respiratory ──────────────────────────────────────────────
 
 /** Winter's formula (Albert, Dell and Winters, 1967): expected PaCO₂ in metabolic acidosis = 1.5 × HCO₃⁻ + 8 ± 2 mmHg. */
@@ -361,6 +397,50 @@ export function qtc(qtMs: number, heartRate: number): { bazett: number; frideric
     };
 }
 
+/** Ankle–brachial index: the higher ankle systolic pressure of a leg ÷ the higher brachial systolic pressure. */
+export function ankleBrachialIndex(ankleSystolic: number, brachialSystolic: number): number {
+    return ankleSystolic / brachialSystolic;
+}
+
+/** ABI category of the 2016 AHA/ACC PAD guideline: ≤ 0.90 abnormal, 0.91–0.99 borderline, 1.00–1.40 normal, > 1.40 non-compressible. */
+export function abiCategory(abi: number): 'abnormal' | 'borderline' | 'normal' | 'non-compressible' {
+    if (abi > 1.4) return 'non-compressible';
+    if (abi >= 1.0) return 'normal';
+    if (abi > 0.9) return 'borderline';
+    return 'abnormal';
+}
+
+/** Shock index (Allgöwer and Burri, 1967): heart rate ÷ systolic blood pressure. */
+export function shockIndex(heartRate: number, systolic: number): number {
+    return heartRate / systolic;
+}
+
+/**
+ * NEWS2 (Royal College of Physicians, 2017): points for respiration rate, SpO₂ (scale 1, or scale 2 for a prescribed
+ * 88–92% target), air or oxygen, systolic BP, pulse, consciousness and temperature.
+ */
+export function news2(v: { rr: number; spo2: number; onOxygen: boolean; scale2: boolean; sbp: number; pulse: number;
+    alert: boolean; temp: number }) {
+    const rr = v.rr <= 8 ? 3 : v.rr <= 11 ? 1 : v.rr <= 20 ? 0 : v.rr <= 24 ? 2 : 3;
+    let spo2: number;
+    if (!v.scale2) {
+        spo2 = v.spo2 <= 91 ? 3 : v.spo2 <= 93 ? 2 : v.spo2 <= 95 ? 1 : 0;
+    } else if (v.spo2 <= 83) spo2 = 3;
+    else if (v.spo2 <= 85) spo2 = 2;
+    else if (v.spo2 <= 87) spo2 = 1;
+    else if (v.spo2 <= 92 || !v.onOxygen) spo2 = 0; // 88–92%, or ≥ 93% on air
+    else spo2 = v.spo2 <= 94 ? 1 : v.spo2 <= 96 ? 2 : 3; // ≥ 93% on oxygen
+    const air = v.onOxygen ? 2 : 0;
+    const sbp = v.sbp <= 90 ? 3 : v.sbp <= 100 ? 2 : v.sbp <= 110 ? 1 : v.sbp <= 219 ? 0 : 3;
+    const pulse = v.pulse <= 40 ? 3 : v.pulse <= 50 ? 1 : v.pulse <= 90 ? 0 : v.pulse <= 110 ? 1 : v.pulse <= 130 ? 2 : 3;
+    const consciousness = v.alert ? 0 : 3;
+    const temp = v.temp <= 35.0 ? 3 : v.temp <= 36.0 ? 1 : v.temp <= 38.0 ? 0 : v.temp <= 39.0 ? 1 : 2;
+    const points = { rr, spo2, air, sbp, pulse, consciousness, temp };
+    const total = rr + spo2 + air + sbp + pulse + consciousness + temp;
+    const risk = total >= 7 ? 'high' : total >= 5 ? 'medium' : Object.values(points).some((p) => p === 3) ? 'low-medium' : 'low';
+    return { points, total, risk } as const;
+}
+
 /**
  * Heart rate (beats/min) from an ECG. Regular rhythm: one minute is 60 × speed mm of paper, so at 25 mm/s
  * 300 ÷ large (5 mm) squares or 1,500 ÷ small (1 mm) squares between R waves; any rhythm: QRS complexes counted in a
@@ -509,6 +589,69 @@ export function kappaStrength(kappa: number): string {
     if (kappa <= 0.8) return 'Substantial';
     return 'Almost perfect';
 }
+
+/** Error function (Abramowitz and Stegun 7.1.26; absolute error below 1.5 × 10⁻⁷). */
+export function erf(x: number): number {
+    const sign = x < 0 ? -1 : 1;
+    const t = 1 / (1 + 0.3275911 * Math.abs(x));
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    return sign * y;
+}
+
+/** Standard normal cumulative probability Φ(z). */
+export const normalCdf = (z: number): number => 0.5 * (1 + erf(z / Math.SQRT2));
+
+/** z-score of a value and its percentile under a normal distribution. */
+export function zScore(value: number, mean: number, sd: number) {
+    const z = (value - mean) / sd;
+    return { z, percentile: normalCdf(z) * 100 };
+}
+
+/**
+ * Chi-square test of a 2×2 table (1 degree of freedom), without and with Yates' continuity correction, the smallest
+ * expected count (below 5: use Fisher's exact test) and two-sided p-values.
+ */
+export function chiSquare2x2(a: number, b: number, c: number, d: number) {
+    const n = a + b + c + d;
+    const rows = [a + b, c + d];
+    const cols = [a + c, b + d];
+    const denominator = rows[0] * rows[1] * cols[0] * cols[1];
+    const diff = Math.abs(a * d - b * c);
+    const chi2 = (n * diff * diff) / denominator;
+    const yatesDiff = Math.max(0, diff - n / 2);
+    const chi2Yates = (n * yatesDiff * yatesDiff) / denominator;
+    const p = (x: number) => 2 * (1 - normalCdf(Math.sqrt(x)));
+    const minExpected = Math.min(...rows.flatMap((r) => cols.map((col) => (r * col) / n)));
+    return { n, chi2, chi2Yates, p: p(chi2), pYates: p(chi2Yates), minExpected };
+}
+
+/** Wilson score interval for a proportion (Newcombe, 1998, method 3), with the simple Wald interval for comparison. */
+export function proportionInterval(events: number, total: number, confidence = 95) {
+    const z = zFor(confidence);
+    const p = events / total;
+    const z2n = (z * z) / total;
+    const centre = (p + z2n / 2) / (1 + z2n);
+    const half = (z * Math.sqrt((p * (1 - p)) / total + (z * z) / (4 * total * total))) / (1 + z2n);
+    const se = Math.sqrt((p * (1 - p)) / total);
+    return { p, wilson: [centre - half, centre + half] as [number, number], wald: [p - z * se, p + z * se] as [number, number] };
+}
+
+/** Herd immunity threshold 1 − 1/R₀ (Fine, 1993), and the vaccination coverage needed with a vaccine of effectiveness E. */
+export function herdImmunity(r0: number, effectiveness = 1) {
+    const threshold = 1 - 1 / r0;
+    return { threshold, coverage: threshold / effectiveness };
+}
+
+/**
+ * Expected marks from answering a question you are unsure of: m × p − (penalty × m) × (1 − p) for a question worth m
+ * marks; with a one-third penalty this is m(4p − 1)/3, positive only when p > 1/4.
+ */
+export function guessValue(pCorrect: number, marks: number, penaltyFraction = 1 / 3): number {
+    return marks * pCorrect - marks * penaltyFraction * (1 - pCorrect);
+}
+
+/** Pack-years: (cigarettes a day ÷ 20) × years smoked. */
+export const packYears = (cigarettesPerDay: number, years: number): number => (cigarettesPerDay / 20) * years;
 
 /** Rate = numerator / denominator × multiplier (per 1,000, per 100,000, per cent). */
 export function rate(numerator: number, denominator: number, multiplier: number): number {

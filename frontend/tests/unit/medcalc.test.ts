@@ -262,6 +262,65 @@ test("post-test probability and Cohen's kappa", () => {
     assert.equal(f.kappaStrength(0.85), 'Almost perfect');
 });
 
+test('6.0 formulas: fluids, lipids, iron, ABI, shock index, NEWS2 and pack-years', () => {
+    const exudate = f.lightsCriteria(4.0, 6.5, 300, 400, 250);
+    near(exudate.proteinRatio, 4 / 6.5, 1e-12);
+    assert.equal(exudate.met.length, 3);
+    assert.equal(exudate.exudate, true);
+    assert.equal(f.lightsCriteria(2.0, 7.0, 100, 300, 250).exudate, false); // 0.29, 0.33, 0.4
+    near(f.saag(3.0, 1.2), 1.8, 1e-12);
+    near(f.mentzerIndex(65, 5.6), 65 / 5.6, 1e-12);
+    assert.equal(f.friedewaldLdl(200, 50, 150), 120);
+    near(f.friedewaldLdl(5.2, 1.3, 1.7, 'mmol'), 5.2 - 1.3 - 1.7 / 2.2, 1e-12);
+    assert.equal(f.transferrinSaturation(60, 400), 15);
+    near(f.ankleBrachialIndex(100, 130), 100 / 130, 1e-12);
+    assert.equal(f.abiCategory(0.9), 'abnormal');
+    assert.equal(f.abiCategory(0.95), 'borderline');
+    assert.equal(f.abiCategory(1.0), 'normal');
+    assert.equal(f.abiCategory(1.4), 'normal');
+    assert.equal(f.abiCategory(1.41), 'non-compressible');
+    assert.equal(f.shockIndex(120, 100), 1.2);
+    assert.equal(f.packYears(10, 20), 10);
+    const base = { rr: 16, spo2: 98, onOxygen: false, scale2: false, sbp: 120, pulse: 70, alert: true, temp: 37 };
+    assert.deepEqual([f.news2(base).total, f.news2(base).risk], [0, 'low']);
+    const ill = f.news2({ ...base, rr: 22, spo2: 95, sbp: 105, pulse: 95, temp: 38.5 }); // 2 + 1 + 0 + 1 + 1 + 0 + 1
+    assert.deepEqual([ill.total, ill.risk], [6, 'medium']);
+    assert.deepEqual([f.news2({ ...base, rr: 26 }).total, f.news2({ ...base, rr: 26 }).risk], [3, 'low-medium']); // a single 3
+    assert.equal(f.news2({ ...base, alert: false, pulse: 135, sbp: 88 }).risk, 'high'); // 3 + 3 + 3
+    // SpO2 scale 2: 88-92% scores 0; 93% or more scores only on oxygen
+    assert.equal(f.news2({ ...base, scale2: true, spo2: 90 }).points.spo2, 0);
+    assert.equal(f.news2({ ...base, scale2: true, spo2: 94 }).points.spo2, 0);
+    assert.equal(f.news2({ ...base, scale2: true, spo2: 94, onOxygen: true }).points.spo2, 1);
+    assert.equal(f.news2({ ...base, scale2: true, spo2: 97, onOxygen: true }).points.spo2, 3);
+    assert.equal(f.news2({ ...base, scale2: true, spo2: 85 }).points.spo2, 2);
+    assert.equal(f.news2({ ...base, spo2: 93 }).points.spo2, 2); // scale 1
+});
+
+test('6.0 formulas: normal distribution, chi-square, Wilson interval, herd immunity and guessing', () => {
+    near(f.normalCdf(0), 0.5, 1e-9);
+    near(f.normalCdf(1.96), 0.975, 1e-4);
+    const z = f.zScore(130, 100, 15);
+    assert.equal(z.z, 2);
+    near(z.percentile, 97.725, 0.01);
+    const chi = f.chiSquare2x2(20, 80, 10, 90); // ad − bc = 1000, N = 200
+    near(chi.chi2, (200 * 1000 * 1000) / (100 * 100 * 30 * 170), 1e-9); // 3.92
+    near(chi.chi2Yates, (200 * 900 * 900) / (100 * 100 * 30 * 170), 1e-9); // 3.18
+    near(chi.p, 0.0477, 0.0005);
+    near(chi.pYates, 0.0747, 0.0005);
+    assert.equal(chi.minExpected, 15);
+    const ci = f.proportionInterval(40, 100, 95);
+    near(ci.wilson[0], 0.3094, 0.0005);
+    near(ci.wilson[1], 0.4980, 0.0005);
+    near(ci.wald[0], 0.4 - 1.96 * Math.sqrt(0.24 / 100), 1e-12);
+    const h = f.herdImmunity(4, 0.9);
+    assert.equal(h.threshold, 0.75);
+    near(h.coverage, 0.75 / 0.9, 1e-12);
+    const m = 250 / 120;
+    near(f.guessValue(0.25, m), 0, 1e-12);
+    near(f.guessValue(1 / 3, m), m / 9, 1e-12);
+    near(f.guessValue(0.5, m), m / 3, 1e-12);
+});
+
 // ── the registry contract behind /tools/<slug> ──────────────────────────────
 
 test('every calculator has a unique slug, metadata, limitations, FAQs and sources', () => {
@@ -443,6 +502,70 @@ test('blog articles link the tools of their topic, precise matches only', () => 
     }
 });
 
+test('registry results of the 6.0 calculators', () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const get = (slug: string, values: Record<string, string | boolean> = {}): any => {
+        const def = getCalculator(slug)!;
+        return runCalculator(def, { ...def.defaults, ...values });
+    };
+    assert.equal(get('lights-criteria-calculator').primary.value, 'Exudate');
+    assert.equal(get('lights-criteria-calculator', { pProtein: '2', sProtein: '7', pLdh: '100', sLdh: '300' }).primary.value, 'Transudate');
+    const saag = get('saag-calculator');
+    assert.equal(saag.primary.value, '1.8');
+    assert.match(saag.interpretation.text, /portal hypertension/);
+    assert.match(get('saag-calculator', { ascites: '2.5' }).interpretation.text, /^Below 1\.1/);
+    assert.match(get('mentzer-index-calculator').interpretation.text, /thalassaemia trait/);
+    assert.match(get('mentzer-index-calculator', { mcv: '70', rbc: '4' }).interpretation.text, /iron deficiency/);
+    assert.equal(get('ldl-cholesterol-friedewald-calculator').primary.value, '120');
+    assert.equal(get('ldl-cholesterol-friedewald-calculator', { tg: '450' }).primary.value, 'Not valid');
+    assert.match(get('ldl-cholesterol-friedewald-calculator', { hdl: '250' }).error, /HDL/);
+    assert.equal(get('ldl-cholesterol-friedewald-calculator', { unit: 'mmol', tc: '5.2', hdl: '1.3', tg: '1.7' }).primary.value, '3.13');
+    const tsat = get('transferrin-saturation-calculator');
+    assert.equal(tsat.primary.value, '15');
+    assert.equal(tsat.interpretation.level, 'caution');
+    assert.match(get('transferrin-saturation-calculator', { iron: '500' }).error, /TIBC/);
+    assert.equal(get('ankle-brachial-index-calculator').primary.value, '0.77');
+    assert.equal(get('shock-index-calculator').interpretation.level, 'caution');
+    assert.equal(get('heart-score-calculator').primary.value, '3');
+    assert.equal(get('heart-score-calculator', { history: '2', ecg: '2', age: '2', risk: '2', troponin: '2' }).interpretation.level, 'high');
+    const news = get('news2-calculator');
+    assert.equal(news.primary.value, '6');
+    assert.equal(news.table.rows.length, 7);
+    assert.equal(get('ranson-criteria-calculator', { age: true, wbc: true, glucose: true }).interpretation.level, 'high');
+    assert.equal(get('ranson-criteria-calculator').primary.value, '0');
+    assert.equal(get('bisap-score-calculator', { bun: true, mental: true, sirs: true }).primary.value, '3');
+    const gbs = get('glasgow-blatchford-score-calculator', { urea: '3', hb: '3', sbp: '2', pulse: true, melaena: true });
+    assert.equal(gbs.primary.value, '10');
+    assert.equal(gbs.interpretation.level, 'high');
+    assert.equal(get('glasgow-blatchford-score-calculator').interpretation.level, 'normal');
+    assert.equal(get('abcd2-score-calculator', { age: true, bp: true, clinical: '2', duration: '2', diabetes: true }).primary.value, '7');
+    assert.equal(get('rcri-calculator', { surgery: true, ihd: true }).items[0].value, 'Class III');
+    assert.equal(get('rcri-calculator').items[0].value, 'Class I');
+    assert.equal(get('pack-years-calculator').primary.value, '10');
+    const herd = get('herd-immunity-threshold-calculator');
+    assert.equal(herd.primary.value, '75%');
+    assert.equal(herd.items[0].value, '83.3%');
+    assert.match(get('herd-immunity-threshold-calculator', { r0: '18', ve: '90' }).items[0].value, /not reachable/);
+    const chi = get('chi-square-test-calculator');
+    assert.equal(chi.primary.value, '3.922');
+    assert.equal(chi.items[0].value, '0.048');
+    assert.equal(chi.items[2].value, '0.075');
+    assert.ok(get('chi-square-test-calculator', { a: '2', b: '3', c: '4', d: '5' }).notes[0].includes('Fisher'));
+    const ci = get('confidence-interval-proportion-calculator');
+    assert.equal(ci.primary.value, '40%');
+    assert.equal(ci.items[0].value, '30.9% to 49.8%');
+    assert.match(get('confidence-interval-proportion-calculator', { x: '120' }).error, /exceed/);
+    assert.equal(get('z-score-percentile-calculator').items[0].value, '97.7');
+    const guess = get('negative-marking-guess-calculator');
+    assert.equal(guess.primary.value, '+0.23');
+    assert.equal(guess.items[3].value, '+2.3 marks');
+    assert.equal(get('negative-marking-guess-calculator', { sure: 'blind' }).primary.value, '+0');
+    assert.equal(get('negative-marking-guess-calculator', { sure: 'two' }).primary.value, '+0.69');
+    assert.equal(get('negative-marking-guess-calculator', { sure: 'own', p: '20' }).interpretation.level, 'caution');
+    assert.match(get('negative-marking-guess-calculator', { sure: 'own' }).error, /chance/);
+    assert.equal(get('vital-statistics-calculator', { type: 'sar', num: '6', den: '30' }).primary.value, '20');
+});
+
 test('blog links for the added tools, and the articles a tool page lists', () => {
     const slugs = (post: Parameters<typeof relatedToolsForPost>[0]) => relatedToolsForPost(post).map((t) => t.slug);
     assert.deepEqual(slugs({ title: 'Acute kidney injury: prerenal or intrinsic?', category: 'General Medicine' }), ['fena-calculator']);
@@ -450,7 +573,13 @@ test('blog links for the added tools, and the articles a tool page lists', () =>
         ['anion-gap-calculator', 'winters-formula-calculator', 'delta-ratio-calculator']);
     assert.deepEqual(slugs({ title: 'ARDS: the Berlin definition', category: 'Medicine' }), ['pf-ratio-calculator', 'a-a-gradient-calculator']);
     assert.deepEqual(slugs({ title: 'ECG basics for UPSC CMS', category: 'Medicine' }), ['ecg-heart-rate-calculator', 'qtc-calculator', 'score-calculator']);
-    assert.deepEqual(slugs({ title: 'Iron deficiency anaemia', category: 'Medicine' }), ['reticulocyte-production-index-calculator']);
+    assert.deepEqual(slugs({ title: 'Iron deficiency anaemia', category: 'Medicine' }),
+        ['reticulocyte-production-index-calculator', 'transferrin-saturation-calculator']);
+    assert.deepEqual(slugs({ title: 'Acute pancreatitis', category: 'Surgery' }), ['bisap-score-calculator', 'ranson-criteria-calculator']);
+    assert.deepEqual(slugs({ title: 'Upper GI bleeding', category: 'Surgery' }), ['glasgow-blatchford-score-calculator']);
+    assert.deepEqual(slugs({ title: 'Heat stroke in summer', category: 'Medicine' }), []); // "stroke" alone is not TIA
+    assert.deepEqual(slugs({ title: 'Doctor burnout: early warning signs', category: 'Wellbeing' }), []);
+    assert.deepEqual(slugs({ title: 'Negative marking strategy', category: 'Exam Strategy' }), ['negative-marking-guess-calculator']);
     assert.deepEqual(slugs({ title: 'The first trimester dating scan', category: 'Obstetrics' }), ['crl-gestational-age-calculator']);
     assert.ok(slugs({ title: "Cohen's kappa and inter-observer agreement", category: 'Biostatistics' }).includes('cohens-kappa-calculator'));
     assert.ok(slugs({ title: 'Likelihood ratios made easy', category: 'PSM' }).includes('post-test-probability-calculator'));

@@ -6,6 +6,7 @@
  * recommendation (scores stop at the published risk category); references are real citations, linked to a PubMed
  * search rather than to a guessed URL. Tests: tests/unit/medcalc.test.ts.
  */
+import { UPSC_CMS_PATTERN } from '../examPatterns';
 import * as F from './formulas';
 import type { CalcResult, CalculatorDef, CategoryId, Computed, InputDef, Values } from './types';
 
@@ -14,13 +15,13 @@ export type { CalculatorDef, CategoryId } from './types';
 export const CATEGORIES: { id: CategoryId; title: string; blurb: string }[] = [
     { id: 'body', title: 'Body measurements', blurb: 'BMI with Indian cut-offs, body surface area, dosing weights and mid-parental height.' },
     { id: 'pregnancy', title: 'Pregnancy dating', blurb: "Due date by Naegele's rule, gestational age and dating by crown–rump length." },
-    { id: 'labs', title: 'Labs & electrolytes', blurb: 'Corrected calcium and sodium, anion gap, osmolality, reticulocyte index and a lab unit converter.' },
+    { id: 'labs', title: 'Labs & electrolytes', blurb: "Corrected calcium and sodium, anion gap, osmolality, Light's criteria, SAAG, Mentzer index, LDL, iron saturation, reticulocyte index and a unit converter." },
     { id: 'respiratory', title: 'Blood gases & respiratory', blurb: "Winter's formula, the delta ratio, the A–a gradient and the P/F ratio (Berlin ARDS)." },
     { id: 'kidney', title: 'Kidney function', blurb: 'eGFR (CKD-EPI 2021), Cockcroft-Gault creatinine clearance and fractional excretion (FENa, FEUrea).' },
-    { id: 'cardio', title: 'Cardiovascular', blurb: 'MAP, QTc, ECG heart rate and atrial fibrillation risk scores.' },
-    { id: 'scores', title: 'Clinical scores', blurb: 'GCS, APGAR, Bishop, CURB-65, Wells, Centor, qSOFA, Alvarado, Child-Pugh, MELD and burns area.' },
-    { id: 'biostat', title: 'Biostatistics & PSM', blurb: "Diagnostic tests, post-test probability, Cohen's kappa, risk ratios, sample size and vital statistics." },
-    { id: 'study', title: 'Study tools', blurb: 'UPSC CMS score, study plan, revision dates, countdown and a focus timer.' },
+    { id: 'cardio', title: 'Cardiovascular', blurb: 'MAP, QTc, ECG heart rate, HEART score, shock index, ankle–brachial index and atrial fibrillation risk scores.' },
+    { id: 'scores', title: 'Clinical scores', blurb: 'GCS, APGAR, Bishop, CURB-65, Wells, Centor, qSOFA, NEWS2, Alvarado, Ranson, BISAP, Glasgow–Blatchford, ABCD², RCRI, Child-Pugh, MELD, burns and pack-years.' },
+    { id: 'biostat', title: 'Biostatistics & PSM', blurb: "Diagnostic tests, post-test probability, kappa, risk ratios, chi-square, confidence intervals, z-scores, sample size, herd immunity and vital statistics." },
+    { id: 'study', title: 'Study tools', blurb: 'UPSC CMS score, whether to guess under negative marking, study plan, revision dates, countdown and a focus timer.' },
 ];
 
 // ── helpers ──────────────────────────────────────────────────────────────────
@@ -286,6 +287,7 @@ const RATES: Record<string, { label: string; numerator: string; denominator: str
     incidence: { label: 'Incidence (cumulative)', numerator: 'new cases in the period', denominator: 'population at risk at the start', per: 1000, unit: 'per 1,000 at risk' },
     prevalence: { label: 'Point prevalence', numerator: 'existing cases at a point in time', denominator: 'population at that time', per: 1000, unit: 'per 1,000 population' },
     attack: { label: 'Attack rate', numerator: 'new cases during the outbreak', denominator: 'population at risk', per: 100, unit: '%' },
+    sar: { label: 'Secondary attack rate', numerator: 'new cases among susceptible contacts within one incubation period of the primary case', denominator: 'susceptible contacts of the primary case', per: 100, unit: '%' },
 };
 
 const rateInputs: InputDef[] = [
@@ -446,6 +448,175 @@ const crlInputs: InputDef[] = [
     { kind: 'date', id: 'scan', label: 'Date of the scan', optional: true, help: 'Optional: gives the due date.' },
     { kind: 'date', id: 'lmp', label: 'First day of the last menstrual period', optional: true,
       help: 'Optional, with the scan date: compares the two datings.' },
+];
+
+const lightsInputs: InputDef[] = [
+    { kind: 'number', id: 'pProtein', label: 'Pleural fluid protein', unit: 'g/dL', min: 0.1, max: 15, step: 0.1 },
+    { kind: 'number', id: 'sProtein', label: 'Serum protein', unit: 'g/dL', min: 1, max: 15, step: 0.1 },
+    { kind: 'number', id: 'pLdh', label: 'Pleural fluid LDH', unit: 'U/L', min: 1, max: 20000, step: 1 },
+    { kind: 'number', id: 'sLdh', label: 'Serum LDH', unit: 'U/L', min: 1, max: 20000, step: 1 },
+    { kind: 'number', id: 'uln', label: 'Upper limit of normal serum LDH (your lab)', unit: 'U/L', min: 50, max: 2000, step: 1 },
+];
+
+const saagInputs: InputDef[] = [
+    { kind: 'number', id: 'serum', label: 'Serum albumin', unit: 'g/dL', min: 0.5, max: 7, step: 0.1, help: 'Taken on the same day as the tap.' },
+    { kind: 'number', id: 'ascites', label: 'Ascitic fluid albumin', unit: 'g/dL', min: 0, max: 7, step: 0.1 },
+];
+
+const mentzerInputs: InputDef[] = [
+    { kind: 'number', id: 'mcv', label: 'Mean corpuscular volume (MCV)', unit: 'fL', min: 40, max: 140, step: 0.1 },
+    { kind: 'number', id: 'rbc', label: 'Red cell count', unit: 'million/µL', min: 1, max: 9, step: 0.01 },
+];
+
+const ldlInputs: InputDef[] = [
+    { kind: 'select', id: 'unit', label: 'Units', options: [{ value: 'mgdl', label: 'mg/dL' }, { value: 'mmol', label: 'mmol/L' }] },
+    { kind: 'number', id: 'tc', label: 'Total cholesterol', min: 0.5, max: 1000, step: 0.1 },
+    { kind: 'number', id: 'hdl', label: 'HDL cholesterol', min: 0.1, max: 300, step: 0.1 },
+    { kind: 'number', id: 'tg', label: 'Triglycerides', min: 0.1, max: 5000, step: 0.1, help: 'Fasting sample.' },
+];
+
+const tsatInputs: InputDef[] = [
+    { kind: 'number', id: 'iron', label: 'Serum iron', min: 1, max: 1000, step: 0.1, help: 'µg/dL or µmol/L: use the same unit for both.' },
+    { kind: 'number', id: 'tibc', label: 'Total iron-binding capacity (TIBC)', min: 1, max: 1500, step: 0.1 },
+];
+
+const abiInputs: InputDef[] = [
+    { kind: 'number', id: 'ankle', label: 'Ankle systolic pressure (higher of dorsalis pedis and posterior tibial, this leg)', unit: 'mmHg', min: 0, max: 350, step: 1 },
+    { kind: 'number', id: 'brachial', label: 'Brachial systolic pressure (higher of the two arms)', unit: 'mmHg', min: 50, max: 300, step: 1 },
+];
+
+const shockInputs: InputDef[] = [
+    { kind: 'number', id: 'hr', label: 'Heart rate', unit: 'beats/min', min: 20, max: 250, step: 1 },
+    { kind: 'number', id: 'sbp', label: 'Systolic blood pressure', unit: 'mmHg', min: 30, max: 300, step: 1 },
+];
+
+const packInputs: InputDef[] = [
+    { kind: 'number', id: 'perDay', label: 'Cigarettes a day (average)', min: 0.5, max: 200, step: 0.5 },
+    { kind: 'number', id: 'years', label: 'Years smoked', min: 0.5, max: 90, step: 0.5 },
+];
+
+const news2Inputs: InputDef[] = [
+    { kind: 'number', id: 'rr', label: 'Respiration rate', unit: '/min', min: 1, max: 80, step: 1 },
+    { kind: 'number', id: 'spo2', label: 'SpO₂', unit: '%', min: 50, max: 100, step: 1 },
+    yes('oxygen', 'On supplemental oxygen', 0),
+    yes('scale2', 'Use SpO₂ scale 2 (a prescribed 88–92% target, e.g. hypercapnic respiratory failure)', 0,
+        'Only when a clinician has set that target.'),
+    { kind: 'number', id: 'sbp', label: 'Systolic blood pressure', unit: 'mmHg', min: 30, max: 300, step: 1 },
+    { kind: 'number', id: 'pulse', label: 'Pulse', unit: 'beats/min', min: 20, max: 250, step: 1 },
+    { kind: 'select', id: 'consciousness', label: 'Consciousness (ACVPU)', options: [
+        { value: 'alert', label: 'Alert' }, { value: 'cvpu', label: 'New confusion, or responds to voice or pain, or unresponsive' }] },
+    { kind: 'number', id: 'temp', label: 'Temperature', unit: '°C', min: 25, max: 45, step: 0.1 },
+];
+
+const ransonInputs: InputDef[] = [
+    yes('age', 'On admission: age above 55 years'),
+    yes('wbc', 'On admission: white cell count above 16,000/µL'),
+    yes('glucose', 'On admission: blood glucose above 200 mg/dL (11.1 mmol/L)'),
+    yes('ldh', 'On admission: serum LDH above 350 IU/L'),
+    yes('ast', 'On admission: AST above 250 IU/L'),
+    yes('hct', 'Within 48 hours: haematocrit fall of more than 10 percentage points'),
+    yes('bun', 'Within 48 hours: BUN rise of more than 5 mg/dL (urea 1.8 mmol/L)'),
+    yes('calcium', 'Within 48 hours: serum calcium below 8 mg/dL (2 mmol/L)'),
+    yes('pao2', 'Within 48 hours: PaO₂ below 60 mmHg'),
+    yes('base', 'Within 48 hours: base deficit above 4 mEq/L'),
+    yes('fluid', 'Within 48 hours: estimated fluid sequestration above 6 L'),
+];
+
+const bisapInputs: InputDef[] = [
+    yes('bun', 'BUN above 25 mg/dL (urea above 53.5 mg/dL)'),
+    yes('mental', 'Impaired mental status (GCS below 15)'),
+    yes('sirs', 'SIRS: two or more of temperature < 36 or > 38 °C, respiratory rate > 20/min or PaCO₂ < 32 mmHg, pulse > 90/min, WBC < 4,000 or > 12,000/µL or > 10% bands'),
+    yes('age', 'Age above 60 years'),
+    yes('effusion', 'Pleural effusion on imaging'),
+];
+
+const gbsInputs: InputDef[] = [
+    { kind: 'select', id: 'urea', label: 'Blood urea', options: [
+        { value: '0', label: 'Below 6.5 mmol/L (below 39 mg/dL)' }, { value: '2', label: '6.5–7.9 mmol/L (39–47 mg/dL)' },
+        { value: '3', label: '8.0–9.9 mmol/L (48–59 mg/dL)' }, { value: '4', label: '10.0–24.9 mmol/L (60–149 mg/dL)' },
+        { value: '6', label: '25 mmol/L or more (150 mg/dL or more)' }],
+      help: 'Urea, not BUN: urea (mmol/L) = urea (mg/dL) × 0.1665.' },
+    { kind: 'select', id: 'hb', label: 'Haemoglobin', options: [
+        { value: '0', label: 'Men 13.0 g/dL or more; women 12.0 or more' }, { value: '1', label: 'Men 12.0–12.9 g/dL; women 10.0–11.9' },
+        { value: '3', label: 'Men 10.0–11.9 g/dL' }, { value: '6', label: 'Below 10.0 g/dL (men or women)' }] },
+    { kind: 'select', id: 'sbp', label: 'Systolic blood pressure', options: [
+        { value: '0', label: '110 mmHg or more' }, { value: '1', label: '100–109 mmHg' }, { value: '2', label: '90–99 mmHg' }, { value: '3', label: 'Below 90 mmHg' }] },
+    yes('pulse', 'Pulse 100/min or more'),
+    yes('melaena', 'Presentation with melaena'),
+    yes('syncope', 'Presentation with syncope', 2),
+    yes('liver', 'Hepatic disease (history or clinical and laboratory evidence)', 2),
+    yes('heart', 'Cardiac failure', 2),
+];
+
+const heartInputs: InputDef[] = [
+    { kind: 'select', id: 'history', label: 'History', options: [
+        { value: '0', label: 'Slightly suspicious (0)' }, { value: '1', label: 'Moderately suspicious (1)' }, { value: '2', label: 'Highly suspicious (2)' }] },
+    { kind: 'select', id: 'ecg', label: 'ECG', options: [
+        { value: '0', label: 'Normal (0)' }, { value: '1', label: 'Non-specific repolarisation disturbance (1)' }, { value: '2', label: 'Significant ST deviation (2)' }] },
+    { kind: 'select', id: 'age', label: 'Age', options: [
+        { value: '0', label: 'Under 45 years (0)' }, { value: '1', label: '45–64 years (1)' }, { value: '2', label: '65 years or more (2)' }] },
+    { kind: 'select', id: 'risk', label: 'Risk factors', options: [
+        { value: '0', label: 'None known (0)' }, { value: '1', label: '1–2 risk factors (1)' },
+        { value: '2', label: '3 or more, or known atherosclerotic disease (2)' }],
+      help: 'Hypercholesterolaemia, hypertension, diabetes, smoking, family history, obesity.' },
+    { kind: 'select', id: 'troponin', label: 'Initial troponin', options: [
+        { value: '0', label: 'At or below the normal limit (0)' }, { value: '1', label: '1–3 times the normal limit (1)' }, { value: '2', label: 'More than 3 times the normal limit (2)' }] },
+];
+
+const abcd2Inputs: InputDef[] = [
+    yes('age', 'Age 60 years or more'),
+    yes('bp', 'Blood pressure 140/90 mmHg or more at first assessment'),
+    { kind: 'select', id: 'clinical', label: 'Clinical features', options: [
+        { value: '0', label: 'Other symptoms (0)' }, { value: '1', label: 'Speech disturbance without weakness (1)' }, { value: '2', label: 'Unilateral weakness (2)' }] },
+    { kind: 'select', id: 'duration', label: 'Duration of symptoms', options: [
+        { value: '0', label: 'Under 10 minutes (0)' }, { value: '1', label: '10–59 minutes (1)' }, { value: '2', label: '60 minutes or more (2)' }] },
+    yes('diabetes', 'Diabetes'),
+];
+
+const rcriInputs: InputDef[] = [
+    yes('surgery', 'High-risk surgery (intraperitoneal, intrathoracic or suprainguinal vascular)'),
+    yes('ihd', 'Ischaemic heart disease'),
+    yes('hf', 'History of congestive heart failure'),
+    yes('cvd', 'History of cerebrovascular disease'),
+    yes('insulin', 'Diabetes treated with insulin'),
+    yes('creatinine', 'Preoperative creatinine above 2.0 mg/dL (177 µmol/L)'),
+];
+
+const herdInputs: InputDef[] = [
+    { kind: 'number', id: 'r0', label: 'Basic reproduction number (R₀)', min: 1.01, max: 50, step: 0.01, help: 'Measles is often quoted at 12–18.' },
+    { kind: 'number', id: 've', label: 'Vaccine effectiveness', unit: '%', min: 1, max: 100, step: 0.1, optional: true,
+      help: 'Optional: gives the vaccination coverage needed.' },
+];
+
+const chiInputs: InputDef[] = [
+    { kind: 'number', id: 'a', label: 'Group 1, outcome present (a)', min: 0, max: 1e9, step: 1 },
+    { kind: 'number', id: 'b', label: 'Group 1, outcome absent (b)', min: 0, max: 1e9, step: 1 },
+    { kind: 'number', id: 'c', label: 'Group 2, outcome present (c)', min: 0, max: 1e9, step: 1 },
+    { kind: 'number', id: 'd', label: 'Group 2, outcome absent (d)', min: 0, max: 1e9, step: 1 },
+];
+
+const ciInputs: InputDef[] = [
+    { kind: 'number', id: 'x', label: 'Number with the characteristic (x)', min: 0, max: 1e9, step: 1 },
+    { kind: 'number', id: 'n', label: 'Sample size (n)', min: 1, max: 1e9, step: 1 },
+    { kind: 'select', id: 'confidence', label: 'Confidence level', options: [{ value: '95', label: '95%' }, { value: '90', label: '90%' }, { value: '99', label: '99%' }] },
+];
+
+const zInputs: InputDef[] = [
+    { kind: 'number', id: 'x', label: 'Value', min: -1e9, max: 1e9, step: 0.01 },
+    { kind: 'number', id: 'mean', label: 'Mean', min: -1e9, max: 1e9, step: 0.01 },
+    { kind: 'number', id: 'sd', label: 'Standard deviation', min: 0.000001, max: 1e9, step: 0.01 },
+];
+
+const guessInputs: InputDef[] = [
+    { kind: 'select', id: 'sure', label: 'How sure are you?', options: [
+        { value: 'blind', label: 'Pure guess: none of the four options ruled out' },
+        { value: 'one', label: 'One option ruled out (one of three left)' },
+        { value: 'two', label: 'Two options ruled out (one of two left)' },
+        { value: 'own', label: 'My own estimate (enter it below)' }] },
+    { kind: 'number', id: 'p', label: 'Your chance of being right', unit: '%', min: 0, max: 100, step: 1, optional: true,
+      help: 'Used with "My own estimate".' },
+    { kind: 'number', id: 'count', label: 'Questions like this', min: 1, max: 120, step: 1, optional: true,
+      help: 'Optional: the expected effect over several such questions.' },
 ];
 
 const weeksDays = (totalDays: number) => `${Math.floor(totalDays / 7)} weeks ${totalDays % 7} day${totalDays % 7 === 1 ? '' : 's'}`;
@@ -2101,6 +2272,636 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         related: ['relative-risk-odds-ratio-calculator', 'sample-size-calculator'],
         practice: { label: 'Practise PSM questions', href: '/practice' },
+    },
+    {
+        slug: 'lights-criteria-calculator',
+        title: "Light's criteria calculator (pleural effusion: exudate or transudate)",
+        category: 'labs',
+        summary: "Light's criteria for a pleural effusion: pleural-to-serum protein and LDH ratios and pleural LDH against the upper limit of normal.",
+        keywords: ["Light's criteria calculator", 'exudate vs transudate', 'pleural effusion', 'pleural fluid LDH', 'pleural protein ratio'],
+        inputs: lightsInputs,
+        defaults: { pProtein: '4.0', sProtein: '6.5', pLdh: '300', sLdh: '400', uln: '250' },
+        compute: (v) => withNumbers(lightsInputs, v, ['pProtein', 'sProtein', 'pLdh', 'sLdh', 'uln'], ({ pProtein, sProtein, pLdh, sLdh, uln }) => {
+            const l = F.lightsCriteria(pProtein, sProtein, pLdh, sLdh, uln);
+            return {
+                primary: { label: 'Result', value: l.exudate ? 'Exudate' : 'Transudate' },
+                items: [
+                    { label: 'Pleural / serum protein', value: fmt(l.proteinRatio, 2) },
+                    { label: 'Pleural / serum LDH', value: fmt(l.ldhRatio, 2) },
+                    { label: 'Pleural LDH / upper limit of normal', value: fmt(l.ldhOfUpperLimit, 2) },
+                ],
+                interpretation: l.exudate
+                    ? { level: 'info', text: `Exudate: ${l.met.join('; ')}.` }
+                    : { level: 'info', text: 'No criterion met: a transudate (as in heart failure, cirrhosis or nephrotic syndrome).' },
+            };
+        }),
+        formula: ['Exudate if any one: pleural/serum protein > 0.5; pleural/serum LDH > 0.6; pleural LDH > ⅔ of the upper limit of normal serum LDH'],
+        interpretation: ['Exudates come from local disease of the pleura or lung (infection, malignancy, tuberculosis, pulmonary embolism); transudates from systemic imbalance (heart failure, cirrhosis, nephrotic syndrome).',
+            "Light's criteria are very sensitive for exudates, so some transudates (especially after diuretics) are labelled exudates."],
+        limitations: ['After diuretics a transudate can meet the criteria; a serum–pleural albumin gradient above 1.2 g/dL then favours a transudate.',
+            'Use protein and LDH measured at about the same time.', EDU],
+        references: [
+            { text: 'Light RW, MacGregor MI, Luchsinger PC, Ball WC Jr. Pleural effusions: the diagnostic separation of transudates and exudates. Ann Intern Med. 1972.', pubmed: 'Pleural effusions: the diagnostic separation of transudates and exudates' },
+        ],
+        faqs: [
+            { q: 'Why does one criterion make it an exudate?', a: 'The rule was built to miss as few exudates as possible: meeting any one of the three classifies the fluid as an exudate.' },
+            { q: 'What if the patient is on diuretics?', a: 'Diuresis concentrates pleural protein and LDH, so a cardiac transudate may meet the criteria; the albumin gradient helps then.' },
+        ],
+        related: ['saag-calculator', 'serum-osmolality-calculator'],
+        practice: { label: 'Practise medicine PYQs', href: '/practice' },
+    },
+    {
+        slug: 'saag-calculator',
+        title: 'SAAG calculator (serum–ascites albumin gradient)',
+        category: 'labs',
+        summary: 'Serum–ascites albumin gradient from serum and ascitic fluid albumin, separating portal-hypertensive from other causes of ascites.',
+        keywords: ['SAAG calculator', 'serum ascites albumin gradient', 'ascites causes', 'portal hypertension ascites', 'high SAAG low SAAG'],
+        inputs: saagInputs,
+        defaults: { serum: '3.0', ascites: '1.2' },
+        compute: (v) => withNumbers(saagInputs, v, ['serum', 'ascites'], ({ serum, ascites }) => {
+            const g = F.saag(serum, ascites);
+            return {
+                primary: { label: 'SAAG', value: fmt(g, 1), unit: 'g/dL' },
+                steps: [`${fmt(serum, 1)} − ${fmt(ascites, 1)} = ${fmt(g, 1)} g/dL`],
+                interpretation: g >= 1.1
+                    ? { level: 'info', text: '1.1 g/dL or more: portal hypertension (cirrhosis, heart failure, Budd–Chiari, massive hepatic metastases).' }
+                    : { level: 'info', text: 'Below 1.1 g/dL: ascites not due to portal hypertension (peritoneal carcinomatosis, tuberculosis, pancreatic ascites, nephrotic syndrome).' },
+            };
+        }),
+        formula: ['SAAG = serum albumin − ascitic fluid albumin (g/dL, same day)'],
+        interpretation: ['SAAG 1.1 g/dL or more indicates portal hypertension with about 97% accuracy (Runyon et al.).',
+            'With a high SAAG, an ascitic total protein of 2.5 g/dL or more points to a cardiac cause rather than cirrhosis.'],
+        limitations: ['Serum and ascitic albumin should be measured at about the same time; a gradient alone does not exclude a second cause.', EDU],
+        references: [
+            { text: 'Runyon BA, Montano AA, Akriviadis EA, et al. The serum-ascites albumin gradient is superior to the exudate-transudate concept in the differential diagnosis of ascites. Ann Intern Med. 1992.', pubmed: 'The serum-ascites albumin gradient is superior to the exudate-transudate concept' },
+        ],
+        faqs: [
+            { q: 'Why did SAAG replace the exudate–transudate concept for ascites?', a: 'Ascitic protein misclassified many cases; the albumin gradient reflects portal pressure directly and sorts causes more accurately.' },
+        ],
+        related: ['lights-criteria-calculator', 'child-pugh-calculator', 'meld-score-calculator'],
+        practice: { label: 'Practise medicine PYQs', href: '/practice' },
+    },
+    {
+        slug: 'mentzer-index-calculator',
+        title: 'Mentzer index calculator (thalassaemia trait vs iron deficiency)',
+        category: 'labs',
+        summary: 'Mentzer index (MCV ÷ red cell count) to help tell beta-thalassaemia trait from iron deficiency in microcytic anaemia.',
+        keywords: ['Mentzer index', 'thalassemia trait vs iron deficiency', 'microcytic anemia', 'MCV RBC ratio'],
+        inputs: mentzerInputs,
+        defaults: { mcv: '65', rbc: '5.6' },
+        compute: (v) => withNumbers(mentzerInputs, v, ['mcv', 'rbc'], ({ mcv, rbc }) => {
+            const m = F.mentzerIndex(mcv, rbc);
+            return {
+                primary: { label: 'Mentzer index', value: fmt(m, 1) },
+                steps: [`${fmt(mcv, 1)} ÷ ${fmt(rbc, 2)} = ${fmt(m, 1)}`],
+                interpretation: m < 13
+                    ? { level: 'info', text: 'Below 13: favours thalassaemia trait.' }
+                    : m > 13 ? { level: 'info', text: 'Above 13: favours iron deficiency anaemia.' }
+                    : { level: 'info', text: 'Exactly 13: indeterminate.' },
+                notes: mcv >= 80 ? ['The index is used for microcytosis (MCV below 80 fL).'] : [],
+            };
+        }),
+        formula: ['Mentzer index = MCV (fL) ÷ RBC count (millions/µL)'],
+        interpretation: ['Thalassaemia trait keeps the red cell count high while cells are small (index below 13); iron deficiency lowers both (index above 13).',
+            'Confirm with iron studies and haemoglobin electrophoresis or HPLC (HbA₂ raised in beta-thalassaemia trait).'],
+        limitations: ['A screening aid only: coexisting iron deficiency and thalassaemia trait are common in India and can mislead the index.', EDU],
+        references: [
+            { text: 'Mentzer WC Jr. Differentiation of iron deficiency from thalassaemia trait. Lancet. 1973.', pubmed: 'Mentzer Differentiation of iron deficiency from thalassaemia trait' },
+        ],
+        faqs: [
+            { q: 'Can the Mentzer index diagnose thalassaemia?', a: 'No. It only suggests which test to do next; HbA₂ estimation by HPLC or electrophoresis confirms beta-thalassaemia trait.' },
+        ],
+        related: ['transferrin-saturation-calculator', 'reticulocyte-production-index-calculator'],
+        practice: { label: 'Practise paediatrics and medicine PYQs', href: '/practice' },
+    },
+    {
+        slug: 'ldl-cholesterol-friedewald-calculator',
+        title: 'LDL cholesterol calculator (Friedewald equation)',
+        category: 'labs',
+        summary: 'LDL cholesterol from total cholesterol, HDL and triglycerides by the Friedewald equation, in mg/dL or mmol/L.',
+        keywords: ['Friedewald equation', 'LDL calculator', 'calculated LDL cholesterol', 'lipid profile calculation'],
+        inputs: ldlInputs,
+        defaults: { unit: 'mgdl', tc: '200', hdl: '50', tg: '150' },
+        compute: (v) => withNumbers(ldlInputs, v, ['tc', 'hdl', 'tg'], ({ tc, hdl, tg }) => {
+            const unit = str(v, 'unit') === 'mmol' ? 'mmol' : 'mgdl';
+            const label = unit === 'mmol' ? 'mmol/L' : 'mg/dL';
+            const ldl = F.friedewaldLdl(tc, hdl, tg, unit);
+            const tooHigh = unit === 'mmol' ? tg >= 4.5 : tg >= 400;
+            if (hdl >= tc) return { error: 'HDL cannot be higher than total cholesterol.' };
+            return {
+                primary: { label: 'LDL cholesterol (calculated)', value: tooHigh ? 'Not valid' : fmt(ldl, unit === 'mmol' ? 2 : 0), unit: tooHigh ? undefined : label },
+                items: [{ label: 'Non-HDL cholesterol', value: `${fmt(tc - hdl, unit === 'mmol' ? 2 : 0)} ${label}` }],
+                steps: [`${fmt(tc, 1)} − ${fmt(hdl, 1)} − ${fmt(tg, 1)} ÷ ${unit === 'mmol' ? '2.2' : '5'} = ${fmt(ldl, 2)} ${label}`],
+                notes: tooHigh ? [`With triglycerides of ${unit === 'mmol' ? '4.5 mmol/L' : '400 mg/dL'} or more the Friedewald equation is not valid: measure LDL directly.`] : [],
+            };
+        }),
+        formula: ['LDL = total cholesterol − HDL − triglycerides ÷ 5 (mg/dL)', 'LDL = total cholesterol − HDL − triglycerides ÷ 2.2 (mmol/L)'],
+        interpretation: ['Triglycerides ÷ 5 estimates VLDL cholesterol in mg/dL; the equation assumes a fasting sample.',
+            'Non-HDL cholesterol (total − HDL) needs no fasting and no equation.'],
+        limitations: ['Not valid with triglycerides of 400 mg/dL (4.5 mmol/L) or more, and it underestimates LDL when LDL is low or triglycerides high; newer equations (Martin–Hopkins, Sampson/NIH) are more accurate there.', EDU],
+        references: [
+            { text: 'Friedewald WT, Levy RI, Fredrickson DS. Estimation of the concentration of low-density lipoprotein cholesterol in plasma, without use of the preparative ultracentrifuge. Clin Chem. 1972.', pubmed: 'Estimation of the concentration of low-density lipoprotein cholesterol in plasma, without use of the preparative ultracentrifuge' },
+            { text: 'Sampson M, Ling C, Sun Q, et al. A new equation for calculation of low-density lipoprotein cholesterol in patients with normolipidemia and/or hypertriglyceridemia. JAMA Cardiol. 2020.', pubmed: 'A New Equation for Calculation of Low-Density Lipoprotein Cholesterol in Patients With Normolipidemia and/or Hypertriglyceridemia' },
+        ],
+        faqs: [
+            { q: 'Why divide triglycerides by 5?', a: 'In fasting plasma most triglyceride is carried in VLDL, whose triglyceride-to-cholesterol ratio is about 5:1 in mg/dL (2.2:1 in mmol/L).' },
+        ],
+        related: ['medical-unit-converter', 'bmi-calculator'],
+    },
+    {
+        slug: 'transferrin-saturation-calculator',
+        title: 'Transferrin saturation calculator (iron ÷ TIBC)',
+        category: 'labs',
+        summary: 'Transferrin saturation from serum iron and total iron-binding capacity, used with ferritin for iron deficiency and iron overload.',
+        keywords: ['transferrin saturation calculator', 'TSAT', 'iron TIBC ratio', 'iron studies', 'iron deficiency anemia'],
+        inputs: tsatInputs,
+        defaults: { iron: '60', tibc: '400' },
+        compute: (v) => withNumbers(tsatInputs, v, ['iron', 'tibc'], ({ iron, tibc }) => {
+            if (iron > tibc) return { error: 'Serum iron cannot exceed the TIBC: check the values and units.' };
+            const t = F.transferrinSaturation(iron, tibc);
+            return {
+                primary: { label: 'Transferrin saturation', value: fmt(t, 1), unit: '%' },
+                steps: [`${fmt(iron, 1)} ÷ ${fmt(tibc, 1)} × 100 = ${fmt(t, 1)}%`],
+                interpretation: t < 16 ? { level: 'caution', text: 'Low: supports iron deficiency (read with ferritin).' }
+                    : t > 45 ? { level: 'caution', text: 'Above 45%: iron overload, such as haemochromatosis, needs to be considered (ACG 2019).' }
+                    : { level: 'normal', text: 'Within the usual range of about 16–45%.' },
+            };
+        }),
+        formula: ['Transferrin saturation (%) = serum iron ÷ TIBC × 100'],
+        interpretation: ['Low saturation (commonly below 16–20%) with low ferritin indicates iron deficiency; in inflammation ferritin may be normal or high.',
+            'Saturation above 45% is the usual threshold for further evaluation of hereditary haemochromatosis.'],
+        limitations: ['Serum iron varies through the day and after meals and iron tablets; repeat abnormal results fasting.', EDU],
+        references: [
+            { text: 'Camaschella C. Iron-deficiency anemia. N Engl J Med. 2015.', pubmed: 'Camaschella Iron-deficiency anemia N Engl J Med 2015' },
+            { text: 'Kowdley KV, Brown KE, Ahn J, Sundaram V. ACG clinical guideline: hereditary hemochromatosis. Am J Gastroenterol. 2019.', pubmed: 'ACG Clinical Guideline: Hereditary Hemochromatosis' },
+        ],
+        faqs: [
+            { q: 'Why is TIBC high in iron deficiency?', a: 'The liver makes more transferrin when iron stores are low, so binding capacity rises while saturation falls.' },
+        ],
+        related: ['mentzer-index-calculator', 'reticulocyte-production-index-calculator'],
+    },
+    {
+        slug: 'ankle-brachial-index-calculator',
+        title: 'Ankle–brachial index (ABI) calculator',
+        category: 'cardio',
+        summary: 'Ankle–brachial index from the ankle and arm systolic pressures, with the 2016 AHA/ACC categories for peripheral artery disease.',
+        keywords: ['ankle brachial index calculator', 'ABI', 'peripheral artery disease', 'PAD screening'],
+        inputs: abiInputs,
+        defaults: { ankle: '100', brachial: '130' },
+        compute: (v) => withNumbers(abiInputs, v, ['ankle', 'brachial'], ({ ankle, brachial }) => {
+            const abi = F.ankleBrachialIndex(ankle, brachial);
+            const c = F.abiCategory(abi);
+            const text = {
+                abnormal: '0.90 or less: abnormal, consistent with peripheral artery disease.',
+                borderline: '0.91–0.99: borderline.',
+                normal: '1.00–1.40: normal.',
+                'non-compressible': 'Above 1.40: non-compressible (calcified) arteries; the index is not reliable (consider the toe–brachial index).',
+            }[c];
+            return {
+                primary: { label: 'ABI', value: fmt(abi, 2) },
+                steps: [`${fmt(ankle, 0)} ÷ ${fmt(brachial, 0)} = ${fmt(abi, 2)}`],
+                interpretation: { level: c === 'normal' ? 'normal' : 'caution', text },
+            };
+        }),
+        formula: ['ABI = higher ankle systolic pressure of the leg (dorsalis pedis or posterior tibial) ÷ higher brachial systolic pressure'],
+        interpretation: ['Each leg has its own ABI; the lower of the two describes the patient.',
+            'Categories (2016 AHA/ACC): 0.90 or less abnormal, 0.91–0.99 borderline, 1.00–1.40 normal, above 1.40 non-compressible.'],
+        limitations: ['Calcified vessels (diabetes, chronic kidney disease) falsely raise the index.', EDU],
+        references: [
+            { text: 'Gerhard-Herman MD, Gornik HL, Barrett C, et al. 2016 AHA/ACC guideline on the management of patients with lower extremity peripheral artery disease. Circulation. 2017.', pubmed: '2016 AHA/ACC Guideline on the Management of Patients With Lower Extremity Peripheral Artery Disease' },
+            { text: 'Aboyans V, Criqui MH, Abraham P, et al. Measurement and interpretation of the ankle-brachial index: a scientific statement from the American Heart Association. Circulation. 2012.', pubmed: 'Measurement and interpretation of the ankle-brachial index: a scientific statement from the American Heart Association' },
+        ],
+        faqs: [
+            { q: 'Why use the higher arm pressure?', a: 'A subclavian stenosis can lower one arm; the higher brachial pressure is the better estimate of central systolic pressure.' },
+        ],
+        related: ['mean-arterial-pressure-calculator', 'shock-index-calculator'],
+    },
+    {
+        slug: 'shock-index-calculator',
+        title: 'Shock index calculator (heart rate ÷ systolic BP)',
+        category: 'cardio',
+        summary: 'Shock index from heart rate and systolic blood pressure, a quick bedside marker of haemodynamic compromise.',
+        keywords: ['shock index calculator', 'shock index formula', 'HR SBP ratio', 'hemorrhagic shock'],
+        inputs: shockInputs,
+        defaults: { hr: '120', sbp: '100' },
+        compute: (v) => withNumbers(shockInputs, v, ['hr', 'sbp'], ({ hr, sbp }) => {
+            const si = F.shockIndex(hr, sbp);
+            return {
+                primary: { label: 'Shock index', value: fmt(si, 2) },
+                steps: [`${fmt(hr, 0)} ÷ ${fmt(sbp, 0)} = ${fmt(si, 2)}`],
+                interpretation: si >= 1 ? { level: 'caution', text: '1.0 or more: commonly read as a warning sign of significant blood loss or shock.' }
+                    : si > 0.7 ? { level: 'info', text: 'Above the usual 0.5–0.7 range.' }
+                    : { level: 'normal', text: 'Within the usual range of about 0.5–0.7.' },
+            };
+        }),
+        formula: ['Shock index = heart rate ÷ systolic blood pressure'],
+        interpretation: ['A healthy adult has a shock index of about 0.5–0.7; values of 1.0 or more are associated with higher transfusion needs and mortality in trauma and bleeding.'],
+        limitations: ['Beta-blockers, pacemakers, pain and anxiety change the heart rate independently of blood volume.', EDU],
+        references: [
+            { text: 'Allgöwer M, Burri C. "Schockindex". Dtsch Med Wochenschr. 1967.', pubmed: 'Allgöwer Burri Schockindex 1967' },
+            { text: 'Koch E, Lovett S, Nghiem T, et al. Shock index in the emergency department: utility and limitations. Open Access Emerg Med. 2019.', pubmed: 'Shock index in the emergency department: utility and limitations' },
+        ],
+        faqs: [{ q: 'Why does a rising shock index matter if the BP is normal?', a: 'Tachycardia appears before hypotension in blood loss, so the ratio can rise while systolic pressure is still preserved.' }],
+        related: ['mean-arterial-pressure-calculator', 'qsofa-calculator', 'news2-calculator'],
+    },
+    {
+        slug: 'heart-score-calculator',
+        title: 'HEART score calculator for chest pain',
+        category: 'cardio',
+        summary: 'HEART score (History, ECG, Age, Risk factors, Troponin) for emergency chest pain, with the low, moderate and high risk bands.',
+        keywords: ['HEART score calculator', 'chest pain risk score', 'MACE risk', 'acute coronary syndrome'],
+        inputs: heartInputs,
+        defaults: { history: '1', ecg: '0', age: '1', risk: '1', troponin: '0' },
+        compute: (v) => {
+            const total = scorePoints(heartInputs, v);
+            const band: CalcResult['interpretation'] = total <= 3 ? { level: 'normal', text: '0–3: low risk of a major adverse cardiac event.' }
+                : total <= 6 ? { level: 'caution', text: '4–6: moderate risk.' }
+                : { level: 'high', text: '7–10: high risk.' };
+            return { primary: { label: 'HEART score', value: fmt(total, 0), unit: 'of 10' }, interpretation: band };
+        },
+        formula: ['HEART = History + ECG + Age + Risk factors + Troponin, 0–2 points each (0–10)'],
+        interpretation: ['Bands: 0–3 low, 4–6 moderate, 7–10 high risk of a major adverse cardiac event within 6 weeks (Backus et al.).'],
+        limitations: ['For undifferentiated chest pain in the emergency department; not for patients with ST elevation or obvious acute coronary syndrome.', EDU],
+        references: [
+            { text: 'Six AJ, Backus BE, Kelder JC. Chest pain in the emergency room: value of the HEART score. Neth Heart J. 2008.', pubmed: 'Chest pain in the emergency room: value of the HEART score' },
+            { text: 'Backus BE, Six AJ, Kelder JC, et al. A prospective validation of the HEART score for chest pain patients at the emergency department. Int J Cardiol. 2013.', pubmed: 'A prospective validation of the HEART score for chest pain patients at the emergency department' },
+        ],
+        faqs: [{ q: 'What counts as a risk factor?', a: 'Hypercholesterolaemia, hypertension, diabetes, smoking (current or recent), a family history of premature coronary disease, and obesity.' }],
+        related: ['ecg-heart-rate-calculator', 'qtc-calculator'],
+        practice: { label: 'Practise medicine PYQs', href: '/practice' },
+    },
+    {
+        slug: 'news2-calculator',
+        title: 'NEWS2 calculator (National Early Warning Score 2)',
+        category: 'scores',
+        summary: 'NEWS2 from respiration rate, SpO₂ (scale 1 or 2), oxygen, blood pressure, pulse, consciousness and temperature, with the RCP risk bands.',
+        keywords: ['NEWS2 calculator', 'national early warning score', 'NEWS score', 'deteriorating patient', 'early warning score'],
+        inputs: news2Inputs,
+        defaults: { rr: '22', spo2: '95', oxygen: false, scale2: false, sbp: '105', pulse: '95', consciousness: 'alert', temp: '38.5' },
+        compute: (v) => withNumbers(news2Inputs, v, ['rr', 'spo2', 'sbp', 'pulse', 'temp'], ({ rr, spo2, sbp, pulse, temp }) => {
+            const n = F.news2({ rr, spo2, onOxygen: flag(v, 'oxygen'), scale2: flag(v, 'scale2'), sbp, pulse,
+                alert: str(v, 'consciousness') !== 'cvpu', temp });
+            const text = { high: '7 or more: high clinical risk.', medium: '5–6: medium clinical risk.',
+                'low-medium': 'A single parameter scoring 3: low–medium clinical risk.', low: '0–4: low clinical risk.' }[n.risk];
+            return {
+                primary: { label: 'NEWS2', value: fmt(n.total, 0) },
+                table: { head: ['Parameter', 'Points'], rows: [
+                    ['Respiration rate', String(n.points.rr)], ['SpO₂', String(n.points.spo2)], ['Air or oxygen', String(n.points.air)],
+                    ['Systolic BP', String(n.points.sbp)], ['Pulse', String(n.points.pulse)],
+                    ['Consciousness', String(n.points.consciousness)], ['Temperature', String(n.points.temp)]] },
+                interpretation: { level: n.risk === 'high' ? 'high' : n.risk === 'low' ? 'normal' : 'caution', text },
+            };
+        }),
+        formula: ['NEWS2 = sum of the points for respiration rate, SpO₂, air or oxygen, systolic BP, pulse, consciousness and temperature (RCP chart)'],
+        interpretation: ['Risk bands (RCP 2017): 0–4 low; a 3 in any single parameter low–medium; 5–6 medium; 7 or more high.',
+            'SpO₂ scale 2 is used only for patients with a prescribed target of 88–92%, such as hypercapnic respiratory failure.'],
+        limitations: ['NEWS2 is for adults (16 years and over); it is not validated in pregnancy or children.', EDU],
+        references: [
+            { text: 'Royal College of Physicians. National Early Warning Score (NEWS) 2: standardising the assessment of acute-illness severity in the NHS. Updated report of a working party. London: RCP; 2017.' },
+        ],
+        faqs: [
+            { q: 'What is new in NEWS2 compared with NEWS?', a: 'A second SpO₂ scale for patients with hypercapnic respiratory failure, and new confusion added to the consciousness assessment (ACVPU).' },
+        ],
+        related: ['qsofa-calculator', 'shock-index-calculator', 'glasgow-coma-scale-calculator'],
+    },
+    {
+        slug: 'ranson-criteria-calculator',
+        title: "Ranson's criteria calculator for acute pancreatitis",
+        category: 'scores',
+        summary: "Ranson's criteria for acute pancreatitis: five on admission and six within 48 hours, predicting severe disease at 3 or more.",
+        keywords: ["Ranson's criteria calculator", 'Ranson score pancreatitis', 'acute pancreatitis severity', 'pancreatitis prognosis'],
+        inputs: ransonInputs,
+        defaults: {},
+        compute: (v) => {
+            const total = scorePoints(ransonInputs, v);
+            return {
+                primary: { label: "Ranson's criteria met", value: fmt(total, 0), unit: 'of 11' },
+                interpretation: total >= 3 ? { level: 'high', text: '3 or more: severe acute pancreatitis predicted.' }
+                    : { level: 'normal', text: '0–2: mild acute pancreatitis predicted.' },
+                notes: ['The full score needs the 48-hour values; the original criteria are for non-gallstone pancreatitis.'],
+            };
+        },
+        formula: ["Ranson's score = number of the 11 criteria met (5 on admission + 6 within 48 hours)"],
+        interpretation: ['3 or more criteria predict severe pancreatitis; mortality rises steeply with the number met.'],
+        limitations: ['Needs 48 hours; the revised Atlanta classification and BISAP are used in practice. Gallstone pancreatitis has modified cut-offs (Ranson 1982).', EDU],
+        references: [
+            { text: 'Ranson JH, Rifkind KM, Roses DF, et al. Prognostic signs and the role of operative management in acute pancreatitis. Surg Gynecol Obstet. 1974.', pubmed: 'Prognostic signs and the role of operative management in acute pancreatitis' },
+            { text: 'Banks PA, Bollen TL, Dervenis C, et al. Classification of acute pancreatitis—2012: revision of the Atlanta classification and definitions by international consensus. Gut. 2013.', pubmed: 'Classification of acute pancreatitis 2012 revision of the Atlanta classification' },
+        ],
+        faqs: [{ q: 'Why is Ranson still asked in exams?', a: 'It is the classic prognostic score with a memorable admission / 48-hour split, even though BISAP and the revised Atlanta criteria are used more today.' }],
+        related: ['bisap-score-calculator', 'glasgow-blatchford-score-calculator'],
+        practice: { label: 'Practise surgery PYQs', href: '/practice' },
+    },
+    {
+        slug: 'bisap-score-calculator',
+        title: 'BISAP score calculator for acute pancreatitis',
+        category: 'scores',
+        summary: 'Bedside Index for Severity in Acute Pancreatitis: BUN, mental status, SIRS, age and pleural effusion in the first 24 hours.',
+        keywords: ['BISAP score calculator', 'bedside index for severity in acute pancreatitis', 'pancreatitis mortality score'],
+        inputs: bisapInputs,
+        defaults: {},
+        compute: (v) => {
+            const total = scorePoints(bisapInputs, v);
+            return {
+                primary: { label: 'BISAP', value: fmt(total, 0), unit: 'of 5' },
+                interpretation: total >= 3 ? { level: 'high', text: '3 or more: higher risk of in-hospital mortality and organ failure.' }
+                    : { level: 'normal', text: '0–2: lower risk.' },
+            };
+        },
+        formula: ['BISAP = 1 point each for BUN > 25 mg/dL, impaired mental status, SIRS, age > 60 years and pleural effusion'],
+        interpretation: ['Calculated within the first 24 hours; mortality rises with each point, and a score of 3 or more marks a higher-risk group (Wu et al.).'],
+        limitations: ['A prognostic score, not a diagnosis of severity; organ failure defines severe pancreatitis (revised Atlanta).', EDU],
+        references: [
+            { text: 'Wu BU, Johannes RS, Sun X, et al. The early prediction of mortality in acute pancreatitis: a large population-based study. Gut. 2008.', pubmed: 'The early prediction of mortality in acute pancreatitis: a large population-based study' },
+            { text: 'Singh VK, Wu BU, Bollen TL, et al. A prospective evaluation of the bedside index for severity in acute pancreatitis score in assessing mortality and intermediate markers of severity in acute pancreatitis. Am J Gastroenterol. 2009.', pubmed: 'A prospective evaluation of the bedside index for severity in acute pancreatitis score' },
+        ],
+        faqs: [{ q: 'How is BISAP different from Ranson?', a: 'BISAP uses five bedside items available in the first 24 hours; Ranson needs 48 hours and eleven measurements.' }],
+        related: ['ranson-criteria-calculator', 'qsofa-calculator'],
+        practice: { label: 'Practise surgery PYQs', href: '/practice' },
+    },
+    {
+        slug: 'glasgow-blatchford-score-calculator',
+        title: 'Glasgow–Blatchford score calculator (upper GI bleeding)',
+        category: 'scores',
+        summary: 'Glasgow–Blatchford bleeding score from urea, haemoglobin, blood pressure, pulse and presentation, before endoscopy.',
+        keywords: ['Glasgow Blatchford score calculator', 'GBS', 'upper GI bleeding score', 'Blatchford score'],
+        inputs: gbsInputs,
+        defaults: { urea: '0', hb: '0', sbp: '0' },
+        compute: (v) => {
+            const total = scorePoints(gbsInputs, v);
+            return {
+                primary: { label: 'Glasgow–Blatchford score', value: fmt(total, 0), unit: 'of 23' },
+                interpretation: total === 0 ? { level: 'normal', text: '0: low risk of needing transfusion, endoscopic treatment or surgery.' }
+                    : { level: total >= 7 ? 'high' : 'caution', text: 'Above 0: a higher score means a higher likelihood of needing intervention.' },
+            };
+        },
+        formula: ['Points for blood urea, haemoglobin (by sex), systolic BP, pulse ≥ 100, melaena, syncope, hepatic disease and cardiac failure (0–23)'],
+        interpretation: ['Designed before endoscopy to predict the need for intervention (transfusion, endoscopic therapy or surgery); a score of 0 identifies low risk.'],
+        limitations: ['Uses urea in mmol/L as in the original; convert mg/dL by × 0.1665.', EDU],
+        references: [
+            { text: 'Blatchford O, Murray WR, Blatchford M. A risk score to predict need for treatment for upper-gastrointestinal haemorrhage. Lancet. 2000.', pubmed: 'A risk score to predict need for treatment for upper-gastrointestinal haemorrhage' },
+            { text: 'Stanley AJ, Laine L, Dalton HR, et al. Comparison of risk scoring systems for patients presenting with upper gastrointestinal bleeding: international multicentre prospective study. BMJ. 2017.', pubmed: 'Comparison of risk scoring systems for patients presenting with upper gastrointestinal bleeding' },
+        ],
+        faqs: [{ q: 'Glasgow–Blatchford or Rockall?', a: 'Glasgow–Blatchford is used before endoscopy; the full Rockall score needs endoscopic findings.' }],
+        related: ['shock-index-calculator', 'child-pugh-calculator'],
+        practice: { label: 'Practise surgery PYQs', href: '/practice' },
+    },
+    {
+        slug: 'abcd2-score-calculator',
+        title: 'ABCD² score calculator (stroke risk after TIA)',
+        category: 'scores',
+        summary: 'ABCD² score: age, blood pressure, clinical features, duration and diabetes after a transient ischaemic attack, with the risk bands.',
+        keywords: ['ABCD2 score calculator', 'TIA stroke risk', 'transient ischemic attack score'],
+        inputs: abcd2Inputs,
+        defaults: { clinical: '0', duration: '0' },
+        compute: (v) => {
+            const total = scorePoints(abcd2Inputs, v);
+            return {
+                primary: { label: 'ABCD²', value: fmt(total, 0), unit: 'of 7' },
+                interpretation: total >= 6 ? { level: 'high', text: '6–7: high early stroke risk.' }
+                    : total >= 4 ? { level: 'caution', text: '4–5: moderate early stroke risk.' }
+                    : { level: 'info', text: '0–3: low early stroke risk by the score.' },
+            };
+        },
+        formula: ['ABCD² = Age ≥ 60 (1) + BP ≥ 140/90 (1) + Clinical: unilateral weakness (2) or speech disturbance alone (1) + Duration ≥ 60 min (2) or 10–59 min (1) + Diabetes (1)'],
+        interpretation: ['Bands from the derivation studies: 0–3 low, 4–5 moderate, 6–7 high risk of stroke within 2 days (Johnston et al.).'],
+        limitations: ['NICE (2019) advises against using ABCD² or similar scores to decide how urgently a suspected TIA is assessed; every suspected TIA needs prompt specialist review.', EDU],
+        references: [
+            { text: 'Johnston SC, Rothwell PM, Nguyen-Huynh MN, et al. Validation and refinement of scores to predict very early stroke risk after transient ischaemic attack. Lancet. 2007.', pubmed: 'Validation and refinement of scores to predict very early stroke risk after transient ischaemic attack' },
+            { text: 'National Institute for Health and Care Excellence. Stroke and transient ischaemic attack in over 16s: diagnosis and initial management (NG128). 2019.', url: 'https://www.nice.org.uk' },
+        ],
+        faqs: [{ q: 'Is a low ABCD² score reassuring?', a: 'Not on its own: some low-score patients have significant disease (for example atrial fibrillation or carotid stenosis), which is why guidelines no longer triage by the score.' }],
+        related: ['cha2ds2-vasc-calculator', 'glasgow-coma-scale-calculator'],
+        practice: { label: 'Practise medicine PYQs', href: '/practice' },
+    },
+    {
+        slug: 'rcri-calculator',
+        title: 'Revised Cardiac Risk Index (Lee) calculator',
+        category: 'scores',
+        summary: 'Lee Revised Cardiac Risk Index: six predictors of major cardiac complications after non-cardiac surgery, with the class I–IV.',
+        keywords: ['RCRI calculator', 'Lee index', 'revised cardiac risk index', 'preoperative cardiac risk'],
+        inputs: rcriInputs,
+        defaults: {},
+        compute: (v) => {
+            const total = scorePoints(rcriInputs, v);
+            const cls = ['I', 'II', 'III', 'IV'][Math.min(total, 3)];
+            return {
+                primary: { label: 'RCRI', value: fmt(total, 0), unit: 'of 6' },
+                items: [{ label: 'Risk class', value: `Class ${cls}` }],
+                interpretation: total >= 3 ? { level: 'high', text: 'Class IV (3 or more): highest risk group.' }
+                    : total >= 1 ? { level: 'caution', text: `Class ${cls}: risk rises with each predictor.` }
+                    : { level: 'normal', text: 'Class I (0): lowest risk group.' },
+            };
+        },
+        formula: ['RCRI = 1 point each for high-risk surgery, ischaemic heart disease, heart failure, cerebrovascular disease, insulin-treated diabetes and creatinine > 2.0 mg/dL'],
+        interpretation: ['Class I (0), II (1), III (2), IV (3 or more): the rate of major cardiac complications rises across the classes (Lee et al.).'],
+        limitations: ['Estimates risk only; it does not choose tests or treatment, and it was derived in elective major non-cardiac surgery.', EDU],
+        references: [
+            { text: 'Lee TH, Marcantonio ER, Mangione CM, et al. Derivation and prospective validation of a simple index for prediction of cardiac risk of major noncardiac surgery. Circulation. 1999.', pubmed: 'Derivation and prospective validation of a simple index for prediction of cardiac risk of major noncardiac surgery' },
+        ],
+        faqs: [{ q: 'What is high-risk surgery in the RCRI?', a: 'Intraperitoneal, intrathoracic or suprainguinal vascular surgery.' }],
+        related: ['cha2ds2-vasc-calculator', 'egfr-calculator'],
+        practice: { label: 'Practise surgery PYQs', href: '/practice' },
+    },
+    {
+        slug: 'pack-years-calculator',
+        title: 'Pack-years calculator (smoking history)',
+        category: 'scores',
+        summary: 'Pack-years of smoking from cigarettes a day and years smoked: the standard measure of cumulative tobacco exposure.',
+        keywords: ['pack years calculator', 'pack year formula', 'smoking history', 'tobacco exposure'],
+        inputs: packInputs,
+        defaults: { perDay: '10', years: '20' },
+        compute: (v) => withNumbers(packInputs, v, ['perDay', 'years'], ({ perDay, years }) => {
+            const py = F.packYears(perDay, years);
+            return {
+                primary: { label: 'Pack-years', value: fmt(py, 1) },
+                steps: [`(${fmt(perDay, 1)} ÷ 20) × ${fmt(years, 1)} = ${fmt(py, 1)}`],
+                notes: ['Bidis and other tobacco products are not converted here.'],
+            };
+        }),
+        formula: ['Pack-years = (cigarettes a day ÷ 20) × years smoked'],
+        interpretation: ['One pack-year is 20 cigarettes a day for one year. Risk of lung cancer and COPD rises with cumulative exposure; the US Preventive Services Task Force (2021) uses 20 pack-years in its lung cancer screening criteria.'],
+        limitations: ['Self-reported and approximate; it ignores the age at starting, inhalation and other products such as bidis.', EDU],
+        references: [
+            { text: 'US Preventive Services Task Force; Krist AH, Davidson KW, Mangione CM, et al. Screening for lung cancer: US Preventive Services Task Force recommendation statement. JAMA. 2021.', pubmed: 'Screening for Lung Cancer: US Preventive Services Task Force Recommendation Statement 2021' },
+        ],
+        faqs: [{ q: 'How many cigarettes are in a pack?', a: 'Pack-years assume 20 cigarettes per pack, whatever the actual pack size.' }],
+        related: ['bmi-calculator', 'cha2ds2-vasc-calculator'],
+    },
+    {
+        slug: 'herd-immunity-threshold-calculator',
+        title: 'Herd immunity threshold calculator (1 − 1/R₀)',
+        category: 'biostat',
+        summary: 'Herd immunity threshold from the basic reproduction number R₀, and the vaccination coverage needed for a given vaccine effectiveness.',
+        keywords: ['herd immunity threshold', 'herd immunity formula', 'R0 calculator', 'critical vaccination coverage', 'PSM epidemiology'],
+        inputs: herdInputs,
+        defaults: { r0: '4', ve: '90' },
+        compute: (v) => withNumbers(herdInputs, v, ['r0', 've'], ({ r0, ve }) => {
+            const h = F.herdImmunity(r0, ve !== undefined ? ve / 100 : 1);
+            const items = [];
+            if (ve !== undefined) items.push({ label: 'Vaccination coverage needed', value: h.coverage > 1 ? 'Above 100%: not reachable with this vaccine alone' : pct(h.coverage) });
+            return {
+                primary: { label: 'Herd immunity threshold', value: pct(h.threshold) },
+                items,
+                steps: [`1 − 1 ÷ ${fmt(r0, 2)} = ${fmt(h.threshold, 3)}`, ...(ve !== undefined ? [`${fmt(h.threshold, 3)} ÷ ${fmt(ve / 100, 2)} = ${fmt(h.coverage, 3)}`] : [])],
+            };
+        }),
+        formula: ['Herd immunity threshold = 1 − 1/R₀', 'Critical vaccination coverage = (1 − 1/R₀) ÷ vaccine effectiveness'],
+        interpretation: ['Above the threshold each case infects fewer than one other person on average, so transmission declines.',
+            'The higher R₀, the higher the share that must be immune: about 92–95% for measles (R₀ 12–18).'],
+        limitations: ['Assumes random mixing and lasting immunity; real populations have clusters of unvaccinated people.', EDU],
+        references: [
+            { text: 'Fine PE. Herd immunity: history, theory, practice. Epidemiol Rev. 1993.', pubmed: 'Herd immunity: history, theory, practice' },
+            { text: 'Fine P, Eames K, Heymann DL. "Herd immunity": a rough guide. Clin Infect Dis. 2011.', pubmed: 'Herd immunity a rough guide Fine Eames Heymann' },
+        ],
+        faqs: [{ q: 'What is R₀?', a: 'The average number of secondary cases one case produces in a fully susceptible population.' }],
+        related: ['vital-statistics-calculator', 'sample-size-calculator'],
+        practice: { label: 'Practise PSM questions', href: '/practice' },
+    },
+    {
+        slug: 'chi-square-test-calculator',
+        title: 'Chi-square test calculator for a 2×2 table (with Yates correction)',
+        category: 'biostat',
+        summary: 'Chi-square statistic and p-value for a 2×2 table, with and without Yates continuity correction, and a check of expected counts.',
+        keywords: ['chi square calculator', 'chi square test 2x2', 'Yates correction', 'p value calculator', 'biostatistics PSM'],
+        inputs: chiInputs,
+        defaults: { a: '20', b: '80', c: '10', d: '90' },
+        compute: (v) => withNumbers(chiInputs, v, ['a', 'b', 'c', 'd'], ({ a, b, c, d }) => {
+            if ((a + b) === 0 || (c + d) === 0 || (a + c) === 0 || (b + d) === 0) return { error: 'Every row and column needs at least one count.' };
+            const r = F.chiSquare2x2(a, b, c, d);
+            const pText = (p: number) => (p < 0.001 ? '< 0.001' : fmt(p, 3));
+            return {
+                primary: { label: 'χ² (1 degree of freedom)', value: fmt(r.chi2, 3) },
+                items: [
+                    { label: 'p-value', value: pText(r.p) },
+                    { label: 'χ² with Yates correction', value: fmt(r.chi2Yates, 3) },
+                    { label: 'p-value with Yates correction', value: pText(r.pYates) },
+                    { label: 'Smallest expected count', value: fmt(r.minExpected, 1) },
+                ],
+                steps: [`χ² = N(ad − bc)² ÷ [(a+b)(c+d)(a+c)(b+d)] = ${r.n} × ${fmt(Math.abs(a * d - b * c), 0)}² ÷ (${a + b} × ${c + d} × ${a + c} × ${b + d})`],
+                notes: r.minExpected < 5 ? ['An expected count is below 5: use Fisher\'s exact test instead.'] : [],
+                interpretation: r.p < 0.05 ? { level: 'info', text: 'p below 0.05: the proportions differ more than chance alone would usually explain (at the 5% level).' }
+                    : { level: 'info', text: 'p of 0.05 or more: no statistically significant difference at the 5% level.' },
+            };
+        }),
+        formula: ['χ² = N(ad − bc)² ÷ [(a+b)(c+d)(a+c)(b+d)], 1 degree of freedom', 'Yates: χ² = N(|ad − bc| − N/2)² ÷ [(a+b)(c+d)(a+c)(b+d)]'],
+        interpretation: ['The test compares observed counts with those expected if the outcome were independent of the group.',
+            'Statistical significance says nothing about the size or importance of a difference; report the risk difference or relative risk too.'],
+        limitations: ['Needs independent observations and expected counts of at least 5 in each cell; p-values are from the normal approximation.', EDU],
+        references: [
+            { text: 'Kirkwood BR, Sterne JAC. Essential Medical Statistics. Oxford: Blackwell Science.' },
+            { text: 'Park K. Park\'s Textbook of Preventive and Social Medicine (chapter on health information and basic medical statistics). Jabalpur: Banarsidas Bhanot.' },
+        ],
+        faqs: [
+            { q: 'When should I use Yates correction?', a: 'It makes the test more conservative for small 2×2 tables; with expected counts below 5 use Fisher\'s exact test instead.' },
+            { q: 'Why one degree of freedom?', a: 'For a table with r rows and c columns, df = (r − 1)(c − 1), which is 1 for a 2×2 table.' },
+        ],
+        related: ['relative-risk-odds-ratio-calculator', 'confidence-interval-proportion-calculator'],
+        practice: { label: 'Practise PSM questions', href: '/practice' },
+    },
+    {
+        slug: 'confidence-interval-proportion-calculator',
+        title: 'Confidence interval for a proportion calculator (Wilson and Wald)',
+        category: 'biostat',
+        summary: 'Confidence interval for a proportion or prevalence from a count and a sample size, by the Wilson score and Wald methods.',
+        keywords: ['confidence interval for proportion', 'prevalence confidence interval', 'Wilson score interval', '95% CI calculator'],
+        inputs: ciInputs,
+        defaults: { x: '40', n: '100', confidence: '95' },
+        compute: (v) => withNumbers(ciInputs, v, ['x', 'n'], ({ x, n }) => {
+            if (x > n) return { error: 'The count cannot exceed the sample size.' };
+            const conf = Number(str(v, 'confidence')) || 95;
+            const r = F.proportionInterval(x, n, conf);
+            const range = (lo: number, hi: number) => `${pct(Math.max(0, lo))} to ${pct(Math.min(1, hi))}`;
+            return {
+                primary: { label: 'Proportion', value: pct(r.p) },
+                items: [
+                    { label: `${conf}% CI (Wilson)`, value: range(r.wilson[0], r.wilson[1]) },
+                    { label: `${conf}% CI (Wald)`, value: range(r.wald[0], r.wald[1]) },
+                ],
+                notes: x < 5 || n - x < 5 ? ['With so few events the Wald interval is unreliable; use the Wilson interval.'] : [],
+            };
+        }),
+        formula: ['Wilson: [p + z²/2n ± z√(p(1−p)/n + z²/4n²)] ÷ (1 + z²/n)', 'Wald: p ± z√(p(1−p)/n); z = 1.645, 1.96 or 2.576'],
+        interpretation: ['The interval shows the precision of the estimated proportion; a larger sample gives a narrower interval.'],
+        limitations: ['Assumes a simple random sample; cluster surveys need a design effect.', EDU],
+        references: [
+            { text: 'Newcombe RG. Two-sided confidence intervals for the single proportion: comparison of seven methods. Stat Med. 1998.', pubmed: 'Two-sided confidence intervals for the single proportion: comparison of seven methods' },
+            { text: 'Wilson EB. Probable inference, the law of succession, and statistical inference. J Am Stat Assoc. 1927.' },
+        ],
+        faqs: [{ q: 'Why prefer the Wilson interval?', a: 'The textbook Wald interval can extend below 0% or above 100% and is too narrow with small samples or extreme proportions; the Wilson interval does not have these problems.' }],
+        related: ['sample-size-calculator', 'chi-square-test-calculator'],
+        practice: { label: 'Practise PSM questions', href: '/practice' },
+    },
+    {
+        slug: 'z-score-percentile-calculator',
+        title: 'Z-score and percentile calculator (normal distribution)',
+        category: 'biostat',
+        summary: 'Z-score of a value from the mean and standard deviation, and its percentile under a normal distribution.',
+        keywords: ['z score calculator', 'z score to percentile', 'standard normal deviate', 'normal distribution calculator'],
+        inputs: zInputs,
+        defaults: { x: '130', mean: '100', sd: '15' },
+        compute: (v) => withNumbers(zInputs, v, ['x', 'mean', 'sd'], ({ x, mean, sd }) => {
+            const r = F.zScore(x, mean, sd);
+            return {
+                primary: { label: 'Z-score', value: fmt(r.z, 2) },
+                items: [{ label: 'Percentile (proportion below the value)', value: `${fmt(r.percentile, 1)}` }],
+                steps: [`z = (${fmt(x, 2)} − ${fmt(mean, 2)}) ÷ ${fmt(sd, 2)} = ${fmt(r.z, 2)}`],
+            };
+        }),
+        formula: ['z = (value − mean) ÷ SD', 'Percentile = Φ(z) × 100, Φ = standard normal cumulative distribution'],
+        interpretation: ['About 68% of values lie within z = ±1, 95% within ±1.96 and 99.7% within ±3.',
+            'Growth charts use z-scores: below −2 is the usual cut-off for underweight, stunting or wasting (WHO).'],
+        limitations: ['Percentiles assume a normal distribution; skewed measurements need their own reference tables.', EDU],
+        references: [
+            { text: 'Altman DG, Bland JM. Statistics notes: the normal distribution. BMJ. 1995.', pubmed: 'Statistics notes: The normal distribution Altman Bland 1995' },
+        ],
+        faqs: [{ q: 'What is the standard normal deviate?', a: 'Another name for the z-score: the distance of a value from the mean in units of standard deviation.' }],
+        related: ['mean-median-mode-sd-calculator', 'confidence-interval-proportion-calculator'],
+        practice: { label: 'Practise PSM questions', href: '/practice' },
+    },
+    {
+        slug: 'negative-marking-guess-calculator',
+        title: 'Should I guess? Negative marking calculator for UPSC CMS',
+        category: 'study',
+        summary: 'Whether guessing pays in UPSC CMS (one-third negative marking): expected marks for a pure guess and after ruling out options.',
+        keywords: ['negative marking guess strategy', 'should I guess UPSC CMS', 'one third negative marking', 'expected marks guessing'],
+        inputs: guessInputs,
+        defaults: { sure: 'one', p: '', count: '10' },
+        compute: (v) => withNumbers(guessInputs, v, ['p', 'count'], ({ p, count }) => {
+            const sure = str(v, 'sure') || 'blind';
+            const marks = UPSC_CMS_PATTERN.papers[0].marks / UPSC_CMS_PATTERN.papers[0].questions;
+            const chance = sure === 'blind' ? 0.25 : sure === 'one' ? 1 / 3 : sure === 'two' ? 0.5 : p !== undefined ? p / 100 : NaN;
+            if (Number.isNaN(chance)) return { error: 'Enter your chance of being right.' };
+            const raw = F.guessValue(chance, marks);
+            const each = Math.abs(raw) < 1e-9 ? 0 : raw; // a pure guess is exactly 0, not "-0"
+            const items = [
+                { label: 'Marks for a right answer', value: fmt(marks, 2) },
+                { label: 'Marks lost for a wrong answer', value: fmt(marks / 3, 2) },
+                { label: 'Break-even chance of being right', value: '25%' },
+            ];
+            if (count !== undefined) items.push({ label: `Expected effect over ${fmt(count, 0)} such questions`, value: `${each >= 0 ? '+' : ''}${fmt(each * count, 1)} marks` });
+            return {
+                primary: { label: 'Expected marks per question', value: `${each >= 0 ? '+' : ''}${fmt(each, 2)}` },
+                items,
+                steps: [`${fmt(marks, 3)} × ${fmt(chance, 3)} − ${fmt(marks / 3, 3)} × ${fmt(1 - chance, 3)} = ${fmt(each, 3)}`],
+                interpretation: each > 0.0001 ? { level: 'info', text: 'Answering is worth it on average: your chance is above the 25% break-even.' }
+                    : each < -0.0001 ? { level: 'caution', text: 'Answering loses marks on average: leave it blank (no penalty for a blank).' }
+                    : { level: 'info', text: 'A pure guess between four options is worth zero on average: it only adds risk.' },
+            };
+        }),
+        formula: ['Expected marks = m × p − (m ÷ 3) × (1 − p) = m(4p − 1) ÷ 3, with m = 250 ÷ 120 marks per UPSC CMS question',
+                  'Break-even: p = 1/4'],
+        interpretation: ['Ruling out one option (1 in 3 left) gives about +0.23 marks per question; two options (1 in 2) about +0.69. Over many such questions this adds up.',
+            'The expected value is an average: individual guesses still win or lose.'],
+        limitations: ['Uses the UPSC CMS scheme: 250 marks for 120 questions per paper, one-third of a question\'s marks deducted for a wrong answer, none for a blank. Your real chance after ruling out options may be lower than you think.'],
+        references: [
+            { text: 'Union Public Service Commission. Combined Medical Services Examination, 2026: Test Booklet, Paper I (penalty for wrong answers, cover instructions).', url: 'https://www.upsc.gov.in' },
+        ],
+        faqs: [
+            { q: 'Is a pure guess bad in UPSC CMS?', a: 'With four options and one-third negative marking a pure guess is worth exactly zero on average: it neither helps nor hurts in expectation, but it adds risk.' },
+            { q: 'What about two options?', a: 'With one of two left, each attempt is worth about +0.69 marks on average, so it is usually worth answering.' },
+        ],
+        related: ['score-calculator', 'exam-countdown', 'revision-planner'],
     },
     {
         slug: 'revision-planner',

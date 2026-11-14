@@ -71,7 +71,7 @@ export const DIAGRAMS: Diagram[] = [
         width: 820, height: 530, creator: CREATOR, license: LICENSE, permission: PERMISSION,
         attribution: attribution('Normal distribution and standard deviations'), reviewStatus: REVIEW, created: '2026-11-14',
         basis: [{ text: 'The standard normal distribution (areas computed from its density function).' }],
-        tools: ['mean-median-mode-sd-calculator', 'sample-size-calculator'], topics: ['normal distribution', 'standard deviation', 'gaussian', 'biostatistics'],
+        tools: ['mean-median-mode-sd-calculator', 'sample-size-calculator', 'z-score-percentile-calculator'], topics: ['normal distribution', 'standard deviation', 'gaussian', 'biostatistics'],
     },
     {
         id: 'diagnostic-test-2x2',
