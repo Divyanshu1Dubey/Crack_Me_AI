@@ -27,6 +27,7 @@ import {
     Zap,
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import ContentTrustPanel from '@/components/admin/ContentTrustPanel';
 
 interface DashboardData {
     realtime: { active_visitors: number };
@@ -315,6 +316,9 @@ export default function AdminAnalyticsDashboardPage() {
                             accent="bg-rose-500/10 text-rose-600"
                         />
                     </div>
+
+                    {/* Counts from the database: articles, feedback, newsletter, jobs (no Search Console data) */}
+                    <ContentTrustPanel />
 
                     {/* Daily active users chart */}
                     <Card>

@@ -6,9 +6,16 @@ import { extractApiErrorMessage } from '@/lib/api';
 import { NEWSLETTER_CONSENT, NEWSLETTER_TOPICS, type NewsletterTopic, subscribeNewsletter } from '@/lib/newsletterAPI';
 
 /** Newsletter sign-up (double opt-in): an e-mail, topics, and the consent line the backend stores. */
-export default function NewsletterSignup({ source, compact = false }: { source: string; compact?: boolean }) {
+export default function NewsletterSignup({ source, compact = false, defaultTopics = ['cms', 'articles'], title, blurb }: {
+    source: string;
+    compact?: boolean;
+    /** Topics ticked at first (the reader can change them). */
+    defaultTopics?: NewsletterTopic[];
+    title?: string;
+    blurb?: string;
+}) {
     const [email, setEmail] = useState('');
-    const [topics, setTopics] = useState<NewsletterTopic[]>(['cms', 'articles']);
+    const [topics, setTopics] = useState<NewsletterTopic[]>(defaultTopics);
     const [website, setWebsite] = useState(''); // honeypot: people never see or fill it
     const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
     const [message, setMessage] = useState('');
@@ -31,10 +38,10 @@ export default function NewsletterSignup({ source, compact = false }: { source: 
     return (
         <section className="rounded-2xl border border-border bg-card p-5 sm:p-6" aria-labelledby={`newsletter-${source}`}>
             <h2 id={`newsletter-${source}`} className="flex items-center gap-2 text-lg font-bold">
-                <Mail className="h-5 w-5 text-primary" aria-hidden="true" /> Get the CrackCMS newsletter
+                <Mail className="h-5 w-5 text-primary" aria-hidden="true" /> {title ?? 'Get the CrackCMS newsletter'}
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-                New articles, UPSC CMS updates and verified government medical jobs. No spam; unsubscribe with one click.
+                {blurb ?? 'New articles, UPSC CMS updates and verified government medical jobs. No spam; unsubscribe with one click.'}
             </p>
             {state === 'sent' ? (
                 <p className="mt-4 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-300" role="status">{message}</p>

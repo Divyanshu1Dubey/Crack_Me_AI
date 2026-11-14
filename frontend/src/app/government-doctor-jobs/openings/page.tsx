@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Building2, CalendarClock, ExternalLink, MapPin, ShieldCheck } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import NewsletterSignup from '@/components/blog/NewsletterSignup';
+import OpeningsList from '@/components/jobs/OpeningsList';
 import { breadcrumbSchema, buildPageMetadata, jsonLdString } from '@/lib/metadata';
-import { formatPostDate } from '@/lib/blog';
-import { jobPath, loadVerifiedJobs } from '@/lib/publicJobs';
+import { loadVerifiedJobs } from '@/lib/publicJobs';
 
 // Openings follow the verified listings in the database (/admin/jobs); an expired one drops out within the hour.
 export const revalidate = 3600;
@@ -18,8 +18,9 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 /**
- * Public, server-rendered list of verified openings (lib/publicJobs.ts). Each opening links to its own page, which
- * carries the JobPosting structured data; this list page carries none (Google reads jobs from their own pages).
+ * Public, server-rendered list of verified openings (lib/publicJobs.ts) with browser-side filters (OpeningsList) and the
+ * jobs e-mail sign-up (double opt-in). Each opening links to its own page, which carries the JobPosting structured
+ * data; this list page carries none (Google reads jobs from their own pages).
  */
 export default async function VerifiedOpeningsPage() {
     const jobs = await loadVerifiedJobs();
@@ -46,26 +47,13 @@ export default async function VerifiedOpeningsPage() {
                         </p>
                     </div>
                 ) : (
-                    <ul className="mt-8 space-y-3" data-jobs={jobs.length}>
-                        {jobs.map((job) => (
-                            <li key={job.id} className="rounded-2xl border border-border bg-card p-5">
-                                <Link href={jobPath(job)} className="text-lg font-bold text-foreground hover:underline">{job.title}</Link>
-                                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                                    {job.organisation ? <span className="inline-flex items-center gap-1"><Building2 className="h-3.5 w-3.5" aria-hidden="true" />{job.organisation}</span> : null}
-                                    {job.location ? <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" aria-hidden="true" />{job.location}</span> : null}
-                                    {job.expiresAt ? <span className="inline-flex items-center gap-1"><CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />Apply by {formatPostDate(job.expiresAt)}</span> : null}
-                                    {job.verifiedAt ? <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300"><ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />Checked {formatPostDate(job.verifiedAt)}</span> : null}
-                                </div>
-                                <div className="mt-3 flex flex-wrap gap-2 text-sm">
-                                    <Link href={jobPath(job)} className="rounded-lg border border-border px-3 py-1.5 font-semibold hover:bg-muted">Details</Link>
-                                    <a href={job.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 hover:bg-muted">
-                                        Official notification <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                                    </a>
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
+                    <OpeningsList jobs={jobs} />
                 )}
+
+                <div className="mt-10">
+                    <NewsletterSignup source="jobs-openings" defaultTopics={['jobs']} title="New verified openings by e-mail"
+                        blurb="Openings are e-mailed only after we check them against the official notification. You confirm your address first; unsubscribe with one click." />
+                </div>
 
                 <p className="mt-8 text-xs text-muted-foreground">
                     Signed-in students can bookmark openings and filter them by exam on the <Link href="/jobs" className="underline">Jobs page</Link>.

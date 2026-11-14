@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { jobFromRecord, jobPath, jobPostingSchema } from '../../src/lib/publicJobs.ts';
+import { NO_FILTERS, filterOpenings, optionsOf } from '../../src/lib/jobFilters.ts';
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'src');
 const RECORD = {
@@ -55,4 +56,30 @@ test('the list page has no JobPosting; each opening page has it; the sitemap lis
     const sitemap = readFileSync(path.join(SRC, 'app', 'sitemap.ts'), 'utf8');
     assert.match(sitemap, /'\/government-doctor-jobs\/openings'/);
     assert.match(sitemap, /\.\.\.jobRoutes/);
+});
+
+test('the openings list filters in the browser without hiding anything from the server render', () => {
+    const now = new Date('2026-11-14T00:00:00Z');
+    const base = jobFromRecord(RECORD)!;
+    const jobs = [
+        base,
+        { ...base, id: 13, title: 'Senior Resident (Anaesthesia)', organisation: 'AIIMS New Delhi', location: 'New Delhi', category: 'Institute', expiresAt: '2027-01-15T00:00:00Z' },
+        { ...base, id: 14, title: 'Assistant Surgeon', organisation: 'Tamil Nadu MRB', location: 'Chennai', category: 'State government', expiresAt: null },
+    ];
+    assert.equal(filterOpenings(jobs, NO_FILTERS, now).length, 3);
+    assert.deepEqual(optionsOf(jobs, 'location'), ['Chennai', 'New Delhi']);
+    assert.deepEqual(filterOpenings(jobs, { ...NO_FILTERS, location: 'New Delhi' }, now).map((j) => j.id), [12, 13]);
+    assert.deepEqual(filterOpenings(jobs, { ...NO_FILTERS, category: 'State government' }, now).map((j) => j.id), [14]);
+    // 16 days left for #12; an opening without a deadline is never "closing soon"
+    assert.deepEqual(filterOpenings(jobs, { ...NO_FILTERS, closingWithinDays: 30 }, now).map((j) => j.id), [12]);
+    assert.deepEqual(filterOpenings(jobs, { ...NO_FILTERS, q: 'senior anaesthesia' }, now).map((j) => j.id), [13]);
+    assert.deepEqual(filterOpenings(jobs, { ...NO_FILTERS, q: 'walk-in' }, now).map((j) => j.id), [12, 13, 14]); // description words
+    assert.equal(jobPath({ id: 13 }), '/government-doctor-jobs/openings/13');
+
+    const page = readFileSync(path.join(SRC, 'app', 'government-doctor-jobs', 'openings', 'page.tsx'), 'utf8');
+    assert.match(page, /<OpeningsList jobs=\{jobs\} \/>/);
+    assert.match(page, /defaultTopics=\{\['jobs'\]\}/);
+    const list = readFileSync(path.join(SRC, 'components', 'jobs', 'OpeningsList.tsx'), 'utf8');
+    assert.doesNotMatch(list, /^import (?!type )[^\n]*from '@\/lib\/(blog|publicJobs)'/m, 'no heavy modules in the client bundle');
+    assert.match(list, /import type \{ PublicJob \} from '@\/lib\/publicJobs'/);
 });

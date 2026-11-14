@@ -821,6 +821,9 @@ export const analyticsAPI = {
     api.post('/analytics/events/', data, { timeout: 5000 }),
   getAdminDashboardData: () =>
     api.get('/analytics/admin/dashboard-data/', { timeout: 15000 }),
+  // Counts behind the dashboard's "Content and trust" panel (backend analytics.content_metrics)
+  getContentMetrics: () =>
+    api.get('/analytics/admin/content-metrics/', { timeout: 15000 }),
 };
 
 

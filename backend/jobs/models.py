@@ -47,6 +47,47 @@ class Job(models.Model):
     def __str__(self):
         return f"{self.title} at {self.hospital}"
 
+class OfficialSource(models.Model):
+    """An official recruitment page an admin wants watched (jobs.source_monitor, ``manage.py check_job_sources``).
+
+    A change only flags the page for a person to read: nothing is copied into a listing and no opening is created.
+    The check keeps the page's links (``links``) and a hash of them, and the links that appeared at the last change
+    (``new_links``), so the admin sees what is new."""
+
+    name = models.CharField(max_length=200)
+    url = models.URLField(max_length=500, unique=True, help_text='An official recruitment page (jobs.official_sources).')
+    is_active = models.BooleanField(default=True)
+    content_hash = models.CharField(max_length=64, blank=True, default='', editable=False)
+    links = models.JSONField(default=list, blank=True, editable=False)
+    new_links = models.JSONField(default=list, blank=True, editable=False,
+                                 help_text='Links that appeared at the last change.')
+    last_checked_at = models.DateTimeField(null=True, blank=True, editable=False)
+    last_status = models.CharField(max_length=120, blank=True, default='', editable=False,
+                                   help_text='HTTP status or the error of the last check.')
+    changed_at = models.DateTimeField(null=True, blank=True, editable=False, help_text='When the page last changed.')
+    reviewed_at = models.DateTimeField(null=True, blank=True, help_text='When an admin last read the page.')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['name']
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def needs_review(self) -> bool:
+        return bool(self.changed_at and (self.reviewed_at is None or self.reviewed_at < self.changed_at))
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+
+        from .official_sources import official_url
+
+        if not official_url(self.url):
+            raise ValidationError({'url': 'Only pages on official recruitment sites (.gov.in, .nic.in, .edu.in, .ac.in, '
+                                          '.res.in, aiims.edu) can be watched.'})
+
+
 class JobBookmark(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='bookmarked_jobs')
     job = models.ForeignKey(Job, on_delete=models.CASCADE, related_name='bookmarks')

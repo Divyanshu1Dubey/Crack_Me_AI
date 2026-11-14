@@ -99,7 +99,9 @@ export async function loadVerifiedJob(id: number): Promise<PublicJob | null> {
     }
 }
 
-export const jobPath = (job: Pick<PublicJob, 'id'>) => `/government-doctor-jobs/openings/${job.id}`;
+import { jobPath } from './jobFilters';
+
+export { jobPath };
 
 function escapeHtml(s: string): string {
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
