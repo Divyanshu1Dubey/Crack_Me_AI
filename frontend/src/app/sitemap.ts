@@ -220,6 +220,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
         // Medical, biostatistics and study calculators (lib/medcalc/registry.ts, app/tools/[slug]); formulas rarely change
         { path: '/tools', priority: 0.85, changeFrequency: 'monthly' as const },
+        { path: '/diagrams', priority: 0.6, changeFrequency: 'monthly' as const },
         ...CALCULATOR_SLUGS.map((slug) => ({ path: `/tools/${slug}`, priority: 0.7, changeFrequency: 'yearly' as const })),
     ];
 

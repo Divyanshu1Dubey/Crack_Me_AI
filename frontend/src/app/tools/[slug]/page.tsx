@@ -5,6 +5,8 @@ import { AlertTriangle, ArrowRight, BookOpen, ExternalLink } from 'lucide-react'
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { buildGuideMetadata } from '@/components/GuideLayout';
 import CalculatorWidget from '@/components/tools/CalculatorWidget';
+import DiagramFigure from '@/components/DiagramFigure';
+import { diagramsForTool } from '@/lib/diagrams';
 import { CALCULATORS, CATEGORIES, getCalculator, pubmedUrl } from '@/lib/medcalc/registry';
 import { toolCard, type ToolCard } from '@/lib/medcalc/catalog';
 import { jsonLdString } from '@/lib/metadata';
@@ -108,6 +110,9 @@ export default async function CalculatorPage({ params }: PageProps) {
                                         <li key={line} className="rounded-lg bg-muted/50 px-3 py-2 font-mono text-sm">{line}</li>
                                     ))}
                                 </ul>
+                                {diagramsForTool(def.slug).map((diagram) => (
+                                    <div key={diagram.id} className="mt-5"><DiagramFigure diagram={diagram} /></div>
+                                ))}
                             </section>
 
                             {def.interpretation.length > 0 && (

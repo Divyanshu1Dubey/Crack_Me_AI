@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 620" width="860" height="620" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title id="t">Stepwise approach to arterial blood gas interpretation</title>
+<desc id="d">Five-step flowchart: check the pH, find the primary disorder from PaCO2 and bicarbonate, check compensation with Winter's formula in metabolic acidosis, calculate the anion gap with an albumin correction, and in a high anion gap acidosis calculate the delta ratio, with the meaning of its ranges.</desc>
+<rect x="0" y="0" width="860" height="620" rx="16" fill="#ffffff"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker></defs>
+<text x="24.0" y="36.0" font-size="18" fill="#1f2937" text-anchor="start" font-weight="bold">Arterial blood gas: a stepwise approach</text>
+<text x="24.0" y="56.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal">For learning; interpret real gases with the clinical picture and local reference ranges</text>
+<rect x="60" y="90" width="740" height="70" rx="10" fill="#f9fafb" stroke="#2563eb" stroke-width="1.5"/>
+<text x="84.0" y="120.0" font-size="16" fill="#2563eb" text-anchor="start" font-weight="bold">1  pH</text>
+<text x="84.0" y="144.0" font-size="13" fill="#1f2937" text-anchor="start" font-weight="normal">below 7.35: acidaemia · above 7.45: alkalaemia</text>
+<line x1="430" y1="160" x2="430" y2="182" stroke="#1f2937" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="60" y="184" width="740" height="70" rx="10" fill="#f9fafb" stroke="#2563eb" stroke-width="1.5"/>
+<text x="84.0" y="214.0" font-size="16" fill="#2563eb" text-anchor="start" font-weight="bold">2  Primary disorder</text>
+<text x="84.0" y="238.0" font-size="13" fill="#1f2937" text-anchor="start" font-weight="normal">follow PaCO₂ and HCO₃⁻: which one explains the pH?</text>
+<line x1="430" y1="254" x2="430" y2="276" stroke="#1f2937" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="60" y="278" width="740" height="70" rx="10" fill="#f9fafb" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="84.0" y="308.0" font-size="16" fill="#7c3aed" text-anchor="start" font-weight="bold">3  Compensation</text>
+<text x="84.0" y="332.0" font-size="13" fill="#1f2937" text-anchor="start" font-weight="normal">metabolic acidosis: expected PaCO₂ = 1.5 × HCO₃⁻ + 8 ± 2 (Winter's formula)</text>
+<line x1="430" y1="348" x2="430" y2="370" stroke="#1f2937" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="60" y="372" width="740" height="70" rx="10" fill="#f9fafb" stroke="#d97706" stroke-width="1.5"/>
+<text x="84.0" y="402.0" font-size="16" fill="#d97706" text-anchor="start" font-weight="bold">4  Anion gap</text>
+<text x="84.0" y="426.0" font-size="13" fill="#1f2937" text-anchor="start" font-weight="normal">Na⁺ − (Cl⁻ + HCO₃⁻); add 2.5 × (4 − albumin g/dL) when albumin is low</text>
+<line x1="430" y1="442" x2="430" y2="464" stroke="#1f2937" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="60" y="466" width="740" height="70" rx="10" fill="#f9fafb" stroke="#059669" stroke-width="1.5"/>
+<text x="84.0" y="496.0" font-size="16" fill="#059669" text-anchor="start" font-weight="bold">5  Delta ratio</text>
+<text x="84.0" y="520.0" font-size="13" fill="#1f2937" text-anchor="start" font-weight="normal">(anion gap − 12) ÷ (24 − HCO₃⁻) in a high anion gap acidosis</text>
+<text x="84.0" y="566.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal">Delta ratio below 1: an added normal anion gap acidosis · 1 to 2: a pure high anion gap acidosis</text>
+<text x="84.0" y="584.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal">above 2: an added metabolic alkalosis (or a chronic respiratory acidosis)</text>
+<text x="84.0" y="610.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal">Tools: /tools/anion-gap-calculator · /tools/winters-formula-calculator · /tools/delta-ratio-calculator</text>
+<text x="844" y="608" text-anchor="end" font-size="11" fill="#6b7280">CrackCMS · CC BY-NC-SA 4.0</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" width="760" height="600" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title id="t">Epidemiological triad of agent, host and environment</title>
+<desc id="d">Triangle with agent at the apex and host and environment at the base corners, each with its main factors, and disease at the centre where they interact.</desc>
+<rect x="0" y="0" width="760" height="600" rx="16" fill="#ffffff"/>
+<text x="24.0" y="36.0" font-size="18" fill="#1f2937" text-anchor="start" font-weight="bold">The epidemiological triad</text>
+<text x="24.0" y="56.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal">Disease results from the interaction of agent, host and environment</text>
+<polygon points="380,150 170,450 590,450" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="380" cy="150" r="56" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+<text x="380.0" y="155.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="bold">Agent</text>
+<text x="450.0" y="146.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">biological, chemical,</text>
+<text x="450.0" y="162.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">physical, nutritional</text>
+<circle cx="170" cy="450" r="56" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+<text x="170.0" y="455.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="bold">Host</text>
+<text x="170.0" y="526.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">age, sex, genetics,</text>
+<text x="170.0" y="542.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">immunity, behaviour</text>
+<circle cx="590" cy="450" r="56" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+<text x="590.0" y="455.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="bold">Environment</text>
+<text x="590.0" y="526.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">physical, biological,</text>
+<text x="590.0" y="542.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">social, economic</text>
+<text x="380.0" y="350.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="bold">Disease</text>
+<text x="380.0" y="372.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">(vector and time often added)</text>
+<text x="744" y="588" text-anchor="end" font-size="11" fill="#6b7280">CrackCMS · CC BY-NC-SA 4.0</text>
+</svg>
