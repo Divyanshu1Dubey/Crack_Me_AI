@@ -60,6 +60,7 @@ For hands-on work:
 | [strategy/CRACK_CMS_3_ROADMAP.md](./strategy/CRACK_CMS_3_ROADMAP.md) | Crack CMS 3.0 (2026-11-14): tools hub, blog trust, newsletter, study profile; cited competitor research; revenue roadmap |
 | [strategy/CRACK_CMS_4_REPORT.md](./strategy/CRACK_CMS_4_REPORT.md) | Crack CMS 4.0 (2026-11-14): editorial workflow, medical review, proposed rewrites, new tools, public jobs pages; evidence per area; owner decisions; 60-item opportunity map |
 | [strategy/CRACK_CMS_5_REPORT.md](./strategy/CRACK_CMS_5_REPORT.md) | Crack CMS 5.0 (2026-11-14): SEO audit and fixes, original diagrams, 10 calculators, corrections log, review reminders, source monitor, content metrics; verification; owner decisions |
+| [strategy/CRACK_CMS_6_EXPANSION.md](./strategy/CRACK_CMS_6_EXPANSION.md) | Crack CMS 6.0 (2026-11-14): 20 more calculators (66), embeddable tools, subject practice links, "Practise this calculation", question of the day; revenue steps that need the owner |
 | [strategy/crack-cms-5/](./strategy/crack-cms-5/) | 5.0 research: competitor matrix, 148 keyword topics (autocomplete evidence, volume unknown), 100 ranked opportunities, reference link check |
 
 ### Meta
