@@ -24,6 +24,9 @@ python manage.py generate_pyq_blog_drafts --apply || true
 # Researched rewrites of thin articles (blog_engine/seed_data/revisions/) as PROPOSED revisions: nothing changes on
 # the site until an admin applies one at /admin/blog/revisions. Each file is proposed once.
 python manage.py import_blog_revisions --apply || true
+# New researched articles (blog_engine/seed_data/drafts/) as UNPUBLISHED drafts, each with its text as a proposal for
+# /admin/blog/revisions; published from /admin/blog only after review. Each slug is created once.
+python manage.py import_blog_drafts --apply || true
 
 # UPSC's official CMS 2009-2025 keys as official_key reviews in the answer-key audit (questions.0047 / 0049 / 0051
 # made the bank match them). Records only what is missing, so later deploys finish at once.

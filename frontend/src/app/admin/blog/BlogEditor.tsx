@@ -356,7 +356,7 @@ export default function BlogEditor({ postId, categories, onSaved, onClose }: Blo
                 </Field>
                 <Field id={id('author')} label="Author name (byline)" error={errors.author}>{input('author')}</Field>
                 <Field id={id('authorRole')} label="Author role" error={errors.authorRole}>{input('authorRole')}</Field>
-                <Field id={id('datePublished')} label="Published on" error={errors.datePublished}>{input('datePublished', { type: 'date' })}</Field>
+                <Field id={id('datePublished')} label="Published on (empty: the day it goes live)" error={errors.datePublished}>{input('datePublished', { type: 'date' })}</Field>
                 <Field id={id('dateModified')} label="Modified on (structured data)" error={errors.dateModified}
                     hint={<button type="button" className="text-primary hover:underline" onClick={() => set('dateModified', todayIso())}>Set to today</button>}>
                     {input('dateModified', { type: 'date' })}

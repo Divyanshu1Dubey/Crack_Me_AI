@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
 
 from .editorial_options import (
     ARTICLE_TYPE_CHOICES,
@@ -175,6 +176,13 @@ class BlogPost(models.Model):
                 kwargs["update_fields"] = {*update_fields, "editorial_status"}
         if update_fields is None and not self.article_type:
             self.article_type = infer_article_type(self.category, self.subcategory, self.slug)
+        # A post that goes live without a publication date (an imported draft, blog_engine.new_drafts) is dated
+        # the day it is published, never the day the draft was made.
+        if self.is_published and not (self.date_published or "").strip() and (
+                update_fields is None or {"is_published", "date_published"} & set(update_fields)):
+            self.date_published = timezone.localdate().isoformat()
+            if update_fields is not None:
+                kwargs["update_fields"] = {*kwargs["update_fields"], "date_published"}
         # "Medically reviewed" lasts only while the review covers the text (an edit after it waits for a new one).
         if update_fields is None and self.editorial_status == "medically_reviewed" and not self.medical_review_is_current:
             self.editorial_status = "awaiting_medical_review"

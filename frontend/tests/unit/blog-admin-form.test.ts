@@ -115,6 +115,7 @@ test('the checks mirror the API: what would break a public page is reported per 
     assert.ok(check({ slug: 'Has Spaces' }).slug);
     assert.ok(check({ slug: 'category' }).slug);
     assert.ok(check({ datePublished: '04/11/2026' }).datePublished);
+    assert.equal(check({ datePublished: '' }).datePublished, undefined, 'a draft stays undated until it goes live');
     assert.ok(check({ dateModified: '2026-02-30' }).dateModified);
     assert.ok(check({ ctaHref: 'javascript:alert(1)' }).cta);
     assert.ok(check({ ctaHref: '//evil.example' }).cta);

@@ -165,7 +165,7 @@ class BlogPostSerializer(_BodyStatsFields, _EditorialFields, serializers.ModelSe
         read_only_fields = ["id", "created_at", "updated"]
         # A draft may be saved before its body is written; validate() keeps a
         # post without one from being published.
-        extra_kwargs = {"body": {"allow_blank": True}}
+        extra_kwargs = {"body": {"allow_blank": True}, "date_published": {"allow_blank": True}}
 
     # ── plain fields ────────────────────────────────────────────────────
 
@@ -179,9 +179,11 @@ class BlogPostSerializer(_BodyStatsFields, _EditorialFields, serializers.ModelSe
         return value
 
     def validate_date_published(self, value):
-        if not _is_iso_date(value.strip()):
-            raise serializers.ValidationError("Use a date like 2026-11-04.")
-        return value.strip()
+        # Empty only until the post goes live: BlogPost.save dates it the day it is published (blog_engine.new_drafts).
+        value = (value or "").strip()
+        if value and not _is_iso_date(value):
+            raise serializers.ValidationError("Use a date like 2026-11-04, or leave it empty until the post goes live.")
+        return value
 
     def _optional_date(self, value):
         value = (value or "").strip()
@@ -344,6 +346,9 @@ class BlogPostSerializer(_BodyStatsFields, _EditorialFields, serializers.ModelSe
         body = attrs.get("body", instance.body if instance else "")
         if published and is_placeholder_body(body):
             raise serializers.ValidationError({"is_published": PUBLISH_NEEDS_BODY})
+        if ("date_published" in attrs and not attrs["date_published"] and instance is not None
+                and instance.is_published and (instance.date_published or "").strip()):
+            raise serializers.ValidationError({"date_published": "A live article keeps its publication date."})
         return attrs
 
 

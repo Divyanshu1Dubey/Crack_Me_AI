@@ -26,7 +26,15 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
-from .editorial import REVISION_FIELDS, EditorialError, apply_revision, reject_revision, revert_revision
+from .editorial import (
+    NEW_DRAFT_SOURCE_PREFIX,
+    REVISION_FIELDS,
+    EditorialError,
+    apply_revision,
+    is_new_article,
+    reject_revision,
+    revert_revision,
+)
 from .editorial_options import FEEDBACK_COMMENT_MAX, FEEDBACK_REASON_CHOICES
 from .models import BlogFeedback, BlogPost, BlogPostRevision, MedicalReviewer, ToolFeedback
 from .tool_catalog import TOOL_SLUGS
@@ -52,13 +60,17 @@ class BlogPostRevisionSerializer(serializers.ModelSerializer):
     references_count = serializers.SerializerMethodField()
     faqs_count = serializers.SerializerMethodField()
     decided_by_name = serializers.SerializerMethodField()
+    is_new_article = serializers.SerializerMethodField()
 
     class Meta:
         model = BlogPostRevision
         fields = ["id", "post", "post_slug", "post_title", "post_is_published", "post_word_count", "post_category",
-                  "status", "source", "title", "word_count", "references_count", "faqs_count", "notes",
-                  "ai_assisted", "created_at", "decided_at", "decided_by_name", "decision_note"]
+                  "status", "source", "is_new_article", "title", "word_count", "references_count", "faqs_count",
+                  "notes", "ai_assisted", "created_at", "decided_at", "decided_by_name", "decision_note"]
         read_only_fields = fields
+
+    def get_is_new_article(self, obj) -> bool:
+        return is_new_article(obj)
 
     def get_title(self, obj) -> str:
         return str((obj.content or {}).get("title") or obj.post.title)
@@ -100,6 +112,11 @@ class BlogPostRevisionViewSet(viewsets.ReadOnlyModelViewSet):
         search = (params.get("search") or "").strip()[:100]
         if search:
             qs = qs.filter(Q(post__slug__icontains=search) | Q(post__title__icontains=search))
+        kind = (params.get("kind") or "").strip()
+        if kind == "new":        # the first text of a new article (seed_data/drafts/)
+            qs = qs.filter(source__startswith=NEW_DRAFT_SOURCE_PREFIX)
+        elif kind == "rewrite":  # a new version of an existing article
+            qs = qs.exclude(source__startswith=NEW_DRAFT_SOURCE_PREFIX)
         return qs
 
     def get_serializer_class(self):

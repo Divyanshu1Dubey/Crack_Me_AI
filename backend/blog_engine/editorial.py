@@ -48,6 +48,13 @@ BEFORE_REVIEW = ("researching", "draft", "source_verified", "awaiting_medical_re
 REVISIONS_DIR = SEED_DATA_DIR / "revisions"
 DEFAULT_APPLY_NOTE = "Article rewritten and expanded, with references."
 REVERT_NOTE = "Reverted to the previous version of the article."
+# The source of a proposal that is the first text of a new article (blog_engine.new_drafts, seed_data/drafts/).
+NEW_DRAFT_SOURCE_PREFIX = "new-draft:"
+NEW_ARTICLE_NOTE = "First version of the article, with references."
+
+
+def is_new_article(revision: BlogPostRevision) -> bool:
+    return (revision.source or "").startswith(NEW_DRAFT_SOURCE_PREFIX)
 
 
 class EditorialError(ValueError):
@@ -199,7 +206,8 @@ def apply_revision(revision_id: int, user=None, note: str = "") -> BlogPostRevis
     today = timezone.localdate().isoformat()
     for name, value in values.items():
         setattr(post, name, value)
-    post.revision_log = list(post.revision_log or []) + [{"date": today, "note": (note or "").strip() or DEFAULT_APPLY_NOTE}]
+    default_note = NEW_ARTICLE_NOTE if is_new_article(revision) else DEFAULT_APPLY_NOTE
+    post.revision_log = list(post.revision_log or []) + [{"date": today, "note": (note or "").strip() or default_note}]
     post.date_modified = today
     post.updated_at = today
     if revision.ai_assisted:

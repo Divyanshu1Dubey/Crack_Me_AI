@@ -134,6 +134,8 @@ export interface BlogRevisionRow {
     post_category: string;
     status: RevisionStatus;
     source: string;
+    /** The first text of a new article (backend seed_data/drafts/), not a rewrite of an existing one. */
+    is_new_article?: boolean;
     title: string;
     word_count: number;
     references_count: number;
@@ -191,7 +193,7 @@ export interface ToolFeedbackReport {
  *   toolFeedback / toolFeedbackSummary / resolveToolFeedback: the same under /api/blog/tool-feedback-reports/
  */
 export const blogEditorialAPI = {
-    revisions: (params: { status?: string; post?: number; search?: string; page?: number }) =>
+    revisions: (params: { status?: string; post?: number; search?: string; page?: number; kind?: 'new' | 'rewrite' }) =>
         api.get<{ count: number; results: BlogRevisionRow[] } | BlogRevisionRow[]>('/blog/revisions/', { params }),
     revision: (id: number) => api.get<BlogRevisionDetail>(`/blog/revisions/${id}/`),
     revisionCounts: () => api.get<Partial<Record<RevisionStatus, number>>>('/blog/revisions/counts/'),

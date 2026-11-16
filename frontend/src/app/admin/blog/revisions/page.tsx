@@ -17,6 +17,7 @@ import {
     type RevisionContent,
     type RevisionStatus,
 } from '@/lib/blogAPI';
+import { defaultApplyNote } from '@/lib/blogEditorial';
 import { describeBlogError } from '../blogForm';
 
 const FILTERS: { value: RevisionStatus | ''; label: string }[] = [
@@ -26,8 +27,12 @@ const FILTERS: { value: RevisionStatus | ''; label: string }[] = [
     { value: 'reverted', label: 'Reverted' },
     { value: '', label: 'All' },
 ];
-const AI_NOTE = 'Article rewritten and expanded with AI-assisted research, with references; edited by the CrackCMS team.';
-const PLAIN_NOTE = 'Article rewritten and expanded, with references.';
+type RevisionKind = '' | 'new' | 'rewrite';
+const KINDS: { value: RevisionKind; label: string }[] = [
+    { value: '', label: 'All kinds' },
+    { value: 'new', label: 'New articles' },
+    { value: 'rewrite', label: 'Rewrites' },
+];
 
 function rowsOf<T>(data: { results: T[] } | T[] | undefined): T[] {
     return Array.isArray(data) ? data : data?.results ?? [];
@@ -44,6 +49,7 @@ export default function BlogRevisionsPage() {
     const isAdmin = !!user && (user.role === 'admin' || !!user.is_admin);
 
     const [filter, setFilter] = useState<RevisionStatus | ''>('proposed');
+    const [kind, setKind] = useState<RevisionKind>('');
     const [searchInput, setSearchInput] = useState('');
     const [search, setSearch] = useState('');
     const [rows, setRows] = useState<BlogRevisionRow[]>([]);
@@ -67,7 +73,7 @@ export default function BlogRevisionsPage() {
         setError(null);
         try {
             const [list, totals] = await Promise.all([
-                blogEditorialAPI.revisions({ status: filter || undefined, search: search || undefined }),
+                blogEditorialAPI.revisions({ status: filter || undefined, search: search || undefined, kind: kind || undefined }),
                 blogEditorialAPI.revisionCounts(),
             ]);
             if (mine !== seq.current) return;
@@ -81,7 +87,7 @@ export default function BlogRevisionsPage() {
         } finally {
             if (mine === seq.current) setLoading(false);
         }
-    }, [filter, search]);
+    }, [filter, search, kind]);
 
     useEffect(() => { if (isAdmin) loadList(); }, [isAdmin, loadList]);
     useEffect(() => {
@@ -100,7 +106,7 @@ export default function BlogRevisionsPage() {
             .then((res) => {
                 if (!current) return;
                 setDetail(res.data);
-                setNote(res.data.status === 'proposed' ? (res.data.ai_assisted ? AI_NOTE : PLAIN_NOTE) : '');
+                setNote(res.data.status === 'proposed' ? defaultApplyNote(res.data) : '');
             })
             .catch((err) => { if (current) setDetailError(describeBlogError(err, 'opening the revision')); });
         return () => { current = false; };
@@ -117,7 +123,10 @@ export default function BlogRevisionsPage() {
                 try { await blogAPI.revalidate([res.data.post_slug]); refreshed = true; } catch { /* follows within ~10 min */ }
             }
             const done = { apply: 'Applied', reject: 'Rejected', revert: 'Reverted' }[action];
-            setNotice(`${done}: “${res.data.post_title}”.${action !== 'reject' ? (refreshed ? ' The live article shows it now.' : ' The live article follows within about 10 minutes.') : ''}`);
+            const followUp = action === 'reject' ? ''
+                : !res.data.post_is_published ? ' The post is still an unpublished draft: publish it from Blog posts after its review.'
+                    : refreshed ? ' The live article shows it now.' : ' The live article follows within about 10 minutes.';
+            setNotice(`${done}: “${res.data.post_title}”.${followUp}`);
             // Move on to the next proposal in the list.
             const index = rows.findIndex((r) => r.id === detail.id);
             const next = rows.slice(index + 1).find((r) => r.status === 'proposed') ?? rows.find((r) => r.status === 'proposed' && r.id !== detail.id);
@@ -160,10 +169,12 @@ export default function BlogRevisionsPage() {
                 </div>
             </div>
             <p className="mb-4 text-xs text-muted-foreground">
-                Rewrites of existing articles wait here; nothing changes on the site until you apply one. Read the proposed
-                article, open its sources and check the writer&apos;s notes first. Applying keeps the current text (you can
-                revert while nobody has edited the article since) and adds your note to the article&apos;s public revision
-                history. A doctor&apos;s review is recorded separately, per article, and only after a real review.
+                Rewrites of existing articles and the text of new articles wait here; nothing changes on the site until you
+                apply one. Read the proposed article, open its sources and check the writer&apos;s notes first. Applying keeps
+                the current text (you can revert while nobody has edited the article since) and adds your note to the
+                article&apos;s public revision history. A new article lands in its unpublished draft: publish it from Blog
+                posts once it has been reviewed. A doctor&apos;s review is recorded separately, per article, and only after a
+                real review.
             </p>
             {notice ? <p className="mb-3 rounded-md border border-border bg-muted px-3 py-2 text-sm" role="status">{notice}</p> : null}
 
@@ -174,6 +185,13 @@ export default function BlogRevisionsPage() {
                         {f.label}{f.value && typeof counts[f.value] === 'number' ? <span className="opacity-75"> {counts[f.value]}</span> : null}
                     </button>
                 ))}
+                <label className="text-xs">
+                    <span className="sr-only">Kind of revision</span>
+                    <select value={kind} onChange={(e) => { setKind(e.target.value as RevisionKind); setSelected(null); }}
+                        className="rounded-md border border-border bg-background px-2 py-1.5 text-xs" data-revision-kind>
+                        {KINDS.map((k) => <option key={k.value || 'all'} value={k.value}>{k.label}</option>)}
+                    </select>
+                </label>
                 <label className="ml-auto min-w-[12rem] flex-1 sm:max-w-xs">
                     <span className="sr-only">Search revisions</span>
                     <input value={searchInput} onChange={(e) => setSearchInput(e.target.value)} placeholder="Search title or slug"
@@ -198,6 +216,7 @@ export default function BlogRevisionsPage() {
                                 </span>
                                 <span className="mt-1 flex flex-wrap gap-1">
                                     <Badge variant={row.status === 'proposed' ? 'warning' : row.status === 'applied' ? 'success' : 'secondary'}>{row.status}</Badge>
+                                    {row.is_new_article ? <Badge variant="default">new article</Badge> : null}
                                     {row.ai_assisted ? <Badge variant="outline">AI-assisted</Badge> : null}
                                     {!row.post_is_published ? <Badge variant="secondary">draft post</Badge> : null}
                                 </span>
@@ -292,9 +311,13 @@ function RevisionDetail({ detail, view, setView, note, setNote, confirmRead, set
                     <p className="text-sm">{detail.post_word_count} words now → <strong>{detail.word_count}</strong> proposed · {detail.references_count} references · {detail.faqs_count} FAQs</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                    <a href={`/blog/${detail.post_slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1 text-xs hover:bg-accent">
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /> Live article
-                    </a>
+                    {detail.post_is_published ? (
+                        <a href={`/blog/${detail.post_slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1 text-xs hover:bg-accent">
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /> Live article
+                        </a>
+                    ) : (
+                        <span className="inline-flex items-center rounded-md border border-dashed border-border px-2.5 py-1 text-xs text-muted-foreground">Unpublished draft</span>
+                    )}
                     <Link href={`/admin/blog?edit=${encodeURIComponent(detail.post_slug)}`} className="inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1 text-xs hover:bg-accent">
                         Edit post
                     </Link>

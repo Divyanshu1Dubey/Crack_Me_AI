@@ -78,6 +78,21 @@ export function statusChoices(isPublished: boolean, hasCurrentReview: boolean): 
     );
 }
 
+/**
+ * The revision-history note an admin starts from when applying a proposal (/admin/blog/revisions). A new article's
+ * first text (backend seed_data/drafts/) is not a rewrite; AI-assisted research is always disclosed.
+ */
+export function defaultApplyNote(revision: { ai_assisted: boolean; is_new_article?: boolean }): string {
+    if (revision.is_new_article) {
+        return revision.ai_assisted
+            ? 'Article written with AI-assisted research, with references; edited by the CrackCMS team.'
+            : 'First version of the article, with references.';
+    }
+    return revision.ai_assisted
+        ? 'Article rewritten and expanded with AI-assisted research, with references; edited by the CrackCMS team.'
+        : 'Article rewritten and expanded, with references.';
+}
+
 /** The status that agrees with the publish checkbox (the backend's synced_status). */
 export function syncedStatus(isPublished: boolean, status: EditorialStatus): EditorialStatus {
     const live = LIVE_STATUSES.includes(status);

@@ -49,6 +49,9 @@ python manage.py generate_pyq_blog_drafts --apply || true
 # Researched article rewrites as PROPOSED revisions (applied only by an admin at /admin/blog/revisions)
 python manage.py import_blog_revisions --apply || true
 
+# New researched articles as UNPUBLISHED drafts with proposed text (blog_engine/seed_data/drafts/; never published)
+python manage.py import_blog_drafts --apply || true
+
 # UPSC's official CMS 2014-2025 keys as official_key reviews in the answer-key audit (records only what is missing)
 python manage.py record_official_cms_keys --apply || true
 

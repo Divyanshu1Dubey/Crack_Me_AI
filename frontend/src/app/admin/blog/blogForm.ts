@@ -238,7 +238,9 @@ export function formToPayload(form: BlogFormState): { payload: Partial<BlogPostA
     }
     if (!SLUG_PATTERN.test(form.authorId.trim())) errors.authorId = 'Choose an author profile.';
     if (form.reviewedBy.trim() && !SLUG_PATTERN.test(form.reviewedBy.trim())) errors.reviewedBy = 'Choose a reviewer profile, or none.';
-    if (!isIsoDate(form.datePublished.trim())) errors.datePublished = 'Pick the publication date.';
+    // Empty until the post goes live: the server dates it the day it is published (blog_engine.new_drafts).
+    const datePublished = form.datePublished.trim();
+    if (datePublished && !isIsoDate(datePublished)) errors.datePublished = 'Pick the publication date, or leave it empty until the post goes live.';
     for (const key of ['dateModified', 'updatedAt'] as const) {
         const value = form[key].trim();
         if (value && !isIsoDate(value)) errors[key] = 'Pick a date, or leave it empty.';
