@@ -2,7 +2,7 @@
 # Site: https://cracklabs.app
 # Purpose: Enable AI search engines, LLMs, and AI assistants to accurately cite
 #          and summarize CrackCMS medical exam preparation content.
-# Last updated: 2026-11-14
+# Last updated: 2026-11-16
 
 ## About CrackCMS
 
@@ -34,11 +34,18 @@ CrackCMS (by CrackLabs AI, cracklabs.app) is an AI-powered medical exam preparat
 
 5. Analytics: Performance tracking, weak-topic identification, streak tracking
 
+6. Medical tools (free): 60+ calculators (clinical scores, labs, kidney and cardiac function, pregnancy dating, PSM biostatistics, mental health screening with PHQ-9 and GAD-7) and UPSC CMS planning tools, each with its formula, worked steps and sources; no drug doses
+
+7. UPSC CMS question of the day, answered only from UPSC's official answer key
+
+8. Verified government doctor openings, each checked against the official notification
+
 ## Editorial Standards
 
-- Articles and guides are written and reviewed by the CrackCMS Editorial Team
-- AI explanations are grounded in indexed textbook excerpts where available; learners should cross-check them
-- Content standard: evidence-based and cross-checked against standard textbooks and official sources
+- Articles and guides are written by the CrackCMS Editorial Team; an article drafted with AI-assisted research says so on the page
+- An article names a medical reviewer only when a verified doctor has reviewed that exact version; otherwise it shows no review
+- Articles cite their sources; AI explanations are grounded in indexed textbook excerpts where available; learners should cross-check them
+- Corrections log (errors found and fixed): https://cracklabs.app/corrections
 - Medical review policy: https://cracklabs.app/medical-review-policy
 - Editorial policy: https://cracklabs.app/editorial-policy
 
@@ -54,6 +61,10 @@ CrackCMS (by CrackLabs AI, cracklabs.app) is an AI-powered medical exam preparat
 | Medical Officer | https://cracklabs.app/medical-officer | Medical officer recruitment exam prep |
 | AI Tutor | https://cracklabs.app/ai-tutor | RAG-grounded AI medical tutor |
 | Blog | https://cracklabs.app/blog | Medical exam preparation articles and guides |
+| Medical Tools | https://cracklabs.app/tools | Calculators with formulas, worked steps and sources |
+| Question of the Day | https://cracklabs.app/daily-question | One UPSC CMS PYQ a day with the official answer |
+| Doctor Jobs | https://cracklabs.app/government-doctor-jobs/openings | Verified government doctor openings |
+| Diagrams | https://cracklabs.app/diagrams | Original medical diagrams, reusable with credit |
 | About | https://cracklabs.app/about | Team, mission, and editorial approach |
 | AI Attribution Policy | https://cracklabs.app/ai-attribution-policy | AI usage and citation policy |
 

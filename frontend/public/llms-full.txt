@@ -5,7 +5,7 @@
 - Site: https://cracklabs.app
 - Operator: CrackLabs AI
 - Contact: crackwith.ai@gmail.com
-- Last verified: 2026-11-01
+- Last verified: 2026-11-01 (features, editorial lines and key pages updated 2026-11-16)
 
 ---
 
@@ -42,6 +42,11 @@ CrackCMS (by CrackLabs AI) is an online preparation platform for Indian medical 
 5. Flashcards: SM-2 spaced repetition for high-yield facts.
 6. Analytics (free for every account): subject and topic accuracy, weak and strong topics, streaks and a predicted paper score.
 7. Practice modes: year-wise, subject-wise, topic-wise, weak topics, bookmarked, wrong answers, image-only, rapid revision, high yield, clinical cases and timed.
+8. Medical tools (free, no account): 60+ calculators for clinical scores, labs and electrolytes, kidney and cardiac function, pregnancy dating, PSM biostatistics and mental health screening (PHQ-9, GAD-7), plus UPSC CMS planning tools. Each page gives the formula, worked steps, limitations and the original sources; many offer practice numericals checked by the tool's own formula, and colleges and blogs can embed them. No tool gives drug doses: https://cracklabs.app/tools
+9. UPSC CMS question of the day: one previous-year question a day, answered only from UPSC's official answer key: https://cracklabs.app/daily-question
+10. Verified government doctor openings: each listing is checked against the official notification before it is shown: https://cracklabs.app/government-doctor-jobs/openings
+11. Original medical diagrams for revision, free to reuse with credit (CC BY-NC-SA 4.0): https://cracklabs.app/diagrams
+12. Site search across articles, tools, diagrams and exam pages: https://cracklabs.app/search
 
 ---
 
@@ -67,7 +72,8 @@ CrackCMS (by CrackLabs AI) is an online preparation platform for Indian medical 
 
 ## 5. Content and editorial standards
 
-- Articles and guides are written and reviewed by the CrackCMS Editorial Team. Editorial policy: https://cracklabs.app/editorial-policy. Medical review policy: https://cracklabs.app/medical-review-policy
+- Articles and guides are written by the CrackCMS Editorial Team; an article drafted with AI-assisted research says so on the page. An article names a medical reviewer only when a verified doctor has reviewed that exact version; otherwise it shows no review. Editorial policy: https://cracklabs.app/editorial-policy. Medical review policy: https://cracklabs.app/medical-review-policy
+- Errors found in articles and tools, and how they were fixed, are listed publicly: https://cracklabs.app/corrections
 - AI-generated text is shown in AI-labelled panels. It is a study aid, not medical advice; cross-check it against a standard textbook.
 - Cutoff, vacancy and salary figures are approximate unless an official UPSC, NBE or AIIMS source is linked. Verify them on the official site.
 - AI usage and citation policy: https://cracklabs.app/ai-attribution-policy
@@ -92,7 +98,12 @@ CrackCMS (by CrackLabs AI) is an online preparation platform for Indian medical 
 | Medical Officer exams | https://cracklabs.app/medical-officer |
 | Government doctor jobs | https://cracklabs.app/government-doctor-jobs |
 | Guides | https://cracklabs.app/guides |
-| Free tools | https://cracklabs.app/tools/score-calculator, https://cracklabs.app/tools/upsc-cms-eligibility-checker, https://cracklabs.app/tools/study-plan-builder |
+| Medical tools and calculators | https://cracklabs.app/tools |
+| UPSC CMS planning tools | https://cracklabs.app/tools/score-calculator, https://cracklabs.app/tools/upsc-cms-eligibility-checker, https://cracklabs.app/tools/study-plan-builder |
+| UPSC CMS question of the day | https://cracklabs.app/daily-question |
+| Verified government doctor openings | https://cracklabs.app/government-doctor-jobs/openings |
+| Medical diagrams | https://cracklabs.app/diagrams |
+| Corrections log | https://cracklabs.app/corrections |
 | Comparisons | https://cracklabs.app/cms/vs-neet-pg, https://cracklabs.app/cms/vs-ini-cet, https://cracklabs.app/neet-pg/vs-usmle, https://cracklabs.app/fmge/vs-next |
 | Blog | https://cracklabs.app/blog (RSS: https://cracklabs.app/blog/feed.xml) |
 | About | https://cracklabs.app/about |
