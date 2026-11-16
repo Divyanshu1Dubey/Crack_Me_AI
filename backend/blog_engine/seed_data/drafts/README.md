@@ -87,6 +87,8 @@ The import refuses a file that has errors. Warnings mark things a person must lo
 
   To check a paper, use the Europe PMC REST API:
   `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=...&format=json`.
+  Cite the paper by its PubMed page, `https://pubmed.ncbi.nlm.nih.gov/<PMID>/`, never by the API address. Keep the
+  API address in `sources_checked`: it counts as having opened the record of that PMID.
 - **Never cite** Wikipedia, forums, Quora or Reddit, personal blogs, YouTube, social media, coaching or job-aggregator sites, or CrackCMS itself. `draft_checks` blocks these.
 - **Read web pages only.** Do not open, download or cite PDF files. If a fact exists only in a PDF, leave it out and say so in `notes`.
 - **Never invent:**

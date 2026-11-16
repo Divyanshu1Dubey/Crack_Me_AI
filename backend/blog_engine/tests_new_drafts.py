@@ -122,6 +122,22 @@ class DraftChecksTests(SimpleTestCase):
         unopened = record(sources_checked=[r["url"] for r in refs[:3]])
         self.assertTrue(any("not in sources_checked" in error for error in check(unopened).errors))
 
+    def test_a_paper_is_cited_by_its_pubmed_page_not_the_api_address(self):
+        refs = record()["references"]
+        api = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:11556941%20AND%20SRC:MED&format=json"
+        rec = record(references=refs[:3] + [{"label": "Kroenke K et al. The PHQ-9 - J Gen Intern Med, 2001", "url": api}],
+                     sources_checked=[r["url"] for r in refs] + [api])
+        errors = check(rec).errors
+        self.assertTrue(any("https://pubmed.ncbi.nlm.nih.gov/11556941/" in e for e in errors), errors)
+        fixed = record(references=refs[:3] + [{"label": "Kroenke K et al. The PHQ-9 - J Gen Intern Med, 2001",
+                                               "url": "https://pubmed.ncbi.nlm.nih.gov/11556941/"}],
+                       sources_checked=[r["url"] for r in refs] + [api])
+        self.assertEqual(check(fixed).errors, [], "the API record of the same PMID counts as opened")
+        other = record(references=refs[:3] + [{"label": "Another paper - Journal, 2020",
+                                               "url": "https://pubmed.ncbi.nlm.nih.gov/12345678/"}],
+                       sources_checked=[r["url"] for r in refs] + [api])
+        self.assertTrue(any("not in sources_checked" in e for e in check(other).errors))
+
     def test_body_rules(self):
         for body, expected in (
             ("# A title\n\n" + body_text(), "no level-1 heading"),

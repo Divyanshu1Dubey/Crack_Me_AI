@@ -69,6 +69,30 @@ LAB_TAIL = re.compile(r"\s?/\s?(dL|dl|L\b|l\b|mmol|g\b|24|min|cm|hpf)")
 PER_KG = re.compile(r"/\s?kg\b|\bper\s+kg\b|(?<!kg)/\s?m²|(?<!kg)/\s?m2\b", re.I)
 FREQUENCY = re.compile(r"\b(BD|BID|TDS|TID|QID|QDS|q\d+h|once daily|twice daily|thrice daily|every \d+ hours)\b")
 COMPUTER_BASED = re.compile(r"computer[- ]based|\bCBT\b", re.I)
+# A paper verified through the Europe PMC REST API is cited by its reader page; the API record of the same PMID
+# counts as having opened it.
+API_URL = re.compile(r"^https?://(www\.)?ebi\.ac\.uk/europepmc/webservices/", re.I)
+PMID_IN_API = re.compile(r"(?:EXT_ID|PMID)(?::|%3A|=)(\d{5,9})", re.I)
+PMID_PAGE = re.compile(r"^https?://(?:pubmed\.ncbi\.nlm\.nih\.gov/|(?:www\.)?europepmc\.org/(?:abstract|article)/MED/)(\d{5,9})/?$", re.I)
+
+
+def _opened_pmids(urls) -> set:
+    pmids = set()
+    for url in urls:
+        if API_URL.match(url):
+            pmids.update(PMID_IN_API.findall(url))
+        match = PMID_PAGE.match(url)
+        if match:
+            pmids.add(match.group(1))
+    return pmids
+
+
+def api_reference_fix(url: str) -> str | None:
+    """The PubMed page of a Europe PMC API address for one PMID (what a reader can open), or None."""
+    if not API_URL.match(url):
+        return None
+    pmids = set(PMID_IN_API.findall(url))
+    return f"https://pubmed.ncbi.nlm.nih.gov/{pmids.pop()}/" if len(pmids) == 1 else None
 YEAR = re.compile(r"\b(20[2-9]\d)\b")
 
 
@@ -245,6 +269,7 @@ def _check_references(record, errors):
         errors.append("sources_checked: a list of the URLs you opened")
         sources = []
     opened = {url.strip() for url in sources}
+    opened_pmids = _opened_pmids(opened)
     seen = set()
     for index, ref in enumerate(references, 1):
         if not isinstance(ref, dict) or set(ref) != {"label", "url"} or not all(isinstance(v, str) for v in ref.values()):
@@ -259,10 +284,15 @@ def _check_references(record, errors):
             errors.append(f"references[{index}]: {_host(url)} is not a source this site cites")
         elif _is_pdf(url):
             errors.append(f"references[{index}]: a PDF; cite a web page you read")
+        elif API_URL.match(url):
+            fix = api_reference_fix(url)
+            errors.append(f"references[{index}]: an API address readers cannot use; cite "
+                          f"{fix or 'the PubMed page https://pubmed.ncbi.nlm.nih.gov/<PMID>/'} instead")
         if url in seen:
             errors.append(f"references[{index}]: listed twice")
         seen.add(url)
-        if url not in opened:
+        page = PMID_PAGE.match(url)
+        if url not in opened and not (page and page.group(1) in opened_pmids):
             errors.append(f"references[{index}]: not in sources_checked (cite only what you opened)")
     for url in sources:
         if not re.match(r"https?://", url.strip()):
@@ -315,6 +345,8 @@ def _check_body(body, errors, warnings, context):
             errors.append(f"body link {href[:60]}: {_host(href)} is not a source this site cites")
         elif _is_pdf(href):
             errors.append(f"body link {href[:60]}: a PDF; link a web page you read")
+        elif API_URL.match(href):
+            errors.append(f"body link {href[:60]}: an API address; link the article page")
     if not any(href.startswith("/") for _, href in MARKDOWN_LINK.findall(body)):
         warnings.append("body: no internal link (link a related tool, article or practice page)")
 
@@ -340,10 +372,32 @@ def _check_claims(text, errors, warnings, today):
             warnings.append(f"mentions {year}: state no future date or event as fact")
 
 
+def fix_api_references(path: Path) -> int:
+    """Replace Europe PMC API addresses in a draft's references with the PubMed page of the same PMID (the API
+    address stays in sources_checked). Returns the number of references changed."""
+    record = json.loads(path.read_text(encoding="utf-8"))
+    changed = 0
+    for ref in record.get("references") or []:
+        fix = api_reference_fix(str(ref.get("url", ""))) if isinstance(ref, dict) else None
+        if fix:
+            ref["url"] = fix
+            changed += 1
+    if changed:
+        path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return changed
+
+
 def main(argv=None) -> int:
-    paths = [Path(arg) for arg in (argv if argv is not None else sys.argv[1:])]
+    args = list(argv if argv is not None else sys.argv[1:])
+    fix = "--fix-api-references" in args
+    paths = [Path(arg) for arg in args if arg != "--fix-api-references"]
     if not paths:
         paths = sorted(DRAFTS_DIR.glob("*.json"))
+    if fix:
+        for path in paths:
+            changed = fix_api_references(path)
+            if changed:
+                print(f"{path.name}: {changed} API reference(s) now cite the PubMed page")
     context = default_context()
     failed = 0
     for path in paths:
