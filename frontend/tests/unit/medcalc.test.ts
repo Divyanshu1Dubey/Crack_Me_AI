@@ -623,6 +623,57 @@ test('blog links for the added tools, and the articles a tool page lists', () =>
     assert.match(page, /export const revalidate = 300;/);
 });
 
+test('PHQ-9 and GAD-7: published wording, every band boundary, the item-9 safety prompt and the helpline', () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const run = (slug: string, prefix: string, points: number[]): any => {
+        const def = getCalculator(slug)!;
+        return runCalculator(def, { ...def.defaults, ...Object.fromEntries(points.map((p, i) => [`${prefix}${i + 1}`, String(p)])) });
+    };
+    const phq = (points: number[]) => run('phq-9-calculator', 'phq', points);
+    const gad = (points: number[]) => run('gad-7-calculator', 'gad', points);
+    const phqDef = getCalculator('phq-9-calculator')!;
+    const gadDef = getCalculator('gad-7-calculator')!;
+    assert.equal(phqDef.inputs.length, 9);
+    assert.equal(gadDef.inputs.length, 7);
+    assert.match(phqDef.inputs[8].label, /^Thoughts that you would be better off dead or of hurting yourself in some way$/);
+    assert.match(gadDef.inputs[0].label, /^Feeling nervous, anxious or on edge$/);
+    assert.equal(phqDef.inputs[0].help, 'Over the last 2 weeks, how often have you been bothered by the following problems?');
+
+    for (const [points, band] of [
+        [[1, 1, 1, 1, 0, 0, 0, 0, 0], 'None to minimal (0–4)'], [[1, 1, 1, 1, 1, 0, 0, 0, 0], 'Mild (5–9)'],
+        [[2, 2, 2, 2, 1, 0, 0, 0, 0], 'Mild (5–9)'], [[2, 2, 2, 2, 2, 0, 0, 0, 0], 'Moderate (10–14)'],
+        [[3, 3, 3, 3, 2, 0, 0, 0, 0], 'Moderate (10–14)'], [[3, 3, 3, 3, 3, 0, 0, 0, 0], 'Moderately severe (15–19)'],
+        [[3, 3, 3, 3, 3, 3, 1, 0, 0], 'Moderately severe (15–19)'], [[3, 3, 3, 3, 3, 3, 2, 0, 0], 'Severe (20–27)'],
+    ] as [number[], string][]) {
+        assert.equal(phq(points).items[0].value, band, points.join(''));
+    }
+    assert.equal(phq([3, 3, 3, 3, 3, 3, 3, 3, 3]).primary.value, '27');
+    assert.match(phq([2, 2, 2, 2, 2, 0, 0, 0, 0]).interpretation.text, /10 or more needs a clinical assessment/);
+    const calm = phq([0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    assert.equal(calm.interpretation.level, 'normal');
+    assert.ok(calm.notes.some((n: string) => /14416/.test(n)), 'the helpline is always shown');
+    const selfHarm = phq([0, 0, 0, 0, 0, 0, 0, 0, 1]);
+    assert.equal(selfHarm.interpretation.level, 'high', 'a positive item 9 is high whatever the total');
+    assert.match(selfHarm.interpretation.text, /same-day assessment/);
+    assert.match(selfHarm.notes[0], /Tele-MANAS .*14416 or 1800-89-14416.*112/);
+    assert.equal(selfHarm.items[1].value, 'Positive: assess safety today');
+
+    for (const [points, band] of [
+        [[1, 1, 1, 1, 0, 0, 0], 'Minimal anxiety (0–4)'], [[1, 1, 1, 1, 1, 0, 0], 'Mild anxiety (5–9)'],
+        [[2, 2, 2, 2, 2, 0, 0], 'Moderate anxiety (10–14)'], [[3, 3, 3, 3, 2, 0, 0], 'Moderate anxiety (10–14)'],
+        [[3, 3, 3, 3, 3, 0, 0], 'Severe anxiety (15–21)'],
+    ] as [number[], string][]) {
+        assert.equal(gad(points).items[0].value, band, points.join(''));
+    }
+    assert.equal(gad([3, 3, 3, 3, 3, 3, 3]).primary.value, '21');
+    assert.match(gad([2, 2, 2, 2, 2, 0, 0]).interpretation.text, /further evaluation is recommended/);
+    assert.doesNotMatch(gad([1, 1, 1, 1, 1, 0, 0]).interpretation.text, /further evaluation/);
+
+    const rel = (post: Parameters<typeof relatedToolsForPost>[0]) => relatedToolsForPost(post).map((t) => t.slug);
+    assert.deepEqual(rel({ title: 'Psychiatry: common disorders', category: 'Subject Prep' }), ['phq-9-calculator', 'gad-7-calculator']);
+    assert.ok(!rel({ title: 'ST depression on the ECG', category: 'Medicine' }).includes('phq-9-calculator'), 'ST depression is not a mood disorder');
+});
+
 test('the backend accepts feedback for exactly the tools of the catalog (blog_engine/tool_catalog.py)', () => {
     const source = readFileSync(path.join(FRONTEND, '..', 'backend', 'blog_engine', 'tool_catalog.py'), 'utf8');
     const block = (name: string) => {

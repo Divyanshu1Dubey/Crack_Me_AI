@@ -8,7 +8,7 @@
  */
 import { UPSC_CMS_PATTERN } from '../examPatterns';
 import * as F from './formulas';
-import type { CalcResult, CalculatorDef, CategoryId, Computed, InputDef, Values } from './types';
+import type { CalcResult, CalculatorDef, CategoryId, Computed, InputDef, Level, Values } from './types';
 
 export type { CalculatorDef, CategoryId } from './types';
 
@@ -20,6 +20,7 @@ export const CATEGORIES: { id: CategoryId; title: string; blurb: string }[] = [
     { id: 'kidney', title: 'Kidney function', blurb: 'eGFR (CKD-EPI 2021), Cockcroft-Gault creatinine clearance and fractional excretion (FENa, FEUrea).' },
     { id: 'cardio', title: 'Cardiovascular', blurb: 'MAP, QTc, ECG heart rate, HEART score, shock index, ankle–brachial index and atrial fibrillation risk scores.' },
     { id: 'scores', title: 'Clinical scores', blurb: 'GCS, APGAR, Bishop, CURB-65, Wells, Centor, qSOFA, NEWS2, Alvarado, Ranson, BISAP, Glasgow–Blatchford, ABCD², RCRI, Child-Pugh, MELD, burns and pack-years.' },
+    { id: 'mental', title: 'Mental health screening', blurb: 'PHQ-9 for depression and GAD-7 for anxiety: free, validated questionnaires with their score bands and a safety prompt.' },
     { id: 'biostat', title: 'Biostatistics & PSM', blurb: "Diagnostic tests, post-test probability, kappa, risk ratios, chi-square, confidence intervals, z-scores, sample size, herd immunity and vital statistics." },
     { id: 'study', title: 'Study tools', blurb: 'UPSC CMS score, whether to guess under negative marking, study plan, revision dates, countdown and a focus timer.' },
 ];
@@ -182,6 +183,44 @@ const apgarInputs: InputDef[] = [
     { kind: 'select', id: 'respiration', label: 'Respiration', options: [
         { value: '2', label: '2 · Good, crying' }, { value: '1', label: '1 · Slow or irregular' }, { value: '0', label: '0 · Absent' }] },
 ];
+
+// PHQ-9 and GAD-7: "Over the last 2 weeks, how often have you been bothered by the following problems?", each item
+// 0-3. Item wording as published by the developers (Kroenke 2001; Spitzer 2006); Pfizer, the copyright holder,
+// states that no permission is required to reproduce, translate, display or distribute them.
+const OFTEN_OPTIONS = [
+    { value: '0', label: '0 · Not at all' },
+    { value: '1', label: '1 · Several days' },
+    { value: '2', label: '2 · More than half the days' },
+    { value: '3', label: '3 · Nearly every day' },
+];
+const STEM = 'Over the last 2 weeks, how often have you been bothered by the following problems?';
+const often = (id: string, label: string, help?: string): InputDef => ({ kind: 'select', id, label, options: OFTEN_OPTIONS, help });
+
+const phq9Inputs: InputDef[] = [
+    often('phq1', 'Little interest or pleasure in doing things', STEM),
+    often('phq2', 'Feeling down, depressed or hopeless'),
+    often('phq3', 'Trouble falling asleep, staying asleep, or sleeping too much'),
+    often('phq4', 'Feeling tired or having little energy'),
+    often('phq5', 'Poor appetite or overeating'),
+    often('phq6', 'Feeling bad about yourself – or that you\'re a failure or have let yourself or your family down'),
+    often('phq7', 'Trouble concentrating on things, such as reading the newspaper or watching television'),
+    often('phq8', 'Moving or speaking so slowly that other people could have noticed. Or the opposite – being so fidgety or restless that you have been moving around a lot more than usual'),
+    often('phq9', 'Thoughts that you would be better off dead or of hurting yourself in some way'),
+];
+
+const gad7Inputs: InputDef[] = [
+    often('gad1', 'Feeling nervous, anxious or on edge', STEM),
+    often('gad2', 'Not being able to stop or control worrying'),
+    often('gad3', 'Worrying too much about different things'),
+    often('gad4', 'Trouble relaxing'),
+    often('gad5', 'Being so restless that it is hard to sit still'),
+    often('gad6', 'Becoming easily annoyed or irritable'),
+    often('gad7', 'Feeling afraid as if something awful might happen'),
+];
+
+// The national tele-mental-health helpline (DGHS, National Mental Health Programme) and the single emergency number (ERSS).
+const HELPLINE = 'In India, Tele-MANAS gives free mental health support on 14416 or 1800-89-14416, 24 × 7; in an emergency, call 112.';
+const SCREEN_NOTE = 'A screening score, not a diagnosis: the diagnosis needs a clinical interview.';
 
 const curbInputs: InputDef[] = [
     yes('confusion', 'Confusion (new disorientation in person, place or time)'),
@@ -2977,6 +3016,99 @@ export const CALCULATORS: CalculatorDef[] = [
         references: [],
         faqs: [{ q: 'Does the timer keep running if I switch tabs?', a: 'Yes; it counts from the start time, so it stays correct even if the browser slows down background tabs.' }],
         related: ['revision-planner', 'exam-countdown'],
+    },
+    {
+        slug: 'phq-9-calculator',
+        title: 'PHQ-9 depression score calculator',
+        category: 'mental',
+        summary: 'PHQ-9 depression screening score with its severity band, and a safety prompt whenever item 9 (thoughts of self-harm) is positive.',
+        keywords: ['PHQ-9 calculator', 'PHQ-9 score', 'patient health questionnaire', 'depression screening', 'depression severity'],
+        inputs: phq9Inputs,
+        defaults: { phq1: '0', phq2: '0', phq3: '0', phq4: '0', phq5: '0', phq6: '0', phq7: '0', phq8: '0', phq9: '0' },
+        compute: (v) => {
+            const total = scorePoints(phq9Inputs, v);
+            const [range, label, level]: [string, string, Level] = total >= 20 ? ['20–27', 'Severe', 'high']
+                : total >= 15 ? ['15–19', 'Moderately severe', 'high']
+                    : total >= 10 ? ['10–14', 'Moderate', 'caution']
+                        : total >= 5 ? ['5–9', 'Mild', 'info'] : ['0–4', 'None to minimal', 'normal'];
+            const selfHarm = Number(str(v, 'phq9')) > 0;
+            const severity = `${label} depressive symptoms (${range}).`;
+            return {
+                primary: { label: 'PHQ-9 score', value: fmt(total, 0), unit: 'of 27' },
+                items: [
+                    { label: 'Severity', value: `${label} (${range})` },
+                    { label: 'Item 9 (thoughts of death or self-harm)', value: selfHarm ? 'Positive: assess safety today' : 'Not reported' },
+                ],
+                interpretation: selfHarm
+                    ? { level: 'high', text: `Item 9 is positive: suicide risk needs a same-day assessment by someone competent to assess it, whatever the total. ${severity}` }
+                    : { level, text: `${severity}${total >= 10 ? ' A score of 10 or more needs a clinical assessment for major depression.' : ''}` },
+                notes: selfHarm ? [HELPLINE, SCREEN_NOTE] : [SCREEN_NOTE, HELPLINE],
+            };
+        },
+        formula: ['PHQ-9 = the sum of nine items, each 0 (not at all) to 3 (nearly every day), for the last 2 weeks; range 0–27'],
+        interpretation: [
+            '5, 10, 15 and 20 mark mild, moderate, moderately severe and severe depression.',
+            'In the validation study, a score of 10 or more had a sensitivity of 88% and a specificity of 88% for major depression.',
+            'Item 9 is a single screening question on suicide risk: any positive answer needs further assessment by someone competent to assess that risk.',
+        ],
+        limitations: [
+            'A screening and severity measure: it does not diagnose depression or replace a clinical interview.',
+            'Cut-offs validated in one population can perform differently in another; use a version validated in the person\'s language.',
+            EDU,
+        ],
+        references: [
+            { text: 'Kroenke K, Spitzer RL, Williams JB. The PHQ-9: validity of a brief depression severity measure. J Gen Intern Med. 2001;16(9):606-613.', pubmed: 'The PHQ-9: validity of a brief depression severity measure' },
+            { text: 'Directorate General of Health Services, Ministry of Health and Family Welfare. National Mental Health Programme (Tele MANAS helpline).', url: 'https://dghs.mohfw.gov.in/national-mental-health-programme.php' },
+        ],
+        faqs: [
+            { q: 'What PHQ-9 score suggests depression?', a: 'In the original validation study, a score of 10 or more had a sensitivity and a specificity of 88% for major depression. A positive screen still needs a clinical interview to confirm the diagnosis.' },
+            { q: 'What does a positive item 9 mean?', a: 'Any answer other than "Not at all" on item 9 needs an assessment of suicide risk the same day by someone competent to assess it, whatever the total score.' },
+            { q: 'Is the PHQ-9 free to use?', a: 'Yes. Pfizer, the copyright holder, states that no permission is required to reproduce, translate, display or distribute it.' },
+        ],
+        related: ['gad-7-calculator'],
+        practice: { label: 'Practise medicine PYQs', href: '/questions?exam=cms&subject=general-medicine' },
+    },
+    {
+        slug: 'gad-7-calculator',
+        title: 'GAD-7 anxiety score calculator',
+        category: 'mental',
+        summary: 'GAD-7 anxiety screening score with the mild, moderate and severe bands and the score at which further evaluation is recommended.',
+        keywords: ['GAD-7 calculator', 'GAD-7 score', 'generalised anxiety disorder', 'anxiety screening', 'anxiety severity'],
+        inputs: gad7Inputs,
+        defaults: { gad1: '0', gad2: '0', gad3: '0', gad4: '0', gad5: '0', gad6: '0', gad7: '0' },
+        compute: (v) => {
+            const total = scorePoints(gad7Inputs, v);
+            const [range, label, level]: [string, string, Level] = total >= 15 ? ['15–21', 'Severe', 'high']
+                : total >= 10 ? ['10–14', 'Moderate', 'caution']
+                    : total >= 5 ? ['5–9', 'Mild', 'info'] : ['0–4', 'Minimal', 'normal'];
+            return {
+                primary: { label: 'GAD-7 score', value: fmt(total, 0), unit: 'of 21' },
+                items: [{ label: 'Severity', value: `${label} anxiety (${range})` }],
+                interpretation: { level, text: `${label} anxiety symptoms (${range}).${total >= 10 ? ' At 10 or more, further evaluation is recommended.' : ''}` },
+                notes: [SCREEN_NOTE, `Thoughts of self-harm need urgent help whatever the score. ${HELPLINE}`],
+            };
+        },
+        formula: ['GAD-7 = the sum of seven items, each 0 (not at all) to 3 (nearly every day), for the last 2 weeks; range 0–21'],
+        interpretation: [
+            '5, 10 and 15 are the cut-points for mild, moderate and severe anxiety.',
+            'Used as a screening tool, further evaluation is recommended at a score of 10 or more.',
+            'In the development study, the chosen cut point had a sensitivity of 89% and a specificity of 82% for generalised anxiety disorder.',
+        ],
+        limitations: [
+            'A screening and severity measure: it does not diagnose an anxiety disorder or replace a clinical interview.',
+            EDU,
+        ],
+        references: [
+            { text: 'Spitzer RL, Kroenke K, Williams JB, Löwe B. A brief measure for assessing generalized anxiety disorder: the GAD-7. Arch Intern Med. 2006;166(10):1092-1097.', pubmed: 'A brief measure for assessing generalized anxiety disorder: the GAD-7' },
+            { text: 'Child Outcomes Research Consortium. Generalised Anxiety Disorder Assessment (GAD-7): scoring and use.', url: 'https://www.corc.uk.net/outcome-measures-guidance/directory-of-outcome-measures/generalised-anxiety-disorder-assessment-gad-7/' },
+            { text: 'Directorate General of Health Services, Ministry of Health and Family Welfare. National Mental Health Programme (Tele MANAS helpline).', url: 'https://dghs.mohfw.gov.in/national-mental-health-programme.php' },
+        ],
+        faqs: [
+            { q: 'What GAD-7 score needs further evaluation?', a: 'A score of 10 or more. Scores of 5, 10 and 15 mark mild, moderate and severe anxiety.' },
+            { q: 'Can the GAD-7 diagnose an anxiety disorder?', a: 'No. It is a screening and severity questionnaire; the diagnosis needs a clinical assessment.' },
+        ],
+        related: ['phq-9-calculator'],
+        practice: { label: 'Practise medicine PYQs', href: '/questions?exam=cms&subject=general-medicine' },
     },
 ];
 

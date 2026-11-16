@@ -43,6 +43,9 @@ const RULES: [RegExp, string[]][] = [
     [/\b(dyslipida?emia|hyperlipida?emia|cholesterol|lipid profile)\b/, ['ldl-cholesterol-friedewald-calculator']],
     [/\b(pre-?operative|perioperative|anaesthesia assessment|anesthesia assessment)\b/, ['rcri-calculator']],
     [/\b(smoking|tobacco|cigarettes?)\b/, ['pack-years-calculator']],
+    // Not a bare "depression": ST depression is an ECG finding.
+    [/\b(psychiatr\w*|mental health|mood disorders?|major depress\w*|depressive disorders?|phq-?9)\b/, ['phq-9-calculator']],
+    [/\b(psychiatr\w*|mental health|anxiety disorders?|generali[sz]ed anxiety|gad-?7)\b/, ['gad-7-calculator']],
     [/\b(hyponatrem\w*|hyponatraem\w*|diabetic ketoacidosis|dka|hyperglycem\w*|hyperglycaem\w*)\b/, ['corrected-sodium-calculator']],
     [/\b(hypocalcem\w*|hypocalcaem\w*|hypercalcem\w*|hypercalcaem\w*|parathyroid)\b/, ['corrected-calcium-calculator']],
     [/\b(biostatistics?|screening tests?|sensitivity|specificity|predictive value)\b/, ['sensitivity-specificity-calculator', 'mean-median-mode-sd-calculator']],
