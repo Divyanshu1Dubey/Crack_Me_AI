@@ -62,3 +62,17 @@ test('the copied snippet frames /embed/ and links to the full tool page', () => 
     assert.doesNotMatch(code, /title="[^"]*[<>"&][^"]*" width/); // the title cannot break out of the attribute
     assert.match(read('src', 'app', 'tools', '[slug]', 'page.tsx'), /<EmbedSnippet slug=\{slug\} title=\{def\.title\} siteUrl=\{siteUrl\} \/>/);
 });
+
+test('the question of the day can be embedded too, linking back to /daily-question', () => {
+    const code = embedCode('daily-question', 'UPSC CMS question of the day', 'https://www.cracklabs.app', { fullPath: '/daily-question', height: 560 });
+    assert.match(code, /<iframe src="https:\/\/www\.cracklabs\.app\/embed\/daily-question"[^>]*height="560"/);
+    assert.match(code, /<a href="https:\/\/www\.cracklabs\.app\/daily-question">UPSC CMS question of the day<\/a> by CrackCMS/);
+    const embed = read('src', 'app', 'embed', 'daily-question', 'page.tsx');
+    assert.match(embed, /export const revalidate = 3600;/);
+    assert.match(embed, /robots: \{ index: false, follow: true \}/);
+    assert.match(embed, /canonical: `\$\{siteUrl\}\/daily-question`/);
+    assert.match(embed, /await loadDailyQuestion\(\)/);
+    assert.doesNotMatch(embed, /explanation/i, 'no explanation text: the official key only');
+    assert.match(read('src', 'app', 'daily-question', 'page.tsx'), /<EmbedSnippet slug="daily-question"/);
+    assert.ok(isEmbedPath('/embed/daily-question'));
+});

@@ -3,8 +3,10 @@ import Link from 'next/link';
 import { ArrowRight, CalendarDays } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import DailyQuestionCard from '@/components/DailyQuestionCard';
+import EmbedSnippet from '@/components/tools/EmbedSnippet';
 import { loadDailyQuestion, subjectPracticeHref } from '@/lib/dailyQuestion';
 import { breadcrumbSchema, buildPageMetadata, jsonLdString } from '@/lib/metadata';
+import { siteUrl } from '@/lib/seo';
 
 const PATH = '/daily-question';
 // A new question each day (DAILY_REVALIDATE_SECONDS; a literal, as Next.js reads route segment config statically).
@@ -55,6 +57,10 @@ export default async function DailyQuestionPage() {
                 <p className="mt-8 text-xs text-muted-foreground">
                     Questions come from past UPSC CMS papers and only from those whose answer is UPSC&apos;s official answer key. A new question appears every day.
                 </p>
+                <div className="mt-6">
+                    <EmbedSnippet slug="daily-question" title="UPSC CMS question of the day" siteUrl={siteUrl} fullPath={PATH}
+                        height={560} label="Embed the question of the day" what="the daily question" />
+                </div>
             </div>
         </div>
     );
