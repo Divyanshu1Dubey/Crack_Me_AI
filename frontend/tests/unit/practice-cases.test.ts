@@ -54,6 +54,8 @@ test('answers parse and the checker allows rounding but not mistakes', () => {
     assert.ok(!isCloseEnough(103, 100));
     assert.ok(isCloseEnough(0.31, 0.29));
     assert.ok(!isCloseEnough(0.4, 0.29));
+    assert.ok(isCloseEnough(1.75, 1.8), 'an exact answer beside a rounded one is not lost to floating point');
+    assert.ok(!isCloseEnough(1.7, 1.8));
     assert.ok(!isCloseEnough(NaN, 1));
     assert.equal(withUnit('26 mmHg', 'mmHg'), '26 mmHg');
     assert.equal(withUnit('12.5%', '%'), '12.5%');
@@ -63,6 +65,44 @@ test('answers parse and the checker allows rounding but not mistakes', () => {
     const def = getCalculator('winters-formula-calculator')!;
     const res = runCalculator(def, { ...def.defaults, ...w.values });
     assert.equal(parseAnswer(w.answerFrom!(res as never)), 1.5 * Number(w.values.hco3) + 8);
+});
+
+test('the added generators: 31 tools, answers that match the textbook formula', () => {
+    assert.ok(Object.keys(PRACTICE_CASES).length >= 31);
+    const solve = (slug: string, seed: number) => {
+        const c = PRACTICE_CASES[slug](seededRng(seed));
+        const def = getCalculator(slug)!;
+        const res = runCalculator(def, { ...def.defaults, ...c.values });
+        return { c, answer: parseAnswer(c.answerFrom ? c.answerFrom(res as never) : (res as { primary: { value: string } }).primary.value) };
+    };
+    for (let seed = 1; seed <= 40; seed += 1) {
+        // Wald lower limit: p - 1.96 * sqrt(p(1 - p) / n), in per cent
+        const ci = solve('confidence-interval-proportion-calculator', seed);
+        const p = Number(ci.c.values.x) / Number(ci.c.values.n);
+        assert.ok(isCloseEnough(ci.answer, 100 * (p - 1.96 * Math.sqrt((p * (1 - p)) / Number(ci.c.values.n)))), `CI seed ${seed}`);
+        // Delta ratio: (AG - 12) / (24 - HCO3)
+        const dr = solve('delta-ratio-calculator', seed);
+        const v = dr.c.values;
+        const ag = Number(v.na) - Number(v.cl) - Number(v.hco3);
+        assert.ok(isCloseEnough(dr.answer, (ag - 12) / (24 - Number(v.hco3))), `delta ratio seed ${seed}`);
+        // Post-test probability from the odds: pre/(1 - pre) * LR, back to a probability
+        const pt = solve('post-test-probability-calculator', seed);
+        const pre = Number(pt.c.values.pretest) / 100;
+        const odds = (pre / (1 - pre)) * Number(pt.c.values.lr);
+        assert.ok(isCloseEnough(pt.answer, (100 * odds) / (1 + odds)), `post-test seed ${seed}`);
+        // SAAG is always positive: ascitic albumin below serum albumin
+        const saag = solve('saag-calculator', seed);
+        assert.ok(Number(saag.c.values.ascites) < Number(saag.c.values.serum) && saag.answer > 0, `SAAG seed ${seed}`);
+    }
+    // Pack-years and the ECG rules a student does in their head
+    const pack = solve('pack-years-calculator', 7);
+    // the tool shows one decimal (1.75 → 1.8); the checker accepts both
+    assert.ok(isCloseEnough(pack.answer, (Number(pack.c.values.perDay) / 20) * Number(pack.c.values.years)));
+    for (let seed = 1; seed <= 20; seed += 1) {
+        const ecg = solve('ecg-heart-rate-calculator', seed);
+        const n = Number(ecg.c.values.value);
+        assert.ok(isCloseEnough(ecg.answer, ecg.c.values.method === 'large' ? 300 / n : 1500 / n), `ECG seed ${seed}`);
+    }
 });
 
 test('tool pages show the practice card (it renders nothing for tools without cases)', () => {

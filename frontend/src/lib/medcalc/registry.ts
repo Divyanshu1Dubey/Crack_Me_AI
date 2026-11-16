@@ -2753,8 +2753,8 @@ export const CALCULATORS: CalculatorDef[] = [
         compute: (v) => withNumbers(packInputs, v, ['perDay', 'years'], ({ perDay, years }) => {
             const py = F.packYears(perDay, years);
             return {
-                primary: { label: 'Pack-years', value: fmt(py, 1) },
-                steps: [`(${fmt(perDay, 1)} ÷ 20) × ${fmt(years, 1)} = ${fmt(py, 1)}`],
+                primary: { label: 'Pack-years', value: fmt(py, 2) },
+                steps: [`(${fmt(perDay, 1)} ÷ 20) × ${fmt(years, 1)} = ${fmt(py, 2)}`],
                 notes: ['Bidis and other tobacco products are not converted here.'],
             };
         }),
