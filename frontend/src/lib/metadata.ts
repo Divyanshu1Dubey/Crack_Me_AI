@@ -154,8 +154,8 @@ export function websiteSchema() {
         url: siteUrl,
         inLanguage: "en-IN",
         publisher: { "@id": `${siteUrl}/#organization` },
-        // No SearchAction: the site has no public search-results URL that
-        // reads a query parameter (/questions ignores ?search= and is login-only).
+        // No SearchAction: /search?q= exists, but its results pages are noindex
+        // and Google retired the sitelinks search box that used it (2024).
     };
 }
 

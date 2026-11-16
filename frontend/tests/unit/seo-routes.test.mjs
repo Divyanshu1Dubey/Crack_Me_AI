@@ -148,7 +148,7 @@ test('root layout: no canonical/hreflang leak, no placeholder GSC token, no self
     assert.doesNotMatch(layout, /src=\{`https:\/\/www\.googletagmanager\.com\/gtag\/js/);
     assert.match(read('src/app/page.tsx'), /canonical: '\/'/);
     assert.equal(softwareAppSchema().aggregateRating, undefined, 'no self-awarded rating');
-    assert.equal(websiteSchema().potentialAction, undefined, 'no SearchAction to a URL that ignores the query');
+    assert.equal(websiteSchema().potentialAction, undefined, 'no SearchAction: /search results are noindex and the sitelinks search box is retired');
 });
 
 test('landing page sells only real plans; no fake reviews, toppers or activity counters', () => {

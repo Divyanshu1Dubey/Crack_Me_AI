@@ -16,7 +16,7 @@
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Search } from 'lucide-react';
 import BrandMark from '@/components/BrandMark';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth';
@@ -39,6 +39,11 @@ export function PublicNavBar() {
                 {/* The wordmark gives way on very narrow phones (<380px) so the buttons fit. */}
                 <BrandMark href="/" compact showTagline={false} className="max-[379px]:[&_.brandmark-text]:hidden" />
                 <div className="flex items-center gap-1.5 sm:gap-3">
+                    {/* Site search (/search); left out on the narrowest phones so the sign-in buttons fit. */}
+                    <Link href="/search" aria-label="Search articles, tools and exam pages" title="Search"
+                        className="hidden h-9 w-9 items-center justify-center rounded-xl border border-border/70 text-muted-foreground hover:text-foreground min-[360px]:inline-flex">
+                        <Search className="h-4 w-4" aria-hidden="true" />
+                    </Link>
                     <ThemeToggle />
                     {isAuthenticated ? (
                         <Button asChild className="rounded-xl font-semibold shadow-sm shadow-primary/10">
