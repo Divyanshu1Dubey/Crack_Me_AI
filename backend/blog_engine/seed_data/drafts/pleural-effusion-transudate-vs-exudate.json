@@ -1,0 +1,133 @@
+{
+  "slug": "pleural-effusion-transudate-vs-exudate",
+  "title": "Pleural Effusion: Transudate vs Exudate and Light's Criteria",
+  "description": "Light's criteria for transudate vs exudate pleural effusion, the albumin gradient check after diuretics, ADA for TB and the pH and glucose of empyema.",
+  "excerpt": "Classify a pleural effusion with Light's criteria, rescue transudates mislabelled after diuretics with the albumin gradient, and read glucose, pH, LDH, ADA and cytology the way exams ask.",
+  "category": "Clinical Concepts",
+  "subcategory": "Respiratory medicine",
+  "tags": [
+    "pleural effusion",
+    "light's criteria",
+    "transudate vs exudate",
+    "pleural fluid analysis",
+    "adenosine deaminase",
+    "empyema",
+    "respiratory medicine"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "diagnostic_approach",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg",
+    "/fmge"
+  ],
+  "primary_cta": {
+    "label": "Open the Light's criteria calculator",
+    "href": "/tools/lights-criteria-calculator"
+  },
+  "body": "A pleural effusion is a transudate when an imbalance of hydrostatic and oncotic pressure pushes fluid across healthy pleura, as in heart failure, cirrhosis and nephrotic syndrome, and an exudate when the pleura or the lung beside it is diseased, as in pneumonia, tuberculosis and cancer. Light's criteria make the distinction: the fluid is an exudate if the pleural fluid to serum protein ratio is above 0.5, the pleural fluid to serum LDH ratio is above 0.6, or pleural fluid LDH is above two-thirds of the upper limit of normal for serum LDH. One criterion is enough. The rule catches almost all exudates but labels some transudates as exudates, particularly in heart failure after diuretics; a serum minus pleural fluid albumin gradient above 1.2 g/dL then points back to a transudate.\n\nThis guide follows the order in which a tap is read: cause by mechanism, Light's criteria and their blind spot, the look of the fluid, the key tests (including adenosine deaminase for tuberculosis, a frequent cause in India), parapneumonic effusion and empyema, imaging, and the patterns UPSC CMS uses.\n\n## Causes by mechanism\n\n| Mechanism | Usual type | Examples |\n|---|---|---|\n| Raised capillary hydrostatic pressure | Transudate | Left heart failure (bilateral in about 81% of cases), constrictive pericarditis |\n| Low plasma oncotic pressure | Transudate | Nephrotic syndrome and other causes of hypoalbuminaemia |\n| Fluid crossing the diaphragm from the abdomen | Transudate | Hepatic hydrothorax in cirrhosis with ascites (right-sided in about 70%), peritoneal dialysis |\n| Inflamed, leaky pleura | Exudate | Pneumonia, tuberculosis, pancreatitis, lupus, rheumatoid arthritis, post-cardiac injury syndrome |\n| Tumour on the pleura or blocked lymphatic drainage | Exudate | Lung cancer, breast cancer, lymphoma; chylothorax |\n| Other | Usually exudate | Pulmonary embolism (almost always exudative and often bloody), benign asbestos effusion, drugs such as nitrofurantoin, dantrolene and bromocriptine |\n\nHypothyroidism fits either column: with a coexisting pericardial effusion the pleural fluid is usually a transudate, while an isolated pleural effusion can be either type. The side helps as well, since heart failure usually gives bilateral effusions and hepatic hydrothorax is mostly right-sided.\n\n## Light's criteria, step by step\n\nLight and colleagues published the criteria in Annals of Internal Medicine in 1972, and they remain the standard first step. Send a serum sample at the same time as the pleural fluid.\n\n| Measurement | Exudate if |\n|---|---|\n| Pleural fluid protein ÷ serum protein | Above 0.5 |\n| Pleural fluid LDH ÷ serum LDH | Above 0.6 |\n| Pleural fluid LDH | Above two-thirds of the laboratory's upper limit of normal for serum LDH |\n\nMeeting any one criterion makes the fluid an exudate; a transudate meets none. The [Light's criteria calculator](/tools/lights-criteria-calculator) shows all three values and which criterion decided the result.\n\n### When no serum sample is available\n\nStatPearls describes Heffner's criteria, which use pleural fluid alone: protein above 2.9 g/dL, cholesterol above 45 mg/dL, or LDH above two-thirds of the upper limit of normal for serum LDH. Again, one criterion is enough for an exudate.\n\n## The blind spot: transudates labelled as exudates\n\nLight's criteria were designed to miss as few exudates as possible, and the price is specificity. The MSD Manual puts the error at about 20% of transudates labelled as exudates. In a series of 364 cardiac effusions and 102 hepatic hydrothoraces, Bielsa and colleagues found that the criteria misclassified 29% of heart failure effusions and 18% of hepatic hydrothoraces.\n\nDiuretics are the usual reason. When Romero-Candeira and colleagues tapped 21 patients with heart failure repeatedly during diuresis, mean pleural fluid protein rose from 23 to 33 g/L and LDH from 177 to 288 U/L, while the gradients between serum and pleural fluid changed much less. That makes the gradient the natural check:\n\n| Check (serum value minus pleural fluid value) | Favours a transudate if | Mislabelled transudates it corrected (Bielsa et al.) |\n|---|---|---|\n| Albumin gradient | Above 1.2 g/dL | 83% of cardiac, 62% of hepatic |\n| Total protein gradient | Above 3.1 g/dL | 55% of cardiac, 61% of hepatic |\n\nThe authors recommend the albumin gradient rather than the protein gradient when heart failure is suspected, and found that in cirrhosis a pleural fluid to serum albumin ratio below 0.6 identifies a false exudate better. When heart failure is clinically clear, the tap can often wait: StatPearls advises thoracentesis in heart failure only if diuretics fail or the patient is significantly symptomatic.\n\n### Worked example\n\nA man with known heart failure has been taking diuretics for a week. Serum protein is 6.2 g/dL and pleural fluid protein 3.4 g/dL, a ratio of 0.55. Pleural fluid LDH is 150 U/L and serum LDH 280 U/L, a ratio of 0.54; the laboratory's upper limit for serum LDH is 250 U/L, so two-thirds is about 167 U/L and the pleural value lies below it. One criterion is met, so Light's criteria say exudate. Serum albumin is 3.4 g/dL and pleural fluid albumin 1.9 g/dL: the albumin gradient of 1.5 g/dL is above 1.2 and favours a transudate concentrated by diuresis. The protein gradient of 2.8 g/dL would not have reclassified it, which is why the albumin gradient is preferred.\n\n## What the fluid looks like\n\nLooking at the fluid separates bloody, milky and purulent effusions from the rest before any result is back.\n\n| Appearance | Think of | Confirm with |\n|---|---|---|\n| Straw-coloured | Non-specific; more than 80% of tuberculous effusions look like this | Light's criteria, differential count, ADA |\n| Frank pus | Empyema | Gram stain and culture |\n| Milky white | Chylothorax | Pleural triglycerides above 110 mg/dL |\n| Blood | Haemothorax, pulmonary embolism, effusion within a month of coronary bypass surgery | A pleural haematocrit above half the blood haematocrit defines a haemothorax |\n| Very viscous | Some mesotheliomas | Cytology and pleural biopsy |\n\n## Key pleural fluid tests\n\n| Test | Result | Points towards |\n|---|---|---|\n| Differential count | Neutrophils | Parapneumonic effusion; also a tuberculous effusion in its first days |\n| | Lymphocytes | Tuberculosis and malignancy; also after coronary bypass surgery, rheumatoid arthritis, chylothorax, yellow nail syndrome |\n| | Eosinophils (uncommon) | Air or blood in the pleural space, parasitic disease, drugs |\n| Glucose | Below 60 mg/dL (3.3 mmol/L) | Complicated parapneumonic effusion or empyema, rheumatoid effusion; also some tuberculous and malignant effusions |\n| pH | Below 7.20 | Complicated parapneumonic effusion needing drainage; also oesophageal rupture, rheumatoid effusion |\n| LDH | Above 1,000 U/L | Empyema, tuberculosis, lymphoma |\n| Adenosine deaminase (ADA) | Above about 40 U/L | Tuberculosis (next section) |\n| Cytology | Malignant cells | Malignant effusion; about 60% positive on the first sample, more on repeat samples |\n| Triglycerides | Above 110 mg/dL | Chylothorax |\n| Amylase | Raised | Pancreatitis-related effusion |\n| Gram stain and culture | Organisms | Pleural infection |\n\n## Tuberculous effusion and ADA in India\n\nTuberculosis can head the list in Indian practice: in a retrospective series of 280 patients from a tertiary centre in Bhopal, 72.4% of effusions were tuberculous and 12.8% malignant. The typical fluid is a straw-coloured, lymphocyte-predominant exudate. A sample taken in the first few days can still be neutrophil-predominant, and more than 5% mesothelial cells is unusual in tuberculosis.\n\nADA is the key test. A meta-analysis of 40 Indian publications covering 3,524 patients found a pooled sensitivity of 94% and specificity of 89%. The cut-off used most often was 40 IU/L, and the authors concluded that ADA is most useful for excluding tuberculous effusion at around that value (negative likelihood ratio 0.06 for cut-offs of 38 to 42 IU/L). Read it with the rest of the picture:\n\n- **False positives:** empyema and other parapneumonic effusions, rheumatoid effusion, haematological cancers, lung cancer and mesothelioma can raise ADA.\n- **False negatives:** early disease, older age and current smoking are linked with lower values.\n- **Fluid microbiology is insensitive:** an acid-fast smear of pleural fluid is positive in fewer than 10%, culture in about 12% to 30% on solid media (up to 70% in liquid media), and Xpert MTB/RIF on pleural fluid misses many cases (pooled sensitivity 62% in a meta-analysis of HIV-negative patients).\n- **Tissue gives the highest yield:** closed pleural biopsy, particularly under ultrasound guidance, is diagnostic in up to 90%, and thoracoscopy is kept for the cases it misses.\n\nIn high-burden settings a lymphocytic exudate with a high ADA is often accepted as enough to start treatment, which follows national TB guidelines. The [tuberculosis deep dive](/blog/deep-dive-tuberculosis) covers the programme and drug-resistance side.\n\n## Parapneumonic effusion and empyema\n\n| Stage | Pleural fluid | Usual course |\n|---|---|---|\n| Uncomplicated parapneumonic effusion | Neutrophilic exudate; Gram stain and culture negative; glucose above 60 mg/dL; pH above 7.20 | Drainage usually not required |\n| Complicated parapneumonic effusion | Bacteria have entered the pleural space; pH below 7.20, glucose low; culture often negative | Drainage |\n| Empyema | Frank pus, or organisms on Gram stain or culture | Drainage |\n\nPleural fluid LDH is typically very high in parapneumonic effusions. *Streptococcus pneumoniae* and *Staphylococcus aureus* account for about 70% of aerobic gram-positive isolates; *Klebsiella*, *Pseudomonas* and *Haemophilus* lead the gram-negatives, and *Bacteroides* and *Peptostreptococcus* the anaerobes, with mixed flora common after aspiration. Ultrasound shows loculation, and contrast-enhanced CT may show the split pleura sign, thickened parietal and visceral pleura separated by fluid, which suggests empyema. Management follows current guidelines: antibiotics for the infection plus drainage, usually by chest tube, for complicated effusions and empyema, with fibrinolytic therapy, thoracoscopy or surgery when tube drainage fails.\n\n## Imaging basics\n\n| Method | What it shows |\n|---|---|\n| Lateral chest X-ray | The posterior costophrenic angle blunts first, with about 75 mL |\n| Upright PA chest X-ray | Blunting of the lateral costophrenic angle usually needs about 175 mL and can need 500 mL; a meniscus usually means more than 200 mL |\n| Lateral decubitus film | Free fluid layers along the dependent chest wall; can show about 50 mL |\n| Ultrasound | Standard of care: detects small volumes, shows septations and pleural thickening, and guides aspiration; a swirling, smoke-like pattern (the haematocrit sign) suggests haemothorax |\n| Contrast-enhanced CT | Pleural enhancement and nodularity, which help in assessing malignancy, and the split pleura sign of empyema |\n\nSources quote slightly different volumes, so learn the order: the decubitus film detects the least fluid, then the lateral film, then the PA film, and ultrasound beats all three. The [chest X-ray signs guide](/blog/radiology-chest-xray-upsc-cms) covers the radiograph itself.\n\n## Bedside signs\n\nA large effusion gives dullness to percussion, reduced breath sounds and reduced or absent tactile and vocal fremitus on the affected side, with egophony near the upper border of the fluid. A pleural rub belongs to pleurisy and can occur without an effusion. In a JAMA systematic review by Wong and colleagues (2009), dullness to percussion was the most useful sign for confirming an effusion (positive likelihood ratio 8.7), while normal tactile fremitus made an effusion less likely (negative likelihood ratio 0.21); a chest radiograph is still needed.\n\n## How this is examined\n\nPleural fluid appears in most UPSC CMS Paper I sets from 2018 to 2025 in our question bank. UPSC CMS is a pen-and-paper exam with an OMR answer sheet, and these items are short, so exact thresholds earn the marks.\n\n- **The criteria:** which protein and LDH ratios define an exudate (2018), and whether all three of Light's criteria indicate one (2024).\n- **Cause lists:** 'all of the following cause an exudate except' (2020).\n- **Biochemistry:** low pleural glucose in pyogenic, rheumatoid and malignant effusions but not in hepatic hydrothorax (2022), and the glucose, LDH and pH values that mark empyema (2019).\n- **Tuberculosis:** a straw-coloured lymphocytic exudate with borderline ADA, asking which test would confirm the diagnosis (2018). Pleural tissue has the highest yield, well above fluid smear or Xpert.\n- **Report reading:** a full set of pleural and serum values to classify (2025).\n- **Bedside signs:** what a silent, resonant hemithorax suggests (2018). An effusion is dull to percussion, so a resonant chest points away from fluid.\n\nPractise these patterns in the [UPSC CMS general medicine questions](/questions?exam=cms&subject=general-medicine). The same facts serve NEET PG and FMGE preparation.\n\n## Common mistakes\n\n- Waiting for all three criteria: one is enough for an exudate.\n- Accepting an exudate label in a patient with heart failure on diuretics without checking the albumin gradient.\n- Comparing pleural values with a serum sample taken on another day.\n- Treating a high ADA as proof of tuberculosis: empyema, rheumatoid effusion and cancers can raise it, so read it with the lymphocyte count and the clinical picture.\n- Reading every low glucose as infection: rheumatoid, tuberculous and malignant effusions can have one too.\n- Expecting a positive smear in tuberculous pleurisy: fewer than 10% of fluid smears are positive.\n- Taking one negative cytology as excluding cancer: the first sample misses many malignant effusions.\n\n## Key points\n\n- Transudates come from pressure imbalance (heart failure, cirrhosis, nephrotic syndrome); exudates come from diseased pleura or lung (infection, tuberculosis, cancer, pulmonary embolism).\n- Light's criteria: protein ratio above 0.5, LDH ratio above 0.6, or pleural LDH above two-thirds of the serum upper limit. Any one means exudate.\n- After diuretics, a serum minus pleural albumin gradient above 1.2 g/dL (or protein gradient above 3.1 g/dL) favours a transudate despite Light's criteria.\n- A pH below 7.20 with a low glucose, frank pus, or organisms on Gram stain or culture mark a complicated effusion or empyema that needs drainage.\n- In India, think of tuberculosis for a lymphocytic exudate: an ADA around 40 U/L or more supports it, a lower value argues against it, and pleural biopsy gives the highest yield.\n- Ultrasound is more sensitive than any radiograph and guides the tap.",
+  "faqs": [
+    {
+      "q": "What are Light's criteria for pleural effusion?",
+      "a": "Light's criteria call pleural fluid an exudate if the pleural fluid to serum protein ratio is above 0.5, the pleural fluid to serum LDH ratio is above 0.6, or pleural fluid LDH is above two-thirds of the upper limit of normal for serum LDH. One criterion is enough; a transudate meets none."
+    },
+    {
+      "q": "Why do Light's criteria misclassify transudates as exudates?",
+      "a": "The criteria were designed to miss as few exudates as possible, so some transudates cross the line, especially in heart failure after diuretics, which concentrate pleural protein and LDH. A serum minus pleural fluid albumin gradient above 1.2 g/dL, or a protein gradient above 3.1 g/dL, then favours a transudate."
+    },
+    {
+      "q": "What ADA level suggests tuberculous pleural effusion?",
+      "a": "The cut-off used most often in Indian studies is 40 IU/L; a meta-analysis of Indian studies found a pooled sensitivity of 94% and specificity of 89%, with ADA most useful for ruling tuberculosis out. Empyema, rheumatoid effusion and some cancers can also raise ADA, so read it with the lymphocyte count and the clinical picture."
+    },
+    {
+      "q": "Which pleural fluid findings mean an empyema or a need for drainage?",
+      "a": "Frank pus or organisms on Gram stain or culture define an empyema. A parapneumonic effusion with a pH below 7.20, usually with a low glucose, is complicated and needs drainage, typically by chest tube under current guidelines."
+    },
+    {
+      "q": "How much pleural fluid can a chest X-ray detect?",
+      "a": "About 75 mL blunts the posterior costophrenic angle on a lateral film, while blunting of the lateral angle on an upright PA film usually needs about 175 to 200 mL or more. A lateral decubitus film can show about 50 mL, and ultrasound is more sensitive still."
+    },
+    {
+      "q": "What are the common causes of transudative and exudative pleural effusions?",
+      "a": "Transudates come mainly from heart failure, cirrhosis with ascites and nephrotic syndrome. Exudates come from pneumonia, tuberculosis, cancer, pulmonary embolism, pancreatitis and connective tissue diseases such as lupus and rheumatoid arthritis."
+    }
+  ],
+  "references": [
+    {
+      "label": "Pleural Effusion - StatPearls (NCBI Bookshelf), updated 2024",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK448189/"
+    },
+    {
+      "label": "Parapneumonic Pleural Effusions and Empyema Thoracis - StatPearls (NCBI Bookshelf), updated 2023",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK534297/"
+    },
+    {
+      "label": "Pleural Effusion - MSD Manual Professional Edition (full review 2025)",
+      "url": "https://www.msdmanuals.com/professional/pulmonary-disorders/mediastinal-and-pleural-disorders/pleural-effusion"
+    },
+    {
+      "label": "Light RW, Macgregor MI, Luchsinger PC, Ball WC Jr. Pleural effusions: the diagnostic separation of transudates and exudates. Annals of Internal Medicine, 1972 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/4642731/"
+    },
+    {
+      "label": "Romero-Candeira S et al. Influence of diuretics on the concentration of proteins and other components of pleural transudates in patients with heart failure. American Journal of Medicine, 2001 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11403751/"
+    },
+    {
+      "label": "Bielsa S et al. Solving the Light's criteria misclassification rate of cardiac and hepatic transudates. Respirology, 2012 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22372660/"
+    },
+    {
+      "label": "Aggarwal AN et al. Meta-analysis of Indian studies evaluating adenosine deaminase for diagnosing tuberculous pleural effusion. International Journal of Tuberculosis and Lung Disease, 2016 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27725052/"
+    },
+    {
+      "label": "Vorster MJ, Allwood BW, Diacon AH, Koegelenberg CF. Tuberculous pleural effusions: advances and controversies - Journal of Thoracic Disease, 2015",
+      "url": "https://jtd.amegroups.org/article/view/4221/html"
+    },
+    {
+      "label": "Pathak H et al. To correlate clinical and biochemical profile of pleural effusion: a retrospective study in tertiary care centre of central India. Indian Journal of Tuberculosis, 2024 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39278673/"
+    },
+    {
+      "label": "Wong CL, Holroyd-Leduc J, Straus SE. Does this patient have a pleural effusion? JAMA, 2009 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19155458/"
+    }
+  ],
+  "sources_checked": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK448189/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK513353/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK534297/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK441866/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5663158/",
+    "https://www.msdmanuals.com/professional/pulmonary-disorders/mediastinal-and-pleural-disorders/pleural-effusion",
+    "https://jtd.amegroups.org/article/view/4221/html",
+    "https://thorax.bmj.com/content/78/Suppl_3/s1",
+    "https://www.brit-thoracic.org.uk/document-library/guidelines/pleural-disease/bts-guideline-for-pleural-disease/",
+    "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+    "https://pubmed.ncbi.nlm.nih.gov/4642731/",
+    "https://pubmed.ncbi.nlm.nih.gov/2152757/",
+    "https://pubmed.ncbi.nlm.nih.gov/11403751/",
+    "https://pubmed.ncbi.nlm.nih.gov/22372660/",
+    "https://pubmed.ncbi.nlm.nih.gov/27725052/",
+    "https://pubmed.ncbi.nlm.nih.gov/39278673/",
+    "https://pubmed.ncbi.nlm.nih.gov/19155458/",
+    "https://europepmc.org/article/MED/2152757",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Pleural%20effusions%3A%20the%20diagnostic%20separation%20of%20transudates%20and%20exudates%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22serum-effusion%20albumin%20gradient%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:2152757%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Light%27s%20criteria%20misclassification%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:22372660%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Influence%20of%20diuretics%22%20AND%20TITLE:%22pleural%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Indian%20studies%22%20AND%20TITLE:%22adenosine%20deaminase%22%20AND%20TITLE:%22pleural%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22adenosine%20deaminase%22%20AND%20TITLE:%22tuberculous%20pleurisy%22%20AND%20TITLE:%22meta-analysis%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=(TITLE:%22pleural%20effusion%22%20AND%20(TITLE:%22etiology%22%20OR%20TITLE:%22aetiology%22%20OR%20TITLE:%22etiological%22%20OR%20TITLE:%22spectrum%22%20OR%20TITLE:%22profile%22)%20AND%20(TITLE:%22India%22%20OR%20AFF:%22India%22))&resultType=core&format=json&pageSize=25",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:39278673%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Does%20this%20patient%20have%20a%20pleural%20effusion%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Tuberculous%20pleural%20effusions%3A%20advances%20and%20controversies%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22British%20Thoracic%20Society%20Guideline%20for%20pleural%20disease%22&resultType=core&format=json"
+  ],
+  "notes": "Facts most worth checking: the misclassification figures (MSD Manual about 20% of transudates; Bielsa 2012: 29% of heart failure effusions and 18% of hepatic hydrothoraces), the gradient thresholds (albumin above 1.2 g/dL and protein above 3.1 g/dL, as in Bielsa and the MSD Manual; the StatPearls chapter quotes a protein gradient of 2.5 g/dL, which was not used), and the Indian ADA meta-analysis (40 publications, 3,524 patients, pooled sensitivity 94%, specificity 89%, commonest cut-off 40 IU/L). Chest X-ray detection volumes differ between sources (MSD: about 75 mL on the lateral film and 175 to 500 mL on the PA film; StatPearls: a meniscus above 200 mL and about 50 mL on a decubitus film), so the body gives both and teaches the order; draft_checks flags these volumes as possible doses, but they are radiographic detection thresholds, not treatment volumes, and every other number is a laboratory value or diagnostic criterion. The 2023 BTS pleural guideline could not be read: Thorax returned 403, and the BTS guideline address served a PDF file instead of a page, from which nothing was read or used, so no BTS recommendation is quoted; the INDEX-TB article on PMC had no pleural ADA content in its text. PubMed pages showed only a cookie notice to the fetch tool, so every cited paper was confirmed through the Europe PMC REST API (those query URLs are in sources_checked) while the reference list links the PubMed record. The question patterns and years in 'How this is examined' come from the platform's UPSC CMS 2018-2025 bank (text of the official papers); no answer keys are quoted, and the official key for the 2018 tuberculosis item (pleural biopsy, from questions/data/cms_official_2018_2025.json) agrees with the yield data cited. The Bhopal series is a single-centre retrospective study, so the body says tuberculosis 'can head the list' rather than giving a national figure. Treatment appears only as principles (antibiotics, chest tube drainage, fibrinolytics, thoracoscopy or surgery, national TB guidelines) with no doses.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

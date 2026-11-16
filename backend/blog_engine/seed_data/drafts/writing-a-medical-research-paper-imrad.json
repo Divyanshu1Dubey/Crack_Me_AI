@@ -1,0 +1,129 @@
+{
+  "slug": "writing-a-medical-research-paper-imrad",
+  "title": "Writing Your First Medical Research Paper: IMRaD and Guidelines",
+  "description": "How to write a medical research paper in IMRaD format: what each section needs, ICMJE authorship, EQUATOR guidelines, ethics approval, CTRI and journal choice.",
+  "excerpt": "For interns and PG residents: the IMRaD sections, ICMJE authorship and AI rules, CONSORT 2025 and other reporting guidelines, ethics approval and CTRI registration in India, choosing a journal and Vancouver references.",
+  "category": "Study Skills",
+  "subcategory": "Research skills",
+  "tags": [
+    "research paper",
+    "imrad",
+    "icmje authorship",
+    "reporting guidelines",
+    "consort 2025",
+    "ctri",
+    "research ethics",
+    "vancouver style"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "evidence_based_practice",
+  "related_exam_paths": [],
+  "primary_cta": {
+    "label": "Open the sample size calculator",
+    "href": "/tools/sample-size-calculator"
+  },
+  "body": "A medical research paper follows the IMRaD structure: an Introduction that says why the study was done, Methods that say how, Results that report what was found and a Discussion that explains what it means, with a title, an abstract and references around them. The International Committee of Medical Journal Editors (ICMJE) describes IMRaD as \"not an arbitrary publication format but a reflection of the process of scientific discovery.\" In India, settle four things before you write: ethics committee approval, registration in the Clinical Trials Registry - India (CTRI) if the study is a trial, the reporting guideline for your design and who qualifies as an author.\n\n## IMRaD at a glance\n\n| Section | Answers | Put in | Keep out |\n|---|---|---|---|\n| Introduction | Why? | The problem and its significance; the specific objective or hypothesis | Your own data and conclusions |\n| Methods | How? | Design, participants, measurements, sample size, statistics and ethics approval, in enough detail for others with your data to reproduce the results | Results |\n| Results | What? | Findings in a logical sequence, main findings first, with absolute numbers beside percentages | Interpretation; every table value repeated in the text |\n| Discussion | What does it mean? | What is new and important, comparison with other work, limitations, conclusions tied to the aims | Results restated in detail; claims the data cannot support |\n\nThe abstract gives the background, purpose, basic procedures, main findings and principal conclusions. ICMJE asks for structured abstracts for original research, systematic reviews and meta-analyses, and recommends that a trial's registration number appear at the end of the abstract. Write the abstract last and check each number against the text, because abstracts often differ from the papers they summarise.\n\n## Writing each section\n\n### Introduction\n\nGive the context and the nature of the problem, show what is not yet known and end with the specific objective or hypothesis. Cite only directly pertinent references, and keep your own results out.\n\n### Methods\n\nA good Methods section lets someone with your data reproduce your results. Include a statement that an independent ethics committee or institutional review board approved the study. Describe the statistical methods in enough detail for a knowledgeable reader to judge them, and present estimates with measures of uncertainty such as confidence intervals instead of relying on P values alone.\n\nExplain how the sample size was decided. For a descriptive study estimating a prevalence or a mean, the [sample size calculator](/tools/sample-size-calculator) shows the working step by step; a comparison between groups needs a power calculation instead. The [PSM biostatistics formulas guide](/blog/psm-biostatistics-formulas-upsc-cms) revises the statistics behind both.\n\n### Results\n\nReport the main findings first, in a logical sequence across text, tables and figures. Put the absolute numbers beside every percentage (42 of 120, 35%, not just 35%), do not repeat every table value in the text, and number tables and figures in the order in which they are first cited.\n\n### Discussion\n\nOpen with the main finding and what is new about it, compare it with earlier work, state the limitations plainly and link the conclusions to the aims of the study. Avoid unqualified statements that the data do not support.\n\n## Choose the reporting guideline before you collect data\n\nThe EQUATOR Network (Enhancing the QUAlity and Transparency Of health Research) describes reporting guidelines as recommendations, created by the research community, on how to describe what you did and what you found. It lists more than 700 of them (checked November 2026), and ICMJE encourages journals to ask authors to follow them.\n\n| Study design | Guideline |\n|---|---|\n| Randomised trial (its protocol) | CONSORT (SPIRIT) |\n| Cohort, case-control or cross-sectional study | STROBE |\n| Systematic review (its protocol) | PRISMA (PRISMA-P) |\n| Meta-analysis of observational studies | MOOSE |\n| Diagnostic test accuracy study | STARD |\n| Prediction model study | TRIPOD+AI |\n| Case report | CARE |\n| Qualitative research | SRQR; COREQ for interviews and focus groups |\n| Quality improvement | SQUIRE |\n| Economic evaluation | CHEERS |\n| Animal research | ARRIVE |\n\nThe trial checklist has changed recently. CONSORT, first published in 1996 and updated in 2001 and 2010, was updated again as the CONSORT 2025 statement: a 30-item checklist and a participant flow diagram, with seven new items, three revised, one deleted, items brought in from key CONSORT extensions and a new section on open science. Its items include the registry name, identifying number and date of registration (item 2), where the protocol and statistical analysis plan can be accessed (item 3), and how the sample size was determined, with all the assumptions behind it (item 16a).\n\n## Authorship: the four ICMJE criteria\n\nICMJE recommends that every author meet all four of these criteria, and that everyone who meets all four be listed as an author:\n\n1. A substantial contribution to the conception or design of the work, or to acquiring, analysing or interpreting its data.\n2. Drafting the work or revising it critically for important intellectual content.\n3. Final approval of the version to be published.\n4. Agreement to be accountable for all aspects of the work, so that questions about the accuracy or integrity of any part are investigated and resolved.\n\nContributors who meet fewer criteria are acknowledged, with their written permission. Getting funding, general supervision of a research group, administrative support, writing help, technical or language editing and proofreading do not on their own justify authorship. The criteria are not meant to shut colleagues out: anyone who meets the first should be given the chance to draft, revise and approve the paper. The corresponding author handles communication with the journal from submission, through peer review, to after publication.\n\nAI tools cannot be authors, because they cannot take responsibility for the work. Describe any AI use in both the cover letter and the manuscript: writing assistance in the acknowledgements, and use in data collection, analysis or figures in the Methods. You remain responsible for the content and should be able to state that the paper contains no plagiarism, including in text and images that AI produced.\n\n## Ethics approval and consent in India\n\nThe Declaration of Helsinki, last amended at the World Medical Association's General Assembly in Helsinki in October 2024, requires the protocol to be approved by a research ethics committee before the research begins, treats free and informed consent as essential to respect for autonomy, and requires research with human participants to be registered in a publicly accessible database before the first participant is recruited.\n\nIn India, the ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants (2017) apply. A commentary by Mathur and Swaminathan in the Indian Journal of Medical Research explains that this revision extended the guidelines to socio-behavioural research and to research on biological material and datasets, added the principles of social responsibility and environmental protection, and set out risk categories to help ethics committees weigh benefits and risks. The guidelines also cover electronic consent, waiver of consent and re-consent, stress the registration and accreditation of ethics committees, and name groups besides women and children who may be vulnerable, such as sexual minorities, sex workers, tribal populations and people with cognitive impairment. The ICMR Bioethics Unit lists later guidance, including a 2019 policy on research integrity and publication ethics, a 2024 addendum on ethical requirements for systematic review and meta-analysis proposals and 2026 operational guidelines for single ethics review of multicentre research ([ICMR guidelines list](https://ethics.ncdirindia.org/ICMR_Ethical_Guidelines.aspx), checked November 2026).\n\nEthics committees that review biomedical and health research register with the Department of Health Research through its National Ethics Committee Registry, under the New Drugs and Clinical Trials Rules, in force from 19 March 2019. Provisional registration is valid for two years and final registration for five ([NECRBHR](https://naitik.gov.in/DHR/Homepage), checked November 2026). Confirm that your committee is registered, and keep the approval reference for your Methods section.\n\nFor case reports, ICMJE advises leaving out names, initials and hospital numbers unless they are essential, and obtaining written informed consent, after showing the patient the manuscript, whenever a patient could be identified.\n\n## Register trials before enrolment\n\nCTRI is a free, online public register for clinical trials conducted in India, hosted at the ICMR-National Institute for Research in Digital Health and launched on 20 July 2007. Registration was made mandatory by the Drugs Controller General (India) from 15 June 2009, and the registry's mission is prospective registration, before the first participant is enrolled. Post-marketing surveillance studies, bioavailability and bioequivalence studies and clinical studies done as part of a PG thesis are also expected to be registered. CTRI is a Primary Register of the WHO International Clinical Trials Registry Platform (checked November 2026).\n\nJournals add their own condition. ICMJE asks editors to consider a trial for publication only if it was registered, in a WHO primary register or ClinicalTrials.gov, at or before the first participant's consent to enrol, and it defines a clinical trial as any research project that prospectively assigns people or groups to an intervention, with or without a comparison group. Trial reports also need a data sharing statement. Posting brief results in a qualifying registry does not count as prior publication.\n\n## Choosing a journal\n\nPick the journal before the final draft and follow its instructions for authors. ICMJE warns against predatory or pseudo-journals: outlets that present themselves as scholarly medical journals but accept nearly every submission, often reveal fees only after acceptance, claim peer review they do not perform, use names close to those of established journals and falsely claim to follow ICMJE, COPE or WAME recommendations. Authors are expected to check a journal's integrity, history, practices and reputation before submitting, to seek advice from experienced colleagues and to avoid citing articles in such journals.\n\nThe Think. Check. Submit. checklist asks whether you know the journal, can identify and contact the publisher, and can see its type of peer review, its indexing or archiving, its fees and its author guidelines, and whether the publisher belongs to an initiative such as COPE or, for an open access journal, is listed in the Directory of Open Access Journals (DOAJ). Submit only if most or all of the answers are yes, and treat an unsolicited invitation to submit with caution.\n\nSend the manuscript to one journal at a time: ICMJE asks authors not to submit the same manuscript, in any language, to more than one journal at once. Tell the journal if the work has been posted as a preprint; a poster or abstract at a meeting does not stop a journal from considering the full paper.\n\n## Plagiarism and Vancouver referencing\n\nWrite in your own words, put any borrowed sentence in quotation marks with its citation, and cite the source of every idea, figure and dataset you use, including your own published work. Check every reference before you submit: ICMJE holds authors responsible for making sure that none cites a retracted article, and prefers published articles to abstracts and public sources to personal communications.\n\nVancouver style is the usual name for the numbered system in the ICMJE recommendations; the ICMJE was once called the Vancouver Group. Number references consecutively in the order in which they are first cited in the text, and format them as in NLM's sample references and its style guide, Citing Medicine. With more than six authors, list the first six followed by et al. A standard journal article reads:\n\nHalpern SD, Ubel PA, Caplan AL. Solid-organ transplantation in HIV-infected patients. N Engl J Med. 2002 Jul 25;347(4):284-7.\n\n## How this is examined\n\nUPSC CMS is a pen-and-paper exam with an OMR answer sheet. Research methods appear mostly in the preventive and social medicine section of Paper II, and past papers have asked:\n\n- which study design takes populations rather than individuals as its unit (2021);\n- the most suitable design for studying mobile phone radiation and cancer, and which listed trial is not a non-randomised design (both 2018);\n- when a cross-over design is unsuitable (2023);\n- the best way to present average BMI against average sugar intake for 100 countries (a scatter diagram, 2024);\n- what must be disclosed for valid consent to surgery (2025, surgery section).\n\nWhen you revise, link each design to its reporting guideline and to the measure of association it yields. Practise with [PSM questions](/questions?exam=cms&subject=psm) and revise designs in the [epidemiology and biostatistics guide](/blog/psm-epidemiology-stats-cms).\n\n## Common mistakes\n\n- **Collecting data before ethics approval** or, for a trial, before CTRI registration; both are meant to come first.\n- **Putting results in the Introduction**, or writing a Discussion that repeats them.\n- **Giving percentages without numbers**, or P values without estimates and confidence intervals.\n- **Picking the reporting guideline after the data are in.**\n- **Gift authorship** for someone who meets none of the criteria, or leaving out someone who meets all four.\n- **Listing AI as an author**, or using it without saying so.\n- **Choosing a journal from an email invitation**, or submitting to two journals at once.\n- **Copying text** from other papers, or from your own published work, without quotation marks and a citation.\n\n## Key points\n\n- IMRaD answers why, how, what and what it means; write the abstract last.\n- Get approval from a registered ethics committee and, for trials, register in CTRI before the first participant is enrolled.\n- Choose the EQUATOR guideline at the protocol stage; CONSORT 2025 is the current trial checklist.\n- Authorship needs all four ICMJE criteria; AI is never an author, and its use is disclosed.\n- Report absolute numbers, confidence intervals and limitations.\n- Vet the journal with Think. Check. Submit. and submit to one journal at a time.\n- Number references in order of first citation and format them in NLM style.",
+  "faqs": [
+    {
+      "q": "What is the IMRaD format in a research paper?",
+      "a": "IMRaD stands for Introduction, Methods, Results and Discussion: why the study was done, how it was done, what was found and what it means. A title, an abstract and references frame it, and ICMJE asks for structured abstracts for original research, systematic reviews and meta-analyses."
+    },
+    {
+      "q": "What are the ICMJE criteria for authorship?",
+      "a": "An author must meet all four: a substantial contribution to the conception or design or to the data and its analysis, drafting or critically revising the work, approving the final version, and agreeing to be accountable for all of it. People who meet fewer criteria are acknowledged instead."
+    },
+    {
+      "q": "Which reporting guideline should I use for my study?",
+      "a": "It depends on the design: CONSORT for randomised trials, STROBE for cohort, case-control and cross-sectional studies, PRISMA for systematic reviews, STARD for diagnostic accuracy studies and CARE for case reports. The EQUATOR Network lists the others."
+    },
+    {
+      "q": "Do PG thesis studies need CTRI registration?",
+      "a": "CTRI states that clinical studies done as part of a PG thesis are expected to be registered, and its aim is registration before the first participant is enrolled (checked November 2026). Confirm what applies to your study with your institutional ethics committee."
+    },
+    {
+      "q": "How can I tell if a journal is predatory?",
+      "a": "Warning signs described by ICMJE include accepting nearly every submission, fees revealed only after acceptance, peer review that is claimed but not done, names copied from established journals and false claims of following ICMJE or COPE. Check any unfamiliar journal with the Think. Check. Submit. checklist."
+    },
+    {
+      "q": "What is the Vancouver referencing style?",
+      "a": "A numbered system: references are numbered in the order in which they are first cited and formatted in NLM style, as in its sample references and Citing Medicine. With more than six authors, list the first six and add et al."
+    }
+  ],
+  "references": [
+    {
+      "label": "Preparing a Manuscript for Submission to a Medical Journal - ICMJE Recommendations",
+      "url": "https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html"
+    },
+    {
+      "label": "Defining the Role of Authors and Contributors - ICMJE Recommendations",
+      "url": "https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html"
+    },
+    {
+      "label": "Clinical Trials (registration and data sharing) - ICMJE Recommendations",
+      "url": "https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/clinical-trial-registration.html"
+    },
+    {
+      "label": "Responsibilities in the Submission and Peer-Review Process (Predatory or Pseudo-Journals) - ICMJE Recommendations",
+      "url": "https://www.icmje.org/recommendations/browse/roles-and-responsibilities/responsibilities-in-the-submission-and-peer-peview-process.html"
+    },
+    {
+      "label": "The EQUATOR Network: Enhancing the QUAlity and Transparency Of health Research",
+      "url": "https://www.equator-network.org/"
+    },
+    {
+      "label": "Hopewell S, Chan AW, Collins GS, et al. CONSORT 2025 statement: updated guideline for reporting randomised trials. PLoS Medicine, 2025 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11996237/"
+    },
+    {
+      "label": "WMA Declaration of Helsinki: Ethical Principles for Medical Research Involving Human Participants (2024) - World Medical Association",
+      "url": "https://www.wma.net/policies-post/wma-declaration-of-helsinki/"
+    },
+    {
+      "label": "Mathur R, Swaminathan S. National ethical guidelines for biomedical & health research involving human participants, 2017: a commentary. Indian Journal of Medical Research, 2018 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6251259/"
+    },
+    {
+      "label": "Clinical Trials Registry - India (CTRI) - ICMR-National Institute for Research in Digital Health",
+      "url": "https://ctri.nic.in/Clinicaltrials/login.php"
+    },
+    {
+      "label": "Samples of Formatted References for Authors of Journal Articles - National Library of Medicine",
+      "url": "https://www.nlm.nih.gov/bsd/uniform_requirements.html"
+    }
+  ],
+  "sources_checked": [
+    "https://www.icmje.org/recommendations/browse/",
+    "https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html",
+    "https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html",
+    "https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html",
+    "https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/clinical-trial-registration.html",
+    "https://www.icmje.org/recommendations/browse/roles-and-responsibilities/protection-of-research-participants.html",
+    "https://www.icmje.org/recommendations/browse/roles-and-responsibilities/responsibilities-in-the-submission-and-peer-peview-process.html",
+    "https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/scientific-misconduct-expressions-of-concern-and-retraction.html",
+    "https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/overlapping-publications.html",
+    "https://www.icmje.org/recommendations/browse/about-the-recommendations/history-of-the-recommendations.html",
+    "https://www.icmje.org/about-icmje/faqs/",
+    "https://www.icmje.org/about-icmje/faqs/icmje-recommendations/",
+    "https://www.equator-network.org/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22CONSORT%202025%20statement%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:40228477%20AND%20SRC:MED&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11996237/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33782057%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:17941714%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:15243643%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.wma.net/policies-post/wma-declaration-of-helsinki/",
+    "https://ethics.ncdirindia.org/ICMR_Ethical_Guidelines.aspx",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22National%20ethical%20guidelines%20for%20biomedical%22%20AND%20TITLE:%22commentary%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6251259/",
+    "https://naitik.gov.in/DHR/Homepage",
+    "https://ctri.nic.in/Clinicaltrials/login.php",
+    "https://thinkchecksubmit.org/journals/",
+    "https://doaj.org/about/",
+    "https://doaj.org/apply/guide/",
+    "https://www.nlm.nih.gov/bsd/uniform_requirements.html",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK7256/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/n/citmed/A63373/"
+  ],
+  "notes": "The ICMJE pages show no revision date (only a 2026 copyright), so their content is as read in November 2026; the AI disclosure points come from the authorship page itself (section II.A), and the duplicate submission, preprint and case-report consent sentences come from the ICMJE Overlapping Publications and Protection of Research Participants pages listed in sources_checked. CONSORT 2025 details (30 items, seven new, three revised, one deleted, open science section, items 2, 3 and 16a) were read in the PLoS Medicine version on PMC and its Europe PMC record; please confirm the item numbers against the published checklist. The ICMR 2017 guideline content is taken from the Mathur and Swaminathan commentary in IJMR, because the guidelines, the 2019 RIPE policy and the later ICMR documents (named here only by title and year from the ICMR Bioethics Unit page) are PDFs that were not opened; for the same reason the New Drugs and Clinical Trials Rules text, the NMC PG thesis and publication rules, the UGC 2018 plagiarism regulations and the CDSCO registration of clinical-trial ethics committees are left out. The CTRI page names its host as the ICMR-National Institute for Research in Digital Health in the text, while the header image's alt text still says National Institute of Medical Statistics; the reviewer may want to confirm the current name. No official page fetched uses the phrase Vancouver style, so the article links the name only to the ICMJE FAQ's statement that the committee was previously known as the Vancouver Group, and the six-author rule follows NLM's sample references page (which notes that NLM itself now lists all authors). The exam bullets come from the platform's extracted text of the official UPSC CMS papers (2018, 2021, 2023, 2024, 2025) with their official keys. The 42 of 120 example is illustrative arithmetic, not data.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

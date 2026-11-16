@@ -61,6 +61,8 @@ For hands-on work:
 | [strategy/CRACK_CMS_4_REPORT.md](./strategy/CRACK_CMS_4_REPORT.md) | Crack CMS 4.0 (2026-11-14): editorial workflow, medical review, proposed rewrites, new tools, public jobs pages; evidence per area; owner decisions; 60-item opportunity map |
 | [strategy/CRACK_CMS_5_REPORT.md](./strategy/CRACK_CMS_5_REPORT.md) | Crack CMS 5.0 (2026-11-14): SEO audit and fixes, original diagrams, 10 calculators, corrections log, review reminders, source monitor, content metrics; verification; owner decisions |
 | [strategy/CRACK_CMS_6_EXPANSION.md](./strategy/CRACK_CMS_6_EXPANSION.md) | Crack CMS 6.0 (2026-11-14): 20 more calculators (66), embeddable tools, subject practice links, "Practise this calculation", question of the day; revenue steps that need the owner |
+| [strategy/CRACK_CMS_7_EXPANSION.md](./strategy/CRACK_CMS_7_EXPANSION.md) | Crack CMS 7.0 (2026-11-16): 41 new researched articles as unpublished drafts (`import_blog_drafts`), `/search`, PHQ-9 and GAD-7 (68 calculators), 31 practice tools, embeddable daily question, honest llms.txt, 23 verified official job sources; owner steps |
+| [strategy/crack-cms-7/new_articles_review.md](./strategy/crack-cms-7/new_articles_review.md) | Review sheet for the 41 new articles: category, size, sources, who reviews, independent fact-check status |
 | [strategy/crack-cms-5/](./strategy/crack-cms-5/) | 5.0 research: competitor matrix, 148 keyword topics (autocomplete evidence, volume unknown), 100 ranked opportunities, reference link check |
 
 ### Meta

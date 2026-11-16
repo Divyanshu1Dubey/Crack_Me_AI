@@ -1,0 +1,115 @@
+{
+  "slug": "spirometry-interpretation-obstructive-vs-restrictive",
+  "title": "Spirometry Interpretation: Obstructive vs Restrictive Patterns",
+  "description": "How to read spirometry: FEV1/FVC, LLN vs 0.70, the 2022 ERS/ATS bronchodilator rule, why restriction needs TLC, flow-volume loops and DLCO patterns.",
+  "excerpt": "Read any spirometry report in five steps: obstructive, restrictive, mixed and non-specific patterns, bronchodilator response, flow-volume loops, DLCO and the asthma-COPD distinction, with exam question patterns.",
+  "category": "Clinical Concepts",
+  "subcategory": "Respiratory medicine",
+  "tags": [
+    "spirometry",
+    "pulmonary function tests",
+    "copd",
+    "asthma",
+    "dlco",
+    "flow-volume loop"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "diagnostic_approach",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg",
+    "/fmge"
+  ],
+  "primary_cta": {
+    "label": "Practise UPSC CMS medicine questions",
+    "href": "/questions?exam=cms&subject=general-medicine"
+  },
+  "body": "Spirometry answers one question before any other: is the FEV1/FVC ratio low? A ratio below the lower limit of normal (LLN) means airflow obstruction, as in asthma and chronic obstructive pulmonary disease (COPD). A low forced vital capacity (FVC) with a normal or raised ratio only suggests restriction; confirming it needs a total lung capacity (TLC) below normal on lung volume testing. The diffusing capacity for carbon monoxide (DLCO) and the shape of the flow-volume loop then narrow the cause. This guide follows the 2022 European Respiratory Society and American Thoracic Society (ERS/ATS) interpretation standard, the GOLD report on COPD and the 2019 Indian Chest Society and National College of Chest Physicians (ICS–NCCP) spirometry guideline.\n\n## The numbers on every report\n\n| Measure | What it is | Obstruction | Restriction |\n|---|---|---|---|\n| FVC (forced vital capacity) | Volume blown out forcefully after a full breath in | Normal, or low when hyperinflation traps air | Low |\n| FEV1 (forced expiratory volume in 1 second) | Volume blown out in the first second | Low | Low |\n| FEV1/FVC | Fraction of the FVC emptied in the first second | Below the LLN | Normal or raised |\n| TLC (lung volume test, not spirometry) | Air in the lungs after a full breath in | Normal or raised | Below the LLN |\n\nA forced manoeuvre has three phases: a maximal breath in, a hard blast out and continued exhalation to the end of the test. Interpret the numbers only after checking that the manoeuvres met the acceptability and repeatability criteria. The physiology of lung volumes and compliance is covered in the [respiratory physiology guide](/blog/respiratory-physiology-upsc-cms).\n\n## Lower limit of normal or the fixed 0.70 ratio?\n\nThe normal ratio depends on age, sex and height, so no single cut-off fits everyone. The 2022 ERS/ATS standard defines obstruction as an FEV1/FVC below the LLN, the 5th percentile of a healthy reference population, which corresponds to a z-score of −1.645. The 2019 Indian guideline also prefers statistically derived LLNs to fixed cut-offs.\n\nCOPD is the exception that exams test. GOLD still requires a post-bronchodilator FEV1/FVC below 0.7 to establish the diagnosis, while accepting that, compared with the LLN, a fixed ratio may under-diagnose young adults and over-diagnose older people, especially in mild disease.\n\n### Reference equations in India\n\nThe LLN and every percentage predicted depend on the reference equation a laboratory uses. The 2019 Indian guideline advised choosing an equation derived from a population of the same ethnicity as the patient, judged Caucasian equations unsuitable for Indians and said the Global Lung Function Initiative (GLI) 2012 equations could not then be used in India because the subcontinent was under-represented. It also found that North, West and South Indian equations disagreed in 12.9% to 22.1% of interpretations. In 2023 an American Thoracic Society statement recommended replacing race- and ethnicity-specific equations with race-neutral average equations such as GLI Global. Before comparing two reports, check that both used the same equation.\n\n## Reading a report in five steps\n\n1. **Ratio below the LLN:** obstruction. Grade it and look at the bronchodilator response.\n2. **Ratio normal or raised, FVC low:** possible restriction. Spirometry alone cannot diagnose it, so request lung volumes.\n3. **TLC below the LLN:** restriction. If the ratio is also low, the defect is mixed.\n4. **Ratio low, FVC low, TLC normal:** an obstructive pattern; the FVC is low because of hyperinflation.\n5. **FEV1 and FVC low, ratio and TLC normal:** a non-specific pattern.\n\nGOLD uses a related label, preserved ratio impaired spirometry (PRISm), for an FEV1/FVC of 0.7 or more with an FEV1 below 80% of predicted after a bronchodilator. A 2024 review of interpretive strategies argued that both labels may do no more than flag a possible future problem.\n\n| Pattern | FEV1/FVC | FVC | TLC | Typical causes |\n|---|---|---|---|---|\n| Obstructive | Below LLN | Normal or low | Normal or raised | Asthma, COPD |\n| Restrictive, intrinsic | Normal or raised | Low | Below LLN | Interstitial lung disease (ILD), sarcoidosis, hypersensitivity pneumonitis, silicosis, asbestosis |\n| Restrictive, extrinsic | Normal or raised | Low | Below LLN | Neuromuscular disease, kyphoscoliosis, morbid obesity, pleural disease |\n| Mixed | Below LLN | Low | Below LLN | Obstruction and restriction together |\n| Non-specific | Normal | Low | Normal | Correlate clinically and follow up |\n\n## Bronchodilator response: the old rule and the 2022 rule\n\nThe traditional definition of a positive bronchodilator response is a rise in FEV1 or FVC of more than 12% and more than 200 mL from the pre-bronchodilator value; the 2019 Indian guideline uses 12% and 200 mL. The 2022 ERS/ATS standard expresses the change against the predicted value instead: a rise in FEV1 or FVC of more than 10% of the patient's predicted value is significant, whatever the age.\n\nThe two rules can disagree. Take a predicted FEV1 of 3.0 L, a pre-bronchodilator FEV1 of 1.0 L and a post-bronchodilator value of 1.25 L. The rise of 0.25 L is 25% of baseline and above 0.2 L, so the old rule calls it positive; it is only 8.3% of predicted, so the 2022 rule does not.\n\nThree cautions apply:\n\n- A negative test does not predict a lack of clinical response to bronchodilators.\n- GOLD no longer recommends reversibility testing to guide COPD treatment, and states that reversibility has not been shown to separate COPD from asthma.\n- The exception is full normalisation: airflow obstruction that disappears after a bronchodilator is incompatible with COPD.\n\n## Why restriction needs TLC\n\nHyperinflation in obstruction also lowers FVC, so spirometry can only suggest restriction; lung volumes confirm it. The classic threshold is a TLC below the 5th percentile, or below 80% of predicted. Restriction then splits into two groups, and DLCO separates them:\n\n- **Intrinsic (parenchymal):** inflammation or fibrosis within the lung, most commonly ILD, as well as sarcoidosis, hypersensitivity pneumonitis and dust diseases such as silicosis and asbestosis. DLCO is reduced.\n- **Extrinsic:** respiratory muscle weakness, chest wall deformity such as kyphoscoliosis, morbid obesity and pleural disease. DLCO stays within the reference range.\n\n## Flow-volume loops\n\n| Loop | Interpretation | Example |\n|---|---|---|\n| Concave (scooped) expiratory limb | Diffuse airflow obstruction | Asthma, COPD |\n| Convex shape | Restrictive defect | ILD and other restrictive causes |\n| Flat inspiratory limb only | Variable extrathoracic obstruction | Vocal fold paralysis |\n| Flat expiratory limb only | Variable intrathoracic obstruction | Narrowing within the thorax |\n| Both limbs flat | Fixed upper airway obstruction | Tracheal stenosis |\n\nThe limb that flattens shows the phase of breathing in which the narrowing worsens; a fixed lesion limits both. The Indian guideline cautions that an abnormal loop only suggests central airway obstruction, which needs further evaluation, and that normal spirometry does not rule it out.\n\n## DLCO patterns\n\nDLCO uses carbon monoxide to measure how well gas crosses from the alveoli into the blood. A value of at least 75% of predicted is usually taken as normal. Adjust the predicted value for haemoglobin, because anaemia lowers DLCO, and note the transfer coefficient (KCO, often printed as DLCO/VA).\n\n| Spirometry and lung volumes | DLCO | Points to |\n|---|---|---|\n| Obstruction | Low | Emphysema; rarely lymphangioleiomyomatosis |\n| Obstruction in a smoker | Normal | Chronic bronchitis rather than emphysema |\n| Restriction | Low | Intrinsic disease such as ILD |\n| Restriction | Normal | Extrinsic cause: obesity, neuromuscular weakness, pleural thickening |\n| Normal | Low | Pulmonary vascular disease such as pulmonary hypertension, early ILD or emphysema, anaemia |\n| Any | High | Asthma, obesity, polycythaemia, left-to-right shunt, pulmonary haemorrhage |\n\n## Asthma or COPD?\n\n| Feature | Asthma | COPD |\n|---|---|---|\n| Obstruction | Variable; spirometry may be normal when symptom-free or in cough-variant asthma | Persistent; a post-bronchodilator FEV1/FVC below 0.7 is required |\n| After a bronchodilator | Spirometry may return to normal | May improve, but full normalisation argues against COPD |\n| Next test if unclear | Bronchoprovocation: a fall in FEV1 of 20% or more with methacholine | DLCO to look for emphysema |\n| DLCO | Normal or high | Low in emphysema; normal when chronic bronchitis predominates |\n\nSpirometry alone cannot always settle the question, so read it with the history and the other tests. Management of both conditions is covered in [respiratory medicine for UPSC CMS](/blog/medicine-respiratory-upsc-cms); treatment follows current national and international guidelines.\n\n## Grading severity\n\n| System | Measure | Mild | Moderate | Severe |\n|---|---|---|---|---|\n| ERS/ATS 2022 | z-score of the measure, such as FEV1 | −1.65 to −2.5 | −2.5 to −4 | Below −4 |\n| ICS–NCCP 2019 | FEV1, % predicted | 70% or more | 50% to 69% | Below 50% |\n\nGOLD grades COPD separately by post-bronchodilator FEV1 as a percentage of predicted: GOLD 1 (mild) 80% or more, GOLD 2 (moderate) 50% to 79%, GOLD 3 (severe) 30% to 49% and GOLD 4 (very severe) below 30%.\n\n## Why it matters in India\n\nThe India State-Level Disease Burden Initiative estimated that COPD and asthma caused 75.6% and 20.0% of India's chronic respiratory disease DALYs in 2016, and that COPD cases rose from 28.1 million in 1990 to 55.3 million in 2016. Air pollution, tobacco and occupational risks accounted for 53.7%, 25.4% and 16.5% of COPD DALYs, so ask about smoke at home and at work as well as smoking; the [pack-years calculator](/tools/pack-years-calculator) records tobacco exposure. Yet the ICS–NCCP guideline calls spirometry underutilised in India, citing a lack of good equipment and trained technicians, lack of time and difficulty interpreting the output.\n\n## How this is examined\n\nUPSC CMS is a pen-and-paper exam with an OMR answer sheet; spirometry appears there, and in NEET PG and FMGE, as multiple-choice questions on patterns and definitions. Typical patterns:\n\n- A set of values (low ratio, normal or high TLC, low DLCO) and the most likely diagnosis.\n- Conditions in which FEV1/FVC is normal or raised: ILD, kyphoscoliosis, neuromuscular disease.\n- The test that confirms restriction: TLC.\n- Causes of a raised DLCO: pulmonary haemorrhage, polycythaemia, left-to-right shunt, asthma.\n- A described flow-volume loop with the inspiratory, expiratory or both limbs flattened.\n- The spirometric definition of COPD and the GOLD grade for a given FEV1.\n- The bronchodilator response definition, where both the old and the 2022 rules circulate.\n\nPractise with [UPSC CMS medicine questions](/questions?exam=cms&subject=general-medicine).\n\n## Common mistakes\n\n- **Diagnosing restriction from a low FVC.** Hyperinflation lowers FVC too; only TLC confirms restriction.\n- **Calling a low ratio with a low FVC mixed** before TLC is known.\n- **Applying 0.70 at every age.** It may over-call obstruction in older adults and miss it in younger ones; outside the COPD definition, use the LLN.\n- **Using reversibility to separate asthma from COPD.** It has not been shown to do so; only full normalisation argues against COPD.\n- **Reading a low FEF25–75 as obstruction.** The Indian guideline does not recommend mid-flow indices for interpretation, and StatPearls notes they are no longer a diagnostic criterion.\n- **Ignoring haemoglobin** when DLCO is low.\n- **Assuming normal spirometry excludes asthma** or central airway obstruction.\n\n## Key points\n\n- Obstruction is an FEV1/FVC below the LLN; for COPD, GOLD keeps a post-bronchodilator ratio below 0.7.\n- A low FVC with a normal or raised ratio suggests restriction; only a TLC below the LLN confirms it.\n- Bronchodilator response: traditionally more than 12% and 200 mL from baseline; in the 2022 ERS/ATS standard, more than 10% of predicted.\n- DLCO is low with obstruction in emphysema, low with restriction in ILD and normal with extrinsic restriction.\n- Inspiratory flattening of the loop means variable extrathoracic obstruction, expiratory flattening variable intrathoracic, and flattening of both a fixed lesion.\n- Check which reference equation a report used before comparing results.",
+  "faqs": [
+    {
+      "q": "What is the difference between obstructive and restrictive spirometry?",
+      "a": "Obstruction lowers the FEV1/FVC ratio below the lower limit of normal, as in asthma and COPD. Restriction lowers the FVC with a normal or raised ratio, and it is confirmed only when total lung capacity is below normal on lung volume testing."
+    },
+    {
+      "q": "What FEV1/FVC ratio indicates obstruction?",
+      "a": "The 2022 ERS/ATS standard uses a ratio below the lower limit of normal, the 5th percentile for a healthy population of the same age, sex and height. For the diagnosis of COPD, GOLD uses a post-bronchodilator ratio below 0.7."
+    },
+    {
+      "q": "What is a significant bronchodilator response?",
+      "a": "Traditionally, a rise in FEV1 or FVC of more than 12% and more than 200 mL from the pre-bronchodilator value. The 2022 ERS/ATS standard instead counts a rise of more than 10% of the patient's predicted value as significant."
+    },
+    {
+      "q": "Can spirometry diagnose restrictive lung disease?",
+      "a": "No. A low FVC with a normal or raised FEV1/FVC ratio only suggests restriction. Lung volume testing showing a total lung capacity below the lower limit of normal is needed to confirm it, and DLCO then separates intrinsic from extrinsic causes."
+    },
+    {
+      "q": "Why is DLCO low in emphysema but normal in chronic bronchitis?",
+      "a": "Emphysema damages the alveolar capillaries and removes gas exchange surface, so DLCO falls. A smoker with airflow obstruction and a normal DLCO is more likely to have chronic bronchitis than emphysema."
+    },
+    {
+      "q": "What does a flattened flow-volume loop mean?",
+      "a": "It suggests central or upper airway obstruction. A flat inspiratory limb points to a variable extrathoracic lesion, a flat expiratory limb to a variable intrathoracic lesion, and flattening of both limbs to a fixed obstruction such as tracheal stenosis."
+    }
+  ],
+  "references": [
+    {
+      "label": "Pulmonary Function Tests - StatPearls, NCBI Bookshelf (updated 2023)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK482339/"
+    },
+    {
+      "label": "Restrictive Lung Disease - StatPearls, NCBI Bookshelf (updated 2025)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK560880/"
+    },
+    {
+      "label": "Diffusing Capacity of the Lungs for Carbon Monoxide - StatPearls, NCBI Bookshelf (updated 2024)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK556149/"
+    },
+    {
+      "label": "Asthma - StatPearls, NCBI Bookshelf (updated 2024)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK430901/"
+    },
+    {
+      "label": "Stanojevic S, et al. ERS/ATS technical standard on interpretive strategies for routine lung function tests. European Respiratory Journal, 2022 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34949706/"
+    },
+    {
+      "label": "Barkous B, et al. Routine pulmonary lung function tests: interpretative strategies and challenges. Chronic Respiratory Disease, 2024 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11625406"
+    },
+    {
+      "label": "Aggarwal AN, et al. Joint Indian Chest Society-National College of Chest Physicians (India) guidelines for spirometry. Lung India, 2019 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6489506"
+    },
+    {
+      "label": "Agusti A, et al. Global Initiative for Chronic Obstructive Lung Disease 2023 Report: GOLD Executive Summary. European Respiratory Journal, 2023 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10066569/"
+    },
+    {
+      "label": "Gentry S, Gentry B. Chronic Obstructive Pulmonary Disease: Diagnosis and Management. American Family Physician, 2017 - AAFP",
+      "url": "https://www.aafp.org/pubs/afp/issues/2017/0401/p433.html"
+    },
+    {
+      "label": "India State-Level Disease Burden Initiative CRD Collaborators. The burden of chronic respiratory diseases and their heterogeneity across the states of India. Lancet Global Health, 2018 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30219316/"
+    }
+  ],
+  "sources_checked": [
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK482339/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK560880/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK556149/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK430901/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK559281/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK564399/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:34949706%20AND%20SRC:MED&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11625406",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6489506",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Global%20Initiative%20for%20Chronic%20Obstructive%20Lung%20Disease%202023%20Report%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10066569/",
+    "https://www.aafp.org/pubs/afp/issues/2017/0401/p433.html",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:30219316%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Race%20and%20Ethnicity%20in%20Pulmonary%20Function%20Test%20Interpretation%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5802516/"
+  ],
+  "notes": "The full text of the 2022 ERS/ATS standard (Stanojevic et al.) could not be opened (the journal site returned 403 and the paper is not in PMC), so its details come from the Europe PMC abstract record, the StatPearls chapter and the 2024 Barkous review; please check three points against the standard itself: the bronchodilator rule (written here as more than 10% of predicted, as in Barkous, whereas StatPearls says at least 10%), the z-score bands (sources differ at the boundaries, -2.5 versus -2.51) and the LLN wording. The GOLD grade thresholds (80, 50-79, 30-49, below 30) come from the 2017 AAFP review because the GOLD 2023 executive summary names the grades but gives the cut-offs only in a figure. The Indian guideline (2019) predates GLI Global, so the article reports its advice on Indian equations and the 2023 ATS race-neutral recommendation side by side rather than choosing between them. NICE NG245 (asthma) and NICE CKS (COPD) returned 403, so the NICE asthma reversibility criteria were left out; GINA and GOLD full reports are PDFs and were not opened. The draft checker flags 200 mL: it is the bronchodilator volume criterion (a change in FEV1), not a dose; no medication doses appear, and the salbutamol dose in the Indian guideline was deliberately omitted. The worked bronchodilator example uses illustrative numbers to show the arithmetic, not patient data. Upper airway examples are limited to those named in the sources (vocal fold paralysis, tracheal stenosis); no example was found for variable intrathoracic obstruction, so that row describes the site only.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

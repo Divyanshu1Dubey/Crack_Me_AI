@@ -1,0 +1,113 @@
+{
+  "slug": "lipid-profile-interpretation-ldl-friedewald",
+  "title": "Lipid Profile Interpretation and the Friedewald LDL Formula",
+  "description": "How to read a lipid profile: what each value measures, fasting vs non-fasting samples, the Friedewald LDL formula and its limits, non-HDL and FH clues.",
+  "excerpt": "Read a lipid profile step by step: the Friedewald equation in mg/dL and mmol/L, when it fails, the Martin-Hopkins and Sampson equations, non-HDL cholesterol, secondary causes and clues to familial hypercholesterolaemia.",
+  "category": "Clinical Concepts",
+  "subcategory": "Cardiology and metabolism",
+  "tags": [
+    "lipid profile",
+    "friedewald formula",
+    "ldl cholesterol",
+    "non-hdl cholesterol",
+    "familial hypercholesterolaemia",
+    "dyslipidaemia"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "clinical_concept",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg"
+  ],
+  "primary_cta": {
+    "label": "Open the LDL (Friedewald) calculator",
+    "href": "/tools/ldl-cholesterol-friedewald-calculator"
+  },
+  "body": "A standard lipid profile measures total cholesterol, HDL cholesterol and triglycerides; LDL cholesterol is usually calculated from them with the Friedewald formula: LDL = total cholesterol − HDL cholesterol − triglycerides ÷ 5 in mg/dL, or − triglycerides ÷ 2.2 in mmol/L. The formula is used only when triglycerides are below 400 mg/dL (4.5 mmol/L), and it reads too low when LDL is low and triglycerides are raised; there the Martin-Hopkins or Sampson equation, or a directly measured LDL, is more accurate. Fasting is not routinely needed, and non-HDL cholesterol (total minus HDL) needs no formula at all; the Cardiological Society of India (CSI) guidelines make it a co-primary target alongside LDL.\n\n## What each value measures\n\nCholesterol and triglycerides travel in lipoproteins. Chylomicrons from the gut and very-low-density lipoprotein (VLDL) from the liver are rich in triglyceride, LDL carries most of the cholesterol in the circulation, and HDL is anti-atherogenic. Each VLDL, intermediate-density lipoprotein (IDL), LDL and lipoprotein(a) particle carries a single apolipoprotein B-100 molecule.\n\n| Value | What it reflects | Points to remember |\n|---|---|---|\n| Total cholesterol | Cholesterol in all lipoproteins | Includes the cholesterol carried in lipoprotein(a), or Lp(a) |\n| HDL cholesterol | Cholesterol carried in HDL | Not affected by a meal |\n| Triglycerides | Triglyceride in VLDL and, after a meal, chylomicrons | Rise after food; high values make the LDL calculation unreliable |\n| LDL cholesterol | Cholesterol in LDL | Usually calculated; the value includes Lp(a) cholesterol |\n| Non-HDL cholesterol | Total minus HDL | LDL, remnant and Lp(a) cholesterol combined |\n| Remnant cholesterol | Total minus LDL minus HDL | Cholesterol in VLDL and IDL, plus chylomicron remnants after meals |\n\n## Fasting or non-fasting?\n\nA joint consensus statement of the European Atherosclerosis Society (EAS) and the European Federation of Clinical Chemistry and Laboratory Medicine (EFLM) recommends the routine use of non-fasting lipid profiles. It reports that the largest mean changes 1 to 6 hours after habitual meals are not clinically significant: triglycerides rise by 0.3 mmol/L (26 mg/dL); total, LDL and non-HDL cholesterol each fall by 0.2 mmol/L (8 mg/dL); and HDL cholesterol, apoA1, apoB and Lp(a) are not affected. The statement records that Denmark made non-fasting testing its standard in 2009 and that NICE endorsed it for primary prevention in 2014. In India, the CSI guidelines recommend non-fasting measurements for estimating risk and guiding treatment, and advise that everyone has a lipid profile by the age of 18.\n\nA fasting sample may still be considered when:\n\n- non-fasting triglycerides are above 5 mmol/L (440 mg/dL);\n- the patient is recovering from hypertriglyceridaemic pancreatitis;\n- a medicine that causes severe hypertriglyceridaemia is being started;\n- known hypertriglyceridaemia is being followed in a lipid clinic;\n- other tests that need fasting are requested at the same time.\n\nThe statement also proposes flags for laboratory reports. These are cut-points for marking a result as abnormal, not treatment targets.\n\n| Value | Flag a non-fasting result at |\n|---|---|\n| Triglycerides | 2 mmol/L (175 mg/dL) or more; 1.7 mmol/L (150 mg/dL) or more if fasting |\n| Total cholesterol | 5 mmol/L (190 mg/dL) or more |\n| LDL cholesterol | 3 mmol/L (115 mg/dL) or more |\n| Non-HDL cholesterol | 3.9 mmol/L (150 mg/dL) or more |\n| HDL cholesterol | 1 mmol/L (40 mg/dL) or less |\n| Lp(a) | 50 mg/dL or more |\n\nSeparate referral is advised for life-threatening values: triglycerides above 10 mmol/L (880 mg/dL), for the risk of pancreatitis; LDL cholesterol above 5 mmol/L (190 mg/dL) for possible heterozygous familial hypercholesterolaemia, and above 13 mmol/L (500 mg/dL) for possible homozygous disease; and Lp(a) above 150 mg/dL, for very high cardiovascular risk.\n\n## The Friedewald formula\n\nFriedewald, Levy and Fredrickson described the formula in Clinical Chemistry in 1972, from data on 448 patients. It estimates VLDL cholesterol as triglycerides divided by 5 (in mg/dL), which assumes a fixed ratio of triglyceride to VLDL cholesterol, and subtracts that estimate and HDL from total cholesterol:\n\n- **mg/dL:** LDL = total cholesterol − HDL cholesterol − (triglycerides ÷ 5)\n- **mmol/L:** LDL = total cholesterol − HDL cholesterol − (triglycerides ÷ 2.2)\n\nThe EAS/EFLM statement allows the calculation only when triglycerides are below 4.5 mmol/L (400 mg/dL). Below that level the result is similar to directly measured LDL in both fasting and non-fasting samples, although chylomicrons in a non-fasting sample can cause some underestimation.\n\n### Worked examples\n\n| Example | Inputs | Working | Result |\n|---|---|---|---|\n| 1 (mg/dL) | Total 220, HDL 45, triglycerides 150 | 220 − 45 − (150 ÷ 5) = 220 − 45 − 30 | LDL 145 mg/dL; non-HDL 175 mg/dL |\n| 2 (mmol/L) | Total 5.6, HDL 1.1, triglycerides 2.2 | 5.6 − 1.1 − (2.2 ÷ 2.2) = 5.6 − 1.1 − 1.0 | LDL 3.5 mmol/L; non-HDL 4.5 mmol/L |\n| 3 (mg/dL) | Total 260, HDL 35, triglycerides 520 | Not calculated: triglycerides are above 400 mg/dL | Use non-HDL (225 mg/dL) or a direct LDL |\n\nCheck the arithmetic with the [LDL (Friedewald) calculator](/tools/ldl-cholesterol-friedewald-calculator) and switch between mg/dL and mmol/L with the [medical unit converter](/tools/medical-unit-converter).\n\n## When Friedewald fails: the newer equations\n\nThe fixed divisor is the weak point. In hypertriglyceridaemia, triglycerides ÷ 5 is an unreliable estimate of VLDL cholesterol, and at low LDL the formula is biased downwards. In the study by Martin and colleagues, among samples with a Friedewald LDL below 70 mg/dL, directly measured LDL was also below 70 mg/dL in only 61.3% when triglycerides were 150 to 199 mg/dL and in 40.3% when they were 200 to 399 mg/dL. A patient can therefore appear to have reached an LDL goal without having done so.\n\n| Method | How it works | Where it helps |\n|---|---|---|\n| Friedewald (1972) | Fixed divisor for triglycerides (5 in mg/dL) | Valid below 400 mg/dL triglycerides; least accurate at low LDL with raised triglycerides |\n| Martin-Hopkins (JAMA, 2013) | Divides triglycerides by an adjustable factor read from a 180-cell table by triglyceride and non-HDL level | Built and validated in more than 1.3 million lipid profiles; the largest gain was in classifying LDL below 70 mg/dL; tested only below 400 mg/dL triglycerides |\n| Sampson (JAMA Cardiology, 2020) | A regression equation that uses only the standard panel, built against beta-quantification in 8,656 patients at the NIH Clinical Center | About as accurate at triglycerides up to 800 mg/dL as Friedewald is at lower levels |\n| Direct LDL measurement | LDL is measured, not calculated | Very high triglycerides, where calculation is unreliable |\n\nThe CSI guideline tables accept an LDL either measured directly or calculated with the Friedewald formula.\n\n## Non-HDL cholesterol\n\nNon-HDL cholesterol is total cholesterol minus HDL cholesterol, so it captures LDL, remnant and Lp(a) cholesterol in one number. It needs no formula, a meal changes it by only about 0.2 mmol/L, and it can be calculated whatever the triglyceride level. The EAS/EFLM statement calls remnant cholesterol a strong causal risk factor for cardiovascular disease, and the CSI guidelines describe non-HDL cholesterol as more predictive of atherosclerotic cardiovascular disease than LDL and make it a co-primary goal.\n\n| CSI risk category | LDL target | Non-HDL target |\n|---|---|---|\n| Low or moderate | Below 100 mg/dL | Below 130 mg/dL |\n| High | Below 70 mg/dL | Below 100 mg/dL |\n| Very high | Below 55 mg/dL | Below 85 mg/dL |\n\nThe CSI guidelines also advise measuring Lp(a) at least once in a lifetime and regard values above 50 mg/dL as elevated.\n\n## Secondary causes of dyslipidaemia\n\nBefore calling a lipid disorder primary, look for a secondary cause. The Endotext chapter on the approach to dyslipidaemia groups them as follows.\n\n| Group | Raised LDL cholesterol | Raised triglycerides |\n|---|---|---|\n| Diet and lifestyle | Saturated or trans fat, ketogenic diets | Alcohol, simple sugars |\n| Diseases | Hypothyroidism, cholestasis, nephrotic syndrome, pregnancy, Cushing's syndrome, anorexia nervosa | Obesity, diabetes, metabolic syndrome, hypothyroidism, chronic kidney failure, nephrotic syndrome, pregnancy, HIV, inflammatory disease |\n| Drugs | Glucocorticoids, retinoids, thiazide and loop diuretics, ciclosporin, tacrolimus, protease inhibitors, SGLT2 inhibitors | Oral oestrogens, tamoxifen, raloxifene, glucocorticoids, retinoids, beta-blockers, thiazide and loop diuretics, protease inhibitors, ciclosporin, sirolimus, tacrolimus, atypical antipsychotics |\n\nFor a raised LDL the chapter advises a diet history, a review of medicines and a thyroid-stimulating hormone (TSH) level to exclude hypothyroidism. The CSI guidelines name hypothyroidism, poorly controlled diabetes and Cushing's syndrome as the common endocrine causes; see [endocrinology for UPSC CMS](/blog/medicine-endocrinology-upsc-cms) and the [type 2 diabetes deep dive](/blog/deep-dive-diabetes-mellitus-type2).\n\n## Clues to familial hypercholesterolaemia\n\nFamilial hypercholesterolaemia (FH) is caused by a pathogenic variant in LDLR, APOB or PCSK9 (gain of function), or rarely by variants in both copies of LDLRAP1. Heterozygous FH was traditionally put at 1 in 500 people, but GeneReviews notes data suggesting it may be as common as about 1 in 250.\n\nSuspect FH when you see:\n\n- an untreated LDL cholesterol above 190 mg/dL (4.9 mmol/L) or a total cholesterol above 310 mg/dL (8 mmol/L) in an adult;\n- an LDL above 160 mg/dL in a child, particularly with a first-degree relative who has hyperlipidaemia;\n- tendon xanthomas, xanthelasma, or corneal arcus before the age of 45;\n- premature coronary artery disease in the patient or a relative, usually defined as before 55 in men and before 65 in women;\n- relatives with lipid disorders or on lipid-lowering medicine.\n\nHomozygous FH produces an LDL above 500 mg/dL. Clinical scores include the Simon Broome, Dutch Lipid Clinic Network (DLCN) and MEDPED criteria; the CSI guidelines read a DLCN score above 8 as definite FH and 6 to 8 as probable FH, with genetic testing confirmatory. They cite studies finding FH in 15% to 20% of Indians with premature coronary artery disease and recommend cascade screening of family members once a case is diagnosed.\n\n## The Indian context\n\nThe ICMR-INDIAB national survey studied 113,043 people in 31 states, union territories and the National Capital Territory between 2008 and 2020. It reported dyslipidaemia in 81.2%, the highest of the metabolic conditions it measured; hypertension was found in 35.5% and diabetes in 11.4%.\n\n## How this is examined\n\nLipid questions in CMS and NEET PG tend to test a handful of points:\n\n- calculating LDL or VLDL cholesterol from a given total cholesterol, HDL and triglyceride level;\n- the triglyceride level above which the Friedewald formula is not valid (400 mg/dL, or 4.5 mmol/L);\n- the definition of non-HDL cholesterol;\n- a young adult with tendon xanthomas, a very high LDL and a family history of early heart attacks (FH, for example from an LDLR variant);\n- matching secondary causes, such as hypothyroidism, nephrotic syndrome, cholestasis and drugs, with the lipid they raise;\n- whether a fasting sample is needed.\n\nPractise with [general medicine questions](/questions?exam=cms&subject=general-medicine).\n\n## Common mistakes\n\n- Applying the Friedewald formula when triglycerides are 400 mg/dL (4.5 mmol/L) or higher.\n- Mixing units: the triglyceride divisor is 5 for mg/dL and 2.2 for mmol/L.\n- Trusting a low calculated LDL in a patient with raised triglycerides.\n- Insisting on a fasting sample for routine testing.\n- Labelling a disorder primary without checking for hypothyroidism and other secondary causes.\n- Missing FH in a young patient with a very high LDL and an affected family, and forgetting cascade screening of relatives.\n\n## Key points\n\n- Measured: total cholesterol, HDL cholesterol and triglycerides. Calculated: LDL, non-HDL and remnant cholesterol.\n- Friedewald: LDL = total − HDL − triglycerides ÷ 5 (mg/dL) or ÷ 2.2 (mmol/L), only when triglycerides are below 400 mg/dL (4.5 mmol/L).\n- The formula underestimates LDL when LDL is low and triglycerides are raised; the Martin-Hopkins and Sampson equations do better, and a direct LDL covers very high triglycerides.\n- Non-fasting samples are fine for routine testing; a meal shifts most values by only 0.2 to 0.3 mmol/L.\n- Non-HDL cholesterol is total minus HDL, and the CSI guidelines make it a co-primary target.\n- An untreated LDL above 190 mg/dL, xanthomas and premature coronary disease in the family point to FH.",
+  "faqs": [
+    {
+      "q": "What is the Friedewald formula for LDL cholesterol?",
+      "a": "LDL = total cholesterol − HDL cholesterol − triglycerides ÷ 5 when values are in mg/dL, or − triglycerides ÷ 2.2 when they are in mmol/L. The triglyceride term estimates VLDL cholesterol."
+    },
+    {
+      "q": "When is the Friedewald formula not valid?",
+      "a": "When triglycerides are 400 mg/dL (4.5 mmol/L) or higher. It also underestimates LDL when LDL is low and triglycerides are raised, where the Martin-Hopkins or Sampson equation, or a directly measured LDL, is more accurate."
+    },
+    {
+      "q": "Is fasting required for a lipid profile test?",
+      "a": "Not routinely. The EAS/EFLM consensus and the CSI guidelines support non-fasting testing, because a usual meal changes most values only slightly. A fasting sample may be considered when non-fasting triglycerides are above 5 mmol/L (440 mg/dL) or after hypertriglyceridaemic pancreatitis."
+    },
+    {
+      "q": "What is non-HDL cholesterol?",
+      "a": "It is total cholesterol minus HDL cholesterol, so it contains LDL, remnant and Lp(a) cholesterol. It needs no formula, is barely changed by a meal and is a co-primary target in the CSI guidelines."
+    },
+    {
+      "q": "What LDL level suggests familial hypercholesterolaemia?",
+      "a": "An untreated LDL above 190 mg/dL (4.9 mmol/L) in an adult, or above 160 mg/dL in a child, especially with tendon xanthomas, early corneal arcus or premature coronary disease in the family. Homozygous FH gives an LDL above 500 mg/dL."
+    },
+    {
+      "q": "What are the LDL targets in the CSI dyslipidaemia guidelines?",
+      "a": "Below 100 mg/dL for low and moderate risk, below 70 mg/dL for high risk and below 55 mg/dL for very high risk, with matching non-HDL targets of below 130, 100 and 85 mg/dL."
+    }
+  ],
+  "references": [
+    {
+      "label": "Nordestgaard BG, Langsted A, Mora S, et al. Fasting is not routinely required for determination of a lipid profile (EAS and EFLM consensus) - European Heart Journal (2016), PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4929379/"
+    },
+    {
+      "label": "Friedewald WT, Levy RI, Fredrickson DS. Estimation of the concentration of low-density lipoprotein cholesterol in plasma, without use of the preparative ultracentrifuge - Clinical Chemistry (1972), PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/4337382/"
+    },
+    {
+      "label": "Martin SS, Blaha MJ, Elshazly MB, et al. Comparison of a novel method vs the Friedewald equation for estimating LDL cholesterol from the standard lipid profile - JAMA (2013), PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4226221/"
+    },
+    {
+      "label": "Sampson M, Ling C, Sun Q, et al. A new equation for calculation of low-density lipoprotein cholesterol in patients with normolipidemia and/or hypertriglyceridemia - JAMA Cardiology (2020), PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7240357/"
+    },
+    {
+      "label": "Introduction to Lipids and Lipoproteins - Endotext, NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK305896/"
+    },
+    {
+      "label": "Approach to the Patient with Dyslipidemia - Endotext, NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK326736/"
+    },
+    {
+      "label": "Familial Hypercholesterolemia - GeneReviews, NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK174884/"
+    },
+    {
+      "label": "Sawhney JPS, Ramakrishnan S, Madan K, et al. CSI clinical practice guidelines for dyslipidemia management: executive summary - Indian Heart Journal (2024), PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11019331/"
+    },
+    {
+      "label": "Anjana RM, Unnikrishnan R, Deepa M, et al. Metabolic non-communicable disease health report of India: the ICMR-INDIAB national cross-sectional study (ICMR-INDIAB-17) - Lancet Diabetes and Endocrinology (2023), PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37301218/"
+    }
+  ],
+  "sources_checked": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4929379/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Fasting%20is%20not%20routinely%20required%20for%20determination%20of%20a%20lipid%20profile%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:4337382%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Estimation%20of%20the%20concentration%20of%20low-density%20lipoprotein%20cholesterol%20in%20plasma%22%20AND%20AUTH:%22Friedewald%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4226221/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Comparison%20of%20a%20novel%20method%20vs%20the%20Friedewald%20equation%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:24240933%20AND%20SRC:MED&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7240357/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22A%20New%20Equation%20for%20Calculation%20of%20Low-Density%20Lipoprotein%20Cholesterol%22&resultType=core&format=json",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK305896/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK326736/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK174884/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11019331/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Cardiological%20Society%20of%20India%22%20AND%20(dyslipidemia%20OR%20dyslipidaemia)%20AND%20guideline&resultType=core&format=json&pageSize=15",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:37301218%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Metabolic%20non-communicable%20disease%20health%20report%20of%20India%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%222018%20AHA%2FACC%22%20AND%20TITLE:%22Management%20of%20Blood%20Cholesterol%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7403606/"
+  ],
+  "notes": "Facts most worth double-checking: the EAS/EFLM post-meal changes, fasting indications, report flags and referral thresholds (abstract and Table 4 of the 2016 consensus statement); the Martin 2013 concordance figures (61.3% and 40.3% for Friedewald at triglycerides of 150-199 and 200-399 mg/dL); the 448-patient derivation of the Friedewald formula, which comes from the Martin paper because the 1972 record has no abstract; and the CSI targets in Table 1 of the executive summary (the extremely-high-risk category sits in a figure I could not read, so it is left out). The ICMR-INDIAB figure of 81.2% is from the Europe PMC abstract, whose denominator is garbled and which does not define dyslipidaemia (the full paper is paywalled), so a reviewer with access should confirm the definition. NICE NG238 and NICE CKS pages and the AHA journals site refused my fetcher, and the 2018 AHA/ACC guideline's recommendations appear only as images on PubMed Central, so NICE appears only as reported by the EAS/EFLM statement and no AHA/ACC recommendation is used. The Sampson equation itself is not reproduced to avoid a transcription error, and 'NIH Clinical Center' describes where it was built rather than an official name. The Friedewald and ICMR-INDIAB references point to PubMed pages, which refused my fetcher (cookie wall); both records were read through the Europe PMC API addresses listed in sources_checked. Worked examples use invented values with checked arithmetic. No warnings were raised; every mg/dL and mmol/L figure in the text is a laboratory value, target or threshold, not a dose, and no statin or other drug dose appears.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

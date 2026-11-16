@@ -1,0 +1,117 @@
+{
+  "slug": "chi-square-test-explained",
+  "title": "Chi-Square Test Explained: Formula, Worked Example and Yates",
+  "description": "How the chi-square test works: expected counts, the formula, degrees of freedom, a 2×2 example by hand, Yates' correction, Fisher's and McNemar's tests.",
+  "excerpt": "When to use the chi-square test, how to work out expected counts and χ² by hand for a 2 × 2 table, when Yates' correction, Fisher's exact test or McNemar's test fits better, and how UPSC CMS asks it.",
+  "category": "Subject Prep",
+  "subcategory": "Biostatistics",
+  "tags": [
+    "chi-square test",
+    "biostatistics",
+    "yates correction",
+    "fisher's exact test",
+    "mcnemar test",
+    "hypothesis testing",
+    "psm"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "medical_explainer",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg"
+  ],
+  "primary_cta": {
+    "label": "Open the chi-square calculator",
+    "href": "/tools/chi-square-test-calculator"
+  },
+  "body": "The chi-square (χ²) test asks whether two categorical variables are associated, for example whether chronic cough is more common in tobacco users than in non-users. It compares the count observed in each cell of a table with the count expected if there were no association: χ² = Σ (O − E)² ÷ E, with (rows − 1) × (columns − 1) degrees of freedom. A 2 × 2 table has 1 degree of freedom, and a χ² above 3.84 means p < 0.05. The test needs counts from independent subjects and large enough expected counts; with small expected counts use Fisher's exact test, and with paired data use McNemar's test.\n\n## When to use the chi-square test\n\nUse it when both variables are categorical and you have counted how many subjects fall into each combination of categories: exposed or not against diseased or not, vaccinated or not against infected or not, or blood group against a diagnosis. It is a non-parametric test and does not need equal variances in the groups, but it has its own conditions, set out in the reviews by McHugh and by Kim:\n\n- the cells hold counts (frequencies), never percentages, means or rates;\n- each subject contributes to one cell only, so the groups are independent;\n- the categories are mutually exclusive;\n- the expected counts are large enough: no more than 20% of cells with an expected count below 5, and none below 1.\n\n| Question and data | Usual test |\n|---|---|\n| Independent groups, categorical outcome, adequate expected counts | Chi-square test |\n| 2 × 2 table with small expected counts | Fisher's exact test |\n| Paired yes/no data: before and after, two tests on the same patients, matched pairs | McNemar's test |\n| Proportions across ordered categories, such as age bands | Chi-square test for trend |\n| Means of two independent groups | Unpaired t-test |\n| Agreement between two observers | Cohen's kappa |\n\n## The null hypothesis and expected counts\n\nThe null hypothesis is independence: the proportion with the outcome is the same in every group, and any difference seen in the sample is due to chance. If that were true, the count expected in each cell would be:\n\n**Expected count = (row total × column total) ÷ grand total**\n\nExpected counts are rarely whole numbers, and that is fine. The test asks whether the observed counts stray from them by more than chance would usually allow.\n\n## The formula and degrees of freedom\n\nFor every cell, subtract the expected from the observed count, square the difference and divide by the expected count; then add up all the cells:\n\n**χ² = Σ (O − E)² ÷ E**\n\nDegrees of freedom (df) = (number of rows − 1) × (number of columns − 1). A 2 × 2 table has 1 df, a 2 × 4 table 3 and a 3 × 3 table 4. In a 2 × 2 table, once the row and column totals are fixed, only one cell is free to vary; the other three follow from it.\n\nCompare the calculated χ² with the critical value for its df. These values are from the NIST/SEMATECH e-Handbook of Statistical Methods:\n\n| df | p = 0.05 | p = 0.01 | p = 0.001 |\n|---|---|---|---|\n| 1 | 3.841 | 6.635 | 10.828 |\n| 2 | 5.991 | 9.210 | 13.816 |\n| 3 | 7.815 | 11.345 | 16.266 |\n| 4 | 9.488 | 13.277 | 18.467 |\n\nA χ² larger than the value in a column means p is smaller than that column's level.\n\n## Worked example: a 2 × 2 table by hand\n\nIn an illustrative survey (the numbers are invented for teaching), 100 tobacco users and 100 non-users were asked about chronic cough.\n\n| | Cough | No cough | Total |\n|---|---|---|---|\n| Tobacco users | 30 | 70 | 100 |\n| Non-users | 15 | 85 | 100 |\n| Total | 45 | 155 | 200 |\n\n**Step 1: state the hypotheses.** Null: chronic cough is equally common in both groups. Alternative: it is not.\n\n**Step 2: work out the expected counts.** Tobacco users with cough: 100 × 45 ÷ 200 = 22.5. Tobacco users without cough: 100 × 155 ÷ 200 = 77.5. The non-user row has the same totals, so its expected counts are also 22.5 and 77.5. All four are well above 5.\n\n**Step 3: add up each cell's contribution.**\n\n| Cell | O | E | O − E | (O − E)² ÷ E |\n|---|---|---|---|---|\n| Users, cough | 30 | 22.5 | +7.5 | 56.25 ÷ 22.5 = 2.500 |\n| Users, no cough | 70 | 77.5 | −7.5 | 56.25 ÷ 77.5 = 0.726 |\n| Non-users, cough | 15 | 22.5 | −7.5 | 56.25 ÷ 22.5 = 2.500 |\n| Non-users, no cough | 85 | 77.5 | +7.5 | 56.25 ÷ 77.5 = 0.726 |\n| **Total** | | | | **χ² = 6.45** |\n\n**Step 4: decide.** With 1 df, 6.45 is above 3.841 but below 6.635, so p lies between 0.01 and 0.05 (software gives p = 0.011). Reject the null hypothesis at the 5% level.\n\n**Step 5: describe the size of the effect.** Cough affected 30% of users and 15% of non-users: a difference of 15 percentage points and a relative risk of 2.0. The [relative risk calculator](/tools/relative-risk-odds-ratio-calculator) gives its 95% confidence interval as 1.15 to 3.48.\n\nTwo shortcuts save time. In any 2 × 2 table, O − E has the same size in all four cells (7.5 here), so you work it out once. And the cell-by-cell sum equals N(ad − bc)² ÷ [(a + b)(c + d)(a + c)(b + d)]: 200 × (30 × 85 − 70 × 15)² ÷ (100 × 100 × 45 × 155) = 200 × 1,500² ÷ 69,750,000 = 6.45. The [chi-square calculator](/tools/chi-square-test-calculator) shows this working with and without Yates' correction.\n\nFor a 2 × 2 table, the chi-square test and the z test for the difference between two proportions give the same answer: z = 2.54 here, and 2.54² = 6.45. The Critical Care statistics review by Bewick and colleagues shows the same equivalence with its own data.\n\n## Yates' continuity correction\n\nCounts are whole numbers but the chi-square distribution is continuous, so in a small 2 × 2 table the uncorrected statistic is only a rough approximation. Yates' correction improves it by shrinking each |O − E| by 0.5 before squaring:\n\n**χ² (Yates) = Σ (|O − E| − 0.5)² ÷ E**\n\nIn the example, (7.5 − 0.5)² = 49, so χ² = 2 × (49 ÷ 22.5) + 2 × (49 ÷ 77.5) = 4.356 + 1.265 = 5.62, p = 0.018. The conclusion stands.\n\n- It is used for 2 × 2 tables (1 df).\n- It lowers χ² and raises p, making the test more conservative.\n- In large samples it changes little; in small ones it can move a result across the 0.05 line.\n- Its use is debated, and some statisticians regard it as overly conservative. With small numbers in a 2 × 2 table, Hazra and Gogtay advise Fisher's exact test instead.\n\n## Small expected counts: Fisher's exact test\n\nWhen more than 20% of cells have an expected count below 5, or any cell is below 1, the chi-square approximation cannot be trusted. A 2 × 2 table has four cells, so a single expected count below 5 already breaks the rule. Check the expected counts, not the observed ones.\n\nFisher's exact test does not approximate. Holding the row and column totals fixed, it uses the hypergeometric distribution to find the probability of the observed table and of every more extreme one, so it is valid at any sample size. It is usually applied to 2 × 2 tables; for bigger tables, combine categories where that makes clinical sense or use an extension such as the Freeman-Halton test.\n\nAn illustrative pilot study shows why this matters. A complication occurred in 1 of 10 patients treated by method A and in 6 of 10 treated by method B. The expected count in each complication cell is 10 × 7 ÷ 20 = 3.5, below 5.\n\n| Analysis | Result |\n|---|---|\n| Uncorrected chi-square | χ² = 5.49, p = 0.019 |\n| Chi-square with Yates' correction | χ² = 3.52, p = 0.061 |\n| Fisher's exact test, two-sided | p = 0.057 |\n\nThe uncorrected test overstates the evidence. The corrected statistic lands close to the exact p-value, which is what the correction is meant to do.\n\n## Paired data: McNemar's test\n\nWhen the same people are classified twice (before and after teaching, or by two tests), or each case is matched with a control, the observations are not independent and the ordinary chi-square test is invalid. McNemar's test uses only the discordant pairs, b and c: the subjects whose classification differs between the two occasions.\n\n**χ² = (b − c)² ÷ (b + c)**, with 1 df; the continuity-corrected form is (|b − c| − 1)² ÷ (b + c).\n\nThe concordant pairs do not enter the calculation. With few discordant pairs (the traditional advice is b + c below 25), use the exact binomial version. In a 2013 simulation study, Fagerland and colleagues found that the continuity-corrected version performed poorly; they recommended a mid-p exact test, or the uncorrected test where small excesses over the nominal significance level are acceptable.\n\nAn invented example: 100 interns answer the same question on hand hygiene before and after a teaching session.\n\n| | After: correct | After: wrong | Total |\n|---|---|---|---|\n| Before: correct | 50 | 6 | 56 |\n| Before: wrong | 20 | 24 | 44 |\n| Total | 70 | 30 | 100 |\n\nCorrect answers rose from 56% to 70%. The discordant pairs are 6 and 20, so χ² = (20 − 6)² ÷ 26 = 196 ÷ 26 = 7.54, p = 0.006 (with the correction, 169 ÷ 26 = 6.50, p = 0.011). Analysing the 200 answers as two independent groups of 100 would be wrong, because every intern appears in both.\n\n## How to report a chi-square test\n\n- Name the test: chi-square with or without Yates' correction, Fisher's exact or McNemar's.\n- Give the counts and percentages for each group.\n- Give χ², its df and the p-value.\n- Add an effect measure with its 95% confidence interval (risk difference, relative risk or odds ratio) and, if useful, a strength measure such as Cramér's V, which equals phi in a 2 × 2 table.\n\nFor the worked example: \"Chronic cough was reported by 30 of 100 tobacco users (30%) and 15 of 100 non-users (15%) (χ² = 6.45, df = 1, p = 0.011; relative risk 2.0, 95% CI 1.15 to 3.48).\" Phi = √(χ² ÷ N) = √(6.45 ÷ 200) = 0.18, a weak association by McHugh's benchmarks. The p-value alone says nothing about how strong an association is, and the ICMJE recommendations ask authors to give confidence intervals rather than rely on p-values alone.\n\n## How this is examined\n\nIn UPSC CMS the chi-square test turns up in the PSM section of Paper II, mostly as a choice of test rather than a long calculation. Past papers show these patterns:\n\n- **Choosing the test from the type of data:** obesity as a significant risk factor for breast cancer (2017: the chi-square test, as both variables are categorical); comparing mean haemoglobin between two groups of antenatal mothers (2019: the unpaired t-test, with chi-square as a distractor); the relationship between birth rate and maternal haemoglobin (2014: correlation and regression, with the standard error of the difference between two proportions as a distractor).\n- **Agreement is not association:** yes/no agreement between two observers is measured by the kappa coefficient (2018). The [Cohen's kappa calculator](/tools/cohens-kappa-calculator) shows the working.\n- **Short calculations:** the expected count for one cell, df for an r × c table, and whether a χ² value passes 3.84.\n- **Which variant fits:** Fisher's exact test for small expected counts, McNemar's test for before-and-after data, and Yates' correction for 2 × 2 tables only.\n\nUPSC CMS is a pen-and-paper exam answered on an OMR sheet, so practise the arithmetic by hand, then try [PSM practice questions](/questions?exam=cms&subject=psm).\n\n## Common mistakes\n\n- Putting percentages, means or rates into the table instead of counts.\n- Running an ordinary chi-square test on before-and-after or matched data.\n- Checking the small-numbers rule against observed counts instead of expected counts.\n- Reading a large χ² or a tiny p-value as a strong or important association.\n- Applying Yates' correction to tables larger than 2 × 2.\n- Taking df from the sample size instead of from the rows and columns.\n- Treating a significant association as proof of cause.\n\n## Key points\n\n- The chi-square test asks whether two categorical variables are associated, using counts.\n- Expected count = row total × column total ÷ grand total; χ² = Σ (O − E)² ÷ E; df = (r − 1)(c − 1).\n- In a 2 × 2 table, df = 1 and the 5% critical value is 3.84.\n- No more than 20% of expected counts below 5 and none below 1; otherwise use Fisher's exact test or combine categories.\n- Yates' correction subtracts 0.5 from each |O − E| in a 2 × 2 table and makes the test more conservative.\n- McNemar's test is for paired yes/no data and uses only the discordant pairs.\n- Report the size of the effect with its confidence interval, not just the p-value.",
+  "faqs": [
+    {
+      "q": "What is the chi-square test used for?",
+      "a": "It tests whether two categorical variables are associated, or whether a proportion differs between independent groups, by comparing the observed counts with the counts expected if there were no association. It shows whether an association is likely to be more than chance, not how strong it is."
+    },
+    {
+      "q": "How do you calculate the expected frequency in a chi-square test?",
+      "a": "Multiply the cell's row total by its column total and divide by the grand total. With 100 people in a row, 45 people with the outcome and 200 in all, the expected count is 100 × 45 ÷ 200 = 22.5."
+    },
+    {
+      "q": "How are degrees of freedom calculated for a chi-square test?",
+      "a": "Degrees of freedom = (rows − 1) × (columns − 1), so a 2 × 2 table has 1 and a 3 × 3 table has 4. With 1 degree of freedom the critical value at p = 0.05 is 3.841."
+    },
+    {
+      "q": "When should Yates' correction be used?",
+      "a": "Only for 2 × 2 tables, mainly when numbers are small. It subtracts 0.5 from each |O − E| before squaring, which lowers χ² and makes the test more conservative. In large samples it makes little difference, and with small expected counts Fisher's exact test is preferred."
+    },
+    {
+      "q": "When should Fisher's exact test be used instead of the chi-square test?",
+      "a": "When more than 20% of cells have an expected count below 5 or any cell is below 1; in a 2 × 2 table that means any expected count below 5. Fisher's test calculates an exact probability and is valid at any sample size."
+    },
+    {
+      "q": "What is the difference between the chi-square test and McNemar's test?",
+      "a": "The chi-square test compares independent groups. McNemar's test is for paired yes/no data, such as the same patients before and after an intervention, and uses only the discordant pairs: χ² = (b − c)² ÷ (b + c) with 1 degree of freedom."
+    }
+  ],
+  "references": [
+    {
+      "label": "Kim HY. Statistical notes for clinical researchers: Chi-squared test and Fisher's exact test. Restorative Dentistry & Endodontics, 2017 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5426219/"
+    },
+    {
+      "label": "McHugh ML. The chi-square test of independence. Biochemia Medica, 2013 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3900058/"
+    },
+    {
+      "label": "Bewick V, Cheek L, Ball J. Statistics review 8: Qualitative data - tests of association. Critical Care, 2004 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC420070/"
+    },
+    {
+      "label": "Hazra A, Gogtay N. Biostatistics Series Module 4: Comparing Groups - Categorical Variables. Indian Journal of Dermatology, 2016 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4966396/"
+    },
+    {
+      "label": "Hazra A, Gogtay N. Biostatistics Series Module 3: Comparing Groups: Numerical Variables. Indian Journal of Dermatology, 2016 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4885176/"
+    },
+    {
+      "label": "Fagerland MW, Lydersen S, Laake P. The McNemar test for binary matched-pairs data: mid-p and asymptotic are better than exact conditional. BMC Medical Research Methodology, 2013 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3716987/"
+    },
+    {
+      "label": "Critical Values of the Chi-Square Distribution - NIST/SEMATECH e-Handbook of Statistical Methods",
+      "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3674.htm"
+    },
+    {
+      "label": "2 by 2 Chi-square Test (Four-fold Contingency Table) - StatsDirect statistical software help",
+      "url": "https://statsdirect.co.uk/help/chi_square_tests/22.htm"
+    },
+    {
+      "label": "McHugh ML. Interrater reliability: the kappa statistic. Biochemia Medica, 2012 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3900052/"
+    },
+    {
+      "label": "Preparing a Manuscript for Submission to a Medical Journal (Statistics) - International Committee of Medical Journal Editors (ICMJE)",
+      "url": "https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html"
+    }
+  ],
+  "sources_checked": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Statistical%20notes%20for%20clinical%20researchers%22%20AND%20AUTH:%22Kim%20HY%22%20AND%20(TITLE:%22Fisher%22%20OR%20TITLE:%22McNemar%22%20OR%20TITLE:%22chi-squared%22)&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5426219/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20chi-square%20test%20of%20independence%22%20AND%20AUTH:%22McHugh%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3900058/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Statistics%20review%208%22%20AND%20AUTH:%22Bewick%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC420070/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Biostatistics%20Series%20Module%22%20AND%20AUTH:%22Hazra%22&resultType=core&format=json&pageSize=20",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4966396/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4885176/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22McNemar%20test%20for%20binary%20matched-pairs%20data%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3716987/",
+    "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3674.htm",
+    "https://statsdirect.co.uk/help/chi_square_tests/22.htm",
+    "https://openstax.org/books/introductory-statistics-2e/pages/11-3-test-of-independence",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Interrater%20reliability%3A%20the%20kappa%20statistic%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3900052/",
+    "https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html"
+  ],
+  "notes": "All worked examples use invented numbers, and every statistic and p-value was calculated by the writer (chi-square with 1 df; hypergeometric probabilities for Fisher's test), so please recheck: 6.45 (p 0.011) and Yates 5.62 (p 0.018) for the main table, 5.49 / 3.52 / Fisher 0.057 for the 1-of-10 versus 6-of-10 table, and McNemar 7.54 (corrected 6.50) for the intern example. BMJ's Statistics at Square One returned 403 and Penn State's course notes failed on a certificate error, so the Yates formula in text comes from the StatsDirect help page (a statistics software manual, the weakest source here) and Hazra and Gogtay's description; no opened source writes out the 2 × 2 shortcut N(ad − bc)² ÷ [(a + b)(c + d)(a + c)(b + d)], so the article shows that it reproduces the cell-by-cell result rather than citing it. Sources differ on the McNemar small-sample threshold (Hazra and Gogtay: exact binomial test when b + c is below 25; Bewick: at least 10 discordant pairs) and on whether Fisher's test is only for 2 × 2 tables (McHugh) or extends to larger ones (Bewick; Hazra and Gogtay name the Freeman-Halton extension); the article uses the more cautious wording. The relative risk interval (1.15 to 3.48) uses the standard log method, as in the site's relative risk calculator. UPSC CMS question years (2014, 2017, 2018 and 2019, all Paper II) come from the platform's extracted text of the official papers and were not re-read from UPSC's PDF files. Calling phi = 0.18 'weak' rests on McHugh's statement that a value of 0.26 is a weak association.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

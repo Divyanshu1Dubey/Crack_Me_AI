@@ -1,0 +1,125 @@
+{
+  "slug": "confidence-intervals-explained",
+  "title": "95% Confidence Interval Explained: Meaning, Formula, Pitfalls",
+  "description": "What a 95% confidence interval really means, how to calculate one for a mean, a proportion (Wald vs Wilson) and a relative risk, and the misreadings to avoid.",
+  "excerpt": "A 95% confidence interval shows how precise an estimate is. Learn its correct meaning, the formulas for means, proportions and relative risks, why the Wilson interval is safer than the Wald, and how to read intervals that cross 1 or 0.",
+  "category": "Subject Prep",
+  "subcategory": "Biostatistics",
+  "tags": [
+    "confidence interval",
+    "biostatistics",
+    "p-value",
+    "standard error",
+    "wilson interval",
+    "relative risk",
+    "psm"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "medical_explainer",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg"
+  ],
+  "primary_cta": {
+    "label": "Open the confidence interval calculator",
+    "href": "/tools/confidence-interval-proportion-calculator"
+  },
+  "body": "A 95% confidence interval (CI) is a range, calculated from sample data, that shows how precisely a study has estimated a value such as a mean, a proportion or a relative risk. The 95% describes the method: if the study were repeated many times and an interval calculated each time, about 95% of those intervals would contain the true population value. It does not mean that this particular interval has a 95% probability of containing it. Most intervals are built as estimate ± 1.96 × standard error. A relative risk or odds ratio whose interval includes 1, or a difference whose interval includes 0, is compatible with no effect at the 5% level.\n\n## What the 95% really means\n\nA study measures a sample, not the whole population, so its estimate carries sampling error, and the interval puts a margin around it. Think of the method as a net cast again and again: across many repetitions, 95% of the nets would catch the true value, but any single interval either contains it or does not. Greenland and colleagues, in their guide to misinterpretations, call the 95% a coverage probability: a property of the procedure, not of one interval.\n\nTwo readings are useful in practice. The values inside the interval are more compatible with the data, given the statistical model, than the values outside it. And the 95% interval is, in effect, the range of values that a test at the 5% level would not reject: each value inside it gives p > 0.05 when tested as the null hypothesis.\n\n| Misreading | Why it is wrong |\n|---|---|\n| There is a 95% chance that this interval contains the true value. | The 95% refers to the method over many studies. A calculated interval either contains the true value or does not; a probability for one interval needs a Bayesian credible interval. |\n| 95% of the patients' values lie within the interval. | That describes a reference range (about mean ± 2 SD). A CI describes how precisely the mean or another estimate is known. |\n| Values outside the interval have been ruled out. | The interval depends on model assumptions, and the 95% cut-off is a convention. |\n| Overlapping intervals mean no significant difference. | Overlapping intervals can still go with p < 0.05 for the difference, so test the difference directly. Intervals that do not overlap do imply p < 0.05. |\n| 95% of future studies will find an estimate inside this interval. | The 95% refers to covering the true value, not future estimates; in Greenland and colleagues' example the chance was about 83%. |\n| An interval that excludes the null is more precise. | Precision is shown by the width of the interval, not by where it sits. |\n\n## The general recipe\n\nMost confidence intervals share one structure:\n\n**Estimate ± multiplier × standard error (SE)**\n\nThe multiplier comes from the standard normal distribution:\n\n| Confidence level | Multiplier (z) |\n|---|---|\n| 90% | 1.645 |\n| 95% | 1.96 |\n| 99% | 2.576 |\n\nThree things widen an interval: a higher confidence level, a smaller sample and more variable data (Hazra, 2017). The 1.96 comes from the normal curve: in a normal distribution, 95% of values lie within 1.96 standard deviations (SD) of the mean, about 68% within 1 SD and 95.4% within 2 SD, as Hazra and Gogtay's biostatistics series in the Indian Journal of Dermatology sets out.\n\n## Confidence interval for a mean\n\nThe SE of a mean is SD ÷ √n. For a large sample, the 95% CI is the mean ± 1.96 × SE. For a small sample, the multiplier comes instead from the t distribution with n − 1 degrees of freedom; for 25 observations it is 2.064.\n\nWorked example (invented numbers): in 100 adults, the mean systolic blood pressure is 128 mm Hg with an SD of 15 mm Hg.\n\n1. SE = 15 ÷ √100 = 1.5 mm Hg.\n2. 95% CI = 128 ± 1.96 × 1.5 = 128 ± 2.94, that is 125.1 to 130.9 mm Hg.\n3. With only 25 adults and the same SD, SE = 15 ÷ 5 = 3.0, and the interval widens to 128 ± 2.064 × 3.0, about 121.8 to 134.2 mm Hg.\n\nDo not confuse this with mean ± 1.96 SD (98.6 to 157.4 mm Hg), the range expected to hold about 95% of individual readings if they follow a normal distribution. As Altman and Bland explain in the BMJ, the SD describes how widely the measurements are scattered, while the SE shows how precisely the mean is estimated. The [mean, SD and confidence interval calculator](/tools/mean-median-mode-sd-calculator) works this out from raw values.\n\n## Confidence interval for a proportion: Wald or Wilson\n\nThe textbook (Wald) interval is p ± z√[p(1 − p) ÷ n]. In an invented school survey, 40 of 200 adolescent girls are anaemic (p = 0.20): SE = √(0.20 × 0.80 ÷ 200) = √0.0008 = 0.0283, and 1.96 × 0.0283 = 0.055, so the 95% CI is 14.5% to 25.5%.\n\nThe Wald interval misbehaves with small samples or with proportions near 0% or 100%. Newcombe's 1998 comparison of seven methods found that simple methods have poor coverage and can produce clearly inappropriate intervals, such as limits below 0 or above 1, or an interval of zero width. The Wilson score interval avoids these problems:\n\n**[p + z²/2n ± z√(p(1 − p)/n + z²/4n²)] ÷ (1 + z²/n)**\n\nThe NIST/SEMATECH e-Handbook of Statistical Methods recommends it, noting that Agresti and Coull advised it for virtually all combinations of n and p; an exact binomial interval is another option for very small samples.\n\n| Data | Wald 95% CI | Wilson 95% CI |\n|---|---|---|\n| 40 of 200 (20%) | 14.5% to 25.5% | 15.0% to 26.1% |\n| 2 of 25 (8%) | −2.6% to 18.6% | 2.2% to 25.0% |\n| 0 of 20 (0%) | 0% to 0% | 0% to 16.1% |\n\nWith 200 people the two methods nearly agree. With 2 of 25 the Wald interval dips below zero, and with 0 of 20 it claims perfect precision, while the Wilson interval stays within 0% to 100% and is not symmetric around the observed proportion. The [confidence interval calculator for a proportion](/tools/confidence-interval-proportion-calculator) shows both.\n\n## Width, sample size and confidence level\n\nThe SE shrinks with the square root of n, so quadrupling the sample halves the width. With 160 of 800 (still 20%), SE = √(0.20 × 0.80 ÷ 800) = 0.0141, and the Wald interval narrows from 14.5–25.5% to 17.2–22.8%. A higher confidence level widens it: for 40 of 200, the 90% interval is 15.3% to 24.7% and the 99% interval is 12.7% to 27.3%.\n\nPlanning a prevalence survey runs this backwards. If d is the half-width you can accept, then d = z√[p(1 − p) ÷ n], so n = z²p(1 − p) ÷ d². The [sample size calculator](/tools/sample-size-calculator) does the arithmetic.\n\n## Confidence intervals and p-values\n\nA 95% CI and a two-sided test at the 5% level give the same verdict on the null hypothesis. If the 95% CI excludes the no-effect value, p < 0.05; if it includes it, p ≥ 0.05, as long as both are calculated by the same method. The interval adds what the p-value hides: how big the effect is and how precisely it has been estimated. That is why the ICMJE recommendations ask authors to present measures of uncertainty such as confidence intervals and to avoid relying solely on p-values.\n\nStatistical significance is not clinical importance. A very large study can give a narrow interval that excludes the null yet contains only trivial effects; a small study can give an interval that includes the null and also a large benefit. Judge the whole interval against the smallest difference that would matter to patients. Non-inferiority and equivalence trials are read this way, by where the interval lies relative to a margin set in advance.\n\nNear the 0.05 line, different approximate methods can disagree. For 20 of 100 versus 10 of 100, the uncorrected chi-square test gives p = 0.048 and the 95% CI for the risk difference is 0.2 to 19.8 percentage points, yet the usual 95% CI for the relative risk is 0.99 to 4.05. Evidence this close to the line is weak whichever side it falls.\n\n## Ratios crossing 1, differences crossing 0\n\nThe no-effect value depends on the measure, as the StatPearls chapter on hypothesis testing notes: 0 for differences and 1 for ratios.\n\n| Measure | No-effect value | Interval excludes it | Interval includes it |\n|---|---|---|---|\n| Difference in means, risk difference | 0 | p < 0.05 | p ≥ 0.05 |\n| Relative risk, odds ratio, hazard ratio | 1 | p < 0.05 | p ≥ 0.05 |\n\nRatio intervals are calculated on the log scale and then converted back, so they are not symmetric around the estimate. For a relative risk from a 2 × 2 table with cells a and b (exposed, with and without the outcome) and c and d (unexposed), the 95% CI is exp[ln RR ± 1.96 × SE], where SE(ln RR) = √[1/a − 1/(a + b) + 1/c − 1/(c + d)]. For an odds ratio, SE(ln OR) = √(1/a + 1/b + 1/c + 1/d).\n\n## Worked example: same relative risk, different precision\n\nTwo invented cohort studies each find that an exposure doubles the risk of an outcome.\n\n**Study A: 30 of 100 exposed and 15 of 100 unexposed people develop the outcome.**\n\n1. RR = 0.30 ÷ 0.15 = 2.0, and ln 2.0 = 0.693.\n2. SE(ln RR) = √(1/30 − 1/100 + 1/15 − 1/100) = √0.080 = 0.283.\n3. Limits on the log scale: 0.693 ± 1.96 × 0.283 = 0.693 ± 0.554, that is 0.139 to 1.248.\n4. Back-transform: exp(0.139) = 1.15 and exp(1.248) = 3.48, so RR = 2.0 (95% CI 1.15 to 3.48).\n5. Risk difference: 30% − 15% = 15 percentage points; SE = √(0.30 × 0.70 ÷ 100 + 0.15 × 0.85 ÷ 100) = 0.058, giving a 95% CI of 3.6 to 26.4 points.\n\n**Study B: 12 of 100 exposed and 6 of 100 unexposed people develop the outcome.**\n\n1. RR = 0.12 ÷ 0.06 = 2.0 again.\n2. SE(ln RR) = √(1/12 − 1/100 + 1/6 − 1/100) = √0.230 = 0.480.\n3. Limits on the log scale: 0.693 ± 0.940, that is −0.247 to 1.633.\n4. Back-transform: RR = 2.0 (95% CI 0.78 to 5.12). The risk difference is 6 points (95% CI −1.9 to 13.9).\n\nStudy A's intervals exclude 1 and 0; Study B's include them. Study B has not shown that the exposure is harmless: its data fit anything from a 22% lower risk to a roughly fivefold higher one. It is simply imprecise. Notice too that 2.0 sits nearer the lower limit than the upper one, the mark of a log-scale interval. The [relative risk and odds ratio calculator](/tools/relative-risk-odds-ratio-calculator) reproduces these intervals.\n\n## How this is examined\n\n- **Interpretation:** choose the correct statement about a 95% CI or spot a misreading (a probability for one interval, a reference range, overlap), and tell the SD from the SE.\n- **The normal curve behind 1.96:** past UPSC CMS Paper II questions asked what share of values lies within 1 SD of the mean (2009 and 2014) and within 2 SD (2012), and to which distribution the z score applies (2016).\n- **2 × 2 tables:** UPSC CMS has asked for the relative risk from a 2 × 2 table (2018 and 2019) and for the odds ratio from a case-control study (2019). Deciding whether a printed interval crosses 1 or 0 is the natural next step.\n- **Precision:** what happens to the width when n increases or when 99% replaces 95%.\n\nUPSC CMS is a pen-and-paper exam answered on an OMR sheet, so learn 1.645, 1.96 and 2.576 and the SE formulas, then practise with [PSM questions](/questions?exam=cms&subject=psm).\n\n## Common mistakes and pitfalls\n\n- Saying there is a 95% probability that the true value lies in this particular interval.\n- Presenting the SE where the SD is meant, or reading a CI as the range of patients' values.\n- Using the Wald interval for small samples or for proportions near 0% or 100%.\n- Judging a difference by whether two groups' intervals overlap instead of by the interval for the difference.\n- Calling a study negative because its interval includes 1, without noticing how wide the interval is.\n- Checking a ratio's interval against 0, or a difference's interval against 1.\n- Forgetting that a CI reflects random error only. It cannot correct bias or confounding, and Greenland and colleagues describe it as a best-case measure of uncertainty.\n\n## Key points\n\n- A 95% CI comes from a method that captures the true value in 95% of repeated samples, and it shows the values compatible with the data.\n- Most intervals are estimate ± 1.96 × SE; the SE of a mean is SD ÷ √n, with a t multiplier replacing 1.96 in small samples.\n- For proportions, prefer the Wilson interval when n is small or p is near 0% or 100%.\n- Width falls with the square root of n: four times the sample halves the width.\n- A 95% CI that excludes the no-effect value matches p < 0.05; that value is 1 for ratios and 0 for differences.\n- Ratio intervals are asymmetric because they are calculated on the log scale.\n- A wide interval that includes the null means imprecision, not proof of no effect.",
+  "faqs": [
+    {
+      "q": "What does a 95% confidence interval mean?",
+      "a": "If a study were repeated many times and an interval calculated each time, about 95% of those intervals would contain the true value. Any single interval either contains it or does not, so the 95% describes the method, not a probability for that one interval; in practice the interval shows the range of values compatible with the data."
+    },
+    {
+      "q": "How do you calculate a 95% confidence interval?",
+      "a": "Take the estimate and add and subtract 1.96 standard errors. For a mean, SE = SD ÷ √n, with a t multiplier in small samples; for a proportion, SE = √[p(1 − p) ÷ n], although the Wilson interval is better for small samples; ratios such as the relative risk are handled on the log scale."
+    },
+    {
+      "q": "What does it mean if a confidence interval includes 1?",
+      "a": "For a ratio such as a relative risk or odds ratio, 1 means no difference, so a 95% CI that includes 1 is not statistically significant at the 5% level. For differences the no-effect value is 0. A wide interval that includes 1 signals imprecision, not proof of no effect."
+    },
+    {
+      "q": "What is the difference between a confidence interval and a p-value?",
+      "a": "They are two views of the same evidence: a 95% CI excludes the no-effect value when the two-sided p-value is below 0.05. The p-value only measures how compatible the data are with no effect, while the interval also shows the size of the effect and how precisely it is estimated."
+    },
+    {
+      "q": "Why is the Wilson interval preferred to the Wald interval for a proportion?",
+      "a": "The Wald interval, p ± 1.96√[p(1 − p) ÷ n], has poor coverage with small samples or extreme proportions and can give limits below 0% or above 100%, or zero width. The Wilson score interval stays within 0% to 100% and is recommended for virtually all sample sizes and proportions."
+    },
+    {
+      "q": "What is the difference between standard deviation and standard error?",
+      "a": "The SD describes how spread out individual values are; the SE, equal to SD ÷ √n, describes how precisely the sample mean estimates the population mean. Mean ± 1.96 SD is a range for individuals, while mean ± 1.96 SE is the 95% CI for the mean."
+    }
+  ],
+  "references": [
+    {
+      "label": "Greenland S, Senn SJ, Rothman KJ, et al. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. European Journal of Epidemiology, 2016 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877414/"
+    },
+    {
+      "label": "Hazra A. Using the confidence interval confidently. Journal of Thoracic Disease, 2017 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5723800/"
+    },
+    {
+      "label": "Hazra A, Gogtay N. Biostatistics Series Module 1: Basics of Biostatistics. Indian Journal of Dermatology, 2016 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4763618/"
+    },
+    {
+      "label": "Altman DG, Bland JM. Standard deviations and standard errors. BMJ, 2005 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1255808/"
+    },
+    {
+      "label": "7.2.4.1. Confidence intervals (for a proportion) - NIST/SEMATECH e-Handbook of Statistical Methods",
+      "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm"
+    },
+    {
+      "label": "Newcombe RG. Two-sided confidence intervals for the single proportion: comparison of seven methods. Statistics in Medicine, 1998 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9595616/"
+    },
+    {
+      "label": "Shreffler J, Huecker MR. Hypothesis Testing, P Values, Confidence Intervals, and Significance - StatPearls, NCBI Bookshelf (updated 2023)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK557421/"
+    },
+    {
+      "label": "Bewick V, Cheek L, Ball J. Statistics review 11: assessing risk. Critical Care, 2004 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC522855/"
+    },
+    {
+      "label": "Bewick V, Cheek L, Ball J. Statistics review 8: Qualitative data - tests of association. Critical Care, 2004 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC420070/"
+    },
+    {
+      "label": "Preparing a Manuscript for Submission to a Medical Journal (Statistics) - International Committee of Medical Journal Editors (ICMJE)",
+      "url": "https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html"
+    }
+  ],
+  "sources_checked": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22a%20guide%20to%20misinterpretations%22%20AND%20AUTH:%22Greenland%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877414/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Using%20the%20confidence%20interval%20confidently%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5723800/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Biostatistics%20Series%20Module%22%20AND%20AUTH:%22Hazra%22&resultType=core&format=json&pageSize=20",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4763618/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Standard%20deviations%20and%20standard%20errors%22%20AND%20AUTH:%22Altman%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC1255808/",
+    "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+    "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm",
+    "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3671.htm",
+    "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Two-sided%20confidence%20intervals%20for%20the%20single%20proportion%22%20AND%20AUTH:%22Newcombe%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:9595616%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK557421/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK430824/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK431098/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Statistics%20review%2011%22%20AND%20AUTH:%22Bewick%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC522855/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Statistics%20review%208%22%20AND%20AUTH:%22Bewick%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC420070/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5363133/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Confidence%20intervals%20rather%20than%20P%20values%22%20AND%20AUTH:%22Gardner%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22How%20to%20obtain%20the%20P%20value%20from%20a%20confidence%20interval%22&resultType=core&format=json",
+    "https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html"
+  ],
+  "notes": "Every number in the worked examples is invented and was calculated by the writer, so please recheck the Wald and Wilson intervals (40/200, 2/25, 0/20, 160/800), the blood pressure intervals and the two relative risk examples (1.15 to 3.48; 0.78 to 5.12). The standard error formulas for ln(RR) and for a risk difference appear only as images in the two Bewick et al. Critical Care reviews; they were confirmed by reproducing those reviews' own numbers (SE 1.040 for 11/219 versus 1/183 in review 11, and −0.171 with CI −0.295 to −0.047 in review 8), while the ln(OR) formula is written out in Hazra (2017) and the StatPearls Odds Ratio chapter. Brown, Cai and DasGupta's paper on binomial intervals (Project Euclid returned an empty page) and BMJ's Statistics at Square One (403) could not be opened, so the Wald-versus-Wilson statements rest on Newcombe's abstract and the NIST handbook; the full text of Newcombe's paper was not read. The 83% figure comes from a worked example in Greenland et al. and is an illustration, not a general constant; the t value of 2.064 for 25 observations is from Hazra (2017) and matches the NIST t table. UPSC CMS question years (2009, 2012, 2014, 2016, 2018 and 2019, all Paper II) come from the platform's extracted text of the official papers. The borderline 20/100 versus 10/100 example was added on purpose to show that p-values and intervals from different approximations can disagree near 0.05; editors may drop it if it confuses readers.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

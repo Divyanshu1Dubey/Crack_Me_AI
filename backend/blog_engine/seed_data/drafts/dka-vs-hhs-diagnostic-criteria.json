@@ -1,0 +1,115 @@
+{
+  "slug": "dka-vs-hhs-diagnostic-criteria",
+  "title": "DKA vs HHS: 2024 Diagnostic Criteria and Key Differences",
+  "description": "DKA vs HHS under the 2024 consensus: glucose, ketone, pH, bicarbonate and osmolality cut-offs, euglycaemic DKA, anion gap and corrected sodium, with cases.",
+  "excerpt": "The 2024 adult criteria for DKA and HHS side by side, what changed from 2009, severity grading, ketone testing, euglycaemic DKA with SGLT2 inhibitors and four worked cases.",
+  "category": "Clinical Concepts",
+  "subcategory": "Endocrinology and emergencies",
+  "tags": [
+    "diabetic ketoacidosis",
+    "hyperosmolar hyperglycaemic state",
+    "euglycaemic DKA",
+    "SGLT2 inhibitors",
+    "anion gap",
+    "serum osmolality",
+    "endocrine emergencies"
+  ],
+  "difficulty": "advanced",
+  "article_type": "differential_diagnosis",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg",
+    "/fmge"
+  ],
+  "primary_cta": {
+    "label": "Open the anion gap calculator",
+    "href": "/tools/anion-gap-calculator"
+  },
+  "body": "Diabetic ketoacidosis (DKA) and the hyperglycaemic hyperosmolar state (HHS) are both hyperglycaemic crises, but they are defined by different things: DKA by ketones and acidosis, HHS by very high glucose and osmolality without significant ketoacidosis. Under the 2024 consensus report for adults, DKA needs a glucose of 200 mg/dL or more (or known diabetes), a β-hydroxybutyrate of 3.0 mmol/L or more and a pH below 7.3 and/or a bicarbonate below 18 mmol/L. HHS needs a glucose of 600 mg/dL or more, an effective osmolality above 300 mOsm/kg (or a total osmolality above 320), no significant ketonaemia, and a pH of 7.3 or more with a bicarbonate of 15 mmol/L or more. More than a third of crises show features of both.\n\n## The 2024 criteria side by side\n\nThe consensus was convened by the American Diabetes Association, the European Association for the Study of Diabetes, the Joint British Diabetes Societies for Inpatient Care, the American Association of Clinical Endocrinology and the Diabetes Technology Society. It updates the 2009 American Diabetes Association statement.\n\n| Criterion | DKA (all three needed) | HHS (all four needed) |\n|---|---|---|\n| Glucose | 200 mg/dL (11.1 mmol/L) or more, or known diabetes at any glucose | 600 mg/dL (33.3 mmol/L) or more |\n| Ketones | β-hydroxybutyrate 3.0 mmol/L or more, or urine ketones 2+ or more | No significant ketonaemia: β-hydroxybutyrate below 3.0 mmol/L |\n| Acid-base | pH below 7.3 and/or bicarbonate below 18 mmol/L | pH 7.3 or more and bicarbonate 15 mmol/L or more |\n| Osmolality | Not a criterion | Effective osmolality above 300 mOsm/kg, or total osmolality above 320 mOsm/kg |\n| Mental state | Not a criterion | No longer required |\n\nMild ketonaemia can still occur in HHS; the line is drawn at significant ketonaemia.\n\n## What changed from the 2009 criteria\n\n| Item | 2009 ADA statement | 2024 consensus |\n|---|---|---|\n| DKA glucose | Above 250 mg/dL | 200 mg/dL or more, or known diabetes |\n| DKA ketones | Positive serum and urine ketones | Blood β-hydroxybutyrate preferred; urine strip if it is unavailable |\n| Anion gap | Part of DKA grading (above 10 to 12 mEq/L) | Not a first-line criterion |\n| HHS osmolality | Effective osmolality above 320 mOsm/kg | Effective above 300 or total above 320 mOsm/kg |\n| HHS acid-base | pH above 7.30, bicarbonate above 18 mEq/L | pH 7.3 or more, bicarbonate 15 mmol/L or more |\n| HHS mental state | Stupor or coma | Not required |\n| HHS resolution | Not defined | First proposed criteria |\n\nQuestions written before 2024 follow the 2009 numbers, so know both sets.\n\n## Grading the severity of DKA\n\n| Variable | Mild | Moderate | Severe |\n|---|---|---|---|\n| β-hydroxybutyrate (mmol/L) | 3.0 to 6.0 | 3.0 to 6.0 | Above 6.0 |\n| pH | Above 7.25 to below 7.30 | 7.0 to 7.25 | Below 7.0 |\n| Bicarbonate (mmol/L) | 15 to 18 | 10 to below 15 | Below 10 |\n| Mental state | Alert | Alert or drowsy | Stupor or coma |\n\nA patient need not meet every variable in a column, and the suggested level of care rises from a ward or observation unit through a step-down unit to intensive care.\n\n## Measuring ketones\n\n- β-hydroxybutyrate is the main ketone in DKA, but the nitroprusside reaction used in urine strips detects acetoacetate, not β-hydroxybutyrate.\n- Early in DKA, urine testing can underestimate ketonaemia because acetoacetate formation lags. During recovery β-hydroxybutyrate is converted to acetoacetate, so urine ketones should not be used to judge resolution.\n- A blood β-hydroxybutyrate of 3.0 mmol/L or more correlates well with the acid-base change and has more than 90% sensitivity and specificity for DKA. Hand-held capillary meters measure it with similar precision, although their accuracy at 5 mmol/L and above has been questioned.\n\n## Euglycaemic DKA and SGLT2 inhibitors\n\nEuglycaemic DKA is DKA with a glucose below 200 mg/dL (11.1 mmol/L); some older sources use below 250 mg/dL. The consensus estimates that about 10% of people with DKA present this way and that SGLT2 inhibitors (the gliflozins) now account for most cases. Counting known diabetes as the glucose criterion lets these patients meet the definition.\n\nSGLT2 inhibitors cause glucose loss in the urine, which creates a carbohydrate deficit and volume depletion and raises the glucagon-to-insulin ratio; the drugs also stimulate glucagon release and reduce renal clearance of ketones. Other settings for euglycaemic DKA include pregnancy, fasting, ketogenic diets, alcohol use disorder, pancreatitis, surgery, acute illness and reduced insulin doses.\n\nThe UK Medicines and Healthcare products Regulatory Agency (MHRA) advised in 2016:\n\n- test for raised ketones in patients with symptoms of ketoacidosis, even if plasma glucose is near-normal;\n- stop the SGLT2 inhibitor immediately if DKA is suspected or diagnosed;\n- interrupt treatment in patients admitted for major surgery or acute serious illness.\n\nIn euglycaemic DKA the consensus adds dextrose-containing fluids alongside insulin, stops the SGLT2 inhibitor on admission and does not recommend routine restarting after DKA in type 2 diabetes. Consider starvation ketosis and alcoholic ketoacidosis, typically after a binge that ends in vomiting, in the differential diagnosis.\n\n## Three calculations\n\n### Anion gap\n\nAnion gap = sodium − (chloride + bicarbonate). The consensus treats a gap above 12 mmol/L as a high anion gap acidosis but no longer uses it as a first-line criterion: about one-third of people presenting with DKA have a mixed acid-base disorder, and a hyperchloraemic normal-gap acidosis is common after successful treatment, particularly after large volumes of saline. The gap remains useful where ketones cannot be measured. Work it out with the [anion gap calculator](/tools/anion-gap-calculator), and see [acid-base interpretation](/blog/acid-base-interpretation-made-simple) for mixed disorders.\n\n### Effective and total osmolality\n\n- Effective osmolality = 2 × sodium + glucose (mg/dL) ÷ 18.\n- Total osmolality = 2 × sodium + glucose (mg/dL) ÷ 18 + BUN (mg/dL) ÷ 2.8.\n\nUrea crosses cell membranes freely, adding to osmolality but not to tonicity, so it does not draw water out of cells and effective osmolality leaves it out. If the laboratory reports blood urea rather than urea nitrogen, divide urea in mg/dL by about 6 instead of dividing BUN by 2.8. In SI units the effective formula is simply 2 × sodium + glucose, both in mmol/L. The [serum osmolality calculator](/tools/serum-osmolality-calculator) does the arithmetic.\n\nOsmolality also explains the mental state. The 2009 statement described a linear relation between osmolality and obtundation: stupor or coma without a clearly raised effective osmolality should prompt a search for another cause.\n\n### Corrected sodium\n\nHigh glucose pulls water out of cells and dilutes the sodium. The consensus uses the traditional factor: each 100 mg/dL (5.6 mmol/L) fall in glucose raises sodium by about 1.6 mmol/L. Hillier and colleagues (1999) found an average fall of 2.4 mmol/L per 100 mg/dL rise in glucose; the relation was nonlinear, and a factor of 4.0 fitted better above 400 mg/dL. A normal measured sodium at a very high glucose therefore hides a high corrected value. The [corrected sodium calculator](/tools/corrected-sodium-calculator) shows both the 1.6 and 2.4 factors.\n\n## Worked examples\n\nGlucose and BUN in mg/dL; β-hydroxybutyrate, electrolytes and bicarbonate in mmol/L. The patients are illustrative.\n\n| Patient | Key results | Calculations | Reading |\n|---|---|---|---|\n| 24 years, type 1 diabetes, vomiting, deep sighing breathing | Glucose 420; β-hydroxybutyrate 5.2; pH 7.18; bicarbonate 12; Na 132; Cl 96 | Gap 24; effective osmolality 287; corrected Na about 137 | Moderate DKA |\n| 70 years, type 2 diabetes, five days of polyuria, pneumonia, drowsy | Glucose 990; β-hydroxybutyrate 0.8; pH 7.36; bicarbonate 20; Na 138; Cl 106; BUN 56 | Gap 12; effective osmolality 331; total 351; corrected Na about 152 (factor 1.6) to 159 (factor 2.4) | HHS |\n| 52 years, type 2 diabetes on an SGLT2 inhibitor, fasting after surgery | Glucose 180; β-hydroxybutyrate 4.6; pH 7.21; bicarbonate 11; Na 138; Cl 104 | Gap 23 | Euglycaemic DKA, moderate |\n| 55 years, type 2 diabetes, missed insulin, urinary infection | Glucose 760; β-hydroxybutyrate 4.2; pH 7.22; bicarbonate 13; Na 140; Cl 103 | Gap 24; effective osmolality 322 | Mixed DKA and HHS |\n\nThe fourth patient meets the DKA criteria and the glucose and osmolality limbs of HHS. The consensus reports higher mortality for such mixed presentations than for either crisis alone.\n\n## Clinical clues that separate them\n\n| Feature | DKA | HHS |\n|---|---|---|\n| Typical patient | Type 1 diabetes, but also type 2 (ketosis-prone) | Older adults with type 2 diabetes |\n| Evolution | Hours to a few days | Days to weeks |\n| Nausea, vomiting, abdominal pain | Common (over half) | Uncommon |\n| Breathing | Kussmaul respiration; acetone (fruity) breath | Not expected without acidosis |\n| Mortality with treatment | Below 1% | 5 to 10 times higher than in DKA |\n\nIn DKA the white cell count is usually 10,000 to 15,000 per mm³, and a count above 25,000 suggests infection. Serum amylase is raised in 21% to 79% of patients and lipase can rise without pancreatitis, while abdominal pain may itself point to the precipitating cause, especially when the acidosis is mild. Serum potassium is often normal or high at presentation despite a total-body deficit.\n\n## Precipitating causes\n\n- **DKA:** worldwide, infection is the most common trigger (14% to 58% of cases), mainly urinary infection and pneumonia. Others are insulin omission or under-use, new-onset diabetes, intercurrent illness, psychological stress, myocardial infarction, stroke, pancreatitis, pulmonary embolism, trauma, alcohol or drug use, and medicines such as SGLT2 inhibitors, glucocorticoids and antipsychotics. About 1% to 2% of people receiving immune checkpoint inhibitors develop new autoimmune diabetes.\n- **HHS:** volume depletion is the main driver. Infection precipitates about 50% to 60% of cases; stroke, myocardial infarction, surgery, pancreatitis, glucocorticoids, thiazide diuretics and antipsychotics are other triggers.\n\nFor India, the ICMR-INDIAB national survey published in 2023 found a weighted diabetes prevalence of 11.4% among 107,119 people, and the consensus notes much higher reported inpatient DKA mortality in low- and middle-income countries, India among them, possibly because diagnosis and treatment are delayed.\n\n## Management principles\n\nTreatment follows current national or local protocols. The consensus names these principles:\n\n- **Fluids:** isotonic saline or balanced crystalloid solutions; large volumes of saline favour hyperchloraemic acidosis, which is less frequent with balanced solutions.\n- **Insulin:** delayed until serum potassium is above 3.5 mmol/L.\n- **Potassium:** replaced once serum potassium falls below 5.0 mmol/L, because total-body potassium is depleted even when the first value is normal or high.\n- **Bicarbonate and phosphate:** not routine; bicarbonate is considered only for severe acidosis with a pH below 7.0.\n- **HHS:** hyperosmolality is corrected slowly.\n- **Cause and monitoring:** treat the precipitant, stop any SGLT2 inhibitor and monitor glucose, electrolytes and ketones frequently.\n\n## Resolution criteria\n\n- **DKA:** plasma ketones below 0.6 mmol/L and a venous pH of 7.3 or more or a bicarbonate of 18 mmol/L or more; ideally glucose below 200 mg/dL. The anion gap and urine ketones should not be used.\n- **HHS (the first proposed criteria):** measured or calculated osmolality below 300 mOsm/kg, glucose below 250 mg/dL (13.9 mmol/L), urine output above 0.5 mL/kg/h and improved cognition.\n\n## How this is examined\n\nRecent UPSC CMS papers have tested hyperglycaemic crises through:\n\n- statements on SGLT2 inhibitors, including euglycaemic DKA during an intercurrent illness;\n- the values that enter the serum osmolality formula (sodium, glucose and BUN, not calcium);\n- a DKA case in which weakness develops after fluids and insulin, pointing to potassium replacement;\n- causes of a high anion gap metabolic acidosis.\n\nThe same comparisons suit NEET PG and FMGE preparation: criteria matching (ketones and pH against osmolality), severity grading and the choice of ketone test. Practise with the [UPSC CMS general medicine questions](/questions?exam=cms&subject=general-medicine).\n\n## Common mistakes\n\n- Excluding DKA because the glucose is near normal in a patient on an SGLT2 inhibitor.\n- Tracking recovery with urine ketone strips or the anion gap.\n- Adding urea to effective osmolality, or mixing mg/dL with mmol/L.\n- Reading the measured sodium without correcting it for glucose.\n- Starting insulin before checking potassium.\n- Forcing a mixed presentation into one box.\n- Treating the numbers and missing the precipitant, most often infection.\n\n## Key points\n\n- DKA: diabetes or glucose 200 mg/dL or more, β-hydroxybutyrate 3.0 mmol/L or more, and pH below 7.3 and/or bicarbonate below 18 mmol/L.\n- HHS: glucose 600 mg/dL or more, effective osmolality above 300 (or total above 320) mOsm/kg, no significant ketonaemia, and pH 7.3 or more with bicarbonate 15 mmol/L or more.\n- Blood β-hydroxybutyrate is better than urine strips for diagnosis and for judging recovery.\n- Euglycaemic DKA (glucose below 200 mg/dL) is mostly linked to SGLT2 inhibitors.\n- Effective osmolality excludes urea; always correct sodium for glucose.\n- More than a third of crises are mixed, and mortality is higher in HHS and mixed presentations than in DKA.",
+  "faqs": [
+    {
+      "q": "What are the 2024 diagnostic criteria for DKA?",
+      "a": "All three of: a glucose of 200 mg/dL (11.1 mmol/L) or more, or known diabetes; a β-hydroxybutyrate of 3.0 mmol/L or more, or urine ketones 2+ or more; and a pH below 7.3 and/or a bicarbonate below 18 mmol/L."
+    },
+    {
+      "q": "What are the diagnostic criteria for HHS?",
+      "a": "All four of: a glucose of 600 mg/dL or more; an effective osmolality above 300 mOsm/kg or a total osmolality above 320 mOsm/kg; no significant ketonaemia (β-hydroxybutyrate below 3.0 mmol/L); and a pH of 7.3 or more with a bicarbonate of 15 mmol/L or more. Altered mental state is no longer required."
+    },
+    {
+      "q": "What is the main difference between DKA and HHS?",
+      "a": "DKA is defined by ketoacidosis and can occur at modest glucose levels. HHS is defined by extreme hyperglycaemia and hyperosmolality without significant ketoacidosis, usually in older adults with type 2 diabetes, and develops over days to weeks. More than a third of crises overlap."
+    },
+    {
+      "q": "What is euglycaemic DKA?",
+      "a": "DKA with a glucose below 200 mg/dL (11.1 mmol/L). The 2024 consensus puts it at about one in ten DKA presentations, mostly linked to SGLT2 inhibitors; pregnancy, fasting and alcohol use are other settings. Test ketones in anyone with symptoms of ketoacidosis even if the glucose is near normal."
+    },
+    {
+      "q": "How do you calculate effective serum osmolality?",
+      "a": "Effective osmolality = 2 × sodium + glucose (mg/dL) ÷ 18. Total osmolality adds BUN (mg/dL) ÷ 2.8. Urea is left out of the effective value because it crosses cell membranes freely and does not shift water out of cells."
+    },
+    {
+      "q": "How is sodium corrected for high glucose?",
+      "a": "The traditional rule adds about 1.6 mmol/L to the measured sodium for every 100 mg/dL of glucose above 100 mg/dL. Hillier and colleagues found 2.4 per 100 mg/dL a better average, so it helps to calculate both."
+    }
+  ],
+  "references": [
+    {
+      "label": "Umpierrez GE, et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report. Diabetes Care 2024 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/"
+    },
+    {
+      "label": "Rodriguez Alvarez P, et al. Hyperglycemic crises in adults: A look at the 2024 consensus report - Cleveland Clinic Journal of Medicine (2025)",
+      "url": "https://www.ccjm.org/content/92/3/152"
+    },
+    {
+      "label": "Kitabchi AE, et al. Hyperglycemic Crises in Adult Patients With Diabetes. Diabetes Care 2009 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2699725/"
+    },
+    {
+      "label": "Adult Diabetic Ketoacidosis - StatPearls, NCBI Bookshelf (updated 2025)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK560723/"
+    },
+    {
+      "label": "Hyperosmolar Hyperglycemic Syndrome - StatPearls, NCBI Bookshelf (updated 2023)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK482142/"
+    },
+    {
+      "label": "Euglycemic Diabetic Ketoacidosis - StatPearls, NCBI Bookshelf (updated 2023)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK554570/"
+    },
+    {
+      "label": "Biochemistry, Hypertonicity - StatPearls, NCBI Bookshelf (updated 2023)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK541095/"
+    },
+    {
+      "label": "SGLT2 inhibitors: updated advice on the risk of diabetic ketoacidosis - MHRA Drug Safety Update, GOV.UK (2016)",
+      "url": "https://www.gov.uk/drug-safety-update/sglt2-inhibitors-updated-advice-on-the-risk-of-diabetic-ketoacidosis"
+    },
+    {
+      "label": "Hillier TA, Abbott RD, Barrett EJ. Hyponatremia: evaluating the correction factor for hyperglycemia. Am J Med 1999 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10225241/"
+    },
+    {
+      "label": "Anjana RM, et al. Metabolic non-communicable disease health report of India: the ICMR-INDIAB national cross-sectional study (ICMR-INDIAB-17). Lancet Diabetes Endocrinol 2023 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37301218/"
+    }
+  ],
+  "sources_checked": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+    "https://www.ccjm.org/content/92/3/152",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2699725/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK560723/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK482142/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK554570/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK541095/",
+    "https://www.gov.uk/drug-safety-update/sglt2-inhibitors-updated-advice-on-the-risk-of-diabetic-ketoacidosis",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:10225241%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:37301218%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Hyperglycemic%20Crises%20in%20Adults%20With%20Diabetes%22&format=json&resultType=core",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Hyponatremia%3A%20evaluating%20the%20correction%20factor%20for%20hyperglycemia%22&format=json&resultType=core",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=AUTH:%22Katz%20MA%22%20AND%20TITLE:%22hyperglycemia-induced%20hyponatremia%22&format=json&resultType=core",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Metabolic%20non-communicable%20disease%20health%20report%20of%20India%22&format=json&resultType=core"
+  ],
+  "notes": "The four HHS criteria appear only in a figure (Fig. 2B) of the Diabetes Care consensus, so they, the removal of mental status and the lowering of HHS bicarbonate from 18 to 15 mmol/L are taken from the Cleveland Clinic Journal of Medicine review text and cross-checked against the consensus text where possible; please check Fig. 2B. That review gives the HHS urine-strip limb as '2+ or lower', which overlaps the DKA threshold, while the consensus text uses urine ketones '<2+' for HHS without significant ketonaemia, so the urine limb is left out of the HHS row. The consensus is internally inconsistent on HHS bicarbonate (criterion 15 mmol/L or more, but it says most patients have 18 or more and its HHS treatment pathway uses 18), and it puts euglycaemic DKA at about 10% of DKA whereas StatPearls (2023) gives 2.6% to 3.2% with a glucose cut-off below 250 mg/dL; the body follows the consensus. The StatPearls DKA and HHS pages still quote older thresholds (glucose above 250 mg/dL, bicarbonate below 15 mEq/L, effective osmolarity above 320) and are cited only for clinical features, precipitants and formulas. Left out: the UK JBDS guidelines (PDF only), NICE NG17 and NG18 (HTTP 403), the FDA SGLT2 safety communication (HTTP 404), paediatric criteria, and every dose, infusion rate and fluid volume. The worked-example patients and values are illustrative and the arithmetic was checked; 'How this is examined' describes patterns from recent UPSC CMS papers in the platform's question bank, without years. The draft_checks warnings are kept deliberately: ten flag 'mOsm/kg', the unit of osmolality, and one flags '0.5 mL/kg/h', the HHS urine-output resolution criterion; none is a dose, rate or fluid volume.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

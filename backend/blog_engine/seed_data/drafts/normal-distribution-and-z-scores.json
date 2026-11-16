@@ -1,0 +1,129 @@
+{
+  "slug": "normal-distribution-and-z-scores",
+  "title": "Normal Distribution and Z-Scores: The 68-95-99.7 Rule Explained",
+  "description": "The normal curve for PSM: the 68-95-99.7 rule, z-scores and percentiles, skewness, SD vs SE, reference ranges and WHO growth cut-offs, with worked examples.",
+  "excerpt": "The normal distribution for UPSC CMS and NEET PG: the 68-95-99.7 rule, z = (x − mean) / SD, percentiles, skewed data, SD versus SE, reference ranges and WHO growth z-scores, with worked examples.",
+  "category": "Subject Prep",
+  "subcategory": "Biostatistics",
+  "tags": [
+    "normal distribution",
+    "z-score",
+    "standard deviation",
+    "percentiles",
+    "skewness",
+    "biostatistics",
+    "psm"
+  ],
+  "difficulty": "beginner",
+  "article_type": "medical_explainer",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg"
+  ],
+  "primary_cta": {
+    "label": "Open the z-score calculator",
+    "href": "/tools/z-score-percentile-calculator"
+  },
+  "body": "A normal distribution is a symmetrical, bell-shaped distribution that is completely described by its mean and standard deviation (SD). Its mean, median and mode coincide, and about 68% of values lie within 1 SD of the mean, 95% within 2 SD and 99.7% within 3 SD. A z-score, z = (x − mean) / SD, tells you how many SDs a value lies above or below the mean, and a normal table turns it straight into a percentile. These few facts explain reference ranges, growth-chart cut-offs and a steady stream of Preventive and Social Medicine (PSM) questions.\n\n## What makes a distribution normal\n\nThe normal, or Gaussian, distribution is continuous and bell-shaped, and its curve is symmetrical about a vertical line through the mean.\n\n- **Two parameters:** the mean sets the centre and the SD sets the spread; nothing else is needed to draw the curve.\n- **Mean = median = mode:** all three sit at the peak. In a skewed distribution they separate.\n- **Total area = 1:** the area under any stretch of the curve is the proportion of values in that range, so areas and percentages are interchangeable.\n- **The standard normal distribution** has a mean of 0 and an SD of 1. Converting a normal variable to z-scores produces it.\n\n'Normal' is a statistical description here, not a synonym for healthy. Many biological measurements are only roughly normal, and the reference values of many laboratory analytes do not follow a Gaussian distribution, so check the shape before applying normal-curve rules. A histogram or a Q-Q plot gives a visual check; the Shapiro-Wilk test is preferred for samples under 50 and the Kolmogorov-Smirnov test is used for larger ones.\n\n## The 68-95-99.7 rule\n\nTextbooks round the areas under the curve to 68, 95 and 99.7%, the empirical or 68-95-99.7 rule. The exact areas come from the standard normal table:\n\n| Range around the mean | Share of values inside | Share beyond, in each tail |\n|---|---|---|\n| ±1 SD | 68.27% | 15.87% |\n| ±1.96 SD | 95.00% | 2.50% |\n| ±2 SD | 95.45% | 2.28% |\n| ±2.58 SD | 99.01% | 0.49% |\n| ±3 SD | 99.73% | 0.13% |\n\nTwo multipliers are worth memorising: **1.96** marks off exactly 95% of values and **2.58** marks off 99%. 'Mean ± 2 SD' is the convenient approximation of the first. Because the curve is symmetrical, the 5% outside ±1.96 SD splits into 2.5% in each tail, which matters whenever a question asks about only one end of the distribution.\n\n## The z-score: one scale for every measurement\n\n**z = (x − mean) / SD**\n\nThe z-score is the number of SDs a value lies from the mean: positive above it, negative below it and zero at the mean. Because the units cancel, z-scores let you compare measurements made on different scales. The z-score is also called the standard score or the standard normal deviate. Standardising does not change the shape of a distribution: z-scores calculated from skewed data are still skewed, and normal-table percentiles then mislead.\n\n**Worked example.** Suppose systolic blood pressure in a large group of healthy adults is normally distributed with a mean of 120 mm Hg and an SD of 10 mm Hg (illustrative figures).\n\n- **A reading of 140 mm Hg:** z = (140 − 120) / 10 = +2. The table area between 0 and 2 is 0.47725, so 0.5 + 0.47725 = 0.977. The reading sits at about the 97.7th percentile, and about 2.3% of the group read higher.\n- **A reading of 110 mm Hg:** z = −1, and 0.5 − 0.34134 = 0.159, about the 16th percentile.\n- **The cut-off for the highest 5%:** the table gives z ≈ 1.645 (between 1.64 and 1.65), so 120 + 1.645 × 10 ≈ 136.5 mm Hg.\n\nThe [z-score and percentile calculator](/tools/z-score-percentile-calculator) repeats these steps for any value, mean and SD.\n\n## From z-score to percentile\n\nA percentile is a position, not a mark: the 90th percentile is the value below which 90% of the reference group falls. Under a normal curve every z-score has a fixed percentile.\n\n| z-score | Percentile (share of values below) |\n|---|---|\n| −3 | 0.13th |\n| −2 | 2.3rd |\n| −1.96 | 2.5th |\n| −1 | 15.9th |\n| 0 | 50th (the median) |\n| +1 | 84.1st |\n| +1.28 | 90th |\n| +1.645 | 95th |\n| +1.96 | 97.5th |\n| +2 | 97.7th |\n| +2.33 | 99th |\n| +3 | 99.87th |\n\nFor a negative z, use symmetry: the share below −z equals the share above +z.\n\n## Skewed distributions: where the mean, median and mode sit\n\nA skewed distribution has one long tail. The mean is pulled towards extreme values, so it shifts into the tail; the mode stays at the hump; the median lies between them.\n\n| Shape | Long tail | Usual order |\n|---|---|---|\n| Positive (right) skew | Towards high values | Mean > median > mode |\n| Symmetrical (normal) | None | Mean = median = mode |\n| Negative (left) skew | Towards low values | Mode > median > mean |\n\nDurations such as length of hospital stay, time in intensive care or duration of surgery are often skewed: most are short and a few are very long.\n\n**Worked example.** Nine patients stay in hospital for 2, 3, 3, 3, 4, 4, 5, 7 and 14 days. The mean is 45 / 9 = 5 days, the median (the fifth value) is 4 days and the mode is 3 days: mean > median > mode, a positive skew produced by one long stay. The median describes the typical patient better than the mean does. Check the arithmetic in the [mean, median, mode and SD calculator](/tools/mean-median-mode-sd-calculator).\n\nSummarise skewed data with the median and the interquartile range (25th to 75th percentile), because the median is not affected by extreme values; summarise normal data with the mean and SD. Altman and Bland add a useful nuance: the SD is a valid measure of spread for any distribution, and about 95% of observations usually fall within 2 SD of the mean even in non-normal data, but in skewed data the values outside those limits may all lie on one side.\n\n## Standard deviation versus standard error\n\nThe SD and the standard error (SE) of the mean answer different questions.\n\n| | Standard deviation (SD) | Standard error of the mean (SE) |\n|---|---|---|\n| Describes | Spread of individual observations | Precision of the sample mean |\n| Formula | Square root of the variance | SD / √n |\n| As the sample grows | Does not tend to change | Falls |\n| Main use | Describing data; reference ranges | Confidence intervals and significance tests |\n\n**Worked example.** In a sample of 100 healthy adults the mean systolic pressure is 120 mm Hg with an SD of 10 mm Hg. SE = 10 / √100 = 1 mm Hg, so the 95% confidence interval for the mean is 120 ± 1.96 × 1, that is 118.0 to 122.0 mm Hg. About 95% of individual readings, by contrast, lie within 120 ± 1.96 × 10, from 100.4 to 139.6 mm Hg.\n\nThe SE is smaller than the SD whenever n is more than 1, so quoting it where the SD belongs makes data look less variable than they are, and a bare '±' is ambiguous unless the author says which one it is. The coefficient of variation, CV = (SD / mean) × 100, expresses spread relative to the mean (here 10 / 120 × 100 ≈ 8.3%) and helps compare variability between measures with different means.\n\n## Reference ranges: mean ± 2 SD and its limits\n\nA laboratory reference interval is usually the central 95% of results from a well-defined healthy reference population, from the 2.5th to the 97.5th percentile. When the results are normally distributed this equals the mean ± 1.96 SD, which is why 'mean ± 2 SD' is the classic exam answer.\n\n**Worked example.** If a hormone measured in healthy adults is normally distributed with a mean of 50 and an SD of 10 (in the assay's own measurement scale), the reference interval is 50 ± 1.96 × 10, or 30.4 to 69.6.\n\nThe definition has consequences:\n\n- **Healthy people fall outside.** By construction, 5% of results from healthy people lie outside the interval and are flagged as 'abnormal'.\n- **More tests, more flags.** If the tests were independent, the chance that a healthy person has every result inside its interval would be 0.95 for one test, 0.95² ≈ 0.90 for two, about 0.60 for ten and about 0.36 for twenty. A long panel will often show at least one 'abnormal' value in a healthy person.\n- **Skewed analytes.** Analytes that are not Gaussian need a transformation (for example logarithmic) before the parametric method, or the non-parametric method, which reads off the 2.5th and 97.5th percentiles directly and is the one the CLSI C28-A3 guideline recommends. That guideline calls for at least 120 reference individuals to estimate confidence intervals for the limits.\n- **The right reference group.** Intervals should at least be partitioned by age and sex, and a laboratory adopting an interval from elsewhere should validate it on healthy local people.\n\n## WHO growth z-scores in outline\n\nGrowth assessment uses the same idea: a child's measurement is expressed as the number of SDs it lies above or below the median of a reference standard. The Indian Academy of Pediatrics (IAP) recommends the WHO standards for children below 5 years and its revised 2015 charts for 5- to 18-year-olds. The WHO Global Health Observatory defines the main nutrition indicators for children under 5 by z-score cut-offs from the median of the WHO Child Growth Standards:\n\n| Indicator | Cut-off | Condition |\n|---|---|---|\n| Height-for-age | Below −2 SD | Stunting |\n| Weight-for-height | Below −2 SD | Wasting |\n| Weight-for-height | Below −3 SD | Severe wasting |\n| Weight-for-age | Below −2 SD | Underweight |\n| Weight-for-height | Above +2 SD | Overweight |\n\nOn a normal curve −2 corresponds to about the 2.3rd percentile and −3 to about the 0.13th. Growth references are built with dedicated statistical modelling (the IAP 2015 charts used Cole's LMS method), so in practice z-scores are read from the published tables and charts rather than worked out from one mean and SD. For 5- to 18-year-olds, the IAP BMI charts also mark adult-equivalent cut-offs of 23 and 27 for overweight and obesity. The [growth and development milestones guide](/blog/paediatrics-growth-milestones-upsc-cms) covers the clinical side.\n\n## How this is examined\n\nPSM in UPSC CMS Paper II tests these ideas through short calculations and statement questions.\n\n- **Descriptive statistics by calculation.** The 2021 paper gave five blood glucose values (110, 94, 102, 98 and 96) and asked which statements were correct: a range of 16 and a median of 98 were right, and an SD of √10 was wrong. The mean is 100 and the squared deviations add up to 160, so the sample SD is √(160 / 4) = √40 ≈ 6.3 (or √32 ≈ 5.7 if you divide by n): neither is √10.\n- **Growth indices.** The 2024 paper asked which index is commonly used to assess chronic malnutrition in children: height-for-age, whose low z-score defines stunting.\n- **Patterns worth preparing:** the share of values within 1, 2 or 3 SD; a z-score from a given mean and SD; the order of mean, median and mode in a skewed distribution; the best average for skewed data; true-or-false statements on SD versus SE; what a reference range means; and the WHO z-score cut-offs.\n\nRehearse with [PSM practice questions](/questions?exam=cms&subject=psm), and use the [PSM biostatistics formulas](/blog/psm-biostatistics-formulas-upsc-cms) reference for the rest of the syllabus.\n\n## Common mistakes\n\n- **Treating ±2 SD as exactly 95%.** It holds 95.45%; ±1.96 SD holds 95%.\n- **Mixing up SD and SE.** The SD describes individuals; the SE describes the precision of a mean and shrinks as the sample grows.\n- **Using mean ± 2 SD for skewed data.** Use percentiles, or transform the data first.\n- **Calling every result outside the range abnormal.** On any single test, one healthy person in twenty falls outside a 95% interval.\n- **Reversing the skew order.** The mean follows the long tail; the mode stays at the peak.\n- **Confusing percentile with percentage.** A child on the 3rd percentile has not scored 3%; 97% of the reference group measures more.\n- **Dropping the sign.** A value below the mean has a negative z-score, and the cut-offs for stunting, wasting and underweight are negative.\n\n## Key points\n\n- The normal curve is symmetrical and defined by its mean and SD, with mean = median = mode.\n- About 68%, 95% and 99.7% of values lie within 1, 2 and 3 SD; exactly 95% lies within 1.96 SD and 99% within 2.58 SD.\n- z = (x − mean) / SD converts any value into SD units and, for normal data, into a percentile.\n- In positive skew the usual order is mean > median > mode; summarise skewed data with the median and interquartile range.\n- SE = SD / √n measures the precision of a mean; for a large sample the 95% confidence interval is the mean ± 1.96 SE.\n- A 95% reference range leaves 5% of healthy people outside it.\n- WHO cut-offs: below −2 SD for stunting, wasting and underweight; below −3 SD for severe wasting; above +2 SD for overweight.",
+  "faqs": [
+    {
+      "q": "What is the 68-95-99.7 rule?",
+      "a": "In a normal distribution about 68% of values lie within 1 SD of the mean, 95% within 2 SD and 99.7% within 3 SD. The exact figures are 68.27%, 95.45% and 99.73%; exactly 95% of values lie within 1.96 SD and 99% within 2.58 SD."
+    },
+    {
+      "q": "How do you calculate a z-score?",
+      "a": "Subtract the mean from the value and divide by the standard deviation: z = (x − mean) / SD. A z-score of +2 means two SDs above the mean, about the 97.7th percentile in a normal distribution; a negative z-score means the value is below the mean."
+    },
+    {
+      "q": "What is the relationship between mean, median and mode in a positively skewed distribution?",
+      "a": "The long tail is on the right and pulls the mean towards it, so the usual order is mean > median > mode. In negative skew the order reverses, and in a normal distribution all three are equal. Skewed data are best summarised by the median and interquartile range."
+    },
+    {
+      "q": "What is the difference between standard deviation and standard error?",
+      "a": "The SD measures how spread out individual observations are. The standard error of the mean, SD divided by the square root of the sample size, measures how precisely the sample mean estimates the population mean, and it shrinks as the sample grows. Use the SE for confidence intervals, the SD to describe data."
+    },
+    {
+      "q": "Why is a reference range taken as mean ± 2 SD?",
+      "a": "A reference range is usually the central 95% of results from healthy people, the 2.5th to 97.5th percentiles. For normally distributed results that is the mean ± 1.96 SD, roughly 2 SD. It means 5% of healthy people fall outside the range, and skewed analytes need percentiles or a transformation instead."
+    },
+    {
+      "q": "What z-score cut-offs define stunting, wasting and underweight?",
+      "a": "WHO defines stunting as height-for-age, and wasting as weight-for-height, below −2 SD of the WHO Child Growth Standards median. Severe wasting is weight-for-height below −3 SD, underweight is weight-for-age below −2 SD and overweight is weight-for-height above +2 SD."
+    }
+  ],
+  "references": [
+    {
+      "label": "6.1 The Standard Normal Distribution - Introductory Statistics 2e, OpenStax",
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution"
+    },
+    {
+      "label": "Z score - Glossary, Online Stat Book (onlinestatbook.com)",
+      "url": "https://onlinestatbook.com/2/glossary/z_score.html"
+    },
+    {
+      "label": "1.3.6.7.1. Cumulative Distribution Function of the Standard Normal Distribution - NIST/SEMATECH e-Handbook of Statistical Methods",
+      "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3671.htm"
+    },
+    {
+      "label": "Mishra P, et al. Descriptive statistics and normality tests for statistical data. Annals of Cardiac Anaesthesia, 2019 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6350423/"
+    },
+    {
+      "label": "Manikandan S. Measures of central tendency: Median and mode. Journal of Pharmacology and Pharmacotherapeutics, 2011 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3157145/"
+    },
+    {
+      "label": "Ranganathan P, Gogtay NJ. An Introduction to Statistics - Data Types, Distributions and Summarizing Data. Indian Journal of Critical Care Medicine, 2019 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6707495/"
+    },
+    {
+      "label": "Altman DG, Bland JM. Standard deviations and standard errors. BMJ, 2005 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1255808/"
+    },
+    {
+      "label": "Ozarda Y. Reference intervals: current status, recent developments and future considerations. Biochemia Medica, 2016 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4783089/"
+    },
+    {
+      "label": "SDG Target 2.2 Malnutrition - The Global Health Observatory, World Health Organization",
+      "url": "https://www.who.int/data/gho/data/themes/topics/sdg-target-2_2-malnutrition"
+    },
+    {
+      "label": "Indian Academy of Pediatrics Growth Charts Committee. Revised IAP growth charts for height, weight and body mass index for 5- to 18-year-old Indian children. Indian Pediatrics, 2015 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25638185/"
+    }
+  ],
+  "sources_checked": [
+    "https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution",
+    "https://openstax.org/books/introductory-statistics-2e/pages/6-introduction",
+    "https://onlinestatbook.com/2/glossary/z_score.html",
+    "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3671.htm",
+    "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6350423/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3157145/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=AUTH:%22Ranganathan%20P%22%20AND%20TITLE:%22introduction%20to%20statistics%22&resultType=core&format=json&pageSize=25",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6707495/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Standard%20deviations%20and%20standard%20errors%22%20AND%20AUTH:%22Altman%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC1255808/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22the%20normal%20distribution%22%20AND%20AUTH:%22Altman%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2548695/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22standard%20deviation%20or%20standard%20error%22%20AND%20AUTH:%22Barde%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3487226/",
+    "https://jse.amstat.org/v13n2/vonhippel.html",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4783089/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10932992/",
+    "https://www.who.int/data/gho/data/themes/topics/sdg-target-2_2-malnutrition",
+    "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/302",
+    "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/27",
+    "https://www.who.int/tools/child-growth-standards",
+    "https://www.cdc.gov/growth-chart-training/hcp/using-growth-charts/who-using.html",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK190328/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK190329/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK601650/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK601638/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Revised%20IAP%20growth%20charts%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:25638185%20AND%20SRC:MED&resultType=core&format=json"
+  ],
+  "notes": "Exact areas (68.27, 95.45 and 99.73%; the 1.96 and 2.58 multipliers) and every percentile in the two tables were read from the NIST standard normal table (area from 0 to z, plus 0.5) and rechecked by calculation; the blood pressure, hospital-stay and hormone examples use illustrative numbers, not real reference data. The WHO cut-offs come from the WHO Global Health Observatory SDG 2.2 page, and the IAP 2015 statements (WHO standards below 5 years, IAP charts for 5-18 years, Cole's LMS method, adult-equivalent BMI 23 and 27) come from the Europe PMC abstract record only, because the Indian Pediatrics full text was not opened. The two UPSC CMS examples (2021 Paper II glucose statements; 2024 Paper II height-for-age for chronic malnutrition) were taken from the site's question bank fixture (backend/fixtures/cms_fixture.json, question ids 5818 and 5354) and should be checked against the official papers. Left out: von Hippel's 2005 paper showing that the mean-median-mode ordering can fail in discrete or multimodal data (opened and listed in sources_checked; the article says 'usual order' instead, to stay within ten references), the WHO severe acute malnutrition MUAC criterion (the 2013 guideline page on NCBI Bookshelf is marked historical and the definitions in the 2023 guideline could not be opened), NFHS stunting figures (the PIB release returned 403 and the Rajya Sabha answer is a PDF) and CDC's labelling of the 2.3rd and 97.7th percentiles. The Altman and Bland 1995 Statistics Note on the normal distribution is only a scanned page in PMC and was not used. The CLSI C28-A3 recommendations (non-parametric method, at least 120 reference individuals) are reported as described by Ozarda, since the CLSI document itself is not openly available.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

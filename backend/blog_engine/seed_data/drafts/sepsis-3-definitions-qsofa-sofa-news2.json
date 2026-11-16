@@ -1,0 +1,131 @@
+{
+  "slug": "sepsis-3-definitions-qsofa-sofa-news2",
+  "title": "Sepsis-3 Definitions Explained: SOFA, qSOFA, NEWS2 and SIRS",
+  "description": "Sepsis-3 explained: sepsis and septic shock definitions, the 2-point SOFA rise, qSOFA, NEWS2, SIRS and what the 2026 Surviving Sepsis guideline says.",
+  "excerpt": "Sepsis-3 defines sepsis by an acute SOFA rise of 2 points and septic shock by vasopressors plus a lactate above 2 mmol/L. Learn qSOFA, NEWS2 and SIRS, and why qSOFA is not used alone for screening.",
+  "category": "Clinical Concepts",
+  "subcategory": "Critical care",
+  "tags": [
+    "sepsis-3",
+    "qsofa",
+    "sofa score",
+    "news2",
+    "septic shock",
+    "critical care"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "clinical_concept",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg",
+    "/fmge"
+  ],
+  "primary_cta": {
+    "label": "Open the qSOFA calculator",
+    "href": "/tools/qsofa-calculator"
+  },
+  "body": "Sepsis-3, the international consensus published in JAMA in 2016, defines sepsis as \"life-threatening organ dysfunction caused by a dysregulated host response to infection\". At the bedside, organ dysfunction means an acute rise of 2 or more points in the Sequential Organ Failure Assessment (SOFA) score. Septic shock is sepsis in which a vasopressor is needed to keep the mean arterial pressure (MAP) at 65 mm Hg or more and the serum lactate is above 2 mmol/L despite adequate fluid resuscitation. The quick SOFA (qSOFA: respiratory rate 22/min or more, altered mentation, systolic blood pressure 100 mm Hg or less) flags infected patients at higher risk of dying, but it is not a screening test: the Surviving Sepsis Campaign's 2026 guideline prefers the National Early Warning Score (NEWS or NEWS2), the Modified Early Warning Score (MEWS) or SIRS as a single screening tool.\n\nSepsis is a medical emergency: anyone with a suspected infection who is getting rapidly worse needs urgent medical care.\n\n## From SIRS to Sepsis-3\n\nThe 1991 consensus conference, now called Sepsis-1, tied sepsis to a systemic inflammatory response syndrome (SIRS) to infection and called sepsis with organ dysfunction *severe sepsis*. A 2001 task force (Sepsis-2) widened the list of signs without offering an alternative. SIRS is present when two or more of these criteria are met:\n\n| SIRS criterion | Threshold |\n|---|---|\n| Temperature | Above 38 °C or below 36 °C |\n| Heart rate | Above 90/min |\n| Respiratory rate or PaCO2 | Above 20/min, or PaCO2 below 32 mm Hg |\n| White cell count | Above 12,000/mm³ or below 4,000/mm³, or more than 10% immature (band) forms |\n\nThe Sepsis-3 task force unanimously judged two or more SIRS criteria unhelpful for identifying sepsis. SIRS is common in hospitalised patients who never develop infection or a poor outcome, and one study cited by the task force found that 1 in 8 intensive care patients with infection and new organ failure did not meet two SIRS criteria. The task force dropped *severe sepsis* as redundant, although SIRS criteria can still help to recognise infection.\n\n## Sepsis-3 definitions at a glance\n\n| Term | What it means | Clinical criteria | Hospital mortality |\n|---|---|---|---|\n| Sepsis | Organ dysfunction from a dysregulated host response to infection | Suspected or confirmed infection plus an acute rise in total SOFA of 2 points or more | About 10% in a general hospital population with suspected infection |\n| Septic shock | A subset of sepsis with circulatory and cellular or metabolic abnormalities severe enough to raise mortality substantially | Vasopressor needed to keep MAP at 65 mm Hg or more, and lactate above 2 mmol/L (18 mg/dL), despite adequate volume resuscitation | Above 40% |\n| Severe sepsis | Dropped as redundant | — | — |\n\n## The SOFA score and the 2-point rule\n\nSOFA scores six organ systems from 0 to 4 each. The baseline is assumed to be zero unless the patient is known to have pre-existing organ dysfunction, and what counts is the acute change caused by the infection. In a general hospital population with suspected infection, a score of 2 or more carried an overall mortality risk of about 10%, a 2- to 25-fold higher risk of death than a score below 2, depending on the baseline risk.\n\n| System | Measure | 1 point | 2 points | 3 points | 4 points |\n|---|---|---|---|---|---|\n| Respiration | PaO2/FiO2, mm Hg | Below 400 | Below 300 | Below 200 with respiratory support | Below 100 with respiratory support |\n| Coagulation | Platelets, ×10³/µL | Below 150 | Below 100 | Below 50 | Below 20 |\n| Liver | Bilirubin, mg/dL | 1.2 to 1.9 | 2.0 to 5.9 | 6.0 to 11.9 | Above 12.0 |\n| Cardiovascular | MAP or vasoactive drugs | MAP below 70 mm Hg | Low-dose dopamine, or dobutamine at any dose | Intermediate doses of dopamine, adrenaline or noradrenaline | High doses of the same drugs |\n| Central nervous system | Glasgow Coma Scale | 13 to 14 | 10 to 12 | 6 to 9 | Below 6 |\n| Renal | Creatinine, mg/dL, or urine output | 1.2 to 1.9 | 2.0 to 3.4 | 3.5 to 4.9, or urine output below 500 mL/24 h | Above 5.0, or urine output below 200 mL/24 h |\n\nA system scores 0 with a PaO2/FiO2 of 400 or more, platelets of 150 or more, bilirubin below 1.2 mg/dL, a MAP of 70 mm Hg or more, a GCS of 15 and creatinine below 1.2 mg/dL.\n\n### Worked example\n\nA 64-year-old with pneumonia has a respiratory rate of 26/min, systolic BP 108 mm Hg, MAP 74 mm Hg, GCS 14, PaO2/FiO2 250, platelets 140 ×10³/µL, bilirubin 1.0 mg/dL and creatinine 1.0 mg/dL, with no known organ disease. SOFA is 2 (respiration) + 1 (coagulation) + 1 (CNS) = 4, a rise of 4 from the assumed baseline of 0, so he meets the Sepsis-3 criteria for sepsis. His qSOFA is 2 (respiratory rate and mentation), but without a vasopressor requirement he does not have septic shock. The [P/F ratio calculator](/tools/pf-ratio-calculator) helps with the respiratory row.\n\n## qSOFA: a bedside prompt, not a screening test\n\nqSOFA gives one point for each of:\n\n- a respiratory rate of 22/min or more;\n- altered mentation, meaning any Glasgow Coma Scale score below 15;\n- a systolic blood pressure of 100 mm Hg or less.\n\nA score of 2 or more identifies patients with suspected infection who are more likely to have a poor outcome. qSOFA needs no laboratory tests and can be repeated quickly, so it works as a prompt to look for organ dysfunction and escalate care. In the derivation work (Seymour and colleagues, 74,453 encounters with suspected infection), qSOFA predicted in-hospital death outside the ICU slightly better than SOFA and SIRS (area under the curve 0.81, 0.79 and 0.76), but inside the ICU SOFA did better (0.74, against 0.66 for qSOFA and 0.64 for SIRS). The task force stressed that neither qSOFA nor SOFA is a stand-alone definition of sepsis, and that failing to meet two criteria should not delay investigation or treatment of infection.\n\nThe guidance on screening has since become explicit:\n\n| Surviving Sepsis Campaign | Recommendation on qSOFA | Strength |\n|---|---|---|\n| 2021 guideline | Against using qSOFA, compared with SIRS, NEWS or MEWS, as a single screening tool for sepsis or septic shock | Strong; moderate-quality evidence |\n| 2026 guideline (published 23 March 2026) | Use NEWS, NEWS2, MEWS or SIRS rather than qSOFA as a single screening tool | Strong; moderate certainty |\n\nThe 2026 update has 129 statements, 46 of them new (SCCM guideline page, checked November 2026), and adds a good practice statement: sepsis is a clinical diagnosis, and no single biomarker or test should rule it in or out. Work a few cases through the [qSOFA calculator](/tools/qsofa-calculator), remembering that a score below 2 does not exclude sepsis.\n\n## NEWS2: the early warning score\n\nThe Royal College of Physicians (RCP) produced NEWS in 2012 and updated it as NEWS2 in December 2017. NHS England and NHS Improvement endorsed it as the early warning system for identifying acutely ill patients, including those with sepsis, in hospitals in England. It uses observations already recorded in routine care:\n\n- respiration rate;\n- oxygen saturation, on scale 1 or, for patients with hypercapnic respiratory failure, scale 2;\n- systolic blood pressure;\n- pulse rate;\n- level of consciousness or new confusion;\n- temperature.\n\nEach parameter scores 0 to 3 and supplemental oxygen adds 2 points, so the total runs from 0 to 20. New-onset confusion, disorientation or agitation scores 3 on its own. The RCP stresses that NEWS2 supplements clinical judgement rather than replacing it.\n\nIn UK practice, NICE's guideline on suspected sepsis in people aged 16 or over grades risk with NEWS2. GPnotebook summarises the tiers as follows (checked November 2026):\n\n| NEWS2 | Sepsis risk tier |\n|---|---|\n| 0 | Very low |\n| 1 to 4 | Low |\n| 5 to 6, or 3 to 4 with a single parameter scoring 3 | Moderate |\n| 7 or more, or 5 to 6 with a single parameter scoring 3 | High |\n\nA score of 3 in any single parameter is a red flag that needs urgent review. The [NEWS2 calculator](/tools/news2-calculator) scores each parameter against the RCP chart.\n\n## How the four tools compare\n\n| Tool | What it measures | Role now |\n|---|---|---|\n| SIRS | Systemic inflammation | Basis of Sepsis-1 and Sepsis-2; still an accepted screening tool |\n| qSOFA | Risk of a poor outcome in suspected infection | Bedside prompt; not a single screening tool |\n| SOFA | Organ dysfunction in six systems | Defines sepsis: an acute rise of 2 or more |\n| NEWS2 | Severity of acute illness | Screening and escalation in hospital |\n\n## The hour-1 bundle and first-hour principles\n\nThe Surviving Sepsis Campaign's 2018 hour-1 bundle groups five actions:\n\n1. Measure lactate, and measure it again if the first value is above 2 mmol/L.\n2. Take blood cultures before antibiotics.\n3. Give broad-spectrum antibiotics.\n4. Start rapid crystalloid fluid resuscitation for hypotension or a lactate of 4 mmol/L or more.\n5. Start vasopressors if the patient is hypotensive during or after fluid resuscitation, to keep MAP at 65 mm Hg or more.\n\nThe bundle sets time zero at triage in the emergency department; critics in the Western Journal of Emergency Medicine (2019) argued that its evidence is limited and that many patients do not meet sepsis criteria at triage.\n\nThe 2026 guideline keeps the core principles (SCCM summary, checked November 2026):\n\n- blood cultures as soon as possible, ideally before antimicrobials;\n- antimicrobials immediately, ideally within 1 hour, for possible septic shock and for probable or definite sepsis; for possible sepsis without shock, a rapid, time-limited assessment and antimicrobials within 3 hours if infection is still suspected;\n- measuring lactate, and using serial lactate measurements to guide resuscitation;\n- crystalloids as the first-line fluid, with balanced crystalloids preferred to 0.9% saline (except with traumatic brain injury), and capillary refill time as an added guide to perfusion;\n- an initial MAP target of 65 mm Hg, or a range of 60 to 65 mm Hg in patients aged 65 or over, a new conditional suggestion;\n- noradrenaline (norepinephrine) as the first-line vasopressor, adding vasopressin rather than escalating noradrenaline;\n- intravenous corticosteroids, suggested for septic shock.\n\nDrug choices, doses and fluid volumes follow current national and local protocols and the hospital's antibiogram.\n\n## Sepsis in India and worldwide\n\nWHO's sepsis fact sheet (May 2024) cites Global Burden of Disease estimates published in 2020: 48.9 million cases and 11 million sepsis-related deaths worldwide, about 20% of all global deaths, with the highest incidence and mortality in lower-middle-income countries.\n\nIn India, the SEPSIS INDIA registry (19 ICUs, 2022 to 2023, Sepsis-3 criteria) enrolled 1,172 patients with sepsis, 500 of them in septic shock. The lungs were the commonest source, Gram-negative organisms made up 65% of culture-positive results, and half of Gram-negative blood isolates were carbapenem-resistant. Hospital mortality was 36.3% overall, 25.6% without shock and 50.8% with shock, and the admission SOFA score predicted a poor outcome better than the other measures studied.\n\nFor Indian wards this means two things: bedside tools such as NEWS2 and qSOFA matter where lactate is not available (a limitation the Sepsis-3 authors acknowledged for resource-poor settings), and with resistance this common the empirical antibiotic must follow the local antibiogram.\n\n## How this is examined\n\nExpect questions of these kinds in UPSC CMS, NEET PG and FMGE preparation:\n\n- **Definitions:** the Sepsis-3 wording, the 2-point SOFA rise, and the two criteria for septic shock (a vasopressor for a MAP of 65 mm Hg or more, and lactate above 2 mmol/L despite fluids).\n- **Odd one out:** heart rate, temperature and white cell count belong to SIRS, not qSOFA.\n- **Number traps:** a respiratory rate above 20 (SIRS) against 22 or more (qSOFA); systolic BP 100 mm Hg or less (qSOFA) against a MAP of 65 mm Hg (septic shock); lactate above 2 (septic shock, remeasure) against 4 or more (the bundle's fluid trigger).\n- **Which organ, which variable:** platelets for coagulation, bilirubin for the liver, creatinine or urine output for the kidney, GCS for the brain, PaO2/FiO2 for the lungs.\n- **First-hour care:** cultures before antibiotics, antibiotics within an hour, noradrenaline first and a MAP target of 65 mm Hg.\n\nPractise with [general medicine PYQs](/questions?exam=cms&subject=general-medicine), and revise ICU scoring alongside [critical care for UPSC CMS](/blog/medicine-critical-care-upsc-cms).\n\n## Common mistakes\n\n- **Treating a qSOFA of 2 or more as the diagnosis.** It predicts risk; sepsis is defined by organ dysfunction on SOFA, and a qSOFA below 2 does not exclude it.\n- **Calling every hypotensive septic patient septic shock.** Sepsis-3 needs a vasopressor requirement for a MAP of 65 mm Hg or more and a lactate above 2 mmol/L despite adequate fluid resuscitation.\n- **Counting the absolute SOFA instead of the change.** A patient with known organ disease starts above zero; it is the acute rise of 2 or more that counts.\n- **Waiting for results before antibiotics when septic shock is possible.** The guideline asks for antimicrobials immediately, ideally within an hour, with cultures taken as soon as possible.\n- **Mixing up the NEWS2 scales or forgetting oxygen.** Scale 2 is for hypercapnic respiratory failure, everyone else uses scale 1, and supplemental oxygen adds 2 points.\n\n## Key points\n\n- Sepsis-3 (2016): life-threatening organ dysfunction from a dysregulated host response to infection, shown by an acute SOFA rise of 2 or more.\n- Septic shock: a vasopressor needed for a MAP of 65 mm Hg or more plus lactate above 2 mmol/L despite adequate fluids; hospital mortality above 40%.\n- SOFA covers six systems (respiration, coagulation, liver, cardiovascular, CNS, renal), 0 to 4 points each.\n- qSOFA (respiratory rate 22 or more, altered mentation, systolic BP 100 or less) is a prognostic prompt; the Surviving Sepsis Campaign (2021 and 2026) advises against using it alone to screen.\n- NEWS2 scores six observations plus 2 points for oxygen (0 to 20); a 3 in any one parameter is a red flag.",
+  "faqs": [
+    {
+      "q": "What is the Sepsis-3 definition of sepsis?",
+      "a": "Sepsis-3 (2016) defines sepsis as \"life-threatening organ dysfunction caused by a dysregulated host response to infection\". Clinically, it is suspected or confirmed infection with an acute rise of 2 or more points in the SOFA score."
+    },
+    {
+      "q": "What are the qSOFA criteria?",
+      "a": "One point each for a respiratory rate of 22/min or more, altered mentation (any Glasgow Coma Scale score below 15) and a systolic blood pressure of 100 mm Hg or less. A score of 2 or more marks a patient with suspected infection at higher risk of a poor outcome."
+    },
+    {
+      "q": "Why is qSOFA not recommended for sepsis screening?",
+      "a": "It was derived to predict poor outcomes in infected patients, not to pick up sepsis early, and a score below 2 does not exclude sepsis. The Surviving Sepsis Campaign recommended against using it alone in 2021, and its 2026 guideline prefers NEWS, NEWS2, MEWS or SIRS as a single screening tool."
+    },
+    {
+      "q": "How is septic shock defined in Sepsis-3?",
+      "a": "Sepsis in which a vasopressor is needed to keep the mean arterial pressure at 65 mm Hg or more and the serum lactate is above 2 mmol/L despite adequate fluid resuscitation. Hospital mortality with these criteria is above 40%."
+    },
+    {
+      "q": "What parameters are included in NEWS2?",
+      "a": "Respiration rate, oxygen saturation (scale 1, or scale 2 for hypercapnic respiratory failure), systolic blood pressure, pulse, level of consciousness or new confusion, and temperature, with 2 extra points for supplemental oxygen. Each parameter scores 0 to 3, for a total of 0 to 20."
+    },
+    {
+      "q": "What is the hour-1 sepsis bundle?",
+      "a": "The Surviving Sepsis Campaign's 2018 bundle: measure lactate and repeat it if above 2 mmol/L, take blood cultures before antibiotics, give broad-spectrum antibiotics, start rapid crystalloids for hypotension or a lactate of 4 mmol/L or more, and add vasopressors to keep MAP at 65 mm Hg or more."
+    }
+  ],
+  "references": [
+    {
+      "label": "Singer M, Deutschman CS, Seymour CW, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA, 2016 - JAMA Network",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/2492881"
+    },
+    {
+      "label": "Seymour CW, Liu VX, Iwashyna TJ, et al. Assessment of Clinical Criteria for Sepsis (Sepsis-3). JAMA, 2016 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26903335/"
+    },
+    {
+      "label": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 - Society of Critical Care Medicine",
+      "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    {
+      "label": "Surviving Sepsis Campaign Guidelines 2021 - Society of Critical Care Medicine",
+      "url": "https://sccm.org/sepsisguidelines"
+    },
+    {
+      "label": "National Early Warning Score (NEWS) 2 - Royal College of Physicians",
+      "url": "https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/"
+    },
+    {
+      "label": "NEWS2 - GPnotebook",
+      "url": "https://gpnotebook.com/pages/infectious-disease/news2"
+    },
+    {
+      "label": "Bacterial Sepsis - StatPearls (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK537054/"
+    },
+    {
+      "label": "Kalantari A, Rezaie SR. Challenging the One-hour Sepsis Bundle - Western Journal of Emergency Medicine (2019)",
+      "url": "https://westjem.com/?p=15664"
+    },
+    {
+      "label": "Todi S, Mehta Y, Zirpe K, et al. A multicentre prospective registry of one thousand sepsis patients admitted in Indian ICUs (SEPSIS INDIA). Critical Care, 2024 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39563464/"
+    },
+    {
+      "label": "Sepsis - World Health Organization fact sheet (2024)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/sepsis"
+    }
+  ],
+  "sources_checked": [
+    "https://jamanetwork.com/journals/jama/fullarticle/2492881",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:26903335%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+    "https://sccm.org/sepsisguidelines",
+    "https://www.esicm.org/2026-surviving-sepsis-campaing-guidelines/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Surviving%20Sepsis%20Campaign%22%20AND%20TITLE:%222026%22&resultType=core&format=json&pageSize=10",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22international%20guidelines%20for%20management%20of%20sepsis%20and%20septic%20shock%22%20AND%20PUB_YEAR:2026&resultType=core&format=json&pageSize=10",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:41869847%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Surviving%20Sepsis%20Campaign%20Bundle%3A%202018%20update%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC8843226&resultType=core&format=json",
+    "https://westjem.com/?p=15664",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK537054/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK430939/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:1303622%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/",
+    "https://www.rcp.ac.uk/news/use-rcp-early-warning-score-save-patients-lives-nhs-trusts-urged",
+    "https://gpnotebook.com/pages/infectious-disease/news2",
+    "https://gpnotebook.com/en-GB/pages/infectious-disease/news2",
+    "https://gpnotebook.com/en-GB/pages/infectious-disease/national-early-warning-score-news",
+    "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0326058",
+    "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0261376",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC11942526%20OR%20PMCID:PMC12169516&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC9761416%20OR%20PMCID:PMC8673675&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC8830252&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22NEWS2%22%20AND%20ABSTRACT:%22single%20parameter%22%20AND%20(ABSTRACT:%22medium%22%20OR%20ABSTRACT:%22high%20risk%22)&resultType=core&format=json&pageSize=15",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22NEWS2%22%20AND%20(ABSTRACT:%22score%20of%207%22%20OR%20ABSTRACT:%227%20or%20more%22%20OR%20ABSTRACT:%22%E2%89%A57%22)%20AND%20ABSTRACT:%22Royal%20College%20of%20Physicians%22&resultType=core&format=json&pageSize=15",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42260387%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=(TITLE:qSOFA%20OR%20TITLE:%22quick%20SOFA%22%20OR%20TITLE:sepsis)%20AND%20(TITLE:India%20OR%20TITLE:Indian)%20AND%20PUB_YEAR:[2016%20TO%202026]&resultType=lite&format=json&pageSize=40",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:39563464%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:39234230%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.who.int/news-room/fact-sheets/detail/sepsis"
+  ],
+  "notes": "Check first: the NEWS2 sepsis risk tiers come from GPnotebook's summary (edited 29 October 2026) of NICE's guideline on suspected sepsis in people aged 16 or over, because nice.org.uk returned HTTP 403 and the RCP chart, thresholds and clinical-response documents exist only as PDFs; for the same reason the body gives neither the per-parameter NEWS2 bands nor the RCP's general clinical-risk bands (0-4 low, single 3 low-medium, 5-6 medium, 7 or more high) that the site's NEWS2 calculator uses, and the editor may want to confirm the NICE tiers and the guideline number on NICE directly. The 2026 Surviving Sepsis Campaign statements are taken from the SCCM summary page; the full guideline (Crit Care Med 2026;54(4):725-812 and Intensive Care Med 2026;52(5):863-936, with a publisher correction) could not be read, and the 2026 summary did not mention any change to the Sepsis-3 definitions. The SOFA table follows Table 1 of the JAMA Sepsis-3 paper with the vasopressor dose bands left out under the no-doses rule, and urine output is written per 24 h; qSOFA altered mentation is 'any GCS below 15' as stated in that paper. The hour-1 bundle elements come from the WestJEM description of the 2018 bundle, with the fluid volume left out by policy (the SCCM bundle sheet is a PDF); one AoMRC sepsis link turned out to serve a PDF and was not used. PubMed pages did not load for the fetch tool, so Seymour 2016 and SEPSIS INDIA were confirmed through their Europe PMC API records and only their abstracts were used. Indian NEWS2 data (a Puducherry COVID-19 cohort in PLOS ONE: NEWS2 of 5 or more, sensitivity 93.3%, specificity 70.7%) were read but left out because they concern COVID-19 rather than sepsis.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

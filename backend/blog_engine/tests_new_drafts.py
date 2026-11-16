@@ -186,6 +186,24 @@ class BundledDraftsTests(SimpleTestCase):
             self.assertIn(rule, readme)
 
 
+class BundledDraftsImportTests(TestCase):
+    """What the deploy's `import_blog_drafts --apply` does with the bundled files: every one becomes an unpublished
+    draft with its text as a proposal, none is refused by the admin editor's validation, nothing is published."""
+
+    def test_every_bundled_draft_imports_unpublished_with_a_proposal(self):
+        records = load_draft_files(DRAFTS_DIR)
+        report = import_drafts(records, apply=True)
+        self.assertEqual(report.invalid, [])
+        self.assertEqual(len(report.created), len(records))
+        self.assertFalse(BlogPost.objects.filter(is_published=True).exists())
+        self.assertEqual(BlogPostRevision.objects.filter(status="proposed").count(), len(records))
+        self.assertEqual(import_drafts(records, apply=True).unchanged, [r["slug"] for _, r in records])
+        for _, rec in records:
+            notes = rec["notes"]
+            self.assertTrue("Fact-check (November 2026)" in notes or "Independent fact-check: not run." in notes,
+                            f"{rec['slug']}: the notes say whether the text was independently fact-checked")
+
+
 class ImportDraftsTests(TestCase):
     def setUp(self):
         self.dir = Path(tempfile.mkdtemp())

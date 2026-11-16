@@ -65,8 +65,8 @@ MARKDOWN_LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 DOSE = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s?(mg|mcg|µg|μg|g|mL|ml|IU|units?)\b")
 # A unit followed by one of these is a laboratory or physiological value, not a dose.
 LAB_TAIL = re.compile(r"\s?/\s?(dL|dl|L\b|l\b|mmol|g\b|24|min|cm|hpf)")
-# Per kilogram or per square metre of body size (but not kg/m², a BMI).
-PER_KG = re.compile(r"/\s?kg\b|\bper\s+kg\b|(?<!kg)/\s?m²|(?<!kg)/\s?m2\b", re.I)
+# Per kilogram or per square metre of body size (but not kg/m², a BMI, or mOsm/kg, an osmolality).
+PER_KG = re.compile(r"(?<!osm)/\s?kg\b|\bper\s+kg\b|(?<!kg)/\s?m²|(?<!kg)/\s?m2\b", re.I)
 FREQUENCY = re.compile(r"\b(BD|BID|TDS|TID|QID|QDS|q\d+h|once daily|twice daily|thrice daily|every \d+ hours)\b")
 COMPUTER_BASED = re.compile(r"computer[- ]based|\bCBT\b", re.I)
 # A paper verified through the Europe PMC REST API is cited by its reader page; the API record of the same PMID
@@ -388,6 +388,10 @@ def fix_api_references(path: Path) -> int:
 
 
 def main(argv=None) -> int:
+    try:  # a Windows console cannot print β or µ in cp1252; never crash on a warning
+        sys.stdout.reconfigure(errors='replace')
+    except (AttributeError, ValueError):
+        pass
     args = list(argv if argv is not None else sys.argv[1:])
     fix = "--fix-api-references" in args
     paths = [Path(arg) for arg in args if arg != "--fix-api-references"]

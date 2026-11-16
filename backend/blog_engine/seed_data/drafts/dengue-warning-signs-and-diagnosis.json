@@ -1,0 +1,130 @@
+{
+  "slug": "dengue-warning-signs-and-diagnosis",
+  "title": "Dengue Warning Signs, Phases and Diagnosis: NS1, PCR and IgM",
+  "description": "Dengue warning signs, the febrile, critical and recovery phases, which test to use on which day (NS1, RT-PCR, IgM) and how platelets and haematocrit change.",
+  "excerpt": "How dengue moves through its febrile, critical and recovery phases, the WHO 2009 warning signs, the right test for each day of illness, the tourniquet test, haematocrit and platelet trends, and India's surveillance network.",
+  "category": "Public Health",
+  "subcategory": "Vector-borne diseases",
+  "tags": [
+    "dengue",
+    "ns1 antigen",
+    "warning signs",
+    "aedes aegypti",
+    "vector-borne diseases",
+    "psm"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "disease_guide",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg",
+    "/fmge"
+  ],
+  "primary_cta": {
+    "label": "Practise UPSC CMS PSM questions",
+    "href": "/questions?exam=cms&subject=psm"
+  },
+  "body": "Dengue runs in three phases: a febrile phase of 2 to 7 days, a critical phase that begins as the fever settles (usually on days 3 to 7) and brings 24 to 48 hours of plasma leakage, and a recovery phase. The WHO 2009 warning signs are abdominal pain or tenderness, persistent vomiting, clinical fluid accumulation, mucosal bleeding, lethargy or restlessness, liver enlargement of more than 2 cm, and a rising haematocrit with a rapid fall in platelet count. They usually appear around defervescence, and the US Centers for Disease Control and Prevention (CDC) recommends inpatient care for any patient who has one. In the first week, a test for the NS1 (non-structural protein 1) antigen or RT-PCR, each paired with an IgM test, confirms the diagnosis; after day 7, IgM is the main test.\n\n## Virus, vector and transmission\n\nThe dengue virus is a small single-stranded RNA virus of the genus *Flavivirus* (family Flaviviridae) with four serotypes, DEN-1 to DEN-4. Infection with one serotype protects against the others for only months to years, and WHO notes that a second infection raises the risk of severe dengue; StatPearls links this to antibody-dependent enhancement by subneutralising antibodies.\n\nThe main vector is *Aedes aegypti*, and *Aedes albopictus* also transmits the virus. The WHO 2009 guidelines describe *Ae. aegypti* as feeding almost entirely on humans, mainly in daylight, resting mostly indoors and breeding in household water containers, with most adults staying within about 100 metres of where they emerged. India's National Center for Vector Borne Diseases Control (NCVBDC) adds desert coolers, tyres, coconut shells and tree holes to the breeding sites and notes that *Aedes* eggs can survive without water for more than a year (checked November 2026).\n\n- **Extrinsic incubation:** about 8 to 12 days at 25 to 28°C before an infected mosquito can transmit (WHO); NCVBDC gives 8 to 10 days.\n- **Intrinsic incubation:** symptoms usually begin 4 to 10 days after an infective bite.\n- **Infectivity:** a patient can infect mosquitoes from up to 2 days before symptoms until up to 2 days after the fever ends.\n\nLarval surveys report three indices defined in the WHO guidelines:\n\n| Index | Definition |\n|---|---|\n| House (premise) index | Percentage of houses infested with larvae or pupae |\n| Container index | Percentage of water-holding containers infested with larvae or pupae |\n| Breteau index | Number of positive containers per 100 houses inspected |\n\n## The WHO 2009 classification\n\n| Category | Criteria |\n|---|---|\n| Dengue without warning signs | Lives in or has recently travelled to an endemic area, with fever and at least two of: nausea or vomiting, rash, aches and pains, a positive tourniquet test, leukopenia |\n| Dengue with warning signs | Any of: abdominal pain or tenderness, persistent vomiting, clinical fluid accumulation (pleural effusion, ascites), mucosal bleeding, lethargy or restlessness, liver enlargement of more than 2 cm, a rising haematocrit with a rapid fall in platelet count |\n| Severe dengue | Any of: severe plasma leakage leading to shock or to fluid accumulation with respiratory distress; severe bleeding; severe organ involvement, such as AST or ALT of 1,000 IU/L or more, impaired consciousness, or involvement of the heart or other organs |\n\nThe CDC gives working definitions for some warning signs: persistent vomiting means 3 or more episodes in 1 hour or 4 or more in 6 hours, and a rising haematocrit means a progressive increase in at least 2 consecutive measurements taken 6 hours apart. WHO stresses that patients without warning signs can still develop severe dengue, so the category sets how closely a patient is watched; it is not a reassurance.\n\n### Older terms you will still meet\n\nBefore the 2009 revision, symptomatic infection was classed as dengue fever, dengue haemorrhagic fever (DHF) in four grades, or dengue shock syndrome (DSS), which means grades III and IV:\n\n| DHF grade | Features |\n|---|---|\n| I | Fever with non-specific symptoms; the only bleeding sign is a positive tourniquet test, easy bruising or both |\n| II | Grade I plus spontaneous bleeding |\n| III | Circulatory failure: a rapid, weak pulse with a narrow pulse pressure or hypotension |\n| IV | Profound shock with undetectable blood pressure or pulse |\n\nThe criteria for DHF proved hard to apply at the bedside, severe cases were often labelled dengue fever, and the scheme emphasised bleeding over plasma leakage, which is why WHO moved to the 2009 categories (Horstick and colleagues, 2012). WHO noted that the older terms remained in wide use, so expect both in questions. In July 2025 WHO also published its first guideline on the clinical management of dengue, chikungunya, Zika and yellow fever together; the CDC's clinical pages still use the 2009 categories (checked November 2026).\n\n## Febrile, critical and recovery phases\n\n| Phase | Usual timing | What happens | Blood counts |\n|---|---|---|---|\n| Febrile | Fever lasts 2 to 7 days | Abrupt high fever, severe headache, pain behind the eyes, muscle and joint pain, nausea, vomiting, rash | A progressive fall in white cells is the earliest abnormality |\n| Critical | Starts around defervescence, when the temperature falls to 37.5 to 38°C or below, usually on days 3 to 7 | Clinically significant plasma leakage for 24 to 48 hours: effusions, ascites, a narrowing pulse pressure and, if enough plasma is lost, shock | A rapid fall in platelets usually precedes leakage; the haematocrit rises above the patient's baseline |\n| Recovery | The next 48 to 72 hours | Leaked fluid is reabsorbed; bradycardia and ECG changes are common; some patients have a rash described as \"isles of white in the sea of red\" | The haematocrit stabilises or falls from dilution; white cells rise soon after defervescence, and platelets recover later |\n\nDefervescence is the dangerous moment: the patient may feel better just as leakage begins. In children, WHO treats a pulse pressure (systolic minus diastolic) of 20 mm Hg or less, or signs of poor perfusion such as cold extremities, delayed capillary refill or a rapid pulse, as shock; in adults the same pulse pressure may mean more severe shock. Hypotension is a late sign, usually of prolonged shock, which is often complicated by major bleeding. The [mean arterial pressure and pulse pressure calculator](/tools/mean-arterial-pressure-calculator) works out the pulse pressure from a blood pressure reading.\n\n## Which test on which day\n\n| Time since symptoms began | Test | How to read it |\n|---|---|---|\n| Days 1 to 7 | NS1 antigen or RT-PCR, each with an IgM test | A positive NS1 or RT-PCR confirms acute infection; a negative result does not exclude it |\n| From about day 4 to 5 | IgM becomes detectable and can stay positive for up to 3 months | A single positive IgM is presumptive, not confirmatory, and can cross-react with other flaviviruses such as Zika and West Nile |\n| After day 7 | IgM is the main test | RT-PCR detects fewer cases after the first week |\n| Paired samples | IgG | Seroconversion from negative to positive indicates recent infection; a single IgG result is not used to diagnose acute dengue |\n\nThree further points come up often:\n\n- NS1 is detected in more than 90% of primary infections but in about 60% to 80% of secondary infections (StatPearls), so a negative NS1 reassures even less in a reinfection.\n- In a secondary infection IgG rises quickly, from about days 3 to 4; a primary infection produces lower titres from about day 7.\n- NS1 does not identify the serotype.\n\n## The tourniquet test\n\nInflate a blood pressure cuff to a point midway between the systolic and diastolic pressures and hold it for 5 minutes. A commonly used positive result is 10 or more petechiae per 2.5 cm (1 inch) square (StatPearls). A positive test in the febrile phase makes dengue more likely and counts as one of the findings for dengue without warning signs, but it should not be used on its own to judge severity.\n\n## Haematocrit and platelet trends\n\nSerial counts are read as a trend against the patient's own baseline, ideally a full blood count with haematocrit taken early in the febrile phase (WHO 2009; StatPearls):\n\n- **White cells, then platelets:** progressive leukopenia followed by a rapid fall in platelets usually comes before plasma leakage.\n- **Rising haematocrit:** the size of the rise above baseline reflects the severity of leakage, and a rise together with a rapid platelet fall is itself a warning sign.\n- **Falling haematocrit with unstable vital signs:** WHO reads this as major haemorrhage that needs urgent blood transfusion.\n- **Falling haematocrit with stable vital signs:** usually haemodilution or reabsorption of leaked fluid, and WHO advises stopping intravenous fluids.\n- **Recovery:** white cells recover first, soon after defervescence; platelets follow later.\n\nThe CDC advises against prophylactic platelet transfusion, and StatPearls adds that it may increase the risk of fluid overload. Blood products are given for clinically significant active bleeding or for a haematocrit that falls despite adequate fluid replacement.\n\n## Management principles\n\nThere is no specific antiviral treatment, so care is supportive and starts with triage (group labels as used by the CDC):\n\n| Group | Who | Setting |\n|---|---|---|\n| A | No warning signs, haemodynamically stable, normal urine output, able to drink, no significant co-existing condition | Outpatient, with daily review until the critical period has passed and advice to return at once if warning signs appear |\n| B | Warning signs, or a co-existing condition such as pregnancy, infancy, old age, obesity, diabetes, renal failure or chronic haemolytic disease | Hospital |\n| C | Severe dengue | Intensive care where available |\n\nThe principles shared by WHO, the CDC and StatPearls are:\n\n- paracetamol for fever, and no aspirin, ibuprofen or other non-steroidal anti-inflammatory drugs (NSAIDs), because they increase the risk of bleeding;\n- no intramuscular injections, which can cause haematomas;\n- no routine corticosteroids (WHO found little or no evidence for steroids or intravenous immunoglobulin);\n- intravenous fluids only when indicated, adjusted to the clinical state and the haematocrit, and stopped when leakage ends: fluids that are excessive, too rapid or continued after leakage has resolved (24 to 48 hours from defervescence) cause overload, with respiratory distress, large pleural effusions and tense ascites.\n\nFluid choice, volumes and rates follow national or local protocols; in India, NCVBDC's pages point to the National Guidelines for Clinical Management of Dengue Fever 2023 (checked November 2026). Anyone with a warning sign should seek urgent medical care.\n\n## India's programme\n\nNCVBDC's disease pages cover malaria, dengue, chikungunya, filaria, kala-azar and Japanese encephalitis. For dengue, its pages state (checked November 2026):\n\n- every state and union territory except Ladakh reports dengue cases;\n- sentinel surveillance hospitals with laboratory support were set up in 2007 and numbered 869 in 2025, backed by 27 apex referral laboratories;\n- IgM MAC-ELISA kits are supplied through the National Institute of Virology, Pune, with the cost borne by the Government of India;\n- case management is symptomatic and supportive, and for severe dengue the page lists replacement of plasma losses, correction of electrolyte and metabolic disturbances, and blood transfusion.\n\nVector control in the WHO guidelines rests on environmental management and source reduction, with larvicides as a complement, space spraying only in emergencies, and personal protection such as clothing that covers the skin and repellents during the day. WHO's fact sheet adds that one vaccine, QDenga, is licensed in some countries and recommended only for ages 6 to 16 in high-transmission settings.\n\n## How this is examined\n\nDengue appears in medicine, paediatrics and preventive and social medicine (PSM) questions. The common patterns are:\n\n- **Phase recognition:** a stem gives the day of illness, the temperature trend and serial counts. Fever settling on days 3 to 7 with a falling platelet count and a rising haematocrit is the critical phase, not recovery.\n- **Test by day:** NS1 or RT-PCR early, IgM after the first week, and a negative NS1 does not exclude dengue.\n- **Warning sign or severe dengue:** liver enlargement of more than 2 cm is a warning sign; AST or ALT of 1,000 IU/L or more is severe organ involvement.\n- **Tourniquet test:** cuff midway between systolic and diastolic, 5 minutes, 10 petechiae per square inch.\n- **Treatment principles:** paracetamol rather than NSAIDs, no prophylactic platelets, no routine steroids.\n- **Vector and PSM facts:** the day-biting *Ae. aegypti*, container breeding, the house, container and Breteau indices, extrinsic incubation, and the sentinel hospital network.\n- **Old terminology:** DHF grades and DSS still appear in options.\n\nPractise with [UPSC CMS PSM questions](/questions?exam=cms&subject=psm), and revise the related [infectious disease overview](/blog/medicine-infectious-disease-upsc-cms) and the [national health programmes guide](/blog/psm-national-health-programs-upsc-cms).\n\n## Common mistakes\n\n- Treating defervescence as recovery, when days 3 to 7 are when leakage and shock begin.\n- Ordering only IgM on day 2, when it is usually still negative.\n- Reading a negative NS1 as ruling out dengue, especially in a secondary infection.\n- Judging by a single platelet count instead of the trend in haematocrit, platelets and vital signs.\n- Transfusing platelets prophylactically, or continuing intravenous fluids after leakage has stopped.\n- Calling every falling haematocrit an improvement: with unstable vital signs it suggests bleeding.\n\n## Key points\n\n- Dengue is caused by four flavivirus serotypes and spread mainly by the day-biting *Aedes aegypti*.\n- WHO 2009 separates dengue without warning signs, dengue with warning signs and severe dengue.\n- Warning signs cluster around defervescence, usually days 3 to 7, when plasma leakage lasts 24 to 48 hours.\n- Use NS1 or RT-PCR with IgM in the first week, and IgM after day 7.\n- A rapid platelet fall with a rising haematocrit signals leakage; a falling haematocrit with unstable vital signs signals bleeding.\n- Paracetamol, no NSAIDs, no intramuscular injections, no routine steroids and no prophylactic platelets.\n- India's NCVBDC tests through sentinel hospitals using IgM MAC-ELISA kits paid for by the Government of India.",
+  "faqs": [
+    {
+      "q": "What are the warning signs of dengue?",
+      "a": "Under the WHO 2009 classification: abdominal pain or tenderness, persistent vomiting, clinical fluid accumulation, mucosal bleeding, lethargy or restlessness, liver enlargement of more than 2 cm, and a rising haematocrit with a rapid fall in platelets. They usually appear around defervescence, and anyone with one should seek urgent medical care."
+    },
+    {
+      "q": "When is the NS1 test positive in dengue?",
+      "a": "NS1 antigen circulates in the acute phase, and the CDC recommends NS1 (or RT-PCR) together with an IgM test in the first 7 days of illness. A positive NS1 confirms infection, but a negative result does not exclude dengue, and NS1 is less sensitive in secondary infections."
+    },
+    {
+      "q": "When does the critical phase of dengue start?",
+      "a": "Around defervescence, when the temperature falls to 37.5 to 38°C or below, usually on days 3 to 7 of illness. Plasma leakage lasts about 24 to 48 hours, platelets fall rapidly and the haematocrit rises; shock can follow if enough plasma is lost."
+    },
+    {
+      "q": "Is platelet transfusion given in dengue?",
+      "a": "The CDC does not recommend prophylactic platelet transfusion, and StatPearls notes that it may increase the risk of fluid overload. Blood products are reserved for clinically significant active bleeding or a haematocrit that falls despite adequate fluid replacement."
+    },
+    {
+      "q": "Why are NSAIDs avoided in dengue?",
+      "a": "WHO, the CDC and StatPearls advise paracetamol for fever and avoiding aspirin, ibuprofen and other NSAIDs, because these drugs affect platelet function and increase the risk of bleeding."
+    },
+    {
+      "q": "How is the tourniquet test done in dengue?",
+      "a": "A blood pressure cuff is inflated to midway between the systolic and diastolic pressures and held for 5 minutes; 10 or more petechiae per 2.5 cm (1 inch) square is a commonly used positive result. A positive test makes dengue more likely but does not measure severity."
+    }
+  ],
+  "references": [
+    {
+      "label": "Dengue and severe dengue: fact sheet - World Health Organization (21 August 2025)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+    },
+    {
+      "label": "Dengue: Guidelines for Diagnosis, Treatment, Prevention and Control, chapter 1: Epidemiology, Burden of Disease and Transmission - World Health Organization via NCBI Bookshelf (2009)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/n/whodenge/ch1/"
+    },
+    {
+      "label": "Dengue: Guidelines for Diagnosis, Treatment, Prevention and Control, chapter 2: Clinical Management and Delivery of Clinical Services - World Health Organization via NCBI Bookshelf (2009)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/n/whodenge/ch2/"
+    },
+    {
+      "label": "Dengue: Guidelines for Diagnosis, Treatment, Prevention and Control, chapter 5: Surveillance, Emergency Preparedness and Response - World Health Organization via NCBI Bookshelf (2009)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/n/whodenge/ch5/"
+    },
+    {
+      "label": "Clinical Features of Dengue - Centers for Disease Control and Prevention (2026)",
+      "url": "https://www.cdc.gov/dengue/hcp/clinical-signs/index.html"
+    },
+    {
+      "label": "Clinical Care of Dengue - Centers for Disease Control and Prevention (2026)",
+      "url": "https://www.cdc.gov/dengue/hcp/clinical-care/index.html"
+    },
+    {
+      "label": "Clinical Testing Guidance for Dengue - Centers for Disease Control and Prevention (2025)",
+      "url": "https://www.cdc.gov/dengue/hcp/diagnosis-testing/index.html"
+    },
+    {
+      "label": "Pescador Ruschel MA, Panda PK, Farmer A. Dengue Fever - StatPearls, NCBI Bookshelf (updated 2026)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK430732/"
+    },
+    {
+      "label": "Alejandria MM. Dengue haemorrhagic fever or dengue shock syndrome in children. BMJ Clinical Evidence, 2009 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19445771/"
+    },
+    {
+      "label": "GoI Initiatives for Dengue and Chikungunya - National Center for Vector Borne Diseases Control, Ministry of Health and Family Welfare",
+      "url": "https://ncvbdc.mohfw.gov.in/index4.php?lang=1&level=0&linkid=444&lid=3726"
+    }
+  ],
+  "sources_checked": [
+    "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+    "https://www.who.int/news/item/10-07-2025-new-who-guidelines-for-clinical-management-of-arboviral-diseases--dengue--chikungunya--zika-and-yellow-fever",
+    "https://www.who.int/publications/i/item/9789240111110",
+    "https://app.magicapp.org/#/guideline/10368",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK143157/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/n/whodenge/ch1/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/n/whodenge/ch2/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/n/whodenge/ch3/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/n/whodenge/ch5/",
+    "https://www.cdc.gov/dengue/hcp/clinical-signs/index.html",
+    "https://www.cdc.gov/dengue/hcp/clinical-care/index.html",
+    "https://www.cdc.gov/dengue/hcp/diagnosis-testing/index.html",
+    "https://www.cdc.gov/dengue/hcp/diagnosis-testing/dengue-virus-antigen-detection.html",
+    "https://www.cdc.gov/dengue/hcp/diagnosis-testing/serologic-tests-for-dengue-virus.html",
+    "https://www.cdc.gov/dengue/hcp/diagnosis-testing/molecular-tests-for-dengue-virus.html",
+    "https://ndc.services.cdc.gov/case-definitions/dengue-2015/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK430732/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2907812/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:19445771%20AND%20SRC:MED&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3408880/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:22943544%20AND%20SRC:MED&resultType=core&format=json",
+    "https://ncvbdc.mohfw.gov.in/index4.php?lang=1",
+    "https://ncvbdc.mohfw.gov.in/index1.php?lang=1&level=1&sublinkid=5776&lid=3690",
+    "https://ncvbdc.mohfw.gov.in/index4.php?lang=1&level=0&linkid=535&lid=3710",
+    "https://ncvbdc.mohfw.gov.in/index4.php?lang=1&level=0&linkid=440&lid=3717",
+    "https://ncvbdc.mohfw.gov.in/index4.php?lang=1&level=0&linkid=449&lid=3719",
+    "https://ncvbdc.mohfw.gov.in/index4.php?lang=1&level=0&linkid=446&lid=3723",
+    "https://ncvbdc.mohfw.gov.in/index4.php?lang=1&level=0&linkid=445&lid=3725",
+    "https://ncvbdc.mohfw.gov.in/index4.php?lang=1&level=0&linkid=444&lid=3726",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=(TITLE:%22arboviral%20diseases%22%20OR%20ABSTRACT:%22clinical%20management%20of%20arboviral%20diseases%22)%20AND%20PUB_YEAR:[2025%20TO%202026]&format=json&pageSize=20"
+  ],
+  "notes": "The WHO 2009 case-classification figure (Figure 1.4) and its warning-sign box appear only as images on the NCBI Bookshelf pages, so the classification table follows the CDC clinical-features page and the CDC 2015 case definition, which reproduce the WHO 2009 scheme, cross-checked against StatPearls; please confirm the wording against the WHO figure. The July 2025 WHO arboviral guideline exists only as a PDF and a MAGICapp page that did not render, and India's National Guidelines for Clinical Management of Dengue Fever 2023, the NCVBDC dengue FAQ and the state-wise case table are PDFs, so none of their content is used: the article gives no Indian case numbers and no numeric DHF criteria (platelet or haematocrit cut-offs), which were found only in PDFs or secondary sources. Incubation figures differ between sources (WHO 4-10 days, CDC typically 5-7, NCVBDC 4-7 with a range of 3-14; extrinsic incubation 8-12 days at 25-28 degrees C in the WHO fact sheet against 8-10 days on one NCVBDC page and 7-8 days on another), and the body gives WHO's figures with NCVBDC's 8-10 days alongside. The tourniquet cut-off of 10 petechiae per 2.5 cm square is StatPearls' 'commonly used criterion'; the CDC tourniquet handout is a PDF and was not opened. The NS1 sensitivity figures (over 90% in primary and 60-80% in secondary infection) and the early IgG rise in secondary infection come from StatPearls alone, and the DHF grade descriptions come from the 2009 BMJ Clinical Evidence review rather than the original WHO 1997 text (a PDF). National Dengue Day was left out because no official HTML page about it could be opened (PIB and MoHFW pages returned 403 to the fetcher). The CDC group labels (A, B, C) are simplified: the CDC splits group B into B1 (co-existing conditions) and B2 (warning signs).\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

@@ -1,0 +1,132 @@
+{
+  "slug": "herd-immunity-threshold-and-r0",
+  "title": "Herd Immunity Threshold and R0: Formula and Worked Examples",
+  "description": "The herd immunity threshold formula 1 − 1/R0, how to adjust it for vaccine effectiveness, and why real thresholds differ, with worked PSM examples.",
+  "excerpt": "How to calculate the herd immunity threshold from R0, the vaccination coverage an imperfect vaccine needs, and why real-world thresholds differ, with worked measles, polio and COVID-19 examples.",
+  "category": "Subject Prep",
+  "subcategory": "Epidemiology",
+  "tags": [
+    "herd immunity",
+    "basic reproduction number",
+    "R0",
+    "vaccination coverage",
+    "epidemiology",
+    "PSM"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "public_health",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg"
+  ],
+  "primary_cta": {
+    "label": "Open the herd immunity calculator",
+    "href": "/tools/herd-immunity-threshold-calculator"
+  },
+  "body": "The herd immunity threshold is the proportion of a population that must be immune so that each infectious person infects, on average, fewer than one other person, and transmission fades instead of spreading. In the simplest model it equals 1 − 1/R0, where R0 is the basic reproduction number. An infection with an R0 of 4 needs 75% of people to be immune; measles, with its commonly quoted R0 of 12 to 18, needs about 92% to 94%. Because a vaccine may not protect everyone who receives it, the vaccination coverage needed is higher than the threshold: divide the threshold by the vaccine's effectiveness. This article works through both formulas with examples and explains why real thresholds differ from the textbook figures.\n\n## R0 and the effective reproduction number\n\nR0 is the average number of secondary cases that one case produces in a population in which everyone is susceptible. A 2019 perspective in Emerging Infectious Diseases by Delamater and colleagues lists the three main ingredients used to estimate it: how long a person stays contagious, the probability of infection at each contact, and the contact rate. Because contact rates depend on how people live, R0 describes a pathogen in a particular population and setting. The same authors stress that R0 is not a biological constant, not a rate over time and not a measure of severity.\n\nOnce part of the population is immune, the useful number is the effective reproduction number, written R, Re or Rt: the average number of secondary cases per case in the population as it is at that time. Vaccination lowers R; it does not change R0.\n\n| Feature | R0 (basic) | R, Re or Rt (effective) |\n|---|---|---|\n| Population described | Entirely susceptible | Partly immune, at a given time |\n| What changes it | The pathogen, contact patterns, crowding, season | All of these, plus immunity and control measures |\n| Effect of vaccination | None | Falls |\n| Main use | Sets the herd immunity threshold | Shows whether cases are rising (above 1) or falling (below 1) |\n\nAn outbreak grows while R is above 1 and declines once R falls below 1. The herd immunity threshold is the level of immunity at which R reaches 1.\n\n## Deriving the threshold: 1 − 1/R0\n\nIf people mix at random, the number of people each case infects is proportional to the fraction of the population still susceptible, s:\n\n- R = R0 × s\n- Transmission stops growing when R = 1, that is, when s = 1/R0\n- The immune fraction at that point is 1 − s, so the herd immunity threshold = 1 − 1/R0\n\nThis is the derivation set out in a 2022 Scientific Reports analysis by García-García and colleagues, and the 2020 review in Immunity by Randolph and Barreiro gives the same threshold with the example R0 = 4, threshold 0.75.\n\n| R0 | Herd immunity threshold | Coverage needed, vaccine 95% effective | Coverage needed, vaccine 90% effective |\n|---|---|---|---|\n| 1.5 | 33.3% | 35.1% | 37.0% |\n| 2 | 50.0% | 52.6% | 55.6% |\n| 3 | 66.7% | 70.2% | 74.1% |\n| 4 | 75.0% | 78.9% | 83.3% |\n| 5 | 80.0% | 84.2% | 88.9% |\n| 10 | 90.0% | 94.7% | 100% |\n| 15 | 93.3% | 98.2% | Above 100% |\n| 18 | 94.4% | 99.4% | Above 100% |\n\nThe curve is steep at low R0 and flat at high R0: doubling R0 from 2 to 4 raises the threshold from 50% to 75%, while doubling it from 10 to 20 only moves it from 90% to 95%. At high R0 the margin for error is small. With an R0 of 15, a population that is 90% immune still has R = 15 × 0.10 = 1.5, so transmission continues.\n\n## Adjusting for vaccine effectiveness\n\nThe threshold counts immune people, not vaccinated people. If a vaccine protects a fraction E of those who receive it, the critical vaccination coverage is:\n\nCritical coverage = (1 − 1/R0) ÷ E\n\nAnderson and colleagues used this expression in The Lancet in 2020. A result above 100% means that the vaccine alone cannot reach the threshold, however many people receive it. The [herd immunity threshold calculator](/tools/herd-immunity-threshold-calculator) shows both steps.\n\n### Worked example 1: R0 = 4, effectiveness 90%\n\n- Threshold = 1 − 1/4 = 0.75\n- Coverage = 0.75 ÷ 0.90 = 0.833, so about 83% of the population must be vaccinated\n\n### Worked example 2: measles, one dose or two\n\nCDC gives the effectiveness of measles vaccine at preventing measles as 93% for one dose and 97% for two doses. Take R0 = 15, a value inside the classic range:\n\n- Threshold = 1 − 1/15 = 0.933 (93.3%)\n- Two doses: 0.933 ÷ 0.97 = 0.962, so about 96% coverage\n- One dose: 0.933 ÷ 0.93 = 1.004, which is above 100%\n\nOn these assumptions, a single dose could not reach the threshold even if everyone were vaccinated, which shows why two-dose coverage matters for measles. WHO's rounded figure is that herd immunity against measles requires about 95% of a population to be vaccinated.\n\n### Worked example 3: COVID-19\n\nAnderson and colleagues took R0 values of 2.5 to 3.5 for SARS-CoV-2, which give a threshold of about 60% to 72%. With a vaccine efficacy of 80%, the coverage needed rose to about 75% to 90%. The arithmetic: 0.60 ÷ 0.80 = 0.75 and 0.714 ÷ 0.80 = 0.89.\n\n## R0 examples and their uncertainty\n\nPublished R0 values are estimates from particular places and periods, and the figures repeated in textbooks are older and narrower than the evidence.\n\n| Infection | R0 as usually quoted, and where it comes from | Implied threshold |\n|---|---|---|\n| Measles | 12 to 18, based on United States data from 1912 to 1928 and England and Wales data from 1944 to 1979; a 2017 systematic review identified feasible values from 3.7 to 203.3 | About 92% to 94% for 12 to 18; WHO cites about 95% vaccinated |\n| Pertussis | 12 to 17, based on United States data from 1908 to 1917 and England and Wales data from 1944 to 1979 | About 92% to 94% |\n| Polio | WHO states the threshold directly | About 80%, equivalent to an R0 of about 5 in the simple formula |\n| SARS-CoV-2 (original virus) | Studies estimated 2 to 6; one analysis for Spain found 1.39 to 3.10 | 50% to 83%; 28.1% to 67.7% for the Spanish range |\n\nTwo lessons follow. First, a threshold is only as reliable as the R0 behind it: in the Spanish analysis, the estimation method caused the largest differences, and the Delta variant could have raised the upper bound of the threshold to about 90%. Second, an R0 measured in one country or decade may not apply elsewhere; Delamater and colleagues note that there is limited evidence for using an R0 outside the region where it was calculated.\n\n## Why real thresholds differ from 1 − 1/R0\n\nThe formula rests on assumptions that real populations break.\n\n- **Random (homogeneous) mixing.** People mix within households, schools, villages and city wards rather than at random. Randolph and Barreiro point out that even when overall immunity is above the threshold, pockets of susceptible people remain at risk of local outbreaks.\n- **Immunity that blocks infection and lasts.** The simple model assumes sterilising, lifelong immunity. Immunity to pertussis and rotavirus wanes, so outbreaks can recur. Protection also has to prevent onward transmission, not only clinical disease, because people without symptoms can still spread infection.\n- **One R0 for everyone.** Contact rates differ with age, crowding and behaviour, and Anderson and colleagues warned that such differences can make the coverage needed lower or higher in specific places.\n- **Spread from person to person.** Herd immunity applies only to infections that pass between people. Tetanus is acquired from the environment, so, as CDC's surveillance manual puts it, herd immunity \"does not play a role in tetanus prevention\". Each person needs their own protection.\n\nWHO also makes a policy point: herd immunity should be reached through vaccination, not by letting a disease spread through any part of the population.\n\n## Indian examples: polio and measles\n\nPolio shows how local conditions move the target. WHO gives the polio threshold as about 80%, yet in the mid-2000s transmission persisted in Uttar Pradesh and Bihar even though many children had received several doses. A 2006 analysis in Science by Grassly and colleagues linked this to high population density and poor sanitation, which both helped the virus spread and reduced the efficacy of the trivalent oral vaccine, and argued that switching to monovalent vaccine could interrupt transmission. In formula terms, a higher R0 and a lower E both raise the coverage needed. India's last case of paralysis due to wild poliovirus was in an 18-month-old girl in Howrah, West Bengal, on 13 January 2011, and the WHO South-East Asia Region was certified polio-free on 27 March 2014.\n\nMeasles shows the gap that remains. In 2017, a measles-rubella vaccine replaced the two doses of measles-containing vaccine in India's routine schedule. WHO and UNICEF estimates quoted in a 2022 CDC report put coverage in 2021 at 89% for the first dose and 82% for the second, against an elimination strategy that calls for at least 95% coverage. These are national averages, and districts or communities with lower coverage stay at risk of outbreaks. For the schedule itself, see the [UIP immunization schedule for CMS](/blog/paediatrics-immunization-schedule-upsc-cms).\n\n## How this is examined\n\nIn UPSC CMS and NEET PG, questions on this topic tend to follow a few patterns:\n\n- **Direct calculation:** given R0, find the proportion that must be immune (R0 = 5 gives 80%).\n- **Two-step calculation:** given R0 and vaccine effectiveness, find the coverage (R0 = 4 with 90% effectiveness gives about 83%).\n- **Working backwards:** given the threshold, find R0; a threshold of 90% means R0 = 1 ÷ (1 − 0.9) = 10.\n- **Concepts:** R0 versus Rt, what an R below 1 means, why herd immunity does not protect against tetanus, and why outbreaks occur despite high average coverage.\n- **Ranking:** which of several infections needs the highest coverage (the one with the highest R0).\n\nRevise the related formulas in [PSM epidemiology and biostatistics](/blog/psm-epidemiology-stats-cms) and practise with [PSM questions](/questions?exam=cms&subject=psm).\n\n## Common mistakes\n\n- Multiplying by vaccine effectiveness instead of dividing. The coverage needed is always at least as high as the threshold.\n- Putting Rt into the formula. The threshold uses R0, the value for a fully susceptible population.\n- Quoting one R0 as if it were exact. Measles estimates range far beyond 12 to 18.\n- Reading R0 as severity. It measures spread, not how dangerous an infection is.\n- Assuming that coverage above the threshold means no cases. Pockets of susceptible people can still have outbreaks.\n- Applying herd immunity to tetanus.\n- Mixing fractions and percentages in one calculation: 0.75 ÷ 0.90 is right, 75 ÷ 0.90 is not.\n\n## Key points\n\n- R0 is the average number of secondary cases per case in a fully susceptible population; R (Re or Rt) is the same quantity in the population as it is now.\n- Herd immunity threshold = 1 − 1/R0, found by setting R = R0 × s equal to 1.\n- Critical vaccination coverage = (1 − 1/R0) ÷ vaccine effectiveness; a result above 100% means the vaccine alone cannot reach the threshold.\n- Measles, with R0 usually quoted as 12 to 18, needs about 92% to 94% of people immune, and WHO cites about 95% vaccinated; published estimates of R0 vary far more widely.\n- Real thresholds differ because mixing is not random, immunity can wane, R0 varies between settings and vaccines can work less well in some places.\n- Herd immunity does not protect against tetanus, which is not transmitted from person to person.",
+  "faqs": [
+    {
+      "q": "What is the formula for the herd immunity threshold?",
+      "a": "In the simplest model the threshold is 1 − 1/R0, where R0 is the basic reproduction number. For R0 = 4 it is 0.75, so 75% of the population must be immune; for R0 = 10 it is 90%."
+    },
+    {
+      "q": "What is the difference between R0 and Rt?",
+      "a": "R0 is the average number of secondary cases per case when everyone is susceptible. Rt, the effective reproduction number, is the same average in the population as it is at a given time, after some people have become immune. Vaccination lowers Rt, not R0."
+    },
+    {
+      "q": "How do you calculate the vaccination coverage needed for herd immunity?",
+      "a": "Divide the threshold by vaccine effectiveness: coverage = (1 − 1/R0) ÷ E. With R0 = 4 and a vaccine that is 90% effective, coverage = 0.75 ÷ 0.90, about 83%. A result above 100% means the vaccine alone cannot reach the threshold."
+    },
+    {
+      "q": "What is the herd immunity threshold for measles?",
+      "a": "With the commonly quoted R0 of 12 to 18, the threshold is about 92% to 94%, and WHO states that about 95% of a population needs to be vaccinated. Published estimates of measles R0 vary much more widely than 12 to 18, so treat these figures as approximate."
+    },
+    {
+      "q": "Does herd immunity protect against tetanus?",
+      "a": "No. Tetanus is acquired from the environment and is not transmitted from person to person, so CDC notes that herd immunity plays no role in its prevention; each person needs their own vaccination."
+    },
+    {
+      "q": "Why do outbreaks happen when vaccination coverage is above the threshold?",
+      "a": "The threshold assumes random mixing and lasting immunity. In reality, susceptible people cluster in pockets where local outbreaks can occur, immunity to some infections wanes, and R0 varies between settings, so a national average can hide areas below the threshold."
+    }
+  ],
+  "references": [
+    {
+      "label": "Delamater PL, Street EJ, Leslie TF, Yang YT, Jacobsen KH. Complexity of the Basic Reproduction Number (R0) - Emerging Infectious Diseases, CDC (2019)",
+      "url": "https://wwwnc.cdc.gov/eid/article/25/1/17-1901_article"
+    },
+    {
+      "label": "Randolph HE, Barreiro LB. Herd Immunity: Understanding COVID-19 - Immunity (2020), PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7236739/"
+    },
+    {
+      "label": "García-García D, Morales E, Fonfría ES, Vigo I, Bordehore C. Caveats on COVID-19 herd immunity threshold: the Spain case - Scientific Reports (2022), PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8755751/"
+    },
+    {
+      "label": "Anderson RM, Vegvari C, Truscott J, Collyer BS. Challenges in creating herd immunity to SARS-CoV-2 infection by mass vaccination - The Lancet (2020), PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7836302/"
+    },
+    {
+      "label": "Coronavirus disease (COVID-19): Herd immunity, lockdowns and COVID-19 - World Health Organization (2020)",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/herd-immunity-lockdowns-and-covid-19"
+    },
+    {
+      "label": "Measles Vaccine Recommendations - Centers for Disease Control and Prevention (2026)",
+      "url": "https://www.cdc.gov/measles/hcp/vaccine-considerations/index.html"
+    },
+    {
+      "label": "Chapter 16: Tetanus, Manual for the Surveillance of Vaccine-Preventable Diseases - Centers for Disease Control and Prevention (2024)",
+      "url": "https://www.cdc.gov/surv-manual/php/table-of-contents/chapter-16-tetanus.html"
+    },
+    {
+      "label": "Grassly NC, Fraser C, Wenger J, et al. New strategies for the elimination of polio from India - Science (2006), PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17110580/"
+    },
+    {
+      "label": "WHO South-East Asia marks 15 years since the last case of wild poliovirus - World Health Organization South-East Asia (2026)",
+      "url": "https://www.who.int/southeastasia/news/detail/13-01-2026-south-east-asia-marks-15-years-since-the-last-case-of-wild-poliovirus-polio-legacy-continues-to-drive-broader-public-health-gains"
+    },
+    {
+      "label": "Murugan R, et al. Progress Toward Measles and Rubella Elimination - India, 2005-2021 - MMWR, Centers for Disease Control and Prevention (2022)",
+      "url": "https://www.cdc.gov/mmwr/volumes/71/wr/mm7150a1.htm"
+    }
+  ],
+  "sources_checked": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22herd%20immunity%22%20AND%20TITLE:%22rough%20guide%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:21427399%20AND%20SRC:MED&resultType=core&format=json",
+    "https://academic.oup.com/cid/article/52/7/911/299077",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22basic%20reproduction%20number%22%20AND%20TITLE:%22measles%22%20AND%20TITLE:%22systematic%20review%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:28757186%20AND%20SRC:MED&resultType=core&format=json",
+    "https://pubmed.ncbi.nlm.nih.gov/28757186/",
+    "https://pubmed.ncbi.nlm.nih.gov/21427399/",
+    "https://wwwnc.cdc.gov/eid/article/25/1/17-1901_article",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Herd%20Immunity%3A%20Understanding%20COVID-19%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7236739/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Challenges%20in%20creating%20herd%20immunity%20to%20SARS-CoV-2%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7836302/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Vaccination%20Coverage%20for%20Routine%20Vaccines%20and%20Herd%20Immunity%20Levels%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7999208/",
+    "https://www.cdc.gov/measles/hcp/vaccine-considerations/index.html",
+    "https://www.who.int/news-room/questions-and-answers/item/herd-immunity-lockdowns-and-covid-19",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Estimates%20of%20the%20reproduction%20number%20for%20seasonal%2C%20pandemic%2C%20and%20zoonotic%20influenza%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22reproductive%20number%20of%20COVID-19%20is%20higher%20compared%20to%20SARS%20coronavirus%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7074654/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Ebola%20virus%20disease%20in%20West%20Africa%22%20AND%20TITLE:%22first%209%20months%22&resultType=core&format=json",
+    "https://www.cdc.gov/surv-manual/php/table-of-contents/chapter-16-tetanus.html",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Unraveling%20R0%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8651979/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC8651979&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC8755751&resultType=core&format=json",
+    "https://www.nature.com/articles/s41598-021-04440-z",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8755751/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22mathematical%20model%20reveals%20the%20influence%20of%20population%20heterogeneity%20on%20herd%20immunity%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22New%20strategies%20for%20the%20elimination%20of%20polio%20from%20India%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:17110580%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.who.int/southeastasia/news/detail/13-01-2026-south-east-asia-marks-15-years-since-the-last-case-of-wild-poliovirus-polio-legacy-continues-to-drive-broader-public-health-gains",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2124032&reg=3&lang=2",
+    "https://www.cdc.gov/mmwr/volumes/71/wr/mm7150a1.htm"
+  ],
+  "notes": "Facts most worth double-checking: the origin of the measles (12-18) and pertussis (12-17) R0 figures and the 3.7-203.3 measles range, all taken from the Delamater perspective in Emerging Infectious Diseases (which cites the 2017 Guerra systematic review); CDC's 93% and 97% measles vaccine effectiveness figures (page dated 3 March 2026); Anderson and colleagues' COVID-19 figures (60-72%, and 75-90% at 80% efficacy); and the MMWR coverage estimates for India (89% first dose and 82% second dose in 2021), which are dated estimates that newer WHO/UNICEF figures may have superseded. Fine, Eames and Heymann's 'Herd immunity: a rough guide' (Clin Infect Dis 2011), the usual source for a table of R0 values, could be opened only as an abstract (full text is a PDF or paywalled), so its table was not used. R0 = 15 in the measles example is an illustrative value inside the classic range, not a measurement, and the threshold table is the author's own arithmetic (rechecked). The simple formulas assume random mixing and all-or-nothing vaccine protection, which the article states. The WHO herd immunity Q&A is dated 31 December 2020 and is no longer updated, but its measles (about 95%) and polio (about 80%) figures are used only as rounded figures. India's MR schedule ages and the 2025 PIB release on measles-rubella elimination were left out: the official schedule is a PDF and the PIB page returned an error. Dates in the text (2006, 2011, 2014, 2017, 2021, 2022) are past events.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

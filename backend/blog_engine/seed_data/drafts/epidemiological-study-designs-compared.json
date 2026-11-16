@@ -1,0 +1,134 @@
+{
+  "slug": "epidemiological-study-designs-compared",
+  "title": "Study Designs: Cohort vs Case-Control vs Cross-Sectional vs RCT",
+  "description": "Cohort, case-control, cross-sectional, ecological and RCT designs compared: what each measures, its typical biases, how to choose and how CMS asks it.",
+  "excerpt": "Where each study design starts, what it can and cannot calculate, the bias it is known for and how to choose one, from rare diseases to rare exposures, with UPSC CMS question patterns.",
+  "category": "Subject Prep",
+  "subcategory": "Epidemiology",
+  "tags": [
+    "study designs",
+    "cohort study",
+    "case-control study",
+    "cross-sectional study",
+    "randomised controlled trial",
+    "epidemiology",
+    "bias",
+    "psm"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "medical_explainer",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg"
+  ],
+  "primary_cta": {
+    "label": "Open the relative risk and odds ratio calculator",
+    "href": "/tools/relative-risk-odds-ratio-calculator"
+  },
+  "body": "Epidemiological study designs differ in two ways: where the study starts and which way it looks in time. A cross-sectional study measures exposure and disease at the same moment, so it gives prevalence. A case-control study starts with people who already have the disease, compares them with people who do not and looks back at past exposures, so it gives an odds ratio. A cohort study starts with people free of the disease, grouped by exposure, and follows them forward, so it measures incidence and relative risk. A randomised controlled trial (RCT) also follows people forward, but the investigator assigns the exposure by chance. One rule settles most choice questions: a case-control study for a rare disease, a cohort study for a rare exposure.\n\nThis guide compares the designs, the biases each is known for and how to choose between them. Rates, screening and the wider PSM syllabus are in the companion article [PSM epidemiology and biostatistics for UPSC CMS](/blog/psm-epidemiology-stats-cms).\n\n## Descriptive, analytical and experimental studies\n\nEvery design belongs to one of two camps. In an **observational** study the investigator records who was exposed and who became ill without changing anything. In an **experimental** study the investigator controls the exposure, either for individuals (a clinical trial) or for whole communities (a community trial). What separates descriptive from analytical work is put in one sentence by the US Centers for Disease Control and Prevention (CDC): \"The key feature of analytic epidemiology is a comparison group.\"\n\n| Family | Designs | What it can do |\n|---|---|---|\n| Descriptive | Case reports, case series, prevalence surveys | Describe disease by time, place and person; generate hypotheses |\n| Analytical (observational) | Ecological, cross-sectional, case-control, cohort | Test an association by comparing groups |\n| Experimental | Randomised controlled trials, community trials | Test an intervention that the investigator assigns |\n\nCross-sectional and ecological studies sit on the border. A survey that only counts cases is descriptive; the same survey comparing exposed with unexposed people is analytical, which is why textbooks file these designs differently.\n\n## The designs side by side\n\n| Design | Starts with | Direction | Main measure | Cannot tell you | Signature problem |\n|---|---|---|---|---|---|\n| Ecological | Groups such as districts, states or countries | Group averages, usually over one period | Correlation between group-level measures | Any individual's risk | Ecological fallacy |\n| Cross-sectional | A sample of a population | One point in time | Prevalence; odds ratios for associations | Incidence, or which came first | Long survivors are over-represented |\n| Case-control | Outcome: cases and controls | Backwards to past exposure | Odds ratio | Incidence, prevalence or relative risk | Recall bias; poorly chosen controls |\n| Cohort | Exposure: exposed and unexposed people free of the outcome | Forwards, prospectively or through past records | Incidence, relative risk, risk difference | Much about rare outcomes without a very large cohort | Loss to follow-up |\n| RCT | Participants allocated by chance | Forwards | Relative risk, absolute risk reduction, number needed to treat | Effects of exposures that cannot ethically be assigned | Attrition; weak concealment or blinding |\n\n## Cross-sectional studies: the snapshot\n\nA cross-sectional study enrols a sample and measures exposures and outcomes at the same time. It estimates prevalence, and it is relatively quick and inexpensive, which makes it the workhorse of health planning and monitoring. Its weakness is time: because exposure and disease are recorded together, it usually cannot show which came first, and StatPearls calls it the weakest observational design for cause and effect.\n\nPrevalence also depends on how long people live with a disease, not only on how often it begins. A factor that prolongs survival can therefore look like a cause, simply because people who have it stay in the pool of existing cases for longer.\n\nRepeated surveys add a time dimension without following anyone: an Indian methodology series describes the National AIDS Control Organisation's HIV sentinel surveillance as a serial cross-sectional study. Planning any survey starts with its size, and the [sample size calculator](/tools/sample-size-calculator) shows how many people are needed to estimate a prevalence with a chosen precision.\n\n## Case-control studies: from outcome back to exposure\n\nPeople enter a case-control study because of their outcome. Those with the disease (cases) and comparable people without it (controls) are questioned or checked for past exposures; an exposure that is more common among cases suggests an association.\n\n- **Measure:** the odds ratio. Because the investigator fixes the numbers of cases and controls, the study cannot estimate incidence, prevalence or relative risk. When the disease is rare, the odds ratio approximates the relative risk.\n- **Strengths:** it suits rare diseases and diseases with long latent periods, examines many exposures for one outcome, and is relatively fast and inexpensive.\n- **Weaknesses:** it is poor for rare exposures, and looking backwards makes it the classic home of **recall bias**, because cases may remember past exposures more completely than controls.\n- **Choosing controls:** controls must come from the same study base as the cases, or the comparison carries selection bias. Hospital controls are convenient, but when both the exposure and the disease influence who reaches hospital, the result is **Berkson's (admission rate) bias**, which typically inflates the odds ratio. Population controls and newly diagnosed cases reduce it.\n- **Prevalent cases:** recruiting people who have had the disease for some time misses those who died quickly and those with mild or short episodes. This is **prevalence-incidence (Neyman) bias**, avoided by using incident cases.\n- **Matching** controls to cases on factors such as age and sex improves efficiency, though it has drawbacks of its own.\n\n## Cohort studies: from exposure forward to outcome\n\nA cohort study begins with people who do not have the outcome, classifies them by exposure and records who develops it. In a **prospective** cohort the data are collected as events happen. In a **retrospective** (historical) cohort, exposure and outcome have already occurred and are reconstructed from records, such as a factory's employment files. Some studies combine the two.\n\n- **Measures:** cumulative incidence and incidence rates in each group, and from them the relative risk and the risk difference (attributable risk). The [relative risk and odds ratio calculator](/tools/relative-risk-odds-ratio-calculator) works through both measures with confidence intervals.\n- **Strengths:** the sequence of exposure and outcome is clear, recall bias is very low, a rare exposure can be studied by deliberately enrolling the exposed group, and one exposure can be followed to many outcomes.\n- **Weaknesses:** prospective cohorts are slow and costly, and they are inefficient for rare outcomes, which need very large groups followed for years.\n- **Loss to follow-up:** people who drop out may differ from those who stay. The Catalogue of Bias quotes a rule of thumb that losses below 5% cause little bias and losses above 20% seriously threaten validity, while warning that even small losses can mislead.\n- **Healthy worker effect:** people in work tend to have lower mortality than the population at large, partly because ill or disabled people are less likely to be employed. In occupational cohorts this is a special form of selection bias.\n\nTwo classic cohorts are worth knowing. The Framingham Heart Study, whose first examinations took place in 1948, is a longitudinal cohort best known for relating risk factors to the incidence of cardiovascular disease. The British doctors study recorded the smoking habits of 34,439 male doctors from 1951 and followed their mortality until 2001.\n\n## Randomised controlled trials\n\nIn an RCT the investigator allocates the intervention by chance. Randomisation spreads known and unknown prognostic factors evenly between the groups, which is why StatPearls calls the design the gold standard and why it is the best protection against confounding. Three safeguards decide whether that promise holds:\n\n- **Allocation concealment:** the people enrolling participants cannot know the next assignment.\n- **Blinding:** participants (single blinding), or both participants and investigators (double blinding), do not know who receives which intervention.\n- **Intention-to-treat analysis:** everyone is analysed in the group to which they were randomised, whatever they actually received; analysing only those who completed the protocol can reintroduce bias.\n\nBecause incidence is measured in each arm, a trial yields the relative risk, the absolute risk reduction and the number needed to treat; [PSM biostatistics formulas for UPSC CMS](/blog/psm-biostatistics-formulas-upsc-cms) collects the related formulas. Trials are expensive, cannot ethically test harmful exposures, may be impractical for rare diseases, and their results may not transfer to patients unlike those enrolled. In India, the [Clinical Trials Registry - India](https://ctri.nic.in/Clinicaltrials/login.php) states that the Drugs Controller General (India) has made trial registration with it mandatory since 15 June 2009 (checked November 2026).\n\nA **crossover trial** gives each participant the treatments in sequence, so each person acts as his or her own control. It suits short-term outcomes in chronic conditions and treatments that do not permanently change the disease, and a washout period between treatments limits carry-over. Do not confuse it with the observational **case-crossover** design, in which the case and control periods come from the same person, used to study transient triggers.\n\n## Ecological studies and the ecological fallacy\n\nIn an ecological study the unit of analysis is a group, such as a district, state or country, and the measures are aggregates of individual data. Such studies are cheap, can draw on existing sources such as the National Family Health Survey and the census, and are good at generating hypotheses. A classic example is the strong correlation between national per capita dietary fat intake and breast cancer incidence across countries.\n\nThe danger is the **ecological fallacy**: assuming that a relationship seen between groups holds for the individuals within them. If districts with a higher average income report more of a disease, it does not follow that the richer residents are the ones who have it; only individual-level data can answer that.\n\nA related observational idea is the **natural experiment**, in which a natural process or circumstance, not the investigator, assigns the exposure. UPSC CMS has used John Snow's demonstration that cholera is waterborne as an example.\n\n## Choosing a design\n\n| Situation | Design that fits | Why |\n|---|---|---|\n| The disease is rare or has a long latency | Case-control | Start from the few cases instead of following thousands for years |\n| The exposure is rare, such as one factory's chemical | Cohort, often retrospective | Enrol everyone exposed and compare them with unexposed people |\n| One exposure, many possible outcomes | Cohort | Follow the exposed group for every outcome |\n| One outcome, many suspected exposures | Case-control | Ask cases and controls about all of them |\n| How common a condition is now, for planning | Cross-sectional | One survey measures prevalence |\n| Whether a treatment, vaccine or programme works | RCT | Chance allocation balances known and unknown confounders |\n| Only group data exist, or a first look is needed | Ecological | Uses data already collected |\n| A transient exposure may act as a trigger | Case-crossover | Each case serves as its own control |\n\nConfounding, in which a third factor linked to both exposure and outcome distorts the association, threatens every observational design and can occur by chance even in trials. Randomisation is the best defence. Observational studies rely on stratification and multivariable analysis, which cannot adjust for factors nobody measured.\n\n## How this is examined\n\nStudy-design questions sit in the Preventive and Social Medicine (PSM) part of UPSC CMS Paper II and often test reasoning rather than recall. Past papers have asked candidates to:\n\n- **Choose a design:** the most appropriate design to study whether mobile phone radiation is associated with cancer (2018; the official key was case-control).\n- **Link a measure to a design:** the study from which relative risk is best calculated (2018; cohort).\n- **Recognise a design:** the design whose unit of study is a population (2021), Framingham as a large prospective study of coronary heart disease risk factors (2021) and John Snow's cholera work as a natural experiment (2025).\n- **Judge trial designs:** when a crossover design is unsuitable (2023).\n- **Calculate from a design:** incidence and relative risk from a cohort table (2018 and 2020) and an odds ratio from a case-control study (2019).\n\nIn PG entrance examinations such as NEET PG, expect the same ideas in vignette form: identify the design from a description, pick the right measure or name the bias. Read the first sentence of the stem for the starting point: groups defined by disease mean case-control; groups defined by exposure mean cohort. Practise with [UPSC CMS PSM questions](/questions?exam=cms&subject=psm).\n\n## Common mistakes\n\n- Equating cohort with prospective. A retrospective cohort also moves from exposure to outcome; only the timing of data collection differs.\n- Calculating a relative risk from a case-control study.\n- Assuming an odds ratio always approximates the relative risk; it does so only when the outcome is rare.\n- Treating a cross-sectional association as proof that the exposure came first.\n- Reading an ecological correlation as an individual's risk.\n- Picking a cohort for a rare disease or a case-control study for a rare exposure.\n- Mixing up a crossover trial (treatments in sequence) with a case-crossover study (an observational design for transient triggers).\n\n## Key points\n\n- Cross-sectional: a snapshot that measures prevalence, with no clear time order.\n- Case-control: outcome first, look back, odds ratio; best for rare diseases; prone to recall and selection bias.\n- Cohort: exposure first, follow forward, incidence and relative risk; best for rare exposures; threatened by loss to follow-up.\n- RCT: chance allocation balances known and unknown confounders; check concealment, blinding and intention-to-treat analysis.\n- Ecological: groups are the units, so beware the ecological fallacy.\n- Rare disease, case-control; rare exposure, cohort.",
+  "faqs": [
+    {
+      "q": "What is the difference between a cohort study and a case-control study?",
+      "a": "A cohort study starts with exposure, following exposed and unexposed people forward to see who develops the outcome, so it measures incidence and relative risk. A case-control study starts with the outcome, comparing cases with controls for past exposure, so it gives an odds ratio."
+    },
+    {
+      "q": "Which study design is best for a rare disease?",
+      "a": "A case-control study, because it starts from the few people who have the disease instead of following a large population for years. A cohort study is the efficient choice when the exposure, not the disease, is rare."
+    },
+    {
+      "q": "What does a cross-sectional study measure?",
+      "a": "Prevalence. Exposure and outcome are measured at the same time, so a cross-sectional study can show an association but usually cannot show which came first."
+    },
+    {
+      "q": "Can relative risk be calculated from a case-control study?",
+      "a": "No. The investigator chooses how many cases and controls to include, so incidence and relative risk cannot be estimated. The odds ratio is used instead, and it approximates the relative risk when the disease is rare."
+    },
+    {
+      "q": "What is the ecological fallacy?",
+      "a": "It is the error of assuming that an association seen between groups, such as districts or countries, also holds for the individuals within them. Ecological studies use group-level data, so they can generate hypotheses but cannot show an individual's risk."
+    },
+    {
+      "q": "What is the difference between a prospective and a retrospective cohort study?",
+      "a": "Both start from exposure and look for the outcome. A prospective cohort collects data as events happen, while a retrospective (historical) cohort reconstructs exposure and outcome that have already occurred from existing records."
+    }
+  ],
+  "references": [
+    {
+      "label": "Munnangi S, Newera A, Boktor SW. Epidemiology Of Study Design - StatPearls, NCBI Bookshelf (updated 2023)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK470342/"
+    },
+    {
+      "label": "Tenny S, Kerndt CC, Hoffman MR. Case Control Studies - StatPearls, NCBI Bookshelf (updated 2023)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK448143/"
+    },
+    {
+      "label": "Principles of Epidemiology, Lesson 1 Section 7: Analytic Epidemiology - Centers for Disease Control and Prevention",
+      "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson1/section7.html"
+    },
+    {
+      "label": "Setia MS. Methodology Series Module 1: Cohort Studies - Indian Journal of Dermatology, 2016 (PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4763690/"
+    },
+    {
+      "label": "Setia MS. Methodology Series Module 2: Case-control Studies - Indian Journal of Dermatology, 2016 (PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4817437/"
+    },
+    {
+      "label": "Setia MS. Methodology Series Module 3: Cross-sectional Studies - Indian Journal of Dermatology, 2016 (PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4885177/"
+    },
+    {
+      "label": "Setia MS. Methodology Series Module 7: Ecologic Studies and Natural Experiments - Indian Journal of Dermatology, 2017 (PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5286749/"
+    },
+    {
+      "label": "Admission rate bias (Berkson's bias) - Catalogue of Bias, Centre for Evidence-Based Medicine",
+      "url": "https://catalogofbias.org/biases/admission-rate-bias/"
+    },
+    {
+      "label": "Prevalence-incidence (Neyman) bias - Catalogue of Bias, Centre for Evidence-Based Medicine",
+      "url": "https://catalogofbias.org/biases/prevalence-incidence-neyman-bias/"
+    },
+    {
+      "label": "Doll R, Peto R, Boreham J, Sutherland I. Mortality in relation to smoking: 50 years' observations on male British doctors - BMJ, 2004 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15213107/"
+    }
+  ],
+  "sources_checked": [
+    "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson1/section7.html",
+    "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section5.html",
+    "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section6.html",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Epidemiology%20Of%20Study%20Design%22&format=json&resultType=core",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK470342/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK448143/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Evidence%20Based%20Medicine%22%20AND%20PUB_TYPE:%22Study%20Guide%22&format=json&resultType=core&pageSize=10",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK470182/",
+    "https://catalogofbias.org/biases/",
+    "https://catalogofbias.org/biases/recall-bias/",
+    "https://catalogofbias.org/biases/attrition-bias/",
+    "https://catalogofbias.org/biases/confounding/",
+    "https://catalogofbias.org/biases/admission-rate-bias/",
+    "https://catalogofbias.org/biases/prevalence-incidence-neyman-bias/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=AUTH:%22Setia%20MS%22%20AND%20TITLE:%22Methodology%20Series%20Module%22&format=json&resultType=lite&pageSize=20",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4763690/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4817437/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4885177/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4966397/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5286749/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22healthy%20worker%20effect%20phenomenon%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29391741%20AND%20SRC:MED&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5763838/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Understanding%20controlled%20trials.%20Crossover%20trials%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC1113275/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=AUTH:%22Doll%20R%22%20AND%20AUTH:%22Hill%20AB%22%20AND%20PUB_YEAR:[1950%20TO%201956]&format=json&resultType=lite&pageSize=20",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:15213107%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:14772469%20AND%20SRC:MED&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2038856/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Adenocarcinoma%20of%20the%20vagina%22%20AND%20AUTH:%22Herbst%22%20AND%20PUB_YEAR:1971&resultType=core&format=json",
+    "https://www.framinghamheartstudy.org/fhs-about/history/epidemiological-background/",
+    "https://ctri.nic.in/Clinicaltrials/login.php",
+    "https://www.iipsindia.ac.in/content/nfhs-project"
+  ],
+  "notes": "Facts most worth checking: the British doctors figures (34,439 men, smoking habits from 1951, follow-up to 2001) come from the 2004 BMJ abstract, and Framingham's first examinations in 1948 come from the study's own history page (Boston University), which is in sources_checked rather than the reference list. The attrition rule of thumb (below 5% little bias, above 20% a serious threat) is quoted from the Catalogue of Bias attrition page as a heuristic, and the CTRI statement (registration mandatory since 15 June 2009) is taken from the CTRI home page and linked in the text. The reference list was capped at ten, so the healthy worker effect (Chowdhury et al. 2017, PMC5763838), crossover trials (Sibbald and Roberts, BMJ 1998), the RCT safeguards (Setia, Module 4), RCT limitations (StatPearls, Evidence-Based Medicine), recall bias, attrition and confounding (Catalogue of Bias) are supported by pages listed in sources_checked. The past-paper patterns in 'How this is examined' (2018 mobile phones and cancer, 2018 relative risk, 2021 ecological unit, 2021 Framingham, 2023 crossover, 2025 John Snow, and the 2018, 2019 and 2020 calculations) were taken with their keys from backend/fixtures/cms_fixture.json and should be confirmed against the live question bank. Judgement calls: cross-sectional and ecological studies are presented as border designs because textbooks classify them differently, and the National Family Health Survey appears only as a data source for ecological work because no opened page describes its design. The CDC describes John Snow's work as observational while the CMS key calls it a natural experiment; the article reconciles the two by defining a natural experiment as an observational study in which circumstance assigns the exposure. No PDF was opened; the BMJ 'Epidemiology for the uninitiated' chapters returned 403 and were not used.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

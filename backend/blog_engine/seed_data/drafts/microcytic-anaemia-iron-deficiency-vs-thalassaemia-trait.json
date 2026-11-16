@@ -1,0 +1,136 @@
+{
+  "slug": "microcytic-anaemia-iron-deficiency-vs-thalassaemia-trait",
+  "title": "Microcytic Anaemia: Iron Deficiency vs Thalassaemia Trait",
+  "description": "Tell iron deficiency from thalassaemia trait in microcytic anaemia: ferritin, iron studies, RDW, the Mentzer index, HbA2 by HPLC and common exam traps.",
+  "excerpt": "Ferritin first, then the iron pattern, red cell indices and HbA2: a stepwise way to sort out a low MCV, with the inflammation and HbA2 traps that mislead students.",
+  "category": "Clinical Concepts",
+  "subcategory": "Haematology",
+  "tags": [
+    "microcytic anaemia",
+    "iron deficiency anaemia",
+    "thalassaemia trait",
+    "mentzer index",
+    "iron studies",
+    "haematology"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "differential_diagnosis",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg",
+    "/fmge"
+  ],
+  "primary_cta": {
+    "label": "Open the Mentzer index calculator",
+    "href": "/tools/mentzer-index-calculator"
+  },
+  "body": "In a microcytic anaemia (mean corpuscular volume, MCV, below 80 fL in adults), the two causes to separate first are iron deficiency and beta-thalassaemia trait. A low serum ferritin confirms iron deficiency. Thalassaemia trait is suggested by very small red cells with a normal or high red cell count, mild or no anaemia and normal iron studies, and it is confirmed by a raised haemoglobin A2 (HbA2) on high-performance liquid chromatography (HPLC). The Mentzer index (MCV divided by the red cell count) only shows which way to lean. Two traps matter most: inflammation can lift ferritin into the normal range when iron stores are low, and iron deficiency can lower HbA2 enough to hide a thalassaemia trait.\n\n## What causes a low MCV\n\nIron deficiency is the most common cause of anaemia worldwide. A review of microcytosis in American Family Physician lists anaemia of chronic disease, lead toxicity, sideroblastic anaemia and thalassaemia trait as the other diagnoses to consider, and StatPearls adds copper deficiency and drugs such as isoniazid and chloramphenicol.\n\n| Cause | Typical clues | How it is confirmed |\n|---|---|---|\n| Iron deficiency | Low ferritin, raised RDW, pencil cells on the film | Ferritin, then a search for the source of iron loss |\n| Beta-thalassaemia trait | Marked microcytosis with mild or no anaemia, target cells, normal iron studies | Raised HbA2 on HPLC |\n| Alpha-thalassaemia trait | Microcytosis with normal iron studies and a normal HbA2 | DNA analysis for alpha-globin gene deletions |\n| Anaemia of chronic disease (inflammation) | Usually normocytic; ferritin normal or high | Clinical setting and the iron pattern |\n| Sideroblastic anaemia | Dimorphic film, Pappenheimer bodies, normal or high iron | Ring sideroblasts on a Perls-stained marrow |\n| Lead poisoning | Basophilic stippling | Lead level |\n\nThe same review recommends serum ferritin as the first laboratory test for microcytosis and suggests considering haemoglobin electrophoresis earlier in children and young adults, in whom beta-thalassaemia trait is more common.\n\n## Iron studies: start with ferritin\n\nFerritin reflects iron stores, so it is the first test to order, but cut-offs differ between sources. The American Family Physician review treats a ferritin below 15 ng/mL (15 µg/L) as making iron deficiency likely in an otherwise healthy person and says that a value above 100 ng/mL usually excludes it. StatPearls notes that a ferritin below 30 ng/mL is 92% sensitive and 98% specific for absent bone marrow iron stores.\n\nTransferrin saturation is serum iron divided by total iron-binding capacity (TIBC), multiplied by 100; in healthy people it is usually 25% to 35%. A saturation below 20% supports iron deficiency, but saturation also falls in inflammation, so it should not be read alone. The [transferrin saturation calculator](/tools/transferrin-saturation-calculator) does the arithmetic.\n\n| Test | Iron deficiency | Anaemia of inflammation | Beta-thalassaemia trait |\n|---|---|---|---|\n| Serum iron | Low | Low | Normal |\n| TIBC (transferrin) | High or high-normal | Low or normal | Normal |\n| Transferrin saturation | Low | Low or normal | Normal |\n| Ferritin | Low | Normal or high, often above 100 µg/L | Normal or high |\n| RDW | Often raised | Usually normal | Often normal |\n| MCV | Low | Usually normal; mildly low in a quarter to a third | Low, often markedly |\n| HbA2 | Normal; can be lowered | Normal | Raised |\n\nAfter iron replacement, a rise in reticulocytes above 2.5% also supports the diagnosis. The [reticulocyte production index calculator](/tools/reticulocyte-production-index-calculator) corrects a reticulocyte count for the degree of anaemia.\n\n## Ferritin is an acute-phase reactant\n\nFerritin rises with inflammation as well as with iron stores, so a normal value in a patient with an infection or an inflammatory disease does not prove that the stores are full.\n\nThe link is hepcidin, the master regulator of iron balance. Inflammation drives hepcidin up; it blocks iron absorption from the gut and keeps iron locked in macrophages, so serum iron falls even though stores are adequate. The resulting anaemia of inflammation is usually mild to moderate and normocytic, and the American Family Physician review estimates that about a quarter to a third of cases are mildly microcytic.\n\nThe World Health Organization (WHO) 2020 guideline on ferritin allows for this. In people with infection or inflammation, it suggests that a ferritin below 70 µg/L in adults or below 30 µg/L in children may be used to indicate iron deficiency. It also recommends assessing ferritin together with two acute-phase proteins, C-reactive protein (CRP) and alpha-1-acid glycoprotein (AGP).\n\nWhen iron deficiency and inflammation coexist, transferrin saturation is low and ferritin low to normal. Soluble transferrin receptor rises in iron deficiency, and in the review by Weiss, Ganz and Goodnough the ratio of soluble transferrin receptor to log ferritin separated inflammation alone (below 1) from combined deficiency (above 2), with some overlap.\n\n## RDW and the Mentzer index\n\nThe red cell distribution width (RDW) measures variation in red cell size. It is usually raised in iron deficiency and often normal in thalassaemia trait, where the microcytosis is more uniform. The American Family Physician review warns, however, that RDW is not sensitive or specific enough to separate the two.\n\nThe Mentzer index is MCV (fL) divided by the red cell count (millions per µL). StatPearls gives the usual reading: below 13 suggests thalassaemia trait and above 13 suggests iron deficiency. The reasoning is that thalassaemia trait keeps the red cell count up while the cells are small, whereas iron deficiency reduces both their size and their number.\n\n### Two worked examples\n\n| Patient | Hb (g/dL) | MCV (fL) | RBC (million/µL) | Mentzer index | Points towards |\n|---|---|---|---|---|---|\n| A, 19-year-old student | 11.2 | 62 | 5.6 | 62 ÷ 5.6 = 11.1 | Thalassaemia trait: check ferritin, then HbA2 |\n| B, 30-year-old woman with heavy periods | 9.0 | 70 | 3.9 | 70 ÷ 3.9 = 17.9 | Iron deficiency: check ferritin |\n\nThe [Mentzer index calculator](/tools/mentzer-index-calculator) shows the same steps.\n\nTreat the index as a screening aid. A meta-analysis by Hoffmann and colleagues, covering 99 articles on 12 discriminant indices, found that none was accurate enough for a definitive diagnosis, that an RDW-based index (the Bessman index) performed worst and that the indices worked better in adults than in children; their value lies in choosing who needs confirmatory testing. Co-inherited alpha-thalassaemia can also bring a beta-carrier's red cell indices towards normal. The 2014 Indian guidelines on haemoglobinopathies (Ghosh and colleagues) note that most beta-thalassaemia carriers have an MCV below 80 fL and a mean corpuscular haemoglobin (MCH) below 27 pg.\n\n## HbA2 by HPLC: confirming beta-thalassaemia trait\n\nNormal adult HbA2 is about 2% to 3% of total haemoglobin. For beta-thalassaemia carriers, GeneReviews lists an MCV below 79 fL, an MCH below 27 pg, normal iron studies, HbA2 above 3.5% and HbF of 0.5% to 4%. Cut-offs vary between laboratories. The Indian guidelines name automated cation-exchange HPLC as the method of choice, take an HbA2 above 4.0% with reduced red cell indices as indicating a carrier, and say that borderline values of 3.3% to 3.9% must be interpreted with caution.\n\n### Why iron deficiency matters\n\nCoexisting iron deficiency can lower HbA2, so an iron-deficient carrier may show only a borderline value. The American Family Physician review therefore advises correcting iron deficiency before haemoglobin electrophoresis results are interpreted.\n\nOther reasons a carrier can be missed or mislabelled:\n\n- **Co-inherited delta-thalassaemia** reduces a beta-carrier's raised HbA2 to normal; HbF is often raised in these people.\n- **Silent beta-plus variants** give normal red cell indices with a normal or borderline HbA2.\n- **Alpha-thalassaemia trait** has a normal HbA2, so it is confirmed by DNA analysis for alpha-globin gene deletions rather than by HPLC.\n- **Vitamin B12 or folate deficiency** can raise HbA2 above 4.0% while the red cell indices are normal.\n\nWhen both partners carry beta-thalassaemia, each child has a 25% chance of being affected, which is why the partner of a carrier is tested.\n\n## Sideroblastic anaemia and lead poisoning\n\n### Sideroblastic anaemia\n\nHere haem synthesis fails in the developing red cell and iron collects in its mitochondria. The hallmark is the ring sideroblast: on a Perls (Prussian blue) stain of the marrow, at least five iron granules surround at least a third of the nucleus. Iron levels are normal or high, so iron overload should be assessed, and iron-laden granules in red cells on the film are called Pappenheimer bodies.\n\n- **Hereditary forms**, including the X-linked type caused by mutations in the gene for the ALAS2 enzyme, are typically microcytic.\n- **Acquired forms** tend to be normocytic or macrocytic and may show a dimorphic film. Clonal marrow disorders are a primary cause; refractory anaemia with ring sideroblasts, a myelodysplastic syndrome, has 15% or more ring sideroblasts in the marrow. Other causes include alcohol, copper deficiency or zinc excess, and drugs such as isoniazid, chloramphenicol and linezolid.\n- **Treatment follows the cause:** pyridoxine can partly or fully correct the anaemia in some X-linked cases, and drug-induced cases usually improve when the drug is stopped.\n\n### Lead poisoning\n\nLead interferes with several enzymes of haem synthesis, including delta-aminolevulinic acid dehydratase, so it both reduces red cell production and increases red cell destruction. It also inhibits pyrimidine 5′-nucleotidase, leaving clumps of RNA that show as basophilic stippling. StatPearls calls stippling with a microcytic hypochromic anaemia pathognomonic of lead poisoning, although stippling is also seen in thalassaemia. Measuring the lead level confirms the diagnosis.\n\n## The Indian context\n\nIndia's fifth National Family Health Survey (NFHS-5, 2019 to 2021) recorded anaemia in 67.1% of children aged 6 to 59 months, 57.2% of non-pregnant women, 52.2% of pregnant women and 25.0% of men aged 15 to 49, all higher than in NFHS-4 (2015 to 2016), as tabulated in a 2024 review in the journal Nutrients.\n\nNot all of this anaemia is iron deficiency. A 2020 Indian study of children and adolescents by Sarna and colleagues, summarised in the same review, found that iron deficiency anaemia made up 36.5% of anaemia in children aged 1 to 4 years and only 15.6% and 21.3% in 5 to 9-year-olds and adolescents. The review lists thalassaemia and sickle cell anaemia among the non-iron contributors.\n\nAbout 3% to 4% of Indians carry beta-thalassaemia, according to the 2014 Indian guidelines. Those guidelines advise:\n\n- screening pregnant women in all antenatal clinics, whatever the gestational age;\n- screening in colleges, universities, schools or community centres, since premarital screening, though ideal, is often not socially acceptable;\n- screening the husbands of women who carry specified haemoglobin abnormalities;\n- using an automated haematology analyser where one is available rather than the naked-eye single tube red cell osmotic fragility test (NESTROFT), which gives many false-positive results because iron deficiency is common.\n\nSo in an Indian antenatal clinic, a woman with microcytosis may have iron deficiency, thalassaemia trait or both, and her iron status and HbA2 need to be read together.\n\n## How this is examined\n\nIn CMS, NEET PG and FMGE, questions on microcytic anaemia tend to follow a few patterns:\n\n- **Iron-study matching:** values of serum iron, TIBC and ferritin to be matched with iron deficiency, inflammation, thalassaemia trait or sideroblastic anaemia.\n- **First test:** serum ferritin for suspected iron deficiency.\n- **Confirmatory test:** HbA2 by HPLC or electrophoresis for beta-thalassaemia trait, and DNA analysis for alpha-thalassaemia trait.\n- **Arithmetic:** a Mentzer index from a given MCV and red cell count.\n- **Film and marrow findings:** pencil cells, target cells, basophilic stippling, Pappenheimer bodies and ring sideroblasts.\n- **Genetics:** the risk to a child when both parents are carriers.\n\nPractise with the [paediatrics question bank](/questions?exam=cms&subject=paediatrics) and revise the wider topic in [haematology for UPSC CMS](/blog/medicine-haematology-upsc-cms).\n\n## Common mistakes\n\n- Reading a normal ferritin as full iron stores in a patient with infection or inflammation.\n- Diagnosing or excluding thalassaemia trait on the Mentzer index or the RDW alone.\n- Calling a borderline HbA2 normal without knowing the iron status.\n- Expecting a raised HbA2 in alpha-thalassaemia trait.\n- Assuming that every microcytic anaemia in an Indian child is iron deficiency.\n- Stopping at the label. Iron deficiency needs a cause; in adult men and in women who no longer menstruate, that includes looking for gastrointestinal malignancy. Iron replacement then follows current national or local protocols.\n\n## Key points\n\n- With a low MCV, think of iron deficiency first, then thalassaemia trait, inflammation, sideroblastic anaemia and lead.\n- Ferritin is the first test: a low value means iron deficiency, but a normal value can hide it during inflammation.\n- In inflammation hepcidin traps iron: low serum iron, low or normal TIBC, normal or high ferritin.\n- A Mentzer index below 13 favours thalassaemia trait and above 13 iron deficiency, but only as a pointer.\n- An HbA2 above about 3.5% (above 4.0% in the Indian guidelines) indicates beta-thalassaemia trait, and iron deficiency can lower it.\n- Alpha-thalassaemia trait has a normal HbA2 and needs DNA testing.\n- Ring sideroblasts mean sideroblastic anaemia; basophilic stippling with microcytosis suggests lead.",
+  "faqs": [
+    {
+      "q": "How do you differentiate iron deficiency anaemia from thalassaemia trait?",
+      "a": "Start with ferritin: a low value means iron deficiency. Thalassaemia trait shows very small red cells with a normal or high red cell count, normal iron studies and a raised HbA2 on HPLC. The Mentzer index and RDW only suggest which way to lean."
+    },
+    {
+      "q": "What is the Mentzer index cut-off?",
+      "a": "The Mentzer index is the MCV in fL divided by the red cell count in millions per µL. A value below 13 suggests thalassaemia trait and above 13 suggests iron deficiency, but it is a screening aid that needs confirmation with ferritin and HbA2."
+    },
+    {
+      "q": "Can serum ferritin be normal in iron deficiency?",
+      "a": "Yes. Ferritin is an acute-phase reactant, so infection or inflammation can raise it while iron stores are low. WHO suggests that in inflammation a ferritin below 70 µg/L in adults, or below 30 µg/L in children, may indicate iron deficiency."
+    },
+    {
+      "q": "Does iron deficiency lower HbA2?",
+      "a": "It can. Coexisting iron deficiency can lower HbA2 and make a beta-thalassaemia carrier look borderline, so iron deficiency should be corrected before haemoglobin electrophoresis or HPLC results are interpreted."
+    },
+    {
+      "q": "What HbA2 level indicates beta-thalassaemia trait?",
+      "a": "Most references use an HbA2 above about 3.5%, against a normal of about 2% to 3%. The 2014 Indian guidelines take above 4.0% with reduced red cell indices as indicating a carrier and treat 3.3% to 3.9% as borderline."
+    },
+    {
+      "q": "Is anaemia of chronic disease microcytic?",
+      "a": "Usually it is normocytic, but about a quarter to a third of cases are mildly microcytic. Serum iron is low, TIBC is low or normal and ferritin is normal or high, which separates it from iron deficiency."
+    }
+  ],
+  "references": [
+    {
+      "label": "Van Vranken M. Evaluation of Microcytosis - American Family Physician, American Academy of Family Physicians (2010)",
+      "url": "https://www.aafp.org/pubs/afp/issues/2010/1101/p1117.html"
+    },
+    {
+      "label": "Iron Deficiency and Microcytic Hypochromic Anemia - StatPearls, NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK560876/"
+    },
+    {
+      "label": "Weiss G, Ganz T, Goodnough LT. Anemia of inflammation - Blood (2019), PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6536698/"
+    },
+    {
+      "label": "Evidence and recommendations: WHO guideline on use of ferritin concentrations to assess iron status in individuals and populations - World Health Organization (2020), NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/n/who331505/ch3/"
+    },
+    {
+      "label": "Thalassemia - StatPearls, NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK545151/"
+    },
+    {
+      "label": "Hoffmann JJ, Urrechaga E, Aguirre U. Discriminant indices for distinguishing thalassemia and iron deficiency in patients with microcytic anemia: a meta-analysis - Clin Chem Lab Med (2015), PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26536581/"
+    },
+    {
+      "label": "Beta-Thalassemia - GeneReviews, NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK1426/"
+    },
+    {
+      "label": "Ghosh K, Colah R, Manglani M, et al. Guidelines for screening, diagnosis and management of hemoglobinopathies - Indian Journal of Human Genetics (2014), PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4228561/"
+    },
+    {
+      "label": "Sideroblastic Anemia - StatPearls, NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK538287/"
+    },
+    {
+      "label": "Givens DI, Anitha S, Giromini C. Anaemia in India and its prevalence and multifactorial aetiology: a narrative review - Nutrients (2024), PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11174870/"
+    }
+  ],
+  "sources_checked": [
+    "https://www.aafp.org/pubs/afp/issues/2010/1101/p1117.html",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK560876/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6536698/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/n/who331505/ch3/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK569880/",
+    "https://www.who.int/tools/elena/interventions/ferritin-concentrations",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK545151/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:26536581%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK1426/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4228561/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK538287/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11174870/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK534803/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK448065/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK541097/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK542172/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8969165/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3537975/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3028946/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2305731/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:40288394%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Differentiation%20of%20iron%20deficiency%20from%20thalassaemia%20trait%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22discriminant%20indices%22%20AND%20thalassemia%20AND%20%22meta-analysis%22&resultType=core&format=json&pageSize=10",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22iron%20deficiency%22%20AND%20%22HbA2%22%20AND%20(lower%20OR%20decrease%20OR%20reduce)%20AND%20%22thalassaemia%20trait%22&resultType=core&format=json&pageSize=15",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22iron%20deficiency%22%20AND%20TITLE:%22haemoglobin%20A2%22&resultType=core&format=json&pageSize=15",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=(%22HbA2%22%20AND%20%22iron%20deficiency%22%20AND%20(mask%20OR%20masking%20OR%20%22borderline%20HbA2%22))&resultType=core&format=json&pageSize=20&sort=CITED%20desc",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Significant%20haemoglobinopathies%3A%20guidelines%20for%20screening%20and%20diagnosis%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Burden%20of%20thalassemia%20in%20India%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Prevalence%20of%20%CE%B2-thalassemia%20and%20other%20haemoglobinopathies%20in%20six%20cities%20in%20India%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22NFHS-5%22%20AND%20anaemia%20AND%20%2267.1%25%22&resultType=core&format=json&pageSize=10&sort=CITED%20desc",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=AUTH:%22Sarna%20A%22%20AND%20anaemia%20AND%20India%20AND%20PUB_YEAR:2020&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Anemia%20of%20inflammation%22%20AND%20AUTH:%22Ganz%20T%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:30401705%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Mentzer%20index%22%20AND%20(%22systematic%20review%22%20OR%20%22meta-analysis%22)&resultType=core&format=json&pageSize=15",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Usefulness%20of%20cell%20counter-based%20parameters%20and%20formulas%20in%20detection%20of%20beta-thalassemia%20trait%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Guidelines%20for%20screening,%20diagnosis%20and%20management%20of%20hemoglobinopathies%22&resultType=core&format=json"
+  ],
+  "notes": "Facts most worth double-checking: the ferritin thresholds (American Family Physician: below 15 ng/mL likely and above 100 ng/mL usually excludes; StatPearls: below 30 ng/mL is 92% sensitive and 98% specific; WHO: below 70 µg/L in adults and 30 µg/L in children during inflammation), the HbA2 cut-offs (GeneReviews Table 7 gives above 3.5% but its Table 2 gives above 4%; the 2014 Indian guidelines use above 4.0% with 3.3-3.9% borderline), and the NFHS-5 percentages, which come from Table 1 of the Givens 2024 review because the PIB release returned an error to my fetcher and the NFHS fact sheets are PDFs (that table labels the women's age band 15-48, so the article says only non-pregnant and pregnant women). The Sarna 2020 figures (36.5%, 15.6%, 21.3%) were also checked against the Europe PMC record of the Lancet Child and Adolescent Health paper, but are cited through the review to keep the list at ten. The national haemoglobinopathy guidelines (NHM 2016), the British Society for Haematology screening guideline and Anaemia Mukt Bharat details were left out because they exist only as PDFs or the pages refused my fetcher; carrier-screening advice comes from the 2014 Indian Journal of Human Genetics guidelines, which are expert guidelines rather than a government document. The ICMR six-city study (Mohanty 2013: carrier prevalence 2.78%, 1.48-3.64% by state) was read but not cited, and the article uses the guideline figure of 3-4%; ferrochelatase inhibition and zinc protoporphyrin in lead poisoning are left out because the cited StatPearls chapter names only delta-aminolevulinic acid dehydratase and pyrimidine 5-prime-nucleotidase. Judgement calls: the iron-pattern table combines American Family Physician, Weiss 2019, GeneReviews and StatPearls, and TIBC in iron deficiency is given as high or high-normal because Weiss puts transferrin at the upper limit of normal; the two Mentzer cases are invented illustrations with checked arithmetic. An Indian HPLC series (Rao 2010, IJMR) and the 2022 borderline-HbA2 study by Colaco and colleagues support the iron-HbA2 point, but Colaco notes that some studies dispute the effect, so the text says iron deficiency can lower HbA2 rather than that it always does. The Hoffmann meta-analysis is cited by its PubMed page, which refused my fetcher (cookie wall); its abstract was read through the Europe PMC API record for PMID 26536581, listed in sources_checked.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

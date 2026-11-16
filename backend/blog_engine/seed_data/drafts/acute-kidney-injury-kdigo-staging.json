@@ -1,0 +1,126 @@
+{
+  "slug": "acute-kidney-injury-kdigo-staging",
+  "title": "Acute Kidney Injury: KDIGO Definition, Staging, Causes and FENa",
+  "description": "KDIGO criteria and stages of acute kidney injury, prerenal, intrinsic and postrenal causes, FENa and FEUrea, urine casts, and why eGFR misleads in AKI.",
+  "excerpt": "The KDIGO definition and three stages, prerenal, intrinsic and postrenal causes, FENa and FEUrea with their limits, urine casts, common nephrotoxins and why eGFR equations fail during acute kidney injury.",
+  "category": "Clinical Concepts",
+  "subcategory": "Nephrology",
+  "tags": [
+    "acute kidney injury",
+    "kdigo",
+    "fena",
+    "acute tubular necrosis",
+    "urine casts",
+    "nephrology"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "clinical_concept",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg",
+    "/fmge"
+  ],
+  "primary_cta": {
+    "label": "Open the FENa calculator",
+    "href": "/tools/fena-calculator"
+  },
+  "body": "Acute kidney injury (AKI) is an abrupt fall in kidney function that the KDIGO (Kidney Disease: Improving Global Outcomes) guideline defines by any one of three criteria: a rise in serum creatinine of 0.3 mg/dL (26.5 µmol/L) or more within 48 hours, a rise to 1.5 times baseline or more that is known or presumed to have happened within the prior 7 days, or urine output below 0.5 mL/kg/h for 6 hours. Severity is staged 1 to 3 by how far creatinine rises or how long urine output stays low. Causes are grouped as prerenal, intrinsic and postrenal, and the fractional excretion of sodium (FENa) helps separate the first two, within well-defined limits.\n\n## The KDIGO definition\n\nThe 2012 KDIGO guideline built on the earlier RIFLE criteria (risk, injury, failure, loss and end-stage kidney disease) and their modification by the Acute Kidney Injury Network (AKIN) to propose a single definition. Any one criterion is enough:\n\n| Criterion | Threshold | Time frame |\n|---|---|---|\n| Absolute creatinine rise | 0.3 mg/dL (26.5 µmol/L) or more | Within 48 hours |\n| Relative creatinine rise | 1.5 times baseline or more | Known or presumed within the prior 7 days |\n| Low urine output | Below 0.5 mL/kg/h | For 6 hours |\n\nThe European Renal Best Practice (ERBP) position statement on the guideline adds practical points: apply both the creatinine and the urine output criteria; calculate urine output on ideal rather than actual body weight, because actual weight over-diagnoses AKI in obese patients; and judge the urine output criteria only in patients who are not receiving diuretics.\n\n**What is changing.** In March 2026 KDIGO posted a draft guideline on AKI and acute kidney disease (AKD) for public review; it adds structural biomarkers to the functional criteria and places AKI within a wider AKD framework. The [KDIGO guideline page](https://kdigo.org/guidelines/acute-kidney-injury/) said the work group was preparing the guideline for publication (checked November 2026). Until a final version appears, the 2012 criteria below remain the reference.\n\n## KDIGO staging\n\n| Stage | Serum creatinine | Urine output |\n|---|---|---|\n| 1 | 1.5 to 1.9 times baseline, or a rise of 0.3 mg/dL (26.5 µmol/L) or more | Below 0.5 mL/kg/h for 6 to 12 hours |\n| 2 | 2.0 to 2.9 times baseline | Below 0.5 mL/kg/h for 12 hours or more |\n| 3 | 3.0 times baseline or more, a rise to 4.0 mg/dL (353.6 µmol/L) or more, the start of renal replacement therapy, or, under 18 years, a fall in eGFR below 35 mL/min per 1.73 m² | Below 0.3 mL/kg/h for 24 hours or more, or no urine for 12 hours or more |\n\n**Worked examples.**\n\n- Creatinine rises from 1.0 to 1.4 mg/dL over 36 hours. The ratio is only 1.4, but an absolute rise of 0.4 mg/dL within 48 hours meets the definition: stage 1.\n- Creatinine rises from 0.8 to 2.0 mg/dL over 5 days: 2.5 times baseline, stage 2.\n- Urine output below 0.3 mL/kg/h for 24 hours meets the stage 3 urine output criterion, even while creatinine is still catching up.\n\n## Prerenal, intrinsic and postrenal causes\n\n| Group | Mechanism | Examples |\n|---|---|---|\n| Prerenal | Reduced blood flow to the kidneys | Haemorrhage and gut losses, cardiogenic shock, septic shock and anaphylaxis, hepatorenal syndrome; NSAIDs, iodinated contrast and calcineurin inhibitors (renal vasoconstriction); ACE inhibitors and angiotensin receptor blockers (efferent arteriolar dilatation) |\n| Intrinsic | Damage to tubules, interstitium or glomeruli | Acute tubular necrosis (ATN), acute interstitial nephritis, glomerulonephritis, intratubular obstruction (myeloma light chains, tumour lysis, haemolysis, ethylene glycol) |\n| Postrenal | Obstruction to urine outflow | Bladder outlet obstruction, the commonest (for example prostatic enlargement); pelvic masses; stones |\n\nThe boxes are not watertight. Severe or prolonged hypoperfusion can lead to ischaemic ATN (StatPearls), and an editorial in the Clinical Journal of the American Society of Nephrology argues that prerenal injury and ATN lie on one spectrum with shared causes. A unilateral obstruction may not cause AKI, so think of the bladder outlet, both ureters or a solitary kidney, and ask for a renal ultrasound when obstruction is suspected.\n\n**AKI in India.** Not all AKI begins in hospital. A 2017 Kidney International review of South and Southeast Asia and Latin America (Burdmann and Jha) describes a large, preventable burden of community-acquired AKI from tropical infections (malaria, dengue, leptospirosis, scrub typhus) and animal venoms such as snakebite, often in previously healthy young people. Expect these settings in Indian exam vignettes.\n\n## FENa and FEUrea\n\nFENa (%) = (urine sodium × plasma creatinine) ÷ (plasma sodium × urine creatinine) × 100\n\nFEUrea (%) = (urine urea × plasma creatinine) ÷ (plasma urea × urine creatinine) × 100\n\n| Index | Suggests prerenal | Suggests ATN |\n|---|---|---|\n| FENa | Below 1% | Above 2% |\n| Urine sodium | Below 20 mEq/L | Above 40 to 50 mEq/L |\n| Urine microscopy | Normal, or hyaline casts | Muddy brown granular casts, renal tubular epithelial cells |\n\nA FENa between 1% and 2% sits in a grey zone. The [FENa calculator](/tools/fena-calculator) works out both indices and flags diuretic use.\n\n**Worked examples.**\n\n- Plasma sodium 140 mEq/L, urine sodium 10 mEq/L, plasma creatinine 2.0 mg/dL, urine creatinine 100 mg/dL: FENa = (10 × 2.0) ÷ (140 × 100) × 100 = 0.14%, a sodium-avid, prerenal pattern.\n- Plasma sodium 135 mEq/L, urine sodium 60 mEq/L, plasma creatinine 3.0 mg/dL, urine creatinine 30 mg/dL: FENa = (60 × 3.0) ÷ (135 × 30) × 100 = 4.4%, consistent with ATN.\n\n**How good is FENa?** A 2022 meta-analysis of 15 studies (872 patients) found that a FENa above 1% identified intrinsic AKI with a pooled sensitivity of 90% and specificity of 82%. It performed best in oliguric patients without CKD or diuretics (sensitivity 95%, specificity 91%) and poorly after diuretics (specificity 54%), and the authors concluded that it is most valuable when oliguria is present.\n\n**Where FENa misleads.**\n\n- **Falsely high (looks intrinsic):** prerenal states after diuretics, and chronic kidney disease (CKD), where a low filtered sodium load raises the fraction excreted.\n- **Falsely low (looks prerenal):** intrinsic injuries that act mainly through vasoconstriction or spare tubular function, such as intravenous contrast, pigment injury from rhabdomyolysis, glomerulonephritis, interstitial nephritis and vasculitis.\n- **Overlap:** chronic prerenal states such as heart failure and cirrhosis.\n\n**FEUrea after diuretics.** Diuretics increase sodium excretion but affect urea handling much less. In a study of 102 AKI episodes, Carvounis and colleagues (2002) found an FEUrea of 35% or less more sensitive and specific than FENa for prerenal azotaemia: among prerenal patients given diuretics, only 48% had a low FENa, but 89% had an FEUrea below 35%.\n\n## Urine microscopy: what the casts say\n\n| Finding | Points to |\n|---|---|\n| Hyaline casts | Concentrated urine (a normal finding), fever, exercise or diuretics; seen in prerenal states |\n| Muddy brown granular casts; renal tubular epithelial cells or casts | Acute tubular necrosis |\n| Red cell casts | Chiefly glomerulonephritis and vasculitis |\n| White cell casts | Pyelonephritis, interstitial nephritis |\n| Sterile pyuria | Acute interstitial nephritis (its most specific sign, according to StatPearls) |\n| Waxy (broad) casts | Advanced kidney failure |\n| Fatty casts | Heavy proteinuria (nephrotic syndrome) |\n\n## Why eGFR equations mislead in AKI\n\nCreatinine-based equations, such as the CKD-EPI eGFR and the Cockcroft-Gault creatinine clearance, assume that creatinine is in a steady state. After an acute insult, filtration falls first and creatinine rises only as it accumulates, so creatinine may still be normal immediately after the injury (StatPearls) and a calculated eGFR looks falsely reassuring. The ERBP group is blunt: eGFR, 'using whatever formula, is obsolete in patients with AKI', because all these formulae presume stable kidney function.\n\nDuring AKI, follow the creatinine trend and the urine output. Keep the [eGFR calculator](/tools/egfr-calculator) for staging chronic kidney disease once creatinine is stable, for example at the review KDIGO advises 3 months after an episode, and treat the [creatinine clearance calculator](/tools/creatinine-clearance-calculator) with the same caution while creatinine is changing.\n\n## Common nephrotoxins\n\n| Drug or toxin | Main mechanism |\n|---|---|\n| NSAIDs, calcineurin inhibitors | Renal vasoconstriction |\n| ACE inhibitors, angiotensin receptor blockers | Efferent arteriolar dilatation (haemodynamic) |\n| Iodinated contrast | Vasoconstriction and tubular injury |\n| Aminoglycosides, vancomycin, amphotericin B, cisplatin | Acute tubular necrosis |\n| Beta-lactams such as penicillins, proton pump inhibitors, 5-aminosalicylates | Acute interstitial nephritis |\n| Myoglobin (rhabdomyolysis), haemoglobin (haemolysis) | Pigment-induced tubular injury |\n| Ethylene glycol, myeloma light chains, tumour lysis | Intratubular obstruction |\n\nThe ERBP statement lists the risk factors for contrast-associated AKI: reduced baseline kidney function, diabetes, dehydration, the volume of contrast and other nephrotoxic drugs given at the same time. It singles out metformin, which can accumulate dangerously if contrast injures the kidney.\n\n## Management principles\n\nTreatment follows current KDIGO guidance and national or local protocols.\n\n- Find and treat the cause, with special attention to reversible ones: restore perfusion when the patient is hypovolaemic, relieve obstruction, and stop or avoid nephrotoxins.\n- Monitor urine output, creatinine and volume status closely, and adjust renally cleared drugs.\n- KDIGO suggests not using diuretics to treat AKI, except to manage volume overload.\n- Treat hyperkalaemia and metabolic acidosis promptly. Severe hyperkalaemia that does not respond to treatment, uraemic pericarditis and pulmonary oedema are indications for renal replacement therapy.\n- Review patients 3 months after the episode for recovery, new chronic kidney disease or worsening of existing CKD.\n\n## How this is examined\n\nQuestions on AKI in UPSC CMS (a pen-and-paper exam with an OMR answer sheet), NEET PG and FMGE follow recognisable patterns:\n\n- Staging a case from creatinine values or urine output, including the trap that a 0.3 mg/dL rise within 48 hours is AKI even when the ratio is below 1.5.\n- Calculating FENa from four values, or choosing the parameter that points to prerenal azotaemia (FENa below 1%, hyaline casts, low urine sodium) from distractors such as epithelial cell casts.\n- Matching urinary casts to diseases, often as 'how many pairs are correct' items.\n- Statement-combination items on nephrotoxic drugs such as amphotericin B and aminoglycosides, and on contrast-associated AKI (risk factors, prevention, metformin).\n- Tropical causes in clinical vignettes: leptospirosis, malaria, snakebite.\n\nPractise with [UPSC CMS general medicine questions](/questions?exam=cms&subject=general-medicine), and revise the background in [renal physiology for UPSC CMS](/blog/renal-physiology-upsc-cms).\n\n## Common mistakes\n\n- Waiting for a 1.5-fold rise when a 0.3 mg/dL rise within 48 hours already defines AKI.\n- Calculating eGFR from a rising creatinine.\n- Reading FENa at face value after diuretics or in CKD; use FEUrea after diuretics, and interpret both with the clinical picture.\n- Assuming a low FENa always means a prerenal cause: contrast, pigment injury and glomerulonephritis can give low values.\n- Using actual body weight for urine output in an obese patient; ERBP advises ideal weight.\n- Giving diuretics to make urine when there is no volume overload.\n- Forgetting obstruction: image the kidneys and bladder.\n\n## Key points\n\n- KDIGO AKI: creatinine up by 0.3 mg/dL or more in 48 hours, or to 1.5 times baseline within 7 days, or urine output below 0.5 mL/kg/h for 6 hours.\n- Stage 3: 3.0 times baseline or more, creatinine of 4.0 mg/dL or more, renal replacement therapy, or urine output below 0.3 mL/kg/h for 24 hours or none for 12 hours.\n- FENa below 1% suggests prerenal AKI and above 2% ATN; it works best in oliguric patients without diuretics or CKD.\n- After diuretics, an FEUrea of 35% or less supports a prerenal cause.\n- Muddy brown casts suggest ATN, red cell casts glomerulonephritis or vasculitis, and white cell casts pyelonephritis or interstitial nephritis.\n- eGFR equations need a steady state and should not be used during AKI.\n- In India, think of tropical infections and venoms as community causes.",
+  "faqs": [
+    {
+      "q": "What is the KDIGO definition of acute kidney injury?",
+      "a": "Any one of three criteria: a serum creatinine rise of 0.3 mg/dL (26.5 µmol/L) or more within 48 hours; a rise to 1.5 times baseline or more, known or presumed to have occurred within the prior 7 days; or urine output below 0.5 mL/kg/h for 6 hours."
+    },
+    {
+      "q": "What are the KDIGO stages of AKI?",
+      "a": "Stage 1 is creatinine 1.5 to 1.9 times baseline or a 0.3 mg/dL rise, or urine below 0.5 mL/kg/h for 6 to 12 hours. Stage 2 is 2.0 to 2.9 times baseline, or that low output for 12 hours or more. Stage 3 is 3.0 times baseline or more, creatinine of 4.0 mg/dL or more, starting renal replacement therapy, or urine below 0.3 mL/kg/h for 24 hours or none for 12 hours."
+    },
+    {
+      "q": "What FENa value suggests prerenal AKI?",
+      "a": "A FENa below 1% suggests a prerenal cause and above 2% suggests acute tubular necrosis. It is most reliable in oliguric patients who are not on diuretics and do not have chronic kidney disease; after diuretics, an FEUrea of 35% or less supports a prerenal cause."
+    },
+    {
+      "q": "Why is eGFR not used in acute kidney injury?",
+      "a": "Creatinine-based equations assume a stable creatinine. In AKI creatinine lags behind the fall in filtration, so the estimate misleads; the European Renal Best Practice group calls eGFR by any formula obsolete in AKI. Follow the creatinine trend and urine output instead."
+    },
+    {
+      "q": "Which urine casts are seen in acute tubular necrosis?",
+      "a": "Muddy brown granular casts and renal tubular epithelial cells or casts. By contrast, red cell casts point to glomerulonephritis or vasculitis, white cell casts to pyelonephritis or interstitial nephritis, and hyaline casts can be a normal finding in concentrated urine."
+    },
+    {
+      "q": "Has KDIGO updated its AKI guideline?",
+      "a": "KDIGO released a draft 2026 guideline on AKI and acute kidney disease for public review in March 2026. When its guideline page was checked in November 2026, the work group was preparing it for publication, so the 2012 definition and staging remain the reference."
+    }
+  ],
+  "references": [
+    {
+      "label": "Acute Kidney Injury (Goyal A, Daneshpajouhnejad P, Bashir K, updated 2026) - StatPearls, NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK441896/"
+    },
+    {
+      "label": "Diagnosis, evaluation, and management of acute kidney injury: a KDIGO summary (Part 1) (Kellum JA, Lameire N, KDIGO AKI Guideline Work Group, Critical Care, 2013) - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4057151/"
+    },
+    {
+      "label": "A European Renal Best Practice (ERBP) position statement on the KDIGO Clinical Practice Guidelines on Acute Kidney Injury, Part 1 (Fliser D et al., Nephrology Dialysis Transplantation, 2012) - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3520085/"
+    },
+    {
+      "label": "Acute Kidney Injury (AKI) and Acute Kidney Disease (AKD), guideline page (checked November 2026) - KDIGO",
+      "url": "https://kdigo.org/guidelines/acute-kidney-injury/"
+    },
+    {
+      "label": "Acute Renal Tubular Necrosis (Hanif MO, Rout P, Ramphul K, updated 2025) - StatPearls, NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK507815/"
+    },
+    {
+      "label": "Urinalysis (Queremel Milani DA, Jialal I, updated 2023) - StatPearls, NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK557685/"
+    },
+    {
+      "label": "Diagnostic Performance of Fractional Excretion of Sodium for the Differential Diagnosis of Acute Kidney Injury: A Systematic Review and Meta-Analysis (Abdelhafez M et al., Clin J Am Soc Nephrol, 2022) - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9269645/"
+    },
+    {
+      "label": "Fractional Excretion of Sodium (FENa): An Imperfect Tool for a Flawed Question (Seethapathy H, Fenves AZ, Clin J Am Soc Nephrol, 2022) - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9269665/"
+    },
+    {
+      "label": "Significance of the fractional excretion of urea in the differential diagnosis of acute renal failure (Carvounis CP, Nisar S, Guro-Razuman S, Kidney International, 2002) - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12427149/"
+    },
+    {
+      "label": "Acute kidney injury due to tropical infectious diseases and animal venoms: a tale of 2 continents (Burdmann EA, Jha V, Kidney International, 2017) - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28088326/"
+    }
+  ],
+  "sources_checked": [
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK441896/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22KDIGO%20clinical%20practice%20guidelines%20for%20acute%20kidney%20injury%22&format=json&resultType=lite&pageSize=10",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:22890468%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Diagnosis,%20evaluation,%20and%20management%20of%20acute%20kidney%20injury:%20a%20KDIGO%20summary%22&format=json&resultType=lite&pageSize=10",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4057151/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22a%20KDIGO%20summary%20(Part%202)%22&format=json&resultType=lite&pageSize=10",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4056805/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3520085/",
+    "https://kdigo.org/guidelines/acute-kidney-injury/",
+    "https://kdigo.org/kdigo-2026-aki-akd-guideline-draft-available-for-public-review/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK507815/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK557685/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK558921/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:32644347%20AND%20SRC:MED&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9269665/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22fractional%20excretion%20of%20sodium%22%20AND%20AUTH:%22Abdelhafez%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9269645/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Significance%20of%20the%20fractional%20excretion%20of%20urea%20in%20the%20differential%20diagnosis%20of%20acute%20renal%20failure%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:12427149%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22fractional%20excretion%20of%20urea%22%20AND%20(ABSTRACT:%2250%25%22)%20AND%20ABSTRACT:%22prerenal%22&format=json&resultType=lite&pageSize=25",
+    "https://www.ccjm.org/content/79/2/121",
+    "https://www.ccjm.org/content/79/2/121.full",
+    "https://www.msdmanuals.com/professional/genitourinary-disorders/acute-kidney-injury/acute-kidney-injury-aki",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22acute%20kidney%20injury%22%20AND%20(TITLE:tropical%20OR%20TITLE:tropics%20OR%20TITLE:India)%20AND%20PUB_TYPE:%22review%22&format=json&resultType=lite&pageSize=25&sort=CITED%20desc",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:23458924%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:28088326%20AND%20SRC:MED&resultType=core&format=json"
+  ],
+  "notes": "Most worth double-checking: the KDIGO definition and staging table come from the KDIGO work group's own summary in Critical Care (PMC4057151), because the 2012 guideline itself is a PDF and was not opened; the ERBP statement reproduces the table with looser symbols (for example '>4.0 mg/dl (353 µmol/l)'). The 2026 KDIGO AKI/AKD draft status comes from the KDIGO guideline page and must be rechecked before publication: if the final guideline has appeared, the definition section needs revising. FEUrea: Carvounis et al. support 35% or less for a prerenal cause, but I found no HTML source for the 'above 50% means intrinsic' cut-off that the site's FENa calculator uses (the CCJM review that gives it is only a PDF), so the body gives no upper cut-off. Urine sodium cut-offs follow StatPearls ATN (below 20 and above 40 to 50 mEq/L); the MSD Manual uses below 10 mmol/L for prerenal. Left out: the KDIGO rule to stage by the criterion giving the highest stage and KDIGO's baseline-creatinine guidance (only in the PDF guideline or secondary sources), ERBP's advice to take the first creatinine of the episode as baseline (it departs from common practice), daily-volume definitions of oliguria and anuria (sources disagree), and NICE NG148 (pages returned HTTP 403). The draft_checks warnings on 'mL/kg/h' are KDIGO urine output criteria, which are diagnostic thresholds, not doses. The worked-example laboratory values are illustrative and were checked arithmetically.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

@@ -1,0 +1,148 @@
+{
+  "slug": "levels-of-evidence-and-critical-appraisal",
+  "title": "Levels of Evidence, GRADE and Critical Appraisal for Doctors",
+  "description": "The evidence pyramid and its limits, Oxford CEBM levels, GRADE certainty, PICO, CASP, CONSORT, STROBE and PRISMA, and how to read an abstract critically.",
+  "excerpt": "Levels of evidence rank designs, GRADE rates the certainty of a body of evidence and critical appraisal judges a single paper. Reporting guidelines, an abstract checklist and the traps that mislead readers.",
+  "category": "Study Skills",
+  "subcategory": "Evidence-based medicine",
+  "tags": [
+    "evidence-based medicine",
+    "levels of evidence",
+    "grade",
+    "critical appraisal",
+    "consort",
+    "prisma",
+    "research methodology"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "evidence_based_practice",
+  "related_exam_paths": [
+    "/neet-pg"
+  ],
+  "primary_cta": {
+    "label": "Open the sample size calculator",
+    "href": "/tools/sample-size-calculator"
+  },
+  "body": "Levels of evidence rank study designs by how well they protect against bias for a particular kind of clinical question. For treatment questions, a systematic review of well-conducted randomised controlled trials (RCTs) sits at the top and expert opinion at the bottom. A level is only a starting point: the GRADE approach rates the certainty of a whole body of evidence as high, moderate, low or very low, and critical appraisal asks of a single paper whether its results are valid, what they show and whether they apply to your patient.\n\n## The evidence pyramid and its limits\n\nEvidence-based medicine combines the best available research evidence with clinical expertise and the patient's values and preferences, in a cycle often summarised as ask, acquire, appraise, apply and assess. The evidence pyramid is its most familiar picture: basic science and case series form the base, case-control and cohort studies come next, then RCTs, with systematic reviews and meta-analyses at the apex.\n\nThe pyramid is a useful default but a poor rule. Proposing a new pyramid in 2016, Murad and colleagues put it plainly: \"Study design alone appears to be insufficient on its own as a surrogate for risk of bias.\" They suggested two changes:\n\n- **Wavy lines between designs**, because GRADE can rate a well-conducted observational study up and a flawed trial down.\n- **Systematic reviews taken off the apex** and used as a lens for appraising and applying the other studies, because a meta-analysis of studies at high risk of bias is not equivalent to one of well-run trials.\n\nTwo further limits matter: trials are sometimes impractical or inappropriate because of rare diseases, ethics, cost or feasibility, and positive findings are more likely to be published than negative or inconclusive ones, which skews whatever sits at the top.\n\n## Oxford CEBM levels of evidence\n\nGrading evidence by design began with the Canadian Task Force on the Periodic Health Examination in 1979 and was expanded by Sackett in 1989. The Oxford Centre for Evidence-Based Medicine (CEBM) published its own levels table, based on study design, in 1998. The version reproduced in review articles such as that of Burns and colleagues grades therapy evidence as follows:\n\n| Level | Therapy evidence |\n|---|---|\n| 1a | Systematic review of RCTs with consistent results (homogeneity) |\n| 1b | Individual RCT with a narrow confidence interval |\n| 1c | All-or-none study |\n| 2a | Systematic review of cohort studies with consistent results |\n| 2b | Individual cohort study, including a low-quality RCT (for example, under 80% follow-up) |\n| 2c | Outcomes research; ecological studies |\n| 3a | Systematic review of case-control studies with consistent results |\n| 3b | Individual case-control study |\n| 4 | Case series, and poor-quality cohort and case-control studies |\n| 5 | Expert opinion without explicit critical appraisal, or based on physiology, bench research or first principles |\n\nSeparate columns grade evidence for prognosis, diagnosis and economic analysis, because the best design depends on the question. Two cautions apply. A level describes design, not execution: Burns and colleagues point out that a poorly designed RCT carries the same level of evidence as a cohort study. And the CEBM revised the scheme in 2011 into a simpler table organised by clinical question (how common a problem is, diagnosis, prognosis, treatment and screening), so check which version a source or a question is using.\n\n## GRADE: rating the certainty of evidence\n\nGRADE (Grading of Recommendations Assessment, Development and Evaluation) rates a body of evidence for each outcome, not a single study. It uses four levels of certainty:\n\n| Certainty | Meaning |\n|---|---|\n| High | Very confident that the true effect lies close to the estimate |\n| Moderate | Moderately confident: the true effect is probably close to the estimate but could be substantially different |\n| Low | Limited confidence: the true effect may be substantially different |\n| Very low | Very little confidence: the true effect is likely to be substantially different |\n\nEvidence from randomised trials starts at high certainty and evidence from non-randomised studies at low. The rating then moves:\n\n- **Down**, by one or two levels for each problem: risk of bias, inconsistency between studies, indirectness (evidence that does not directly match the question, such as a different outcome or only indirect comparisons), imprecision (few patients and events, so wide confidence intervals) and publication bias.\n- **Up**, usually only for non-randomised evidence: a large effect, a dose-response gradient, or plausible confounding that would have reduced the effect actually seen.\n\nGRADE keeps certainty separate from the strength of a recommendation. A strong recommendation means that most or all people would be best served by the recommended course; a weak (conditional) one means that not all would, so clinicians must help each patient decide in line with his or her values and preferences. A strong recommendation can rest on low-certainty evidence, and high-certainty evidence can still lead to a weak one. Cochrane reviews present these ratings in a summary of findings table, which shows the main outcomes, their effects and the certainty of each, up to seven outcomes per table.\n\n## Ask an answerable question: PICO\n\nAppraisal starts before the search. The Cochrane Handbook frames a question in four elements, PICO: the population, the interventions, the comparators and the outcomes, and systematic reviewers base their eligibility criteria on them, chiefly on the first three. A focused question reads like this: *in adults with newly diagnosed type 2 diabetes (P), does a structured lifestyle programme (I), compared with usual care (C), reduce cardiovascular events (O)?*\n\nName the outcome that matters to patients; if a paper reports a laboratory value instead, suspect a surrogate outcome.\n\n## Critical appraisal: three questions and the CASP checklists\n\nThe JAMA Users' Guides to the Medical Literature, written by Guyatt, Sackett and Cook for the Evidence-Based Medicine Working Group in 1993 and 1994, reduced the appraisal of a therapy article to three questions: are the results of the study valid, what were the results, and will they help me in caring for my patients?\n\nChecklists turn these into design-specific questions. The Critical Appraisal Skills Programme (CASP UK) offers free downloadable checklists for systematic reviews (including reviews with meta-analysis of randomised or observational studies), randomised controlled trials, cohort, case-control and cross-sectional studies, diagnostic studies, qualitative studies, economic evaluations and clinical prediction rules. Whatever the checklist, the same issues recur:\n\n| Design | Ask first |\n|---|---|\n| RCT | Was allocation random and concealed? Who was blinded? Was follow-up complete and the analysis by intention to treat? |\n| Cohort or case-control | Were the groups comparable and drawn from the same population? Were exposure and outcome measured the same way in both? Were confounders measured and adjusted for? |\n| Diagnostic accuracy | Was the test compared with an appropriate reference standard in patients like yours? |\n| Systematic review | Was the search comprehensive, was the quality of each study assessed, and were the results consistent? |\n\nAsk too whether the sample size was justified in advance. For a survey estimating a prevalence, the number depends on the expected prevalence, the precision wanted and the confidence level, which the [sample size calculator](/tools/sample-size-calculator) lets you explore; a trial comparing groups needs a power calculation instead.\n\n## Reporting guidelines and the EQUATOR Network\n\nReporting guidelines tell authors what a paper must contain so that readers can judge it. The EQUATOR Network (Enhancing the QUAlity and Transparency Of health Research) collects them, with the mission of improving the reliability and value of published health research through transparent and accurate reporting. The commonest are:\n\n| Study type | Guideline | Note |\n|---|---|---|\n| Randomised trials | CONSORT (SPIRIT for protocols) | CONSORT 2025 has a 30-item checklist, a participant flow diagram and a new section on open science; it replaced CONSORT 2010 |\n| Observational studies: cohort, case-control, cross-sectional | STROBE | 22 items: 18 common to all three designs and 4 specific to each |\n| Systematic reviews | PRISMA (PRISMA-P for protocols; MOOSE for meta-analyses of observational studies) | PRISMA 2020 has a 27-item checklist and replaced the 2009 statement |\n| Diagnosis and prognosis | STARD; TRIPOD+AI | |\n| Case reports | CARE | |\n| Qualitative research | COREQ; SRQR | |\n| Animal research | ARRIVE | |\n| Quality improvement | SQUIRE | |\n| Economic evaluations | CHEERS | |\n\nKeep the two kinds of checklist apart. A reporting guideline is not a quality score: a trial can follow CONSORT item by item and still be biased, but a trial report that leaves the items out cannot be appraised at all.\n\n## Reading an abstract critically\n\nReaders often judge a trial from its abstract alone, which is why CONSORT has an extension for abstracts recommending a structured format. Read every abstract with seven questions:\n\n1. **Who and what?** Does the PICO match your question, and do the participants resemble your patients?\n2. **Which design?** Randomised, concealed and blinded? If the abstract is silent, the methods section must answer.\n3. **Which outcome?** Is the headline outcome the prespecified primary outcome? Compare it with the registry entry. Indian trials are listed in the [Clinical Trials Registry - India](https://ctri.nic.in/Clinicaltrials/login.php), which states that registration has been mandatory since 15 June 2009 (checked November 2026).\n4. **How big?** Look for event counts in each group, absolute risks and the effect with its 95% confidence interval, not a p value alone.\n5. **Who was lost?** How many participants were lost to follow-up, and was the analysis by intention to treat?\n6. **Do the conclusions match the results?** Spin is common. Among 72 trial reports whose primary outcome was not statistically significant, Boutron and colleagues found spin in 18% of titles, 37.5% of abstract results sections and 58.3% of abstract conclusions.\n7. **Who paid?** Check the funding and the authors' declared conflicts of interest.\n\n## Common traps\n\n### Surrogate outcomes\n\nA surrogate endpoint stands in for a direct measure of how a patient feels, functions or survives, such as an ECG finding or a laboratory value. It can be trusted only when strong evidence shows that changing it changes the clinical outcome. The classic warning is the Cardiac Arrhythmia Suppression Trial (CAST), published in 1991: after myocardial infarction, patients whose ventricular ectopy had been suppressed by encainide or flecainide had more deaths from arrhythmia than those given placebo (43 against 16).\n\n### Relative versus absolute risk\n\nA treatment that lowers the risk of an event from 2% to 1% halves it, a relative risk reduction of 50%, yet the absolute risk reduction is one percentage point and 100 people must be treated to prevent one event. The same 50% relative reduction from 40% to 20% is an absolute reduction of 20 points, with a number needed to treat of 5. Ranganathan, Pramesh and Aggarwal note in Perspectives in Clinical Research that clinicians tend to overestimate the benefit of a treatment when results are given in relative terms, so always ask for the baseline risk. The [relative risk and odds ratio calculator](/tools/relative-risk-odds-ratio-calculator) turns the events and totals in two groups into the risk difference, the relative reduction and the number needed to treat, and [PSM biostatistics formulas for UPSC CMS](/blog/psm-biostatistics-formulas-upsc-cms) sets out the formulas.\n\n### Subgroup claims\n\nSplitting a trial into many subgroups makes some striking differences likely by chance alone. The ISIS-2 investigators showed this by dividing their patients by astrological birth sign: aspirin appeared to have a non-significant adverse effect in those born under Gemini or Libra. Writing as one of the investigators, Sleight advises that prespecified subgroup analyses carry more weight than ones found afterwards, that applying the overall relative effect to a subgroup's own absolute risk is usually more reliable than the subgroup's result, and that a non-significant result in a subgroup is not evidence that the treatment fails there.\n\n## Research methods in Indian postgraduate training\n\nThe National Medical Commission has mandated a uniform research methodology course, the Basic Course in Biomedical Research, offered online by the ICMR National Institute of Epidemiology in Chennai. Its [course page](https://nie.gov.in/pages/basic-course-in-biomedical-research) lists MD, MS, MCh and DM students admitted from the 2019-20 academic year, teachers in medical institutions, DNB and DrNB trainees, and dental postgraduates and faculty (checked November 2026).\n\n## How this is examined\n\nFor PG entrance examinations such as NEET PG and INI-CET, prepare for questions that ask you to:\n\n- place a design in the hierarchy, such as the top level for a therapy question or where case series and expert opinion sit;\n- match a reporting guideline to a design (CONSORT, STROBE, PRISMA, STARD, CARE);\n- identify the population, intervention, comparator and outcome in a clinical scenario;\n- give GRADE's starting certainty for trials and for observational studies, or the factors that move it;\n- calculate the absolute risk reduction and number needed to treat from an abstract, or spot a surrogate outcome.\n\nWatch the version. CONSORT 2025 replaced the 2010 checklist and PRISMA 2020 replaced the 2009 statement, so item counts in older question banks may differ. Practise with [NEET PG questions](/questions/neet-pg/practice).\n\n## Key points\n\n- Levels of evidence rank designs for a given question; execution matters as much as design.\n- In the classic CEBM therapy table, systematic reviews of consistent RCTs are level 1a and expert opinion level 5; the 2011 revision organises levels by clinical question.\n- GRADE rates certainty as high, moderate, low or very low: trials start high and observational studies low, five problems rate it down and three strengths rate it up.\n- Frame questions with PICO and appraise with three questions: are the results valid, what are they, and do they apply to my patient?\n- CONSORT for trials, STROBE for observational studies and PRISMA for systematic reviews; the EQUATOR Network collects them all.\n- In abstracts, look for absolute numbers, confidence intervals, the registered primary outcome and spin.\n- Distrust surrogate outcomes, relative risk reductions quoted without the baseline risk, and subgroup findings discovered after the event.",
+  "faqs": [
+    {
+      "q": "What is the highest level of evidence?",
+      "a": "For treatment questions, a systematic review of randomised controlled trials with consistent results sits at the top of most hierarchies, level 1a in the classic Oxford CEBM table. Under GRADE its certainty can still be rated down if the trials are biased, inconsistent, indirect or imprecise."
+    },
+    {
+      "q": "What are the four levels of certainty in GRADE?",
+      "a": "High, moderate, low and very low. Evidence from randomised trials starts as high and evidence from observational studies as low; it is rated down for risk of bias, inconsistency, indirectness, imprecision or publication bias, and up for a large effect, a dose-response gradient or confounding that would have worked against the result."
+    },
+    {
+      "q": "What does PICO stand for?",
+      "a": "Population, intervention, comparator and outcome. Framing a clinical question in these four parts makes it answerable and shows which studies are relevant; systematic reviews base their eligibility criteria on the same elements."
+    },
+    {
+      "q": "Which reporting guideline is used for which type of study?",
+      "a": "CONSORT for randomised trials, STROBE for cohort, case-control and cross-sectional studies, PRISMA for systematic reviews, STARD for diagnostic accuracy studies and CARE for case reports. The EQUATOR Network collects these and many more."
+    },
+    {
+      "q": "What is the difference between CASP and CONSORT?",
+      "a": "CONSORT is a reporting guideline that tells authors what a trial report should contain. CASP checklists are appraisal tools that help readers judge whether a study's results are valid, what they mean and whether they apply to their patients."
+    },
+    {
+      "q": "Why can a relative risk reduction be misleading?",
+      "a": "The same relative reduction can mean very different absolute benefits. Halving a risk from 2% to 1% is a 50% relative reduction but only a one percentage point absolute reduction, so 100 people need treatment to prevent one event."
+    }
+  ],
+  "references": [
+    {
+      "label": "Murad MH, Asi N, Alsawas M, Alahdab F. New evidence pyramid - Evidence-Based Medicine, 2016 (PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975798/"
+    },
+    {
+      "label": "Burns PB, Rohrich RJ, Chung KC. The levels of evidence and their role in evidence-based medicine - Plastic and Reconstructive Surgery, 2011 (PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3124652/"
+    },
+    {
+      "label": "GRADE Handbook (Schünemann H, Brożek J, Guyatt G, Oxman A, editors; updated October 2013) - GRADE Working Group",
+      "url": "https://gdt.gradepro.org/app/handbook/handbook.html"
+    },
+    {
+      "label": "Chapter 14: Completing 'Summary of findings' tables and grading the certainty of the evidence - Cochrane Handbook for Systematic Reviews of Interventions, version 6.5",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14"
+    },
+    {
+      "label": "Chapter 3: Defining the criteria for including studies and how they will be grouped for the synthesis - Cochrane Handbook for Systematic Reviews of Interventions, version 6.5",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-03"
+    },
+    {
+      "label": "CASP Checklists - Critical Appraisal Skills Programme (CASP UK)",
+      "url": "https://casp-uk.net/casp-tools-checklists/"
+    },
+    {
+      "label": "Enhancing the QUAlity and Transparency Of health Research - EQUATOR Network",
+      "url": "https://www.equator-network.org/"
+    },
+    {
+      "label": "Hopewell S, et al. CONSORT 2025 statement: updated guideline for reporting randomised trials - BMJ, 2025 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40228833/"
+    },
+    {
+      "label": "Boutron I, Dutton S, Ravaud P, Altman DG. Reporting and interpretation of randomized controlled trials with statistically nonsignificant results for primary outcomes - JAMA, 2010 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20501928/"
+    },
+    {
+      "label": "Sleight P. Subgroup analyses in clinical trials: fun to look at - but don't believe them! - Current Controlled Trials in Cardiovascular Medicine, 2000 (PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC59592/"
+    }
+  ],
+  "sources_checked": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22New%20evidence%20pyramid%22%20AND%20AUTH:%22Murad%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975798/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Evidence%20Based%20Medicine%22%20AND%20PUB_TYPE:%22Study%20Guide%22&format=json&resultType=core&pageSize=10",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK470182/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20levels%20of%20evidence%20and%20their%20role%20in%20evidence-based%20medicine%22&format=json&resultType=core",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3124652/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22OCEBM%22&resultType=core&format=json&pageSize=10",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:24564030%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22levels%20of%20evidence%22%20AND%20(ABSTRACT:%22Oxford%22%20OR%20TITLE:%22Oxford%22)%20AND%20OPEN_ACCESS:y&format=json&resultType=lite&pageSize=25",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22mechanism-based%20reasoning%22%20AND%20%22OCEBM%22%20AND%20OPEN_ACCESS:y&format=json&resultType=lite&pageSize=25",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Oxford%202011%20Levels%20of%20Evidence%22%20AND%20%22n-of-1%22%20AND%20%22dramatic%20effect%22%20AND%20OPEN_ACCESS:y&format=json&resultType=lite&pageSize=25",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8424609/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11963610/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC4197528&resultType=core&format=json",
+    "https://gdt.gradepro.org/app/handbook/handbook.html",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:21208779%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:18436948%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14",
+    "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-03",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:7582737%20AND%20SRC:MED&resultType=core&format=json",
+    "https://casp-uk.net/casp-tools-checklists/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Users%27%20guides%20to%20the%20medical%20literature.%20II%22&resultType=lite&format=json&pageSize=10",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:8230645%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:8258890%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Critical%20Appraisal%20of%20Clinical%20Research%22%20AND%20AUTH:%22Al-Jundi%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5483707/",
+    "https://www.equator-network.org/",
+    "https://www.equator-network.org/reporting-guidelines/consort/",
+    "https://www.equator-network.org/reporting-guidelines/strobe/",
+    "https://www.equator-network.org/reporting-guidelines/stard/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22CONSORT%202025%20statement%22%20AND%20AUTH:%22Hopewell%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:40228833%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22CONSORT%202010%20statement%3A%20updated%20guidelines%20for%20reporting%20parallel%20group%20randomised%20trials%22&resultType=core&format=json&pageSize=10",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Strengthening%20the%20Reporting%20of%20Observational%20Studies%20in%20Epidemiology%22%20AND%20AUTH:%22von%20Elm%22%20AND%20PUB_YEAR:2007&resultType=core&format=json&pageSize=10",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:17941714%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33782057%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20PRISMA%202020%20statement%22%20AND%20AUTH:%22Page%20MJ%22&resultType=core&format=json&pageSize=10",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33789819%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22CONSORT%20for%20reporting%20randomized%20controlled%20trials%20in%20journal%20and%20conference%20abstracts%22&resultType=core&format=json&pageSize=5",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:18215107%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20501928%20AND%20SRC:MED&resultType=core&format=json",
+    "https://ctri.nic.in/Clinicaltrials/login.php",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK338448/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:1900101%20AND%20SRC:MED&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4763519/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Is%20a%20subgroup%20effect%20believable%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Subgroup%20analyses%20in%20clinical%20trials%3A%20fun%20to%20look%20at%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC59592/",
+    "https://nie.gov.in/pages/basic-course-in-biomedical-research"
+  ],
+  "notes": "The Oxford CEBM pages on cebm.ox.ac.uk returned 403 to every request, so the 2011 OCEBM table itself was not opened: the lettered therapy levels come from the CEBM table reproduced by Burns et al. (2011), and the statements that the CEBM first published a levels table in 1998 and revised it in 2011 into a question-based version (prevalence, diagnosis, prognosis, treatment, screening) come from the English abstract of Durieux et al. (Rev Med Liege 2013, PMID 24564030, in sources_checked); the editor may wish to add the 2011 treatment row after checking it on the CEBM site. The checklist counts were taken from the Europe PMC records of each statement (CONSORT 2025: 30 items, PMID 40228833; STROBE: 22 items, 18 common and 4 design-specific, PMID 17941714; PRISMA 2020: 27 items, PMID 33789819), and no count is given for CONSORT 2010 because no opened abstract stated it. CASP checklists are PDFs, so CASP is described only from its HTML listing, and the three appraisal questions come from the titles of the JAMA Users' Guides (PMIDs 8230645 and 8258890). Because the reference list was capped at ten, the CAST figures (43 against 16 arrhythmic deaths, PMID 1900101), the surrogate endpoint definition (FDA-NIH BEST glossary, NBK338448), the point about relative measures (Ranganathan et al. 2016, PMC4763519), the EBM cycle and publication bias statements (StatPearls, NBK470182) and the funding and conflict-of-interest check (Al-Jundi and Sakka 2017, PMC5483707) rest on pages listed in sources_checked. The CTRI and Basic Course in Biomedical Research details are official-page facts linked in the text with '(checked November 2026)'. The 2% to 1% and 40% to 20% example is original arithmetic, the design-by-design appraisal table is editorial guidance rather than a quoted checklist, and the exam section describes likely question patterns without claiming any past NEET PG or INI-CET question.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

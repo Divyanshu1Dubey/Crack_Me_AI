@@ -1,0 +1,136 @@
+{
+  "slug": "ascites-saag-interpretation",
+  "title": "SAAG in Ascites: High vs Low Gradient Causes and Interpretation",
+  "description": "How to interpret the SAAG in ascites: high and low gradient causes, ascitic protein for cardiac ascites, the SBP neutrophil count and ADA for TB peritonitis.",
+  "excerpt": "Read ascitic fluid in three steps: the albumin gradient for portal hypertension, total protein for cardiac versus cirrhotic ascites, then neutrophils, ADA and cytology for infection, TB and cancer.",
+  "category": "Clinical Concepts",
+  "subcategory": "Gastroenterology",
+  "tags": [
+    "ascites",
+    "SAAG",
+    "serum-ascites albumin gradient",
+    "spontaneous bacterial peritonitis",
+    "tuberculous peritonitis",
+    "ascitic fluid analysis",
+    "gastroenterology"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "diagnostic_approach",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg",
+    "/fmge"
+  ],
+  "primary_cta": {
+    "label": "Open the SAAG calculator",
+    "href": "/tools/saag-calculator"
+  },
+  "body": "The serum–ascites albumin gradient (SAAG) is serum albumin minus ascitic fluid albumin, measured on samples taken at about the same time. A SAAG of 1.1 g/dL or more means the ascites is caused by portal hypertension, as in cirrhosis, heart failure or Budd–Chiari syndrome. A SAAG below 1.1 g/dL means another mechanism, such as peritoneal carcinomatosis, tuberculous peritonitis, pancreatic ascites or nephrotic syndrome. The gradient sorts patients this way with about 97% accuracy. Two more numbers complete most interpretations: ascitic total protein, which separates cardiac from cirrhotic ascites, and the neutrophil count, which diagnoses spontaneous bacterial peritonitis (SBP) at 250 cells/mm³ or more.\n\n## Why the gradient replaced exudate and transudate\n\nAscites used to be labelled an exudate or a transudate by its protein content, as pleural fluid still is. In 1992 Runyon and colleagues compared the two approaches on 901 paired serum and ascitic fluid samples. The SAAG identified portal hypertension correctly in 96.7% of cases, while the protein-based classification was right in only 55.6%. Protein failed in both directions: spontaneously infected ascites, usually called an exudate, often had a low protein, and cardiac ascites, usually called a transudate, often had a high protein. The authors advised abandoning the exudate–transudate concept for ascites and keeping total protein as a supplementary test.\n\n## Calculating and reading the SAAG\n\nSAAG = serum albumin − ascitic fluid albumin (both in g/dL)\n\nIt is a subtraction, not a ratio, and the serum value comes first. In SI units the cut-off of 1.1 g/dL is 11 g/L.\n\n| SAAG | Meaning | Main causes |\n|---|---|---|\n| 1.1 g/dL or more (high gradient) | Portal hypertension | Cirrhosis, alcohol-related hepatitis, heart failure, constrictive pericarditis, Budd–Chiari syndrome, portal vein thrombosis, idiopathic portal fibrosis, massive liver metastases |\n| Below 1.1 g/dL (low gradient) | No portal hypertension | Peritoneal carcinomatosis, tuberculous peritonitis, pancreatic ascites, nephrotic syndrome, serositis |\n\nTwo quick examples: serum albumin 3.0 g/dL and ascitic albumin 1.2 g/dL give a SAAG of 1.8 g/dL (portal hypertension); serum 2.4 g/dL and ascitic 1.6 g/dL give 0.8 g/dL (look for another cause). The [SAAG calculator](/tools/saag-calculator) shows the working.\n\nA high gradient does not exclude a second cause. About 5% of people with cirrhosis have mixed ascites with two or more causes, such as cirrhosis together with tuberculous peritonitis or peritoneal cancer, so a high SAAG in a patient with fever, weight loss or a lymphocytic fluid still needs the tests below.\n\n### How common each cause is\n\nFor patients in the United States, StatPearls attributes about 80% of ascites to cirrhosis, about 10% to peritoneal cancer, about 3% to heart failure or constrictive pericarditis, 2% to tuberculosis, and about 1% each to nephrotic syndrome or dialysis and to pancreatic disease. The balance differs in India. StatPearls notes that infections such as tuberculosis play a much larger part in developing countries, and abdominal tuberculosis accounts for about 13% of extrapulmonary tuberculosis cases in India. Low-SAAG ascites in an Indian patient without liver disease therefore keeps tuberculosis near the top of the list.\n\n## Total protein: cardiac or cirrhotic?\n\nHeart failure and cirrhosis both give a high SAAG, so the gradient alone cannot separate them; ascitic total protein can. In Runyon's 1988 comparison of 20 samples from each group, every cardiac ascites had a total protein of 2.5 g/dL or more, against about 10% of the cirrhotic samples, and the cardiac fluid also had higher LDH and red cell counts.\n\n| | Total protein below 2.5 g/dL | Total protein 2.5 g/dL or more |\n|---|---|---|\n| **SAAG 1.1 g/dL or more** | Cirrhosis; massive liver metastases; hepatocellular carcinoma on cirrhosis | Heart failure (cardiac ascites) |\n| **SAAG below 1.1 g/dL** | Nephrotic syndrome | Peritoneal carcinomatosis, tuberculous peritonitis |\n\n## Diagnostic paracentesis: what to send\n\nA diagnostic tap is done for new ascites and at every hospital admission of a patient with ascites. It is also done whenever fever, abdominal discomfort, encephalopathy, worsening liver function or unexplained deterioration suggests infection, because the abdominal signs of SBP may be blunted by the fluid. Prophylactic fresh frozen plasma or platelets are not routinely needed before the procedure.\n\n| Test | When | What it tells you |\n|---|---|---|\n| Cell count with differential | Every tap | Absolute neutrophil count for SBP; a lymphocytosis suggests tuberculosis |\n| Albumin, with serum albumin | First tap | SAAG |\n| Total protein | First tap | Cardiac versus cirrhotic ascites; a clue to secondary peritonitis |\n| Culture, inoculated into blood culture bottles at the bedside | Suspected infection | Organism; bedside inoculation raises the yield |\n| Glucose and LDH | Suspected secondary peritonitis | Gut perforation |\n| Amylase | Suspected pancreatic ascites | Pancreatic ascites if above 1,000 U/L or more than three times the upper limit of normal |\n| Triglycerides | Milky fluid | Chylous ascites if above 200 mg/dL |\n| Cytology | Suspected cancer | Peritoneal carcinomatosis |\n| ADA and mycobacterial culture | Suspected tuberculosis | Tuberculous peritonitis |\n\nCA-125 is not a routine ascitic test.\n\n## Spontaneous bacterial peritonitis: the neutrophil threshold\n\nSBP is infection of ascitic fluid without an apparent intra-abdominal source. It is diagnosed by an ascitic neutrophil (polymorphonuclear) count of 250 cells/mm³ or more when no treatable intra-abdominal source is evident. Use the absolute count, not the total cell count: 500 cells/mm³ with 85% neutrophils is 425 neutrophils/mm³, above the threshold.\n\nUsually a single organism is responsible, most often *Escherichia coli* or *Klebsiella pneumoniae*; gram-positive causes include *Streptococcus pneumoniae*, *Staphylococcus aureus* and enterococci. Treatment is prompt antibiotic therapy chosen according to current guidelines.\n\n### Spotting secondary bacterial peritonitis\n\nPeritonitis from a perforated or inflamed viscus is managed differently, so look for features that do not fit SBP. Akriviadis and Runyon flagged gut perforation in neutrocytic ascites by an ascitic total protein above 1 g/dL, glucose below 50 mg/dL and LDH above the upper limit of normal for serum; these criteria detected every perforation in their study but were only 45% specific. A culture that grows several organisms points the same way.\n\n## Tuberculous peritonitis: clues in India\n\nChronic ascites without liver disease is the commonest presentation of peritoneal tuberculosis, and the fluid is typically low-SAAG with a high protein and a lymphocytosis.\n\n- **ADA:** in a meta-analysis of four prospective studies (264 patients, 50 with peritoneal tuberculosis), ascitic ADA cut-offs of 36 to 40 IU/L gave 100% sensitivity and 97% specificity, and the best single cut-off was 39 IU/L.\n- **Microbiology:** acid-fast smears and cultures of ascitic fluid have low sensitivity; reported culture sensitivity ranges from 7% to 79%.\n- **Imaging:** ultrasound usually comes first and can show peritoneal and bowel wall thickening, ascites and enlarged lymph nodes; CT is the modality of choice for the extent of disease.\n- **Laparoscopy:** gives biopsy specimens, and its appearance (thickened peritoneum, small yellowish tubercles and fibrous adhesions) is suggestive; it carries risks of bleeding and bowel perforation.\n\nTuberculous peritonitis in a patient with cirrhosis can be part of mixed ascites, so the SAAG may be high from the underlying portal hypertension. Treatment follows national TB guidelines; the [tuberculosis deep dive](/blog/deep-dive-tuberculosis) covers the programme side.\n\n## Malignant ascites\n\nRunyon's 1988 study of 45 patients with malignancy-related ascites (10% of 448 patients with ascites) shows why cytology and the SAAG must be read together:\n\n| Mechanism | Share | SAAG | Total protein | Cytology |\n|---|---|---|---|---|\n| Peritoneal carcinomatosis | 53.3% | Low | High | Positive in all |\n| Massive liver metastases | 13.3% | High | Low | Negative |\n| Carcinomatosis plus massive liver metastases | 13.3% | High | Variable | Positive in nearly all |\n| Hepatocellular carcinoma on cirrhosis | 13.3% | High | Low | Negative |\n| Chylous ascites | 6.7% | Not reported | Not reported | Negative; milky fluid with high triglycerides |\n\nCytology is positive when tumour lines the peritoneum: about two-thirds of these patients had peritoneal carcinomatosis, and 96.7% of them had positive cytology. Liver metastases and hepatocellular carcinoma give a high-SAAG, cytology-negative fluid, and a markedly raised alkaline phosphatase (metastases) or alpha-fetoprotein (hepatocellular carcinoma) is the clue.\n\n## Examination, imaging and the Child–Pugh score\n\nBulging flanks, flank dullness, shifting dullness and a fluid wave are the classic signs. Flank dullness needs at least about 1.5 litres of fluid, and shifting dullness has a sensitivity of about 83% and a specificity of about 56%, so ultrasound, the most sensitive test, confirms small or doubtful ascites and can show signs of cirrhosis, portal vein thrombosis or hepatocellular carcinoma.\n\nAscites is one of the five Child–Pugh variables, with encephalopathy, albumin, bilirubin and prothrombin time or INR. It scores 1 point when absent, 2 when mild or controlled by diuretics and 3 when at least moderate despite diuretics; the total gives class A (5 to 6 points), B (7 to 9) or C (10 to 15). The [Child-Pugh calculator](/tools/child-pugh-calculator) adds it up.\n\n## How this is examined\n\nAscitic fluid questions appear in both UPSC CMS papers, which are pen-and-paper exams marked on an OMR answer sheet. Patterns from the 2018 to 2025 papers in our question bank:\n\n- **SAAG with protein:** which combination fits ascites from portal hypertension (2019, Paper I). Use the grid above: a high SAAG with a protein below 2.5 g/dL.\n- **Low-gradient causes:** which of infection, malignancy, cardiac ascites and portal hypertension fit a SAAG below 1.1 g/dL (2024, Paper I). Standard references place cardiac ascites and portal hypertension in the high-gradient group.\n- **'Exudative' ascites:** one cause from a list of heart failure, portal vein thrombosis, peritoneal malignancy and nephrotic syndrome (2023, Paper II). The old wording survives in question stems; read it as high-protein, low-gradient ascites.\n- **SBP vignette:** a febrile patient with chronic liver disease, ascitic protein 0.8 g/dL, glucose 100 mg/dL and 500 cells/mm³ with 85% neutrophils (2018, Paper I). Work out the absolute neutrophil count, then check for features of secondary peritonitis.\n- **SBP facts:** what SBP is (2020, Paper II) and its commonest organism (2023, Paper I).\n- **Scores and syndromes:** the Child–Pugh variables (2019, Paper I) and Budd–Chiari syndrome (2022 and 2025, Paper II).\n\nPractise them in the [UPSC CMS general medicine questions](/questions?exam=cms&subject=general-medicine), and see the [gastroenterology overview](/blog/medicine-gastroenterology-upsc-cms) for liver disease more broadly.\n\n## Common mistakes\n\n- Classifying ascites as exudate or transudate by protein: right in only 55.6% of cases in Runyon's comparison, against 96.7% for the SAAG.\n- Dividing instead of subtracting, or subtracting serum albumin from ascitic albumin.\n- Placing cardiac ascites in the low-gradient group because its protein is high: its SAAG is 1.1 g/dL or more.\n- Assuming a high SAAG excludes tuberculosis or cancer: mixed ascites occurs in about 5% of people with cirrhosis.\n- Using the total cell count instead of the absolute neutrophil count for SBP.\n- Missing secondary peritonitis: protein above 1 g/dL, glucose below 50 mg/dL, a high LDH or several organisms on culture.\n- Expecting positive cytology in every malignant ascites: liver metastases and hepatocellular carcinoma are usually cytology-negative.\n\n## Key points\n\n- SAAG = serum albumin − ascitic albumin; 1.1 g/dL or more means portal hypertension.\n- High SAAG: cirrhosis, heart failure, Budd–Chiari syndrome, portal vein thrombosis, massive liver metastases. Low SAAG: peritoneal carcinomatosis, tuberculous peritonitis, pancreatic ascites, nephrotic syndrome.\n- With a high SAAG, a total protein of 2.5 g/dL or more suggests cardiac ascites and a lower value suggests cirrhosis.\n- SBP: an absolute neutrophil count of 250 cells/mm³ or more; culture in blood culture bottles at the bedside.\n- Tuberculous peritonitis: low SAAG, high protein, lymphocytes and an ADA above about 39 IU/L; laparoscopic biopsy when doubt remains.\n- Cytology is positive in peritoneal carcinomatosis but not with liver metastases or hepatocellular carcinoma.",
+  "faqs": [
+    {
+      "q": "What does a SAAG of 1.1 g/dL or more mean?",
+      "a": "It means the ascites is due to portal hypertension, as in cirrhosis, heart failure, Budd–Chiari syndrome, portal vein thrombosis or massive liver metastases. The gradient identified portal hypertension correctly in 96.7% of cases in Runyon's 1992 study."
+    },
+    {
+      "q": "What are the causes of low SAAG ascites?",
+      "a": "A SAAG below 1.1 g/dL points to causes without portal hypertension: peritoneal carcinomatosis, tuberculous peritonitis, pancreatic ascites, nephrotic syndrome and serositis. In India tuberculosis should stay high on this list."
+    },
+    {
+      "q": "How is cardiac ascites distinguished from cirrhotic ascites?",
+      "a": "Both have a SAAG of 1.1 g/dL or more. An ascitic total protein of 2.5 g/dL or more suggests cardiac ascites, while cirrhotic ascites usually has a protein below 2.5 g/dL."
+    },
+    {
+      "q": "What ascitic neutrophil count diagnoses spontaneous bacterial peritonitis?",
+      "a": "An absolute neutrophil count of 250 cells/mm³ or more, with no obvious treatable intra-abdominal source, diagnoses SBP. Calculate it as the total cell count multiplied by the neutrophil percentage, and send culture in blood culture bottles at the bedside."
+    },
+    {
+      "q": "What ascitic ADA level suggests tuberculous peritonitis?",
+      "a": "A meta-analysis found that cut-offs of 36 to 40 IU/L gave 100% sensitivity and 97% specificity, with 39 IU/L the best single value. The fluid is usually low-SAAG, high-protein and lymphocytic, and laparoscopic biopsy helps when doubt remains."
+    },
+    {
+      "q": "Is ascitic fluid cytology positive in all malignant ascites?",
+      "a": "No. Cytology is positive when tumour coats the peritoneum (96.7% of peritoneal carcinomatosis cases in one study) but is usually negative with massive liver metastases or hepatocellular carcinoma, which give a high SAAG instead."
+    }
+  ],
+  "references": [
+    {
+      "label": "Ascites - StatPearls (NCBI Bookshelf), updated 2025",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK470482/"
+    },
+    {
+      "label": "Abdominal Tuberculosis - StatPearls (NCBI Bookshelf), updated 2025",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK556115/"
+    },
+    {
+      "label": "Runyon BA et al. The serum-ascites albumin gradient is superior to the exudate-transudate concept in the differential diagnosis of ascites. Annals of Internal Medicine, 1992 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1616215/"
+    },
+    {
+      "label": "Runyon BA. Cardiac ascites: a characterization. Journal of Clinical Gastroenterology, 1988 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3418089/"
+    },
+    {
+      "label": "Runyon BA, Hoefs JC, Morgan TR. Ascitic fluid analysis in malignancy-related ascites. Hepatology, 1988 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3417231/"
+    },
+    {
+      "label": "Akriviadis EA, Runyon BA. Utility of an algorithm in differentiating spontaneous from secondary bacterial peritonitis. Gastroenterology, 1990 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2293571/"
+    },
+    {
+      "label": "Riquelme A et al. Value of adenosine deaminase (ADA) in ascitic fluid for the diagnosis of tuberculous peritonitis: a meta-analysis. Journal of Clinical Gastroenterology, 2006 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16940883/"
+    },
+    {
+      "label": "Spontaneous Bacterial Peritonitis (SBP) - MSD Manual Professional Edition (full review 2025)",
+      "url": "https://www.msdmanuals.com/professional/hepatic-and-biliary-disorders/approach-to-the-patient-with-liver-disease/spontaneous-bacterial-peritonitis-sbp"
+    },
+    {
+      "label": "Child-Turcotte-Pugh Scoring System - MSD Manual Professional Edition",
+      "url": "https://www.msdmanuals.com/professional/multimedia/table/child-turcotte-pugh-scoring-system"
+    },
+    {
+      "label": "Diagnosis and Management of Ascites (Management of Cirrhosis-Related Complications, Lesson 1) - Hepatitis C Online, University of Washington (updated 2024)",
+      "url": "https://www.hepatitisc.uw.edu/go/management-cirrhosis-related-complications/ascites-diagnosis-management/core-concept/1"
+    }
+  ],
+  "sources_checked": [
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK470482/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK568749/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK435998/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK488945/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK448208/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK556115/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7788190/",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7788190/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5663158/",
+    "https://www.aasld.org/practice-guidelines/diagnosis-evaluation-and-management-ascites-spontaneous-bacterial-peritonitis",
+    "https://www.journal-of-hepatology.eu/article/S0168-8278(18)31966-4/fulltext",
+    "https://journals.lww.com/hep/fulltext/2021/08000/diagnosis,_evaluation,_and_management_of_ascites,.39.aspx",
+    "https://gut.bmj.com/content/70/1/9",
+    "https://www.hepatitisc.uw.edu/go/management-cirrhosis-related-complications/ascites-diagnosis-management/core-concept/1",
+    "https://www.msdmanuals.com/professional/hepatic-and-biliary-disorders/approach-to-the-patient-with-liver-disease/spontaneous-bacterial-peritonitis-sbp",
+    "https://www.msdmanuals.com/professional/multimedia/table/child-turcotte-pugh-scoring-system",
+    "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+    "https://pubmed.ncbi.nlm.nih.gov/1616215/",
+    "https://pubmed.ncbi.nlm.nih.gov/3418089/",
+    "https://pubmed.ncbi.nlm.nih.gov/3417231/",
+    "https://pubmed.ncbi.nlm.nih.gov/2293571/",
+    "https://pubmed.ncbi.nlm.nih.gov/16940883/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Guidelines%20on%20the%20management%20of%20ascites%20in%20cirrhosis%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22serum-ascites%20albumin%20gradient%20is%20superior%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22cardiac%20ascites%22%20AND%20AUTH:%22Runyon%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Ascitic%20fluid%20analysis%20in%20malignancy-related%20ascites%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22diagnostic%20sensitivity%20of%20ascitic%20fluid%20cytology%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22differentiating%20spontaneous%20from%20secondary%20bacterial%20peritonitis%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:2293571%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22adenosine%20deaminase%22%20AND%20TITLE:%22tuberculous%20peritonitis%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:16940883%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:23066321%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=(TITLE:%22ascites%22%20AND%20(TITLE:%22etiology%22%20OR%20TITLE:%22aetiology%22%20OR%20TITLE:%22etiological%22%20OR%20TITLE:%22spectrum%22%20OR%20TITLE:%22profile%22%20OR%20TITLE:%22serum-ascites%20albumin%20gradient%22%20OR%20TITLE:%22SAAG%22)%20AND%20(TITLE:%22India%22%20OR%20AFF:%22India%22))&resultType=core&format=json&pageSize=25",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22endemic%20ascites%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Does%20this%20patient%20have%20ascites%22&resultType=core&format=json"
+  ],
+  "notes": "Facts most worth checking: the SAAG accuracy (96.7% in Runyon 1992, which StatPearls rounds to 97%), the cardiac-ascites protein rule (Runyon 1988: total protein 2.5 g/dL or more in all 20 cardiac samples and in about 10% of cirrhotic ones), the ADA figures (Riquelme 2006: four studies, 264 patients, 100% sensitivity and 97% specificity at 36 to 40 IU/L, optimum 39 IU/L) and the percentages in the malignant ascites table, taken from the abstract of Runyon's 1988 study. Sources word the SBP threshold slightly differently (250 or more in StatPearls and Hepatitis C Online, above 250 in the MSD Manual); the body uses 250 cells/mm³ or more. The secondary peritonitis criteria follow the Akriviadis and Runyon abstract, which does not state the 'two of three' rule often taught, so the body lists the criteria without it. The AASLD 2021, EASL 2018 and BSG 2021 ascites guidelines could not be read (payment wall, 403 or a reCAPTCHA page on PMC), so the grading of ascites, low-protein thresholds for SBP risk and guideline treatment details were left out; the lower ADA activity seen in cirrhosis (Liao 2012, World Journal of Gastroenterology, PMID 23066321) was left out to keep the reference list to ten. PubMed pages showed only a cookie notice to the fetch tool, so each cited paper was confirmed through the Europe PMC REST API (query URLs in sources_checked) while the reference list links the PubMed record. The exam patterns come from the platform's UPSC CMS 2018-2025 bank; UPSC's official key for the 2024 Paper I SAAG item (key D in questions/data/cms_official_2018_2025.json, read from the scanned key page) counts cardiac ascites among the low-SAAG causes, which contradicts every reference cited here, so the body teaches the standard classification without quoting the key (the key itself exists only as a PDF), and the editor may want to decide whether to mention it. Treatment appears only as principles (prompt antibiotics, national TB guidelines) with no doses; the only draft_checks-sensitive volume, flank dullness at about 1.5 litres, is a diagnostic examination threshold.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

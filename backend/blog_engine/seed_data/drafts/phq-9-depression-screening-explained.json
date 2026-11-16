@@ -1,0 +1,123 @@
+{
+  "slug": "phq-9-depression-screening-explained",
+  "title": "PHQ-9 Explained: Depression Screening, Scoring and Cut-offs",
+  "description": "PHQ-9 explained: the nine items and DSM-5 criteria, scoring and severity bands, the cut-off of 10, PHQ-2, item 9 safety and Indian validation studies.",
+  "excerpt": "The PHQ-9 is a free nine-item questionnaire that screens for depression and grades its severity. Learn the scoring bands, the cut-off of 10, the PHQ-2, why item 9 needs a same-day safety check and how Indian studies performed.",
+  "category": "Clinical Concepts",
+  "subcategory": "Psychiatry",
+  "tags": [
+    "PHQ-9",
+    "depression screening",
+    "PHQ-2",
+    "psychiatry",
+    "screening tests",
+    "mental health"
+  ],
+  "difficulty": "beginner",
+  "article_type": "clinical_concept",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg",
+    "/fmge"
+  ],
+  "primary_cta": {
+    "label": "Practise UPSC CMS medicine questions",
+    "href": "/questions?exam=cms&subject=general-medicine"
+  },
+  "body": "The PHQ-9 (Patient Health Questionnaire-9) is a free, nine-item self-report questionnaire that screens for depression and measures its severity. Each item matches one of the nine symptom criteria for a major depressive episode and is scored from 0 (not at all) to 3 (nearly every day) for the past two weeks, so the total runs from 0 to 27. Scores of 5, 10, 15 and 20 mark the thresholds for mild, moderate, moderately severe and severe depression, and 10 or more is the usual screening cut-off. A high score is not a diagnosis; it calls for a clinical interview. Any answer above zero on item 9, which asks about thoughts of being better off dead or of self-harm, needs a same-day safety assessment whatever the total.\n\n## Where the PHQ-9 comes from\n\nThe PHQ-9 grew out of the PRIME-MD (Primary Care Evaluation of Mental Disorders), a diagnostic tool covering 12 mental disorders that Robert Spitzer, Janet Williams, Kurt Kroenke and colleagues at Columbia University built in the mid-1990s, with collaborators at Indiana University's Regenstrief Institute and an educational grant from Pfizer. The Patient Health Questionnaire (PHQ) is the self-administered version of PRIME-MD, and the PHQ-9 is its depression module.\n\nThe validation study, published in 2001, had the PHQ-9 completed by 6,000 patients in 8 primary care clinics and 7 obstetrics-gynaecology clinics, and 580 of them were also interviewed by a mental health professional. The authors noted that the nine-item PHQ-9 is half the length of many other depression measures.\n\nThe instruments are free to use. The official PHQ screeners website states that no permission is required to reproduce, translate, display or distribute them, and the same three developers created the GAD-7 anxiety screener.\n\n## The nine items and the diagnostic criteria\n\nEach item asks how often a problem has bothered the person over the last two weeks. The wording below is paraphrased; the official form should be used in practice.\n\n| Item | What it asks about | DSM-5 symptom criterion |\n|---|---|---|\n| 1 | Loss of interest or pleasure in activities | A2: loss of interest or pleasure |\n| 2 | Low mood, feeling depressed or hopeless | A1: depressed mood |\n| 3 | Difficulty getting to sleep or staying asleep, or sleeping too much | A4: insomnia or hypersomnia |\n| 4 | Tiredness or lack of energy | A6: fatigue or low energy |\n| 5 | Reduced appetite, or eating too much | A3: change in weight or appetite |\n| 6 | Feeling bad about oneself, a failure, or of having let oneself or the family down | A7: worthlessness or excessive guilt |\n| 7 | Difficulty concentrating, for example on reading or television | A8: reduced ability to think, concentrate or decide |\n| 8 | Slowed movement or speech that others could notice, or the opposite, restlessness | A5: psychomotor agitation or retardation |\n| 9 | Thoughts of being better off dead or of self-harm | A9: recurrent thoughts of death, suicidal ideation or an attempt |\n\nEach answer scores 0 (not at all), 1 (several days), 2 (more than half the days) or 3 (nearly every day). A tenth question asks how difficult the problems have made work, home life and getting along with other people; it is recorded separately and is not part of the 0 to 27 total.\n\nThe match with the diagnostic criteria is deliberate. The 2001 paper describes the PHQ-9 as scoring each of the nine DSM-IV criteria, and the same nine symptoms define a major depressive episode in DSM-5. DSM-5 requires five or more of them, present for at least two weeks and including depressed mood or loss of interest or pleasure, with clinically significant distress or impairment. It also requires that the symptoms are not due to a substance or a medical condition such as hypothyroidism, and that there has never been a manic or hypomanic episode. A questionnaire cannot check those exclusions, which is one reason why it cannot make the diagnosis on its own.\n\n## Scoring and severity bands\n\n| Total score | Severity band |\n|---|---|\n| 0 to 4 | Minimal |\n| 5 to 9 | Mild |\n| 10 to 14 | Moderate |\n| 15 to 19 | Moderately severe |\n| 20 to 27 | Severe |\n\nThe bands come from the 2001 validation paper. In that study, a score of 10 or more had a sensitivity of 88% and a specificity of 88% for major depression, and the area under the ROC curve was 0.95. Internal consistency was high (Cronbach's alpha 0.89 in primary care and 0.86 in obstetrics-gynaecology clinics), and scores from a clinic visit and a telephone interview within 48 hours correlated at 0.84. Higher scores were linked to worse function, more sick days and greater use of health care.\n\nThe cut-off has held up. An individual participant data meta-analysis in the BMJ (Levis and colleagues, 2019) pooled 58 studies with 17,357 participants, 2,312 of whom had major depression. A cut-off of 10 or more maximised combined sensitivity and specificity, and against semi-structured diagnostic interviews it gave a sensitivity of 0.88 (95% CI 0.83 to 0.92) and a specificity of 0.85 (0.82 to 0.88).\n\n### The diagnostic algorithm\n\nThe PHQ-9 can also be read item by item. The original authors classed a response pattern as major depression when five or more items are scored 2 or more (\"more than half the days\"), one of them item 1 or item 2, and as other depression when two to four items meet that threshold, again including item 1 or item 2. Item 9 counts if it is present at all. Even then, the questionnaire suggests a diagnosis; a clinician confirms it.\n\n### Worked example\n\nA 32-year-old seen in a general outpatient clinic scores 2, 2, 3, 2, 1, 1, 2, 0 and 0 on items 1 to 9.\n\n- **Total:** 13, in the moderate band and above the screening cut-off of 10.\n- **Algorithm:** five items (1, 2, 3, 4 and 7) score 2 or more, including items 1 and 2, so the pattern fits major depression.\n- **Next step:** a clinical interview to confirm the diagnosis, ask about past manic or hypomanic episodes and look for medical causes such as hypothyroidism and for substance use.\n- **Item 9:** scored 0 here; a score of 1 or more would have needed a same-day safety assessment.\n\n## Screening is not diagnosis\n\nThe US Preventive Services Task Force (USPSTF) recommends screening adults for depression (June 2023) and states that all positive screening results should lead to additional assessment to confirm the diagnosis, with systems in place for accurate diagnosis and follow-up.\n\nThe predictive value of a positive PHQ-9 depends on how common depression is in the group screened. Take 1,000 people in a setting where 10% have major depression, and apply the meta-analysis figures for a cut-off of 10 (sensitivity 0.88, specificity 0.85):\n\n| | Major depression | No major depression | Total |\n|---|---|---|---|\n| Score 10 or more | 88 | 135 | 223 |\n| Score below 10 | 12 | 765 | 777 |\n| Total | 100 | 900 | 1,000 |\n\nOnly 88 of the 223 positive screens (about 39%) are true cases, while 765 of the 777 negative screens (about 98%) are true negatives. A negative result is reassuring; a positive one is a reason to interview. The 10% prevalence is an assumption for illustration; try other values with the [post-test probability calculator](/tools/post-test-probability-calculator) or the [sensitivity and specificity calculator](/tools/sensitivity-specificity-calculator).\n\n## The PHQ-2: two questions first\n\nThe PHQ-2 consists of the first two PHQ-9 items, on depressed mood and loss of interest, scored 0 to 6. In its validation (Kroenke and colleagues, 2003), a score of 3 or more was the optimal cut-off, with a sensitivity of 83% and a specificity of 92% for major depression. The USPSTF notes that at a lower cut-off of 2 the PHQ-2 identified 91% of people with major depression but only 67% of those without it. Because the PHQ-2 is simply the start of the PHQ-9, a positive PHQ-2 can be followed by the remaining seven items.\n\n## Item 9 and the immediate safety assessment\n\nItem 9 asks about \"thoughts that you would be better off dead or of hurting yourself in some way\" (Kroenke and colleagues, 2001). It is the one item whose meaning does not depend on the total score.\n\n- **What the evidence shows:** in a large integrated health system, 84,418 outpatients aged 13 or older completed 207,265 PHQ-9 questionnaires between 2007 and 2011 (Simon and colleagues, 2013). The one-year risk of a suicide attempt rose from 0.4% among those answering \"not at all\" to 4% among those answering \"nearly every day\", and the risk of suicide death from 0.03% to 0.3%. The authors described suicidal ideation as an enduring vulnerability rather than a short-term crisis.\n- **What it does not show:** even in the highest group, most people did not make an attempt within the year, so item 9 flags risk rather than predicting it. The USPSTF found the evidence insufficient to assess the benefits and harms of screening adults for suicide risk.\n- **What to do:** any score above zero calls for a same-day clinical safety assessment, whatever the total, rather than leaving the form to be read later. If there is immediate danger, the person needs urgent medical care.\n\nIn India, Tele-MANAS, the National Tele Mental Health Programme, offers 24x7 tele-mental health services on the toll-free number 1800-89-14416 or the short code 14416, according to the [Directorate General of Health Services page on the National Mental Health Programme](https://dghs.mohfw.gov.in/national-mental-health-programme.php) (checked November 2026).\n\n## Validation in India\n\nThe PHQ-9 has been tested in Indian languages and settings, and the best cut-off has not always been 10.\n\n| Study | Setting and sample | Reference standard | Main findings |\n|---|---|---|---|\n| Indu and colleagues, 2018 | Malayalam PHQ-9 given by health workers in primary health centres in Kerala; 238 women aged 18 to 60 | MINI diagnostic interview by a psychiatrist | Best cut-off 9 or more: sensitivity 82.5%, specificity 90.1%, AUC 0.92; Cronbach's alpha 0.89; inter-rater ICC 0.94 |\n| Ganguly and colleagues, 2013 | 233 adolescent students aged 14 to 18; PHQ-9 given by paediatricians | ICD-10 based interview by a psychologist | 13.3% had depression; 5 or more was best for screening (sensitivity 87.1%, specificity 79.7%); 10 or more agreed well with the diagnosis (kappa 0.62); AUC 0.939 |\n\nTwo lessons follow. Health workers can give the questionnaire reliably, which matters for primary care in India. And a cut-off validated in one population should not be assumed for another: each study chose the threshold that suited its setting.\n\n## How this is examined\n\nQuestions on screening scales are usually short recall or interpretation items. UPSC CMS is a pen-and-paper exam with an OMR answer sheet, so practise working out scores and test statistics by hand. Typical patterns:\n\n- **Numbers:** the number of items (9), the time frame (two weeks), the score range (0 to 27) and the usual cut-off (10).\n- **Bands:** placing a score in its band, for example 17 as moderately severe.\n- **PHQ-2:** which two symptoms it covers and its cut-off of 3.\n- **Item 9:** the item that needs action regardless of the total.\n- **Criteria:** five of nine symptoms over two weeks, including depressed mood or loss of interest.\n- **Screening statistics:** why a positive screen in a low-prevalence group is often a false positive (see the [biostatistics formulas](/blog/psm-biostatistics-formulas-upsc-cms)).\n\nFor the wider topic, read [psychiatry for UPSC CMS](/blog/psychiatry-upsc-cms-common-disorders) and practise with [UPSC CMS medicine questions](/questions?exam=cms&subject=general-medicine).\n\n## Common mistakes\n\n- **Treating the score as a diagnosis:** 10 or more means \"interview now\", not \"depressed\".\n- **Adding up and moving on:** a total of 4 with item 9 scored 1 still needs a same-day safety assessment.\n- **Counting the difficulty question:** it is not part of the 0 to 27 total.\n- **Changing the time frame:** the questions cover the last two weeks, not today or a lifetime.\n- **Borrowing a cut-off:** a threshold validated in one population, such as 9 or more in Kerala primary care, may not transfer to another.\n- **Ignoring the exclusions:** hypothyroidism, substance use and a past manic or hypomanic episode change the diagnosis.\n\n## Key points\n\n- The PHQ-9 has nine items matching the DSM symptom criteria, each scored 0 to 3 over two weeks, for a total of 0 to 27.\n- The bands start at 5 (mild), 10 (moderate), 15 (moderately severe) and 20 (severe); 10 or more is the usual screening cut-off.\n- At 10 or more, pooled sensitivity is about 0.88 and specificity 0.85 against semi-structured interviews.\n- The PHQ-2 (mood and interest) is positive at 3 or more.\n- Any positive answer to item 9 needs a same-day safety assessment; in India, Tele-MANAS is on 14416.\n- A positive screen needs a clinical interview that also looks for medical causes, substance use and past mania or hypomania.\n- The PHQ-9 is free to use and has been validated in Indian settings, sometimes with different cut-offs.",
+  "faqs": [
+    {
+      "q": "How is the PHQ-9 scored?",
+      "a": "Each of the nine items is scored 0 (not at all), 1 (several days), 2 (more than half the days) or 3 (nearly every day) for the past two weeks, and the scores are added to give a total from 0 to 27. The extra question on difficulty is not counted."
+    },
+    {
+      "q": "What do PHQ-9 scores mean?",
+      "a": "A total of 0 to 4 is minimal, 5 to 9 mild, 10 to 14 moderate, 15 to 19 moderately severe and 20 to 27 severe. A score of 10 or more is the usual screening cut-off and should lead to a clinical interview."
+    },
+    {
+      "q": "Does a PHQ-9 score of 10 or more mean depression?",
+      "a": "No. It is a positive screen, not a diagnosis. A clinician confirms the diagnosis with an interview that checks the DSM-5 criteria and impairment and looks for medical causes such as hypothyroidism, substance use and any past mania or hypomania."
+    },
+    {
+      "q": "What is the PHQ-2?",
+      "a": "It is the first two PHQ-9 items, on depressed mood and loss of interest, scored 0 to 6. In its validation, a score of 3 or more had a sensitivity of 83% and a specificity of 92% for major depression."
+    },
+    {
+      "q": "Why is question 9 of the PHQ-9 important?",
+      "a": "Item 9 asks about thoughts of being better off dead or of self-harm. Any answer above zero needs a same-day safety assessment whatever the total score. In India, Tele-MANAS offers 24x7 support on 14416 or 1800-89-14416."
+    },
+    {
+      "q": "Is the PHQ-9 free to use?",
+      "a": "Yes. The official PHQ screeners website states that no permission is required to reproduce, translate, display or distribute the PHQ screeners, and the questionnaires and their translations can be downloaded there."
+    }
+  ],
+  "references": [
+    {
+      "label": "Kroenke K, Spitzer RL, Williams JB. The PHQ-9: validity of a brief depression severity measure - Journal of General Internal Medicine, 2001 (PubMed Central full text)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1495268/"
+    },
+    {
+      "label": "Kroenke K, Spitzer RL, Williams JB. The Patient Health Questionnaire-2: validity of a two-item depression screener - Medical Care, 2003 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14583691/"
+    },
+    {
+      "label": "Levis B, Benedetti A, Thombs BD; DEPRESSD Collaboration. Accuracy of Patient Health Questionnaire-9 (PHQ-9) for screening to detect major depression: individual participant data meta-analysis - BMJ, 2019 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30967483/"
+    },
+    {
+      "label": "Simon GE, Rutter CM, Peterson D, et al. Does response on the PHQ-9 Depression Questionnaire predict subsequent suicide attempt or suicide death? - Psychiatric Services, 2013 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24036589/"
+    },
+    {
+      "label": "Indu PS, Anilkumar TV, Vijayakumar K, et al. Reliability and validity of PHQ-9 when administered by health workers for depression screening among women in primary care - Asian Journal of Psychiatry, 2018 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30096447/"
+    },
+    {
+      "label": "Ganguly S, Samanta M, Roy P, et al. Patient health questionnaire-9 as an effective tool for screening of depression among Indian adolescents - Journal of Adolescent Health, 2013 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23299020/"
+    },
+    {
+      "label": "Select a screener: the PHQ and GAD-7 screeners, their history and permission to use - PHQ Screeners website",
+      "url": "https://www.phqscreeners.com/select-screener"
+    },
+    {
+      "label": "Table 3.4, DSM-IV to DSM-5 Major Depressive Episode/Disorder Comparison - SAMHSA, Impact of the DSM-IV to DSM-5 Changes on the National Survey on Drug Use and Health (2016), NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK519704/table/ch3.t4/"
+    },
+    {
+      "label": "Depression and Suicide Risk in Adults: Screening - US Preventive Services Task Force (2023)",
+      "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-depression-suicide-risk-adults"
+    },
+    {
+      "label": "National Mental Health Programme, including the Tele-MANAS helpline - Directorate General of Health Services, Ministry of Health and Family Welfare (checked November 2026)",
+      "url": "https://dghs.mohfw.gov.in/national-mental-health-programme.php"
+    }
+  ],
+  "sources_checked": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC1495268/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:11556941%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:14583691%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:30967483%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:24036589%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:30096447%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:23299020%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:17495375%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:34054677%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42663663%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:18047768%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Does%20asking%20about%20suicide%20and%20related%20behaviours%20induce%20suicidal%20ideation%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=(TITLE:%22PHQ-9%22%20OR%20TITLE:%22patient%20health%20questionnaire%22)%20AND%20(TITLE:India%20OR%20TITLE:Indian%20OR%20TITLE:Hindi%20OR%20TITLE:Kerala%20OR%20TITLE:Tamil%20OR%20TITLE:Marathi%20OR%20TITLE:Bengali%20OR%20TITLE:Kannada%20OR%20TITLE:Telugu%20OR%20TITLE:Malayalam)%20AND%20(TITLE:valid*%20OR%20TITLE:reliab*%20OR%20TITLE:accuracy)&format=json&pageSize=40",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=(%22PHQ-9%22%20OR%20%22patient%20health%20questionnaire-9%22)%20AND%20(validity%20OR%20validation%20OR%20%22diagnostic%20accuracy%22)%20AND%20(TITLE:India%20OR%20TITLE:Indian%20OR%20AFF:India)%20AND%20SRC:MED&format=json&pageSize=60&sort=CITED%20desc",
+    "https://www.phqscreeners.com/",
+    "https://www.phqscreeners.com/select-screener",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK519704/table/ch3.t4/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK559078/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK583074/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK390828/",
+    "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-depression-suicide-risk-adults",
+    "https://dghs.mohfw.gov.in/national-mental-health-programme.php",
+    "https://telemanas.mohfw.gov.in/"
+  ],
+  "notes": "The six papers were read as Europe PMC API records (abstracts), and the 2001 paper also in full on PubMed Central, which was the source for the item content (paraphrased in the table; only item 9 is quoted), the 0 to 27 range, the diagnostic algorithm, the reliability figures and the 'minimal' label for 0 to 4 (the paper's Table 2; its Table 4 says 1 to 4). Most worth double-checking are the Levis 2019 figures (58 studies, 17,357 participants, 2,312 cases; 0.88 and 0.85 against semi-structured interviews), the Simon 2013 one-year risks (0.4% to 4% for attempts, 0.03% to 0.3% for deaths), the two Indian studies' accuracy figures and the USPSTF PHQ-2 figures (91% and 67% at a cut-off of 2). The Tele-MANAS numbers (1800-89-14416 and short code 14416, 24x7) were confirmed on the DGHS National Mental Health Programme page, which shows no update date; telemanas.mohfw.gov.in returned only its title to the fetch tool and the PIB release returned 403. The positive predictive value table is a worked illustration at an assumed 10% prevalence, labelled as such in the text, and the outpatient's item scores are invented for the example. The DSM-5 criteria come from SAMHSA's DSM-IV to DSM-5 comparison table on NCBI Bookshelf, not from the DSM-5 manual, which was not opened. Read but not cited, to stay within ten references, and with no body fact depending on them alone: NICE NG222 on NCBI Bookshelf (2022), which groups depression as less severe (PHQ-9 below 16) or more severe (16 or more) and could be added if the editor wants that UK change; Dazzi 2014 on asking about suicide; Patel 2008 (five screening questionnaires in Indian primary care); De Man 2021 (PHQ-9 factor structure in rural Kerala); Shidhaye 2026 (Marathi PHQ-9, AUROC 0.88, cut-off not in the abstract); Kochhar 2007 (a brief PHQ translated into Indian languages, no accuracy figures in the abstract); the StatPearls major depressive disorder chapter; and the WHO mhGAP guide v2.0, which NCBI marks as historical. A /tools/phq-9-calculator slug exists in tool_catalog.py but is not on the link whitelist, so it is not linked, and the exam section describes question patterns without claiming that the PHQ-9 has appeared in any particular paper.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

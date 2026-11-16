@@ -1,0 +1,125 @@
+{
+  "slug": "csf-analysis-meningitis-interpretation",
+  "title": "CSF Analysis in Meningitis: Bacterial, Viral, TB and Fungal",
+  "description": "CSF findings in bacterial, viral, tuberculous and cryptococcal meningitis: normal values, glucose ratio, ADA, Xpert, CrAg and when to scan before LP.",
+  "excerpt": "A pattern-based guide to CSF analysis in meningitis: normal values, when imaging must come before lumbar puncture, the CSF-to-blood glucose ratio, Gram stain, PCR, ADA, Xpert, cryptococcal antigen and the traumatic tap.",
+  "category": "Clinical Concepts",
+  "subcategory": "Neurology and infectious diseases",
+  "tags": [
+    "csf analysis",
+    "meningitis",
+    "tuberculous meningitis",
+    "cryptococcal meningitis",
+    "lumbar puncture",
+    "neurology"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "diagnostic_approach",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg",
+    "/fmge"
+  ],
+  "primary_cta": {
+    "label": "Practise UPSC CMS medicine questions",
+    "href": "/questions?exam=cms&subject=general-medicine"
+  },
+  "body": "In suspected meningitis, three cerebrospinal fluid (CSF) results do most of the work: the white cell count with its main cell type, the protein, and the glucose compared with a blood glucose taken at the same time. Bacterial meningitis typically shows neutrophils in the thousands, a raised protein and a CSF-to-blood glucose ratio of 0.4 or less. Viral meningitis shows lymphocytes, usually in the hundreds, with a normal glucose. Tuberculous meningitis shows lymphocytes, a high protein and a low glucose. Cryptococcal meningitis can look almost normal apart from a high opening pressure, so the cryptococcal antigen test decides it. This guide follows the 2025 WHO meningitis guideline, the 2022 WHO cryptococcal guideline and a 2021 review of CSF analysis in American Family Physician (the AAFP review).\n\n## Before the needle: when imaging comes first\n\nThe 2025 WHO guideline asks for a lumbar puncture as soon as possible, preferably before antimicrobial treatment starts, unless there are contraindications or reasons to defer it. It advises against routine cranial imaging. Where imaging is readily available, it should come before the lumbar puncture, to exclude a space-occupying lesion, if any of these is present:\n\n- Glasgow Coma Score below 10 (score it with the [GCS calculator](/tools/glasgow-coma-scale-calculator))\n- focal neurological signs\n- cranial nerve deficits\n- papilloedema\n- new-onset seizures (in adults)\n- a severe immunocompromised state\n\nWhere imaging is not readily available, WHO advises deferring the lumbar puncture while any of these features is present. Either way, treatment should not be delayed for imaging or for a deferred tap, and blood cultures should be taken as soon as possible, preferably before antibiotics.\n\n## Normal CSF values\n\n| Measure | Usual value in adults | Source |\n|---|---|---|\n| Appearance | Clear | AAFP review |\n| Opening pressure | 60 to 250 mm H2O (age 8 and over) | AAFP review |\n| White cells | Up to 5 per µL, about 70% lymphocytes and 30% monocytes | WHO; AAFP review |\n| Protein | 15 to 45 mg/dL; above 45 mg/dL is raised | StatPearls; WHO |\n| Glucose | 50 to 80 mg/dL, about two-thirds of the blood glucose | StatPearls |\n| CSF-to-blood glucose ratio | 0.5 to 0.8; 0.4 or less is abnormally low | WHO |\n| Lactate | 1.3 to 2.4 mmol/L | AAFP review |\n\nNeonates differ: the AAFP review gives a white cell count below 20 per µL and a protein up to 150 mg/dL as normal at that age. Laboratories set their own reference ranges.\n\n## The four patterns at a glance\n\n| Feature | Bacterial | Viral | Tuberculous | Cryptococcal |\n|---|---|---|---|---|\n| Opening pressure | Raised (200 to 500 mm H2O) | Usually normal | Variable, depends on stage | Often above 250 mm H2O in severe cases |\n| White cells per µL | Usually 1,000 to 5,000 | Usually 100 to 1,000 | Usually 5 to 300 | Mildly raised; can be normal, especially with HIV |\n| Main cell | Neutrophils (80% to 90%) | Lymphocytes; neutrophils possible early | Lymphocytes; mixed early | Lymphocytes |\n| Protein | Almost always raised | Normal or mildly raised | Usually 100 to 200 mg/dL | Can be near normal |\n| Glucose | Below 40 mg/dL in 50% to 60% | Usually normal | Low; median 40 mg/dL | Can be near normal |\n| Deciding test | Gram stain, culture, PCR | PCR | Xpert, culture; ADA supports | Cryptococcal antigen |\n\nMost values come from the AAFP review's table. The ranges overlap, so read the whole pattern rather than a single number.\n\n## The CSF-to-blood glucose ratio\n\nCSF glucose normally runs at about two-thirds of the blood glucose, so a CSF value means little without a blood sample drawn at the same time. WHO gives the normal ratio as 0.5 to 0.8 and calls 0.4 or less abnormally low. In the data cited by the AAFP review, a ratio below 0.4 was 80% sensitive and 98% specific for bacterial meningitis. A low ratio is not unique to bacteria: tuberculous and fungal meningitis can lower glucose too.\n\n**Worked example.** A CSF glucose of 60 mg/dL looks normal, but with a blood glucose of 180 mg/dL the ratio is 0.33, which is abnormally low. Always check the ratio when the patient is hyperglycaemic.\n\n## Bacterial meningitis\n\n- **Gram stain:** WHO recommends it on every CSF sample. The AAFP review gives a specificity of 97% and a sensitivity of 33% to 90%, depending on the organism, technique and prior antibiotics, so a negative stain does not exclude bacterial meningitis.\n- **Culture:** with antimicrobial susceptibility testing, culture remains the gold standard (WHO). Antibiotics given before the tap reduce culture yield by 10% to 20% (AAFP review).\n- **PCR:** WHO recommends PCR for relevant pathogens on CSF, singleplex or multiplex according to available resources, but states that it should not replace culture and susceptibility testing.\n- **Lactate:** WHO suggests considering CSF lactate only when antibiotics have not yet been given. The AAFP review cites a level above 3.9 mmol/L (35.1 mg/dL) as 93% to 95% sensitive and 94% to 99% specific for bacterial meningitis before antibiotics.\n\nEmpirical treatment follows WHO and national protocols and must not wait for imaging or the lumbar puncture. For the clinical picture, see [CNS infections for UPSC CMS](/blog/medicine-cns-infections-upsc-cms).\n\n## Viral meningitis\n\nViral meningitis gives a lymphocytic pleocytosis, a normal or mildly raised protein and a usually normal glucose, although glucose can fall in some cases of mumps. A neutrophil predominance can appear early, and StatPearls notes that it is not limited to the first 24 hours and does not reliably separate viral from bacterial infection. Enteroviruses are the commonest cause. Herpes simplex virus type 2 can cause benign recurrent meningitis, often without genital lesions, and varicella-zoster virus can cause meningitis without skin lesions. PCR is the key test, and the AAFP review recommends it to minimise unnecessary antibiotic use.\n\n## Tuberculous meningitis\n\nThe CSF is lymphocytic, sometimes mixed early, with a cell count usually between 5 and 300 per µL, a protein usually between 100 and 200 mg/dL and a low glucose. StatPearls notes that it most closely resembles viral meningitis, so the low glucose and high protein are the clues. A cobweb-like clot (pellicle) may form when the fluid stands. The pattern matters in India, which WHO's Global Tuberculosis Report 2025 estimated carried 25% of the world's TB cases in 2024.\n\n### Smear, culture and Xpert\n\n- **Ziehl-Neelsen smear:** StatPearls calls it highly unreliable, with a yield ranging from 0% to 87%.\n- **Culture:** the reference standard, but it can take 6 to 8 weeks to grow and is positive in only 40% to 83% of cases (StatPearls).\n- **Xpert MTB/RIF and Xpert Ultra:** rapid molecular tests that also detect rifampicin resistance. A 2021 Cochrane review found, against culture, a pooled sensitivity of 71.1% and specificity of 96.9% for Xpert MTB/RIF in CSF, and 89.4% and 91.2% for Xpert Ultra. Against a clinical reference standard, a randomised study of 205 patients at a centre in Vietnam found a sensitivity of 47.2% for Ultra and 39.6% for Xpert, and concluded that a negative result on either test does not rule out tuberculous meningitis.\n\n### Adenosine deaminase (ADA)\n\nADA supports the diagnosis but cannot make it. A 2010 meta-analysis found that values of 1 to 4 U/L helped exclude tuberculous meningitis (sensitivity above 93%, specificity below 80%), values above 8 U/L supported it (sensitivity below 59%, specificity above 96%) and values of 4 to 8 U/L could neither confirm nor exclude it. No cut-off separated it from bacterial meningitis. The AAFP review lists a level above 10 U/L.\n\nRead ADA together with the cell type, glucose, imaging and the clinical course; StatPearls notes that CT is best used to look for hydrocephalus. Treatment follows national TB programme guidelines; see the [tuberculosis guide](/blog/deep-dive-tuberculosis).\n\n## Cryptococcal meningitis\n\nThink of it in a person living with advanced HIV. Routine CSF may be only mildly abnormal, and the cell count can be normal, especially with HIV, while the opening pressure is often very high (AAFP review). The 2022 WHO guideline recommends:\n\n- a prompt lumbar puncture with measurement of opening pressure and a rapid cryptococcal antigen (CrAg) assay, preferably a lateral flow assay;\n- a rapid serum, plasma or whole-blood CrAg assay when lumbar puncture is not available or is contraindicated;\n- CrAg screening before starting or restarting antiretroviral therapy in adults and adolescents with a CD4 count below 100 cells/mm³, with a threshold below 200 cells/mm³ as an option.\n\nWHO notes that rapid CrAg assays are far more accurate than India ink, that lateral flow assays are more sensitive than latex agglutination, and that a negative India ink result should be confirmed by CSF CrAg testing or culture. It also states that raised intracranial pressure does not contraindicate lumbar puncture in suspected cryptococcal meningitis, and the AAFP review notes that persistently high pressure may need repeated taps or a shunt. Antifungal treatment follows WHO and national HIV guidelines.\n\n## Traumatic tap or true bleeding?\n\n- **Falling red cell counts** across successive collection tubes strongly suggest a traumatic tap.\n- **Xanthochromia**, a yellow colour from bilirubin formed as red cells break down, begins to appear after six hours in about 20% of subarachnoid haemorrhages and is present in 90% after 12 hours; it can last up to two weeks. Its presence makes a traumatic tap much less likely.\n- **Correct the white cell count** in a bloody sample. The classic method subtracts one white cell for every 500 to 1,500 red cells; a more accurate estimate is predicted white cells = CSF red cells × (blood white cells ÷ blood red cells).\n\n## How this is examined\n\nUPSC CMS is a pen-and-paper exam with an OMR answer sheet; CSF analysis appears there, and in NEET PG and FMGE, as multiple-choice questions on patterns and tests. Typical patterns:\n\n- Neutrophils in the thousands with a low glucose: bacterial meningitis.\n- Lymphocytes with a normal glucose: viral meningitis.\n- Lymphocytes with a high protein and a low glucose, or a cobweb clot: tuberculous meningitis.\n- A person with HIV, headache and a high opening pressure: cryptococcal antigen or India ink.\n- The features that call for a scan before lumbar puncture.\n- Xanthochromia versus a traumatic tap.\n- The normal CSF-to-blood glucose ratio and the abnormal threshold.\n\nPractise with [UPSC CMS medicine questions](/questions?exam=cms&subject=general-medicine).\n\n## Pitfalls\n\n- **Reading CSF glucose alone.** Without a paired blood glucose, a normal-looking value can hide a low ratio.\n- **Taking early neutrophils as proof of bacteria.** Viral meningitis can be neutrophilic early.\n- **Delaying treatment** for a scan or a deferred lumbar puncture.\n- **Ruling out tuberculosis** on a negative smear, culture or Xpert.\n- **Treating ADA as diagnostic.** No cut-off separates tuberculous from bacterial meningitis.\n- **Ruling out cryptococcus** on a normal cell count or a negative India ink.\n- **Forgetting prior antibiotics,** which lower the yield of Gram stain and culture.\n- **Reading the white cell count of a bloody tap** without correcting it.\n\n## Key points\n\n- Normal adult CSF: up to 5 white cells per µL, protein up to about 45 mg/dL and a CSF-to-blood glucose ratio of 0.5 to 0.8.\n- A ratio of 0.4 or less is abnormally low and typical of bacterial meningitis, but tuberculous and fungal meningitis also lower glucose.\n- Scan before lumbar puncture only for WHO's red flags, and never delay treatment for either.\n- Tuberculous meningitis: lymphocytes, protein often 100 to 200 mg/dL and a low glucose; a negative Xpert does not exclude it, and ADA only supports it.\n- Cryptococcal meningitis: test CrAg, preferably by lateral flow assay; India ink is insensitive, and the opening pressure is often high.\n- A traumatic tap clears across tubes; xanthochromia points to true bleeding.",
+  "faqs": [
+    {
+      "q": "What are the CSF findings in bacterial meningitis?",
+      "a": "Usually a raised opening pressure, 1,000 to 5,000 white cells per µL with 80% to 90% neutrophils, a raised protein and a low glucose, with a CSF-to-blood glucose ratio of 0.4 or less. Gram stain, culture and PCR identify the organism."
+    },
+    {
+      "q": "What is the normal CSF to blood glucose ratio?",
+      "a": "WHO gives 0.5 to 0.8 as normal and calls 0.4 or less abnormally low. Take a blood glucose at the same time as the lumbar puncture, because CSF glucose follows the blood glucose."
+    },
+    {
+      "q": "When is a CT scan needed before lumbar puncture?",
+      "a": "WHO advises imaging first, where it is readily available, if there is a Glasgow Coma Score below 10, focal neurological signs, cranial nerve deficits, papilloedema, new-onset seizures in adults or a severe immunocompromised state. Routine imaging is not recommended, and treatment should not wait for the scan."
+    },
+    {
+      "q": "What CSF ADA level suggests tuberculous meningitis?",
+      "a": "No single cut-off is agreed. A 2010 meta-analysis found that 1 to 4 U/L helped exclude tuberculous meningitis and values above 8 U/L supported it, with 4 to 8 U/L indeterminate; the AAFP review lists above 10 U/L. No cut-off separated it from bacterial meningitis, so ADA supports rather than confirms the diagnosis."
+    },
+    {
+      "q": "Does a negative India ink test rule out cryptococcal meningitis?",
+      "a": "No. WHO notes that India ink has low sensitivity and that rapid cryptococcal antigen assays, preferably lateral flow assays, are far more accurate. A negative India ink result should be confirmed by CSF antigen testing or culture."
+    },
+    {
+      "q": "How do you tell a traumatic tap from subarachnoid haemorrhage?",
+      "a": "In a traumatic tap the red cell count falls across successive tubes. Xanthochromia, a yellow colour from red cell breakdown that is present in 90% of subarachnoid haemorrhages after 12 hours, makes a traumatic tap much less likely."
+    }
+  ],
+  "references": [
+    {
+      "label": "WHO guidelines on meningitis diagnosis, treatment and care: 3. Recommendations - World Health Organization via NCBI Bookshelf (2025)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/n/who381006/ch3/"
+    },
+    {
+      "label": "Shahan B, Choi EY, Nieves G. Cerebrospinal Fluid Analysis. American Family Physician, 2021 - AAFP",
+      "url": "https://www.aafp.org/pubs/afp/issues/2021/0401/p422.html"
+    },
+    {
+      "label": "Physiology, Cerebral Spinal Fluid - StatPearls, NCBI Bookshelf (updated 2025)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK519007/"
+    },
+    {
+      "label": "Viral Meningitis - StatPearls, NCBI Bookshelf (updated 2026)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK545217/"
+    },
+    {
+      "label": "Tuberculous Meningitis - StatPearls, NCBI Bookshelf (updated 2024)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK541015/"
+    },
+    {
+      "label": "WHO guidelines for diagnosing, preventing and managing cryptococcal disease among adults, adolescents and children living with HIV: diagnosis chapter - World Health Organization via NCBI Bookshelf (2022)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/n/who357088/ch2/"
+    },
+    {
+      "label": "Kohli M, et al. Xpert MTB/RIF Ultra and Xpert MTB/RIF assays for extrapulmonary tuberculosis and rifampicin resistance in adults. Cochrane Database of Systematic Reviews, 2021 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33448348/"
+    },
+    {
+      "label": "Donovan J, et al. Xpert MTB/RIF Ultra versus Xpert MTB/RIF for the diagnosis of tuberculous meningitis: a prospective, randomised, diagnostic accuracy study. Lancet Infectious Diseases, 2020 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31924551/"
+    },
+    {
+      "label": "Tuon FF, et al. Adenosine deaminase and tuberculous meningitis: a systematic review with meta-analysis. Scandinavian Journal of Infectious Diseases, 2010 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20001225/"
+    },
+    {
+      "label": "Global Tuberculosis Report 2025: 1.1 TB incidence - World Health Organization",
+      "url": "https://www.who.int/teams/global-programme-on-tuberculosis-and-lung-health/tb-reports/global-tuberculosis-report-2025/tb-disease-burden/1-1-tb-incidence"
+    }
+  ],
+  "sources_checked": [
+    "https://www.ncbi.nlm.nih.gov/sites/books/n/who381006/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/n/who381006/ch1/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/n/who381006/ch3/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK614846/",
+    "https://www.who.int/publications/i/item/9789240108042",
+    "https://www.aafp.org/pubs/afp/issues/2021/0401/p422.html",
+    "https://academic.oup.com/cid/article/39/9/1267/402080",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK470351/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK519007/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK545217/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK541015/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK557553/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK431060/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/n/who357088/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/n/who357088/ch2/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5663158/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22adenosine%20deaminase%22%20AND%20TITLE:%22tuberculous%20meningitis%22%20AND%20(TITLE:%22meta-analysis%22%20OR%20TITLE:%22systematic%20review%22)&resultType=core&format=json&pageSize=10",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20001225%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Xpert%20MTB%2FRIF%20Ultra%20and%20Xpert%20MTB%2FRIF%20assays%20for%20extrapulmonary%20tuberculosis%20and%20rifampicin%20resistance%20in%20adults%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33448348%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Xpert%20MTB%2FRIF%20Ultra%20versus%20Xpert%20MTB%2FRIF%20for%20the%20diagnosis%20of%20tuberculous%20meningitis%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31924551%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.who.int/teams/global-programme-on-tuberculosis-and-lung-health/tb-reports/global-tuberculosis-report-2025/tb-disease-burden/1-1-tb-incidence",
+    "https://www.paho.org/en/documents/who-consolidated-guidelines-tuberculosis-module-3-diagnosis",
+    "https://hth-ksp.who.int/tb/consolidated-guidelines"
+  ],
+  "notes": "The 2025 WHO meningitis guideline covers acute community-acquired meningitis and explicitly excludes tuberculous, cryptococcal, neonatal and health-care-associated meningitis, so it is used here only for lumbar puncture timing, the imaging red flags, normal values and the bacterial tests. WHO's current recommendation on molecular testing of CSF for TB meningitis (Module 3 on diagnosis, 2024 and 2025 updates) is available only as a PDF and is not stated; the Xpert figures come from the 2021 Cochrane review and the 2020 Donovan trial, and the India-specific Index-TB recommendations on PMC are images only (the ICMR adult TBM workflow is a PDF), so no Indian guideline position on ADA or Xpert is given. Please check the cryptococcal column: the AAFP table gives protein usually below 40 mg/dL and glucose usually above 40 mg/dL, which differs from the archived StatPearls Cryptococcus chapter (low glucose, high protein, normal CSF in about 25-30%), so the table says only that both can be near normal. ADA cut-offs differ between studies and assays (above 8 U/L in Tuon 2010, above 10 U/L in the AAFP review), and both are reported rather than one being chosen. The AAFP sensitivity and specificity for a ratio below 0.4 derive from data in children older than 2 months cited in the 2004 IDSA guideline, which was opened; the AAFP lactate threshold (3.9 mmol/L) differs from the 4.2 mmol/L study quoted by IDSA. The TB share (25% of global cases in 2024) is from the WHO Global Tuberculosis Report 2025 web page; a 2026 edition appeared in search results as a PDF only, so the editor may want to update the figure when an HTML version is available. NICE NG240 could not be opened (403), and no doses, regimens or durations are given anywhere.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

@@ -1,0 +1,126 @@
+{
+  "slug": "thyroid-function-tests-interpretation",
+  "title": "Thyroid Function Test Interpretation: TSH and Free T4 Patterns",
+  "description": "How to interpret thyroid function tests: TSH and free T4 patterns, subclinical disease, pregnancy ranges, drug and biotin effects, antibodies and uptake scans.",
+  "excerpt": "A TSH and free T4 pattern table with subclinical disease, central hypothyroidism, non-thyroidal illness, pregnancy, amiodarone, lithium, biotin, antibodies and radioiodine uptake.",
+  "category": "Clinical Concepts",
+  "subcategory": "Endocrinology",
+  "tags": [
+    "thyroid function tests",
+    "TSH",
+    "free T4",
+    "subclinical hypothyroidism",
+    "thyroid in pregnancy",
+    "radioiodine uptake",
+    "endocrinology"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "diagnostic_approach",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg",
+    "/fmge"
+  ],
+  "primary_cta": {
+    "label": "Practise UPSC CMS medicine questions",
+    "href": "/questions?exam=cms&subject=general-medicine"
+  },
+  "body": "Thyroid function tests (TFTs) are read as a pair: TSH first, then free T4. A high TSH with a low free T4 is primary hypothyroidism, a suppressed TSH with a high free T4 or T3 is thyrotoxicosis, and an abnormal TSH with a normal free T4 is subclinical disease. When the two do not move in opposite directions, look beyond the thyroid gland: the pituitary, a non-thyroidal illness, pregnancy, a drug or an assay artefact. This guide sets out those patterns, the follow-up tests (antibodies and radioiodine uptake) and the traps that UPSC CMS, NEET PG and FMGE questions are built on. Reference ranges differ between laboratories and methods, so read every result against the range printed on the report.\n\n## Why TSH comes first\n\nTSH and free T4 have an inverse, mainly log-linear relationship: small changes in free T4, even within the normal range, produce a clear change in TSH. That is why Endotext, the endocrinology textbook on the NCBI Bookshelf, describes TSH as the established first-line test for ambulatory patients.\n\n- Current TSH methods are mostly automated sandwich immunoassays with a functional sensitivity of 0.01 mIU/L or better.\n- The lower reference limit is about 0.3 to 0.4 mIU/L. The upper limit depends on the method and, in iodine-sufficient populations, rises with age.\n- TSH misleads in pituitary or hypothalamic disease, in the rare states where high hormone levels fail to suppress it, and whenever thyroid status is unstable. Free T4 is then the more reliable test.\n\n## The TSH and free T4 pattern table\n\n| TSH | Free T4 (and T3) | Most likely reading | Usual next step |\n|---|---|---|---|\n| High | Low | Overt primary hypothyroidism | Anti-TPO antibodies for an autoimmune cause |\n| High | Normal | Subclinical hypothyroidism | Repeat TSH with free T4 in 2 to 3 months |\n| Suppressed or undetectable | High free T4 and/or T3 | Overt thyrotoxicosis | TSH receptor antibodies; uptake scan if the cause is unclear |\n| Suppressed | Normal free T4, high T3 | Thyrotoxicosis in which T3 has risen first | Measure T3 whenever TSH is low and free T4 normal |\n| Suppressed | Normal free T4 and T3 | Subclinical hyperthyroidism | Repeat; consider early pregnancy, drugs and acute illness |\n| Low or inappropriately normal | Low | Central hypothyroidism or non-thyroidal illness | If not acutely ill, assess the pituitary; follow free T4, not TSH |\n| Normal or raised, not suppressed | High | TSH-secreting adenoma or resistance to thyroid hormone | Exclude assay interference first |\n| Normal or low | Normal or low, with low T3 | Non-thyroidal illness | Treat the illness; retest after recovery |\n| Normal (may rise in the first months) | Raised, with low-normal T3 | Expected effect of amiodarone | Interpret with the drug history |\n\n## Primary hypothyroidism and subclinical disease\n\nOvert primary hypothyroidism shows a high TSH with a low free T4. Anti-thyroid peroxidase (anti-TPO) antibodies point to an autoimmune cause, and Endotext notes that most subclinical hypothyroidism is anti-TPO positive.\n\nSubclinical hypothyroidism means a TSH above the upper reference limit with a normal free T4. StatPearls advises repeating TSH in 2 to 3 months to confirm a sustained rise before replacement is started, because several non-thyroidal factors raise TSH for a time:\n\n- recovery from an acute illness;\n- ageing;\n- assay interference;\n- adrenal insufficiency and chronic kidney disease;\n- some medicines, including amiodarone and lithium.\n\nProgression to overt hypothyroidism runs at about 2% to 6% a year, positive anti-TPO antibodies roughly double that risk, and observational studies link a TSH of 10 mIU/L or more with cardiovascular events.\n\nHypothyroidism is common in Indian adults. In a 2013 cross-sectional study of 5,376 adults in eight cities, 10.95% had hypothyroidism (about one in ten) and 3.47% had not been diagnosed before; 8.02% had subclinical hypothyroidism (normal free T4 with TSH above 5.50 mIU/L) and 21.85% had anti-TPO antibodies. Inland cities had a higher prevalence than coastal ones. The wider clinical picture is in the [endocrinology overview for UPSC CMS](/blog/medicine-endocrinology-upsc-cms).\n\n## Thyrotoxicosis: an overactive gland or a leaking one?\n\nThyrotoxicosis is excess thyroid hormone action from any cause; hyperthyroidism is the subset in which the gland itself overproduces. StatPearls describes a TSH below 0.01 mU/L as highly sensitive and specific, raised free T4 or T3 separates overt from subclinical disease, and T3 often rises before T4.\n\nTSH receptor antibodies (TRAb) are diagnostic of Graves' disease, with a quoted sensitivity of 98% and specificity of 99%. Automated TRAb assays measure binding to the receptor, so they cannot tell stimulating from blocking antibodies.\n\nWhen a thyrotoxic patient lacks the clinical features of Graves' disease, a radioiodine uptake (RAIU) study or scan sorts the cause:\n\n| Cause of thyrotoxicosis | Radioiodine uptake and scan |\n|---|---|\n| Graves' disease | Diffuse uptake through the gland |\n| Toxic multinodular goitre | Several focal areas of increased uptake; surrounding tissue suppressed |\n| Toxic adenoma | One focal area of uptake; rest of the thyroid suppressed |\n| Painless, postpartum or subacute thyroiditis | Near zero |\n| Thyroid hormone ingestion (iatrogenic or factitious) | Near zero, with a low serum thyroglobulin |\n| Recent iodine excess, for example contrast or amiodarone | Near zero |\n\nOutside iodine excess, near-zero uptake means that stored hormone is leaking from an inflamed gland or that the hormone comes from outside. In factitious thyrotoxicosis serum thyroglobulin is low and Doppler ultrasound may show reduced vascularity. Goitre and nodules from the surgical side are covered in [thyroid surgery for UPSC CMS](/blog/surgery-thyroid-upsc-cms).\n\n## Pregnancy: hCG, binding proteins and trimester ranges\n\nThree changes alter thyroid tests in pregnancy:\n\n1. **hCG stimulates the TSH receptor.** In the first trimester free T4 rises transiently and TSH falls in inverse relation to hCG, so TSH in the first half of pregnancy may lie below the non-pregnant range.\n2. **Oestrogen raises thyroxine-binding globulin (TBG).** TBG roughly doubles by mid-gestation and total T4 and T3 rise; some authors suggest multiplying the non-pregnant total T4 range by 1.5 in the second half of pregnancy.\n3. **Free T4 drifts down as gestation advances**, and free T4 immunoassays are method-dependent, so trimester-specific and method-specific ranges are needed.\n\nWhere no local range exists and anti-TPO antibodies are negative, the American Thyroid Association's revised pregnancy guidance, as summarised in Endotext, uses a universal upper TSH limit of 4.0 mIU/L. Some reviews still print fixed trimester ranges, such as 0.1 to 2.5 mIU/L in the first trimester, so check which convention a question follows.\n\nGestational transient thyrotoxicosis (GTT) affects 1% to 3% of pregnancies, more than Graves' disease does. It often comes with nausea and vomiting as severe as hyperemesis gravidarum and is more likely with the higher hCG of multiple and molar pregnancies. Unlike Graves' disease, GTT has no TRAb, goitre or ophthalmopathy, needs no antithyroid drug and settles as hCG declines from around 10 to 12 weeks. Thyroid scintigraphy is contraindicated in pregnancy. TRAb matters beyond diagnosis: it can cross the placenta and cause fetal hyperthyroidism. Antenatal screening is discussed in [antenatal care for UPSC CMS](/blog/obg-antental-care-upsc-cms).\n\n## Non-thyroidal illness\n\nIn non-thyroidal illness (also called euthyroid sick syndrome):\n\n- low total T3 is the most common abnormality;\n- reverse T3 rises, except in renal failure;\n- T4 is normal or low, and a low total T4 carries a poor prognosis;\n- TSH is normal or low, and dopamine and glucocorticoids lower it further;\n- during recovery TSH can rise above the reference range and mimic primary hypothyroidism.\n\nFree T4 is less reliable in sick inpatients. StatPearls advises measuring TSH in an acutely ill patient only when thyroid disease is strongly suspected, repeating abnormal tests no earlier than 6 weeks after hospitalisation and, in general, not giving thyroid hormone.\n\n## When TSH is not suppressed: the pituitary patterns\n\n**Central hypothyroidism** is rare, about one-thousandth as common as primary hypothyroidism, and arises from pituitary or hypothalamic disease. Endotext calls TSH immunoassays 'glycosylation blind': they can report biologically inactive TSH as normal, so the typical result is a low free T4 with a low or normal TSH. Diagnosis and the monitoring of replacement rest on free T4, and Endotext advises ruling out a technical artefact before investigating the pituitary.\n\n**A high free T4 with a non-suppressed TSH** has two rare causes once interference is excluded:\n\n| Clue | TSH-secreting pituitary adenoma | Resistance to thyroid hormone beta (RTHβ) |\n|---|---|---|\n| Free α-subunit | Disproportionately high relative to TSH | Not disproportionately high |\n| TSH response to TRH | Usually absent | Preserved |\n| TSH after supraphysiological thyroid hormone | Does not suppress | Suppression is blunted |\n| Thyroid tests in relatives | Normal | Abnormal in familial cases (about 75%), usually autosomal dominant |\n\nPituitary CT or MRI shows the tumour in most adenomas, and a THRB gene mutation is enough to establish RTHβ.\n\n## Drugs and assay interference\n\n### Amiodarone\n\nAmiodarone is about 37% iodine by weight. The 2018 European Thyroid Association guideline separates expected test changes from true disease:\n\n- **Expected changes:** TSH rises early and returns to baseline after about 3 months of therapy; total and free T4 and reverse T3 rise while T3 falls, mainly because the drug inhibits type 1 deiodinase. Patients stay euthyroid, so a raised free T4 with a normal TSH is not thyrotoxicosis.\n- **True dysfunction:** about 15% to 20% of treated patients develop thyrotoxicosis or hypothyroidism. Hypothyroidism is relatively commoner in iodine-replete areas and thyrotoxicosis in iodine-deficient ones, and hypothyroidism does not require stopping amiodarone.\n\n| Feature | Type 1 amiodarone-induced thyrotoxicosis | Type 2 amiodarone-induced thyrotoxicosis |\n|---|---|---|\n| Mechanism | Iodine-induced hyperthyroidism | Destructive thyroiditis |\n| Underlying gland | Nodular goitre or latent Graves' disease | Substantially normal |\n| Colour-flow Doppler | Increased vascularity | No hypervascularity |\n| 24-hour radioiodine uptake | Low, normal or even high | Mostly zero |\n| First-line treatment principle | Thionamide antithyroid drugs | Oral glucocorticoids |\n\nIn iodine-replete regions uptake is absent in everyone taking amiodarone, so it adds little there.\n\n### Lithium\n\nLithium is a recognised cause of medication-induced hypothyroidism and can also raise TSH transiently. Endotext adds that lithium, like amiodarone, can trigger autoimmune thyroid dysfunction in susceptible people, particularly those with TPO antibodies, so a positive anti-TPO test marks a higher risk.\n\n### Glucocorticoids, dopamine and oestrogen\n\nGlucocorticoids and dopamine can lower TSH. Oestrogen raises TBG and with it total T4 and T3, which is why total hormone results need adjusting in pregnancy.\n\n### Biotin and heterophile antibodies\n\nHigh-dose biotin supplements interfere with immunoassays that use biotin-streptavidin chemistry. In a 2017 JAMA study of six healthy adults taking biotin, interference appeared in 9 of 23 biotinylated assays: competitive immunoassays tended to read falsely high (5 of 8) and sandwich immunoassays falsely low (4 of 15). TSH is a sandwich assay and one-step free T4 and free T3 methods use a competitive format, so biotin can produce a low TSH with high hormone values, a picture that looks like thyrotoxicosis.\n\nHeterophile antibodies (human antibodies against animal antigens) mostly affect non-competitive immunometric assays such as TSH and can push results either way. When results do not fit the patient, ask about supplements and ask the laboratory to repeat the test on a different manufacturer's platform.\n\n## How this is examined\n\nThyroid-test questions in recent UPSC CMS papers follow a few patterns:\n\n- **Read the report:** an undetectable TSH with raised T3 and T4 (primary thyrotoxicosis, against distractors such as pituitary disease or evolving thyroiditis), or a mildly raised TSH with normal T3 and T4 (subclinical hypothyroidism, against artefact or hormone resistance).\n- **First investigations:** for a woman with features of hypothyroidism, TSH, free T4 and anti-TPO antibodies rather than a radionuclide scan.\n- **Thyroglobulin and uptake:** a low serum thyroglobulin points to thyrotoxicosis factitia rather than subacute thyroiditis, Graves' disease or toxic multinodular goitre.\n- **Drugs and iodine:** lithium's thyroid adverse effects and the effects of iodine excess on the gland.\n- **Pregnancy:** statements about thyroid physiology in pregnancy and thyrotoxicosis with hyperemesis gravidarum.\n\nThe same reasoning carries over to NEET PG and FMGE preparation. Practise with the [UPSC CMS general medicine questions](/questions?exam=cms&subject=general-medicine).\n\n## Common mistakes\n\n- Labelling a single raised TSH as hypothyroidism without repeating it, particularly after an acute illness.\n- Judging pituitary disease, or replacement in central hypothyroidism, by TSH instead of free T4.\n- Applying non-pregnant ranges in pregnancy, or calling first-trimester TSH suppression Graves' disease without TRAb or clinical signs.\n- Reading amiodarone's raised free T4 with a normal TSH as thyrotoxicosis.\n- Ordering a radioiodine scan in pregnancy.\n- Forgetting biotin and heterophile antibodies when results do not fit the patient.\n- Treating abnormal results in an acutely ill patient with thyroid hormone.\n\n## Key points\n\n- TSH first, free T4 second; opposite movement means primary thyroid disease.\n- An abnormal TSH with a normal free T4 is subclinical disease: repeat before acting.\n- A low free T4 with a low or normal TSH suggests central hypothyroidism or non-thyroidal illness; follow free T4.\n- A high free T4 with a non-suppressed TSH: exclude interference, then consider a TSH-secreting adenoma or RTHβ.\n- Thyrotoxicosis with near-zero uptake means thyroiditis, exogenous hormone (low thyroglobulin) or iodine excess.\n- In pregnancy, hCG lowers TSH in the first trimester; use trimester-specific and method-specific ranges.\n- Amiodarone, lithium, glucocorticoids, dopamine and biotin each leave a recognisable signature.",
+  "faqs": [
+    {
+      "q": "Which thyroid test should be done first?",
+      "a": "TSH is the first-line test for most outpatients because it changes clearly with small changes in free T4. Add free T4 when TSH is abnormal, and rely on free T4 when pituitary disease is suspected, because TSH is unreliable in central hypothyroidism."
+    },
+    {
+      "q": "What does a high TSH with a normal T4 mean?",
+      "a": "If it persists, it is subclinical hypothyroidism. Repeat TSH with free T4 in 2 to 3 months, check anti-TPO antibodies, and consider transient causes such as recovery from an acute illness, assay interference, adrenal insufficiency and some medicines."
+    },
+    {
+      "q": "Why is TSH low in the first trimester of pregnancy?",
+      "a": "hCG stimulates the TSH receptor, so free T4 rises slightly and TSH falls. Gestational transient thyrotoxicosis has no TSH receptor antibodies, goitre or eye signs and settles as hCG declines. Interpret results with trimester-specific and method-specific ranges."
+    },
+    {
+      "q": "Can biotin supplements affect thyroid function tests?",
+      "a": "Yes. High-dose biotin interferes with immunoassays that use biotin-streptavidin chemistry. Sandwich assays such as TSH can read falsely low and competitive assays such as one-step free T4 methods falsely high, which can mimic thyrotoxicosis. Ask about supplements when results do not fit the patient."
+    },
+    {
+      "q": "What is the difference between anti-TPO antibodies and TRAb?",
+      "a": "Anti-TPO antibodies mark autoimmune thyroiditis and roughly double the risk that subclinical hypothyroidism progresses. TSH receptor antibodies are diagnostic of Graves' disease and, in pregnancy, can cross the placenta and cause fetal hyperthyroidism."
+    },
+    {
+      "q": "What does low radioiodine uptake mean in thyrotoxicosis?",
+      "a": "Near-zero uptake points to painless, postpartum or subacute thyroiditis, to thyroid hormone ingestion (with a low serum thyroglobulin) or to recent iodine excess such as contrast or amiodarone. Graves' disease shows diffuse uptake instead."
+    }
+  ],
+  "references": [
+    {
+      "label": "Assay of Thyroid Hormone and Related Substances - Endotext, NCBI Bookshelf (updated 2025)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK279113/"
+    },
+    {
+      "label": "Hypothyroidism - StatPearls, NCBI Bookshelf (updated 2024)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK519536/"
+    },
+    {
+      "label": "Subclinical Hypothyroidism - StatPearls, NCBI Bookshelf (updated 2024)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK536970/"
+    },
+    {
+      "label": "Thyrotoxicosis - StatPearls, NCBI Bookshelf (updated 2025)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK482216/"
+    },
+    {
+      "label": "Euthyroid Sick Syndrome - StatPearls, NCBI Bookshelf (updated 2022)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK482219/"
+    },
+    {
+      "label": "Hyperthyroidism in Pregnancy - StatPearls, NCBI Bookshelf (updated 2025)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK559203/"
+    },
+    {
+      "label": "Impaired Sensitivity to Thyroid Hormone: Defects of Transport, Metabolism, and Action - Endotext, NCBI Bookshelf (updated 2023)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK279066/"
+    },
+    {
+      "label": "Bartalena L, et al. 2018 European Thyroid Association (ETA) Guidelines for the Management of Amiodarone-Associated Thyroid Dysfunction. Eur Thyroid J 2018 - PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5869486/"
+    },
+    {
+      "label": "Li D, et al. Association of Biotin Ingestion With Performance of Hormone and Nonhormone Assays in Healthy Adults. JAMA 2017 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28973622/"
+    },
+    {
+      "label": "Unnikrishnan AG, et al. Prevalence of hypothyroidism in adults: an epidemiological study in eight cities of India. Indian J Endocrinol Metab 2013 - PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23961480/"
+    }
+  ],
+  "sources_checked": [
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK279113/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK519536/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK536970/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK482216/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK482219/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK559203/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK279066/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5869486/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:28973622%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:23961480%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK537053/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK559314/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK459262/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:23391071%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:23391071%20AND%20SRC:MED&format=json&resultType=core",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:27362288%20AND%20SRC:MED&format=json&resultType=core",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:34042535%20AND%20SRC:MED&format=json&resultType=core",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Biotin%20Treatment%20Mimicking%20Graves%22&format=json&resultType=core",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Effect%20of%20High-dose%20Biotin%20on%20Thyroid%20Function%20Tests%22&format=json&resultType=core",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Association%20of%20Biotin%20Ingestion%20With%20Performance%20of%20Hormone%20and%20Nonhormone%20Assays%22&format=json&resultType=core",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=amiodarone%20thyroid%20dysfunction%20guidelines%20Bartalena%202018&format=json&resultType=core",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%222017%20Guidelines%20of%20the%20American%20Thyroid%20Association%20for%20the%20Diagnosis%20and%20Management%20of%20Thyroid%20Disease%20During%20Pregnancy%22&format=json&resultType=core",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Prevalence%20of%20hypothyroidism%20in%20adults%3A%20An%20epidemiological%20study%20in%20eight%20cities%20of%20India%22&format=json&resultType=core",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3683191&format=json&resultType=core",
+    "https://dghs.mohfw.gov.in/niddcp.php"
+  ],
+  "notes": "Most worth double-checking: the Indian eight-city figures (Unnikrishnan 2013, taken from the Europe PMC abstract), the TRAb figures (98% sensitivity and 99% specificity from StatPearls Thyrotoxicosis; Endotext says over 98% for third-generation assays) and the universal 4.0 mIU/L pregnancy TSH limit, which comes from Endotext's summary of the American Thyroid Association revision because the 2017 ATA guideline itself was not opened. StatPearls Hyperthyroidism in Pregnancy (2025) still prints fixed trimester ranges (0.1 to 2.5, 0.2 to 3.0 and 0.3 to 3.5 mIU/L), so the body presents both conventions instead of choosing one. The biotin direction (TSH falsely low, free T4 and T3 falsely high) combines the JAMA abstract, which reports direction only by assay format in six volunteers, with Endotext's description of TSH as a sandwich assay and one-step free T4/T3 methods as competitive. Left out: India's 2014 MoHFW guideline on screening for hypothyroidism in pregnancy and the ICMR standard treatment workflow for hypothyroidism (PDF only); NICE NG145 and NICE CKS returned HTTP 403 and the FDA biotin communication could not be reached, so none is cited. Lithium's mechanism and goitre (Kibirige et al. 2013, opened but not cited to stay within ten references), the heparin effect on free T4 and the T3:T4 ratio were omitted; the StatPearls Hyperthyroidism, I-123 Uptake and Hashimoto pages and the DGHS iodine programme page were read only for cross-checking. 'How this is examined' describes patterns from recent UPSC CMS papers in the platform's question bank (official keys), without years or invented questions. The only numbers with units are laboratory values and reference limits; there are no doses.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

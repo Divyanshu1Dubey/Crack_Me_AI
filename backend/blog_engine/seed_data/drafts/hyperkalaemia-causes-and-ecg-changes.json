@@ -1,0 +1,120 @@
+{
+  "slug": "hyperkalaemia-causes-and-ecg-changes",
+  "title": "Hyperkalaemia: Causes, ECG Changes and Exam Pearls",
+  "description": "Hyperkalaemia for exams: UKKA severity bands, pseudohyperkalaemia, causes, the ECG sequence and why it misleads, and the five named treatment steps.",
+  "excerpt": "Serum potassium above 5.5 mmol/L: exclude pseudohyperkalaemia, group the causes, read the ECG without over-trusting it, and recall the five treatment steps that exams test.",
+  "category": "Clinical Concepts",
+  "subcategory": "Electrolytes and cardiology",
+  "tags": [
+    "hyperkalaemia",
+    "potassium",
+    "ECG changes",
+    "electrolytes",
+    "pseudohyperkalaemia",
+    "nephrology"
+  ],
+  "difficulty": "intermediate",
+  "article_type": "clinical_concept",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg",
+    "/fmge"
+  ],
+  "primary_cta": {
+    "label": "Practise UPSC CMS medicine questions",
+    "href": "/questions?exam=cms&subject=general-medicine"
+  },
+  "body": "Hyperkalaemia is a serum potassium above 5.5 mmol/L. The UK Kidney Association (UKKA) guideline, revised in 2026 and following the European Resuscitation Council, grades it as mild (5.5 to 5.9 mmol/L), moderate (6.0 to 6.4 mmol/L) or severe (6.5 mmol/L or more). Sustained hyperkalaemia usually means the kidneys cannot excrete potassium fast enough, often because of chronic kidney disease, diabetes or drugs that block the renin–angiotensin–aldosterone system, and its danger is arrhythmia. The textbook ECG runs from peaked T waves to a sine wave, but the ECG is a poor potassium meter: it can be normal at dangerous levels, and the first event can be ventricular fibrillation or asystole.\n\n## Definition and severity\n\nThe UKKA notes that no definition is universally accepted and adopts the European Resuscitation Council threshold:\n\n| Severity | Serum potassium |\n|---|---|\n| Mild | 5.5 to 5.9 mmol/L |\n| Moderate | 6.0 to 6.4 mmol/L |\n| Severe | 6.5 mmol/L or more |\n\nIn hospital, the guideline recommends an urgent 12-lead ECG for every patient with potassium of 6.0 mmol/L or more. It recommends continuous ECG monitoring, ideally in a higher-dependency setting, at 6.5 mmol/L or more, whenever the 12-lead ECG shows hyperkalaemic changes, and at 6.0 to 6.4 mmol/L in a patient who is unwell or expected to rise quickly. In a large consortium analysis cited by the UKKA, hyperkalaemia was found in 0.49% of the general population but 4.2% of people with chronic kidney disease (CKD).\n\n## First, is it real? Pseudohyperkalaemia\n\nPseudohyperkalaemia is a laboratory artefact in which potassium leaks from cells after the blood is taken. The UKKA detects it when serum potassium exceeds plasma potassium by more than 0.4 mmol/L, using paired lithium heparin and clotted samples drawn from a large vein with gentle traction and analysed promptly. Typical causes:\n\n- **Handling:** a long transit to the laboratory or poor storage, which the UKKA calls the commonest cause, plus cold storage and prolonged storage of clotted samples. Samples carried from a distant collection centre are exactly the ones at risk.\n- **Collection:** difficult venepuncture, haemolysis, a long tourniquet time, vigorous fist pumping, syringe use, potassium EDTA carried over when tubes are filled in the wrong order, and sampling from an arm receiving a potassium-containing drip.\n- **Blood cells:** a high platelet count, a high white cell count and erythrocytosis.\n\nSuspect it when kidney function and the ECG are normal, especially in a patient with a haematological disorder. In an emergency, the UKKA measures potassium on a blood gas analyser while the laboratory result is awaited, remembering that haemolysis also affects whole-blood samples. Recognising the artefact avoids treatment that could cause harm.\n\n## Causes of true hyperkalaemia\n\nAbout 98% of body potassium is inside cells, mostly in skeletal muscle. Insulin and beta-adrenergic stimulation move potassium into cells; acute metabolic acidosis moves it out. Over the longer term the kidney keeps the balance by secreting potassium in the distal nephron, which needs aldosterone, adequate filtration and enough sodium and fluid reaching the distal tubule. Hunter and Bailey's review lists kidney failure, diabetes, adrenal disease and drugs such as ACE inhibitors, angiotensin receptor blockers and potassium-sparing diuretics among the major risk factors.\n\n| Mechanism | Examples |\n|---|---|\n| Reduced kidney excretion | Acute kidney injury; CKD, where the risk rises steadily as eGFR falls; low distal flow, as in volume depletion or heart failure; hypoaldosteronism, including hyporeninaemic hypoaldosteronism in diabetes (type 4 renal tubular acidosis); adrenal insufficiency |\n| Drugs that blunt aldosterone or distal secretion | ACE inhibitors, angiotensin receptor blockers, aliskiren; spironolactone, eplerenone; amiloride, triamterene, trimethoprim, pentamidine; heparin; NSAIDs, beta-blockers; calcineurin inhibitors |\n| Shift out of cells | Metabolic acidosis; insulin deficiency, as in diabetic ketoacidosis; mannitol; beta-blockers; digoxin; succinylcholine; hyperkalaemic periodic paralysis |\n| Release from damaged cells | Rhabdomyolysis, tumour lysis syndrome, haemolysis |\n| Extra intake, dangerous mainly when excretion is impaired | Potassium supplements and potassium-rich diets; intravenous potassium; parenteral nutrition; potassium-containing intravenous penicillin; massive blood transfusion |\n\nFor the kidney side of these causes, see [nephrology for UPSC CMS](/blog/medicine-nephrology-upsc-cms).\n\n## The ECG: what changes and why\n\nRaised extracellular potassium makes the resting membrane potential of cardiac cells less negative. At first the cells become more excitable and the T waves grow tall and peaked. At higher levels the depolarisation inactivates cardiac sodium channels, so conduction slows or fails: the QRS widens, conduction blocks appear and, at the extreme, asystole or ventricular arrhythmias follow. StatPearls gives the approximate levels at which each stage is usually taught:\n\n| Often-quoted potassium | Typical ECG change |\n|---|---|\n| About 5.5 to 6.5 mmol/L | Tall, peaked (tented) T waves |\n| About 6.5 to 7.5 mmol/L | Flattening or loss of P waves |\n| About 7 to 8 mmol/L | QRS widening |\n| About 8 to 10 mmol/L | Sine-wave pattern, severe arrhythmias, possible asystole |\n\nStatPearls also lists PR prolongation, and the UKKA adds bradycardia or sinus standstill, atrioventricular block and junctional rhythm. In critically ill patients with a mean potassium of 7.8 mmol/L, Littmann and colleagues described a type 1 Brugada pattern that differs from genetic Brugada syndrome, one reason hyperkalaemia belongs in the differential of ST elevation in the right precordial leads.\n\n## Why the ECG does not track the level\n\nTreat the table as a teaching device, not a measuring scale.\n\n- **The sequence is unreliable.** The UKKA notes that the changes do not always occur in order, that peaked T waves on their own rarely signal life-threatening hyperkalaemia, and that the first presentation of severe hyperkalaemia may be ventricular fibrillation or asystole.\n- **The ECG is often normal.** In Montague and colleagues' review of 90 patients admitted with hyperkalaemia, only about half showed any expected change on the authors' reading, and the formal cardiology reports described peaked T waves in just three. Some reports cited by the UKKA found no ECG change in at least half of patients at 6.5 mmol/L or more.\n- **The rate of rise matters.** StatPearls notes that chronic hyperkalaemia, as in CKD, may leave the ECG almost normal, whereas an acute rise can cause marked changes at a lower level.\n- **Some changes predict trouble.** Durfey and colleagues studied 188 adults with potassium of 6.5 mmol/L or more. Of these, 71% had at least one hyperkalaemic ECG abnormality, but only 30% had peaked T waves. Within six hours, 15% had an adverse event (symptomatic bradycardia, ventricular tachycardia, cardiac arrest or death), and every one of them had an abnormal preceding ECG. QRS prolongation, a heart rate below 50/min and junctional rhythm were associated with these events; peaked T waves were not.\n\nUse the ECG to judge urgency, not to estimate the number. To measure a slow rate on a strip, use the [ECG heart rate calculator](/tools/ecg-heart-rate-calculator); for a full reading routine, see [ECG interpretation for UPSC CMS](/blog/ecg-interpretation-upsc-cms-made-easy).\n\n## Treatment principles\n\nHyperkalaemia with ECG changes or a severe level is an emergency that needs urgent medical care, managed according to current national or local protocols. The UKKA sets out five steps and expects all five to be completed:\n\n1. **Protect the heart.** Intravenous calcium is given when the ECG shows hyperkalaemic changes: calcium chloride in cardiac arrest or peri-arrest, calcium gluconate otherwise. It stabilises the myocardium but does not lower potassium, so the other steps are urgent. In its 2026 revision the UKKA downgraded the evidence grade for intravenous calcium, after a 2025 ILCOR review found no evidence for or against its use.\n2. **Shift potassium into cells.** Insulin with glucose is recommended for severe and suggested for moderate hyperkalaemia; its main risk is hypoglycaemia, so blood glucose is monitored closely. Nebulised salbutamol is an adjunct and should not be used alone in severe hyperkalaemia. Intravenous sodium bicarbonate is not used routinely, although StatPearls notes a possible benefit in metabolic acidosis.\n3. **Remove potassium from the body.** The UKKA recommends sodium zirconium cyclosilicate for the emergency management of severe hyperkalaemia and suggests patiromer as an option, despite its slow onset. Calcium resonium (calcium polystyrene sulfonate) should no longer be used routinely in acute hyperkalaemia, and the 2026 revision no longer recommends it for chronic hyperkalaemia either. Haemodialysis is used in end-stage or severe kidney failure. Stop potassium supplements and other sources.\n4. **Monitor** serum potassium to confirm the response, and blood glucose after insulin.\n5. **Find the cause and prevent recurrence**, starting with the drug chart. In the UK, the 2026 revision allows sodium zirconium cyclosilicate to be started in primary or secondary care to help optimise renin–angiotensin–aldosterone inhibitor treatment.\n\n## How this is examined\n\nUPSC CMS asks hyperkalaemia in single-best-answer and statement-combination questions answered on an OMR sheet, in adult and paediatric settings. Patterns in recent CMS papers include:\n\n- **Treatment lists:** choose the measures used (calcium gluconate, insulin with glucose, salbutamol, sodium bicarbonate, binders, dialysis) and reject impostors such as a beta-2 antagonist, intravenous calcitonin or nebulised ipratropium.\n- **Mechanisms:** a paediatric version asks which statements are correct, with traps such as calcium described as moving potassium into cells or salbutamol as stabilising the membrane.\n- **Wider lists:** hyperkalaemia among the indications for renal replacement therapy and among the complications of massive transfusion.\n- **ECG mimics:** acute hyperkalaemia as a cause of ST elevation in the precordial leads.\n\nResins such as sodium polystyrene sulfonate still appear among the options; know that the UKKA has moved away from calcium resonium in acute care because of its slow, unpredictable action and reports of serious bowel injury. Also prepare the earliest ECG sign, drug causes such as spironolactone, ACE inhibitors, trimethoprim and heparin, type 4 renal tubular acidosis and pseudohyperkalaemia. The same reasoning serves NEET PG and FMGE preparation.\n\n## Common mistakes\n\n- Treating a delayed or haemolysed sample from a well patient with normal kidneys and a normal ECG without repeating it properly.\n- The reverse: waiting for a repeat laboratory sample when the ECG is abnormal, instead of checking a blood gas potassium and treating.\n- Taking reassurance from a normal ECG, or expecting the ECG stage to match the number.\n- Believing that calcium lowers potassium.\n- Using salbutamol alone, or forgetting glucose checks after insulin.\n- Stopping after the shift step without removing potassium or finding the cause.\n- Confusing beta-2 agonists, which lower potassium, with beta-blockers, which can raise it.\n\n## Key points\n\n- Hyperkalaemia is a potassium above 5.5 mmol/L; the UKKA grades 5.5–5.9 mmol/L as mild, 6.0–6.4 as moderate and 6.5 or more as severe.\n- Exclude pseudohyperkalaemia in a well patient, but when the ECG is abnormal, check a blood gas potassium and treat without waiting.\n- Sustained hyperkalaemia usually reflects reduced kidney excretion, often with drugs that blunt aldosterone action.\n- The classic sequence is peaked T waves, P wave loss, QRS widening and a sine wave, but the ECG can be normal in severe hyperkalaemia.\n- QRS prolongation, bradycardia below 50/min and junctional rhythm signal higher risk than peaked T waves.\n- Treatment follows five steps: protect, shift, remove, monitor and prevent; calcium protects the heart but does not lower potassium.\n\nPractise with [UPSC CMS medicine questions](/questions?exam=cms&subject=general-medicine).",
+  "faqs": [
+    {
+      "q": "What potassium level is hyperkalaemia?",
+      "a": "The UK Kidney Association, following the European Resuscitation Council, defines hyperkalaemia as a serum potassium above 5.5 mmol/L and grades it mild (5.5 to 5.9 mmol/L), moderate (6.0 to 6.4 mmol/L) or severe (6.5 mmol/L or more)."
+    },
+    {
+      "q": "What is the earliest ECG change in hyperkalaemia?",
+      "a": "Classically, tall peaked (tented) T waves, followed by flattening or loss of P waves, QRS widening and finally a sine-wave pattern. The changes do not always appear in this order, and peaked T waves alone rarely signal life-threatening hyperkalaemia."
+    },
+    {
+      "q": "Can the ECG be normal in severe hyperkalaemia?",
+      "a": "Yes. In one study of adults with potassium of 6.5 mmol/L or more, 29% had no hyperkalaemic ECG abnormality, and chronic hyperkalaemia in kidney disease may leave the ECG almost normal. A normal ECG does not exclude dangerous hyperkalaemia."
+    },
+    {
+      "q": "What causes pseudohyperkalaemia?",
+      "a": "Potassium leaking from cells after sampling: delayed transport or poor storage, haemolysis, difficult venepuncture, a long tourniquet time or fist pumping, potassium EDTA contamination, and very high platelet or white cell counts. Paired plasma and serum samples confirm it."
+    },
+    {
+      "q": "Does calcium gluconate lower potassium?",
+      "a": "No. Intravenous calcium stabilises the heart muscle against the effect of potassium but does not lower the potassium, so shifting potassium into cells with insulin and glucose, removing it from the body and treating the cause must follow."
+    },
+    {
+      "q": "Which drugs cause hyperkalaemia?",
+      "a": "Mainly drugs that reduce aldosterone effect or distal potassium secretion: ACE inhibitors, angiotensin receptor blockers, spironolactone, eplerenone, amiloride, triamterene, trimethoprim, heparin, NSAIDs, calcineurin inhibitors and beta-blockers. Digoxin and succinylcholine shift potassium out of cells."
+    }
+  ],
+  "references": [
+    {
+      "label": "UKKA Hyperkalaemia Guideline: Purpose of Guidelines Update - UK Kidney Association",
+      "url": "https://guidelines.ukkidney.org/hyperkalaemia/1-purpose-of-guidelines-update/"
+    },
+    {
+      "label": "UKKA Hyperkalaemia Guideline: Introduction (definition and severity) - UK Kidney Association",
+      "url": "https://guidelines.ukkidney.org/hyperkalaemia/5-introduction/"
+    },
+    {
+      "label": "UKKA Hyperkalaemia Guideline: ECG and cardiac monitoring (Guidelines 14.1-14.2) - UK Kidney Association",
+      "url": "https://guidelines.ukkidney.org/hyperkalaemia/11-1-ii-hyperkalaemia-in-hospital/11-1-2-ii-hyperkalaemia-in-hospital-14-1-14-2/"
+    },
+    {
+      "label": "UKKA Hyperkalaemia Guideline: Laboratory tests and pseudohyperkalaemia (Guidelines 15.1-15.3) - UK Kidney Association",
+      "url": "https://guidelines.ukkidney.org/hyperkalaemia/11-1-ii-hyperkalaemia-in-hospital/11-1-3-ii-hyperkalaemia-in-hospital-15-1-15-3/"
+    },
+    {
+      "label": "UKKA Hyperkalaemia Guideline: Treatment strategy (Guidelines 16.1-16.6) - UK Kidney Association",
+      "url": "https://guidelines.ukkidney.org/hyperkalaemia/11-1-ii-hyperkalaemia-in-hospital/11-1-4-ii-hyperkalaemia-in-hospital-16-1-16-6/"
+    },
+    {
+      "label": "Hyperkalemia - StatPearls, NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK470284/"
+    },
+    {
+      "label": "Hunter RW, Bailey MA. Hyperkalemia: pathophysiology, risk factors and consequences - Nephrology Dialysis Transplantation, 2019 (PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6892421/"
+    },
+    {
+      "label": "Durfey N et al. Severe Hyperkalemia: Can the Electrocardiogram Risk Stratify for Short-term Adverse Events? - Western Journal of Emergency Medicine, 2017 (PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5576635/"
+    },
+    {
+      "label": "Montague BT, Ouellette JR, Buller GK. Retrospective Review of the Frequency of ECG Changes in Hyperkalemia - Clinical Journal of the American Society of Nephrology, 2008 (PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2390954/"
+    },
+    {
+      "label": "Littmann L, Monroe MH, Taylor L, Brearley WD. The hyperkalemic Brugada sign - Journal of Electrocardiology, 2007 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17188975/"
+    }
+  ],
+  "sources_checked": [
+    "https://guidelines.ukkidney.org/hyperkalaemia/",
+    "https://guidelines.ukkidney.org/hyperkalaemia/1-purpose-of-guidelines-update/",
+    "https://guidelines.ukkidney.org/hyperkalaemia/2-summary-of-key-changes-to-hyperkalaemia-guideline-hospital-section/",
+    "https://guidelines.ukkidney.org/hyperkalaemia/5-introduction/",
+    "https://guidelines.ukkidney.org/hyperkalaemia/7-tables/",
+    "https://guidelines.ukkidney.org/hyperkalaemia/11-1-ii-hyperkalaemia-in-hospital/11-1-2-ii-hyperkalaemia-in-hospital-14-1-14-2/",
+    "https://guidelines.ukkidney.org/hyperkalaemia/11-1-ii-hyperkalaemia-in-hospital/11-1-3-ii-hyperkalaemia-in-hospital-15-1-15-3/",
+    "https://guidelines.ukkidney.org/hyperkalaemia/11-1-ii-hyperkalaemia-in-hospital/11-1-4-ii-hyperkalaemia-in-hospital-16-1-16-6/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK470284/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Hyperkalemia%3A%20pathophysiology%2C%20risk%20factors%20and%20consequences%22&format=json&resultType=core",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6892421/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Severe%20Hyperkalemia%3A%20Can%20the%20Electrocardiogram%20Risk%20Stratify%22&format=json&resultType=core",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5576635/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Retrospective%20review%20of%20the%20frequency%20of%20ECG%20changes%20in%20hyperkalemia%22&format=json&resultType=core",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2390954/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22hyperkalemic%20Brugada%20sign%22&format=json&resultType=core",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:17188975%20AND%20SRC:MED&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933105/",
+    "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines",
+    "https://www.who.int/news-room/events/detail/2025/01/27/default-calendar/launch-of-the-who-guideline-on-the-use-of-lower-sodium-salt-substitutes"
+  ],
+  "notes": "Most worth double-checking: the UKKA bands as written on its HTML guideline site (the definition reads '> 5.5 mmol/l' while the mild band is given as 5.5-5.9 and severe as '≥ 6.5'), and its 2026 changes (evidence grade for IV calcium downgraded after the March 2025 ILCOR review, calcium resonium no longer recommended for chronic hyperkalaemia, sodium zirconium cyclosilicate startable in primary and secondary care), read on the Purpose of Guidelines Update page; the Summary of key changes page shows the July 2026 changes only as an image, and the UKKA PDFs were not opened. The StatPearls potassium bands for each ECG stage are approximations, and the body labels them as teaching figures. Study numbers (Durfey: 188 adults, 71% any hyperkalaemic change, 30% peaked T waves, 15% adverse events within six hours; Montague: 90 patients, about half with any change on the authors' reading, peaked T waves in 3 of 90 cardiology reports) come from the PubMed Central full texts, and the Littmann details from its Europe PMC abstract. The Resuscitation Council UK 2025 page was opened but not cited because its hyperkalaemia section gives only the moderate and severe bands, and NICE CKS returned 403. No India-specific epidemiology or programme was included because the official dialysis-programme pages (pmndp.mohfw.gov.in and PIB) failed to load; a QT-shortening pearl (Patel et al. 2010) and the WHO note on potassium-containing salt substitutes were left out to keep the reference list to ten. Treatment appears only as named principles with no doses, volumes or rates. The question patterns under 'How this is examined' were drawn from official UPSC CMS papers (2018-2025) in the platform's question bank and are described without quoting or dating any question.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}

@@ -1,0 +1,126 @@
+{
+  "slug": "low-back-pain-red-flags",
+  "title": "Low Back Pain Red Flags: Serious Causes Not to Miss",
+  "description": "Low back pain red flags explained: cauda equina syndrome, metastases, infection and spinal TB, fracture, axial spondyloarthritis, and when to image.",
+  "excerpt": "Most low back pain is non-specific, but a few red flags signal cauda equina syndrome, cancer, infection including spinal TB, or fracture. Learn the clues, the nerve root signs, how inflammatory pain differs and when imaging helps.",
+  "category": "Clinical Concepts",
+  "subcategory": "Orthopaedics",
+  "tags": [
+    "low back pain",
+    "red flags",
+    "cauda equina syndrome",
+    "spinal tuberculosis",
+    "sciatica",
+    "axial spondyloarthritis",
+    "orthopaedics"
+  ],
+  "difficulty": "beginner",
+  "article_type": "diagnostic_approach",
+  "related_exam_paths": [
+    "/cms",
+    "/neet-pg",
+    "/fmge"
+  ],
+  "primary_cta": {
+    "label": "Practise UPSC CMS surgery questions",
+    "href": "/questions?exam=cms&subject=surgery"
+  },
+  "body": "Most low back pain is non-specific, meaning that it is not associated with serious or potentially serious pathology. The red flags that matter most are new bladder or bowel dysfunction, saddle numbness and bilateral or progressive leg symptoms (cauda equina syndrome); a past or current cancer, unexplained weight loss and severe, progressive or night pain (spinal metastases); fever, immunosuppression, injecting drug use, a recent spinal procedure or exposure to tuberculosis (spinal infection, including spinal TB, which matters greatly in India); and significant trauma, osteoporosis or prolonged corticosteroid use (fracture). Chronic back pain that began before the age of 45 and improves with exercise suggests axial spondyloarthritis. NICE advises against routine imaging for non-specific low back pain, whereas suspected cauda equina syndrome needs an emergency MRI.\n\n## How often is back pain serious?\n\nStatPearls estimates that mechanical back pain makes up about 90% of cases and that fewer than 5% to 10% of presentations result from specific spinal pathology. Acute back pain lasts under 6 weeks and chronic back pain over 12 weeks. NICE notes that most episodes improve quickly, although up to a third of patients still report pain of at least moderate intensity a year after an acute episode. Assessment sorts patients into three groups: non-specific pain, sciatica and possible serious pathology.\n\nRed flags prompt a closer look; they do not make a diagnosis. A systematic review in the BMJ by Downie and colleagues (2013) included 14 studies of 53 red flags and concluded that only a small subset are genuinely informative. A history of malignancy was the most useful single flag for spinal cancer, with a post-test probability of 33%. For fracture, the most useful flags were older age, prolonged corticosteroid use, severe trauma and a contusion or abrasion, with the probability of fracture rising to 90% when several were present.\n\n## Mechanical or inflammatory pain?\n\nMechanical pain arises when the structures of a spinal segment or the soft tissues around it are overloaded or disrupted. It typically worsens with movement and eases with rest.\n\nChronic back pain is classed as inflammatory when at least four of these five features are present:\n\n- onset before the age of 40;\n- insidious onset;\n- improvement with exercise;\n- no improvement with rest;\n- pain at night that improves on getting up.\n\nA mechanical pattern does not rule out a serious cause. NICE's 2023 guideline on spinal metastases lists mechanical pain, aggravated by standing, sitting or moving, among the pain features that suggest spinal metastases.\n\n## Red flags and the serious causes behind them\n\n| Serious cause | Pointers in the history | Examination and tests | What it calls for |\n|---|---|---|---|\n| Cauda equina syndrome | New urinary retention or difficulty starting to pass urine, urinary or faecal incontinence, saddle numbness, bilateral sciatica or leg weakness, sexual dysfunction | Reduced perianal sensation and anal tone, lower motor neurone signs; bladder scan for a post-void residual | Emergency MRI and urgent surgical decompression |\n| Spinal metastases or cord compression | Past or current cancer, unexplained weight loss, severe unremitting or progressive pain, pain worse on coughing, sneezing or straining, night pain that disturbs sleep | Localised spinal tenderness; limb weakness, gait disturbance, sensory loss or bladder and bowel dysfunction suggest cord compression | Cord compression is an oncological emergency (MRI within 24 hours) |\n| Pyogenic spinal infection | Fever, immunosuppression, injecting drug use, a recent spinal procedure, a spinal wound | CRP, ESR, blood count and blood cultures; MRI | Prompt investigation and treatment |\n| Spinal tuberculosis | Back pain with exposure in a TB-endemic setting; fever and weight loss in only a minority | Gibbus, paraspinal swelling, neurological deficit; MRI and CT-guided biopsy | Tissue diagnosis and antitubercular treatment |\n| Vertebral fracture | Significant trauma, osteoporosis, prolonged corticosteroid use, age over 70 | A contusion or abrasion | Imaging to confirm |\n| Axial spondyloarthritis | Pain for over 3 months that began before 45, inflammatory features, psoriasis, uveitis, inflammatory bowel disease or a family history | HLA-B27 and specialist imaging | Rheumatology referral |\n\nVisceral disease can also refer pain to the back, for example biliary colic, lung disease and aortic disease; aortic dissection presents with tearing back pain. In children, StatPearls advises considering malignancy in those younger than 4 years or with night-time pain.\n\n### Cauda equina syndrome\n\nThe spinal cord ends at the conus medullaris, typically at the L1 vertebral level; cauda equina syndrome (CES) is compression of the bundle of nerve roots below it. A herniated lumbar disc is the commonest cause, in about 45% of cases; others include epidural abscess, epidural haematoma, discitis, tumour, trauma and spinal stenosis.\n\nIn the StatPearls review, back pain and sciatica are present in 97% of patients and saddle anaesthesia in up to 93%, and bladder dysfunction appears as retention or incontinence. Leg deficits are usually bilateral but can be unilateral and asymmetrical, with lower motor neurone signs such as reduced reflexes, low tone and wasting.\n\nUrgent MRI is the gold standard investigation, alongside a bladder scan for post-void residual volume and assessment of anal tone. Treatment is surgical decompression: earlier surgery, particularly within 48 hours of presentation, is associated with a better prognosis, and the longer compression continues, the worse the permanent damage. Anyone with back pain who develops new numbness around the genitals or anus, or new difficulty passing urine or controlling the bladder or bowels, should seek urgent medical care.\n\n### Spinal tuberculosis in India\n\nIndia accounts for about a quarter of the world's new tuberculosis cases, according to the [WHO tuberculosis fact sheet](https://www.who.int/news-room/fact-sheets/detail/tuberculosis) (checked November 2026). Tuberculous spondylitis (Pott disease) makes up roughly 50% to 70% of bone and joint TB, and the thoracolumbar junction is involved most often, followed by the lumbar spine.\n\n- **Symptoms:** back pain is the commonest symptom. Fever, malaise, anorexia and weight loss occur in only about 20% to 30% of patients, so their absence does not exclude TB.\n- **Signs:** a gibbus (a sharp angular kyphosis) is a late sign. A lumbar paraspinal abscess can present as swelling in the groin, thigh or buttock, and neurological deficit, including paraplegia, may already be present at diagnosis.\n- **Imaging:** radiographs change late (reduced end-plate density, loss of vertebral height, disc space narrowing and bone destruction) and may be normal early. MRI is the most sensitive and specific test, and on CT, calcification within a paraspinal abscess suggests TB.\n- **TB or pyogenic infection?** TB often spares the disc early, can cause skip lesions and forms thin-walled abscesses; pyogenic infection more often shows disc changes and thick-walled abscesses.\n- **Confirmation:** CT-guided biopsy of bone, disc or inflammatory tissue for histology (epithelioid granulomas and multinucleated giant cells), acid-fast staining (positive in fewer than half), culture and nucleic acid amplification tests.\n- **Treatment:** antitubercular therapy following current national guidelines, with surgery for intractable pain or nerve compression, kyphosis, instability, large abscesses or failure of drug treatment.\n\n### Axial spondyloarthritis\n\nNICE guideline NG65 sets out when to refer from a non-specialist setting. If low back pain began before the age of 45 and has lasted longer than 3 months, refer to a rheumatologist when four or more of these are also present:\n\n- onset before 35;\n- waking in the second half of the night because of symptoms;\n- buttock pain;\n- improvement with movement;\n- improvement within 48 hours of taking an NSAID;\n- a first-degree relative with spondyloarthritis;\n- current or past arthritis, enthesitis or psoriasis (each counts once).\n\nIf exactly three are present, NICE advises an HLA-B27 test and referral if it is positive. A negative HLA-B27, a normal CRP and ESR, or an MRI that does not meet the classification criteria does not exclude the diagnosis.\n\nIn ankylosing spondylitis, about 80% of patients have their first symptoms before 30. Radiographs show sacroiliitis (subchondral erosions, sclerosis and eventually fusion), early squaring of the vertebral bodies and, late in the disease, syndesmophytes and the bamboo spine. MRI can show active inflammation as bone marrow oedema, but similar oedema is seen in up to 23% of people with mechanical back pain and 7% of healthy individuals. Acute anterior uveitis affects 25% to 35% of patients. HLA-B27 supports rather than makes the diagnosis: only about 5% to 6% of HLA-B27-positive people have ankylosing spondylitis. Treatment starts with NSAIDs, exercise and physiotherapy, and TNF inhibitors are also used. See also the [spondyloarthropathy summary](/blog/medicine-rheumatology-advanced-upsc-cms).\n\n## Sciatica and nerve root signs\n\nNICE describes sciatica as neuropathic pain radiating into the leg, usually caused by compression or irritation of the lumbosacral nerve roots. About 95% of lumbar disc herniations occur at L4-L5 or L5-S1. A paracentral herniation usually compresses the traversing root, so an L4-L5 disc affects L5; a far-lateral herniation compresses the exiting root, so the same disc affects L4.\n\n| Root | Weakness | Reflex | Sensory change |\n|---|---|---|---|\n| L4 | Knee extension, hip flexion and adduction | Reduced knee (patellar) reflex | Anterior thigh and medial leg |\n| L5 | Great toe and ankle dorsiflexion, hip abduction; difficulty walking on the heels | Reduced medial hamstring reflex | Dorsum of the foot, first web space, lateral calf |\n| S1 | Ankle plantar flexion, hip extension | Reduced ankle (Achilles) reflex | Calf and the lateral or plantar foot |\n\nA straight leg raise is positive when lifting the extended leg reproduces the leg pain, below 60 degrees in the StatPearls definition. The crossed straight leg raise, performed on the unaffected leg, is more specific for disc herniation.\n\nNICE describes the prognosis of sciatica as extremely good, and 85% to 90% of people with an acute disc herniation have relief within 6 to 12 weeks without treatment. MRI is the gold standard for confirming a herniation and is done relatively early when there is significant pain, a motor deficit or suspected cauda equina syndrome. NICE suggests considering spinal decompression when non-surgical treatment has not improved pain or function and the imaging findings are consistent with the symptoms.\n\n## Imaging: who needs it and when\n\nNICE guideline NG59 is clear for low back pain with or without sciatica: do not routinely offer imaging in a non-specialist setting, explain to people referred for a specialist opinion that they may not need imaging, and in specialist settings consider imaging only if the result is likely to change management. Red flags change the picture:\n\n| Clinical suspicion | First investigation | Timing |\n|---|---|---|\n| Cauda equina syndrome | MRI | Emergency |\n| Metastatic spinal cord compression in a person with cancer | Whole-spine MRI (sagittal T1 and/or STIR sequences) | As soon as possible and always within 24 hours |\n| Spinal metastases without cord compression | MRI | Within 1 week |\n| Infection, including TB | CRP, ESR, blood count and cultures; MRI; CT-guided biopsy | Early |\n| Sciatica with significant pain or a motor deficit | MRI | Relatively early |\n\nFor non-specific pain, NICE favours self-management advice and continuing normal activities, group exercise, manual therapy only alongside exercise, and an NSAID after weighing gastrointestinal, liver and cardio-renal risks. It advises against paracetamol alone, opioids for chronic low back pain, and antidepressants or anticonvulsants.\n\n## How this is examined\n\nUPSC CMS is a pen-and-paper exam with an OMR answer sheet, and its back pain questions, like those in NEET PG and FMGE, mostly test recognition. Common patterns:\n\n- **Cauda equina syndrome:** a stem with saddle anaesthesia and urinary retention after a disc prolapse, asking for the diagnosis or the next step (emergency MRI, then decompression).\n- **Root localisation:** the reflex, muscle or skin area that identifies L4, L5 or S1, and the root that an L4-L5 or L5-S1 disc compresses.\n- **Spinal TB:** the region most often involved, the best imaging test, tissue diagnosis and the contrast with pyogenic infection.\n- **Axial spondyloarthritis:** the features of inflammatory back pain, HLA-B27, sacroiliitis, the bamboo spine and uveitis.\n- **Red flag lists:** \"which of the following is not a red flag?\" and whether imaging is indicated for non-specific pain.\n\nFor spinal fractures, see [spine injuries for UPSC CMS](/blog/orthopaedics-spine-injuries-upsc-cms). Test yourself with [UPSC CMS surgery questions](/questions?exam=cms&subject=surgery).\n\n## Common mistakes\n\n- **Waiting for incontinence:** early cauda equina syndrome may show only saddle numbness or difficulty starting to pass urine, and delay worsens the outcome.\n- **Trusting a normal X-ray:** radiographs change late in spinal TB and may be normal early on.\n- **Expecting fever in spinal TB:** fever, malaise, anorexia and weight loss are present in only about 20% to 30% of patients.\n- **Ruling out spondyloarthritis on tests:** a negative HLA-B27 or a normal CRP does not exclude it.\n- **Over-reading single red flags:** most shift the probability only a little; a history of cancer is the main exception.\n\n## Key points\n\n- About 90% of low back pain is mechanical; fewer than 5% to 10% of presentations have a specific spinal cause.\n- Saddle numbness, new bladder or bowel dysfunction and bilateral leg symptoms: suspect cauda equina syndrome and arrange an emergency MRI.\n- A history of cancer is the most informative red flag for malignancy; suspected cord compression needs MRI within 24 hours.\n- In India, think of spinal TB even without fever; MRI is the most sensitive test and biopsy confirms it.\n- Chronic inflammatory back pain that began before 45 needs assessment for axial spondyloarthritis.\n- About 95% of lumbar disc herniations are at L4-L5 or L5-S1; learn the L4, L5 and S1 signs.\n- NICE: no routine imaging for non-specific low back pain.",
+  "faqs": [
+    {
+      "q": "What are the red flags in low back pain?",
+      "a": "The main red flags are saddle numbness, new bladder or bowel dysfunction and bilateral or progressive leg symptoms (cauda equina syndrome); a history of cancer, unexplained weight loss and severe or night pain (metastases); fever, immunosuppression, injecting drug use, a recent spinal procedure or TB exposure (infection); and significant trauma, osteoporosis or prolonged steroid use (fracture)."
+    },
+    {
+      "q": "What are the symptoms of cauda equina syndrome?",
+      "a": "Back pain with sciatica, numbness in the saddle area, urinary retention or incontinence, bowel dysfunction, sexual dysfunction and leg weakness that is often bilateral. It needs an emergency MRI and urgent surgical decompression, so anyone with these symptoms should seek urgent medical care."
+    },
+    {
+      "q": "Is an X-ray or MRI needed for low back pain?",
+      "a": "Not routinely. NICE advises against routine imaging for non-specific low back pain in non-specialist settings and limits specialist imaging to cases where the result would change management. MRI is the key test when red flags suggest cauda equina syndrome, cord compression, infection or tuberculosis."
+    },
+    {
+      "q": "How is inflammatory back pain different from mechanical back pain?",
+      "a": "Mechanical pain worsens with movement and eases with rest. Inflammatory pain starts insidiously, usually before 40, improves with exercise but not with rest, and is felt at night. Chronic inflammatory back pain in a young adult suggests axial spondyloarthritis."
+    },
+    {
+      "q": "What are the signs of spinal tuberculosis?",
+      "a": "Back pain is the commonest symptom, while fever and weight loss occur in only about 20% to 30% of patients; a gibbus is a late sign. Early X-rays may be normal, so MRI is used, and a CT-guided biopsy with histology, culture and nucleic acid testing confirms the diagnosis."
+    },
+    {
+      "q": "Which nerve root is affected in an L4-L5 disc prolapse?",
+      "a": "A paracentral L4-L5 herniation usually compresses the traversing L5 root, causing weak great toe and ankle dorsiflexion and numbness over the dorsum of the foot. A far-lateral herniation at the same level compresses the exiting L4 root instead."
+    }
+  ],
+  "references": [
+    {
+      "label": "Low Back Pain and Sciatica in Over 16s: Assessment and Management, NICE guideline NG59 (full guideline; recommendations in chapter 1, definitions in chapter 2) - National Guideline Centre, NCBI Bookshelf (2016)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK401577/"
+    },
+    {
+      "label": "Spondyloarthritis in over 16s: diagnosis and management, NICE guideline NG65, list of recommendations - NICE, NCBI Bookshelf (2017)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/n/niceng65/ch5/"
+    },
+    {
+      "label": "Spinal metastases and metastatic spinal cord compression, NICE guideline NG234 - NICE, NCBI Bookshelf (2023)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK595817/"
+    },
+    {
+      "label": "Low Back Pain: Evaluation and Management - StatPearls (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK538173/"
+    },
+    {
+      "label": "Cauda Equina and Conus Medullaris Syndromes - StatPearls (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK537200/"
+    },
+    {
+      "label": "Lumbar Disc Herniation - StatPearls (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK560878/"
+    },
+    {
+      "label": "Tuberculous Spondylitis (Pott Disease) - StatPearls (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK538331/"
+    },
+    {
+      "label": "Ankylosing Spondylitis - StatPearls (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK470173/"
+    },
+    {
+      "label": "Downie A, Williams CM, Henschke N, et al. Red flags to screen for malignancy and fracture in patients with low back pain: systematic review - BMJ, 2013 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24335669/"
+    },
+    {
+      "label": "Tuberculosis fact sheet - World Health Organization (dated 12 November 2026)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+    }
+  ],
+  "sources_checked": [
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK401577/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/n/niceng59/ch1/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/n/niceng59/ch2/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK562934/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK425213/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/n/niceng65/ch5/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK595817/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK538173/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK507908/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK430837/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK560878/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK537200/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK538331/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK441890/",
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK470173/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:30855915%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Red%20flags%20to%20screen%20for%20malignancy%20and%20fracture%22%20AND%20AUTH:%22Downie%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:24335669%20AND%20SRC:MED&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22New%20criteria%20for%20inflammatory%20back%20pain%22%20AND%20AUTH:%22Sieper%22&resultType=core&format=json",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Index-TB%20guidelines%22&resultType=core&format=json",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5663158/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Spinal%20tuberculosis%3A%20a%20review%22%20AND%20AUTH:%22Garg%22&resultType=core&format=json",
+    "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+    "https://www.who.int/news-room/fact-sheets/detail/low-back-pain",
+    "https://www.who.int/news/item/07-12-2023-who-releases-guidelines-on-chronic-low-back-pain"
+  ],
+  "notes": "nice.org.uk and cks.nice.org.uk returned HTTP 403 to the fetch tool, so NICE NG59, NG65 and NG234 were read in their NCBI Bookshelf copies and no NICE CKS red-flag list was used; the NG59 Bookshelf text is the 2016 full guideline (NICE's site shows a 2020 partial update on sciatica medicines, read in NBK562934), so the editor should confirm the imaging and drug wording against the current NICE page. Most worth double-checking are the StatPearls percentages (mechanical pain about 90% and specific pathology under 5% to 10%; CES sciatica 97%, saddle anaesthesia up to 93%, disc cause about 45%; TB spondylitis 50% to 70% of osteoarticular TB with constitutional symptoms in 20% to 30%; AS onset before 30 in 80%, uveitis 25% to 35%, marrow oedema in 23% and 7%), the Downie post-test probabilities, and the WHO statement that India has about a quarter of new TB cases (fact sheet dated 12 November 2026, giving 2025 data). Sources disagree on two points: the straight leg raise threshold (below 60 degrees in the StatPearls low back pain chapter, below 70 in its sciatica chapter, 30 to 60 in the archived radiculopathy chapter; the body names its source) and the commonest site of spinal TB (thoracolumbar junction in StatPearls, thoracic spine in Garg and Somvanshi 2011; the body follows StatPearls). The five inflammatory back pain features are the ASAS 2009 set (Sieper et al., PMID 19147614), cited here through the StatPearls ankylosing spondylitis chapter to stay within ten references; also read but not cited are the StatPearls sciatica, epidural abscess and archived radiculopathy chapters, the WHO low back pain fact sheet and 2023 guideline release, and the INDEX-TB paper (which had no spinal TB content), and no body fact depends on them alone. Left out on purpose: TB drug regimens and durations, the modified Schober and femoral stretch tests (no current primary source opened) and the WHO projection of cases to a future year. Judgement calls: the crossed straight leg raise is described as done on the unaffected leg (the definition of the test rather than a sourced detail); 'early' imaging for suspected infection follows the StatPearls low back pain chapter's 'early MRI', while 'prompt investigation and treatment' and 'imaging to confirm' in the red-flag table are plain clinical sense with no sourced time frame; and the three-group triage sentence summarises the NG59 framing (non-specific pain, sciatica, serious pathology excluded from its scope) rather than quoting it.\n\nIndependent fact-check: not run. The second-stage fact-checker was stopped (2026-11-16) before it reached this article. The writer opened and cited every reference itself, but nobody else has checked the text yet: before applying the proposal, check every figure, threshold, criterion and programme name against the references.",
+  "ai_assisted": true
+}
