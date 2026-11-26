@@ -61,6 +61,27 @@ Use the existing Railway service behind `api.cracklabs.app` (or create one from 
 | Volume | mount at `/data` (5 GB is plenty) |
 | Custom domain | `api.cracklabs.app` (then in Cloudflare: CNAME `api` → the `*.up.railway.app` target Railway shows; SSL mode Full) |
 
+> **Before 2026-12-01: move these settings out of `railway.json`.**
+>
+> Railway's Config as Code is deprecated. docs.railway.com/infrastructure-as-code (checked 2026-11-26) says
+> existing files "stop being read on 2026-12-01 (hard cutoff)". After that, a deploy could start without
+> `release.sh` and `start_web.sh`. Either way below keeps them.
+>
+> * **Dashboard (no file).** Clear the Railway Config File field, then enter the values of `backend/railway.json`
+>   in the service settings:
+>   * build command `python manage.py collectstatic --no-input`;
+>   * pre-deploy command `bash release.sh`;
+>   * start command `bash start_web.sh`;
+>   * health check path `/api/health/` with a timeout of 300 seconds;
+>   * restart on failure, at most 5 times.
+>
+>   Redeploy and check that the deploy log shows `release.sh complete`.
+> * **Railway's migration tool.** Run these with the Railway CLI, linked to the backend service:
+>   1. `railway config migrate` previews and writes nothing.
+>   2. `railway config migrate --apply` writes `.railway/railway.ts`. Commit and push it.
+>   3. `railway config migrate cutover` clears the stored Config File path.
+>   4. Only after cutover, delete `backend/railway.json`.
+
 ### Check that Railway uses the config file
 
 With the Config File setting empty, Railway reads no config file: none of its settings apply (pre-deploy
@@ -165,9 +186,68 @@ Not covered yet: the 21 explanation **videos** still point at Supabase Storage U
 them directly; their files are in the storage backup (`educational_videos`, 248 MB) and need a public host
 (e.g. a Cloudflare R2 bucket) plus a URL rewrite.
 
-## 3. Frontend on Vercel
+## 3. Frontend on Railway (moved from Vercel, 2026-11)
 
-Environment variables (Production), then redeploy:
+The Vercel Hobby plan includes about 4 hours of Active CPU a month (vercel.com/docs/limits, fair-use guidelines,
+checked 2026-11-26); server rendering of the blog, tools and question pages used it up. Railway runs the same
+Next.js app as a long-running `next start` server and bills it by usage (railway.com/pricing, checked 2026-11-26:
+about $10 per GB of memory and $20 per vCPU a month; the Hobby plan's $5 a month covers the first $5 of usage).
+
+### The service
+
+Railway project of the backend → New → GitHub repo `Divyanshu1Dubey/Crack_Me_AI`, branch `main`:
+
+| Setting | Value |
+|---|---|
+| Root Directory | `frontend` (Railway then copies only `frontend/`; `next.config.ts` handles that) |
+| Railway Config File | **leave empty**: Railway's Config as Code is deprecated (files stop being read on 2026-12-01) and the defaults are right |
+| Build / start | Railpack's defaults: `npm run build`, then the `start` script `next start`, which listens on the `PORT` Railway sets |
+| Node.js | 22, from `frontend/.nvmrc` |
+| Healthcheck Path | `/robots.txt` (static, cheap) |
+| Watch paths | `/frontend/**`, so backend commits do not rebuild the site |
+| Custom domains | `www.cracklabs.app` and `cracklabs.app` (Hobby allows 2 per service) |
+
+`next.config.ts` makes the move need no code changes elsewhere:
+
+* **Headers.** Off Vercel it sends the security headers of `frontend/vercel.json` itself: CSP, `X-Frame-Options`,
+  HSTS and the `/ads/` rules. The file stays the one place they are edited, and a build fails rather than ship
+  without them.
+* **Canonical host.** It redirects `cracklabs.app` to `https://www.cracklabs.app` (308), which Vercel did in its
+  domain settings.
+* **No duplicates.** On Vercel neither applies, so nothing is sent twice while both hosts exist.
+
+### Variables
+
+Copy every variable of the Vercel project's Production environment (Vercel → Settings → Environment Variables)
+into the Railway service's Variables. Railway's Raw Editor takes `NAME=value` lines.
+
+* `NEXT_PUBLIC_*` values are compiled in at build time: set them before the first deploy, and redeploy after
+  changing one.
+* The variables the site needs are listed below.
+
+### Switching the domain (Cloudflare)
+
+1. Deploy, then open the service's `*.up.railway.app` address. Check the home page, `/blog`, a tool, sign-in
+   and a question with an image.
+2. Railway → service → Settings → Networking → add `www.cracklabs.app` and `cracklabs.app`. Railway shows a CNAME
+   target and a TXT verification record for each; both are needed (without the TXT record Railway answers 404).
+3. Cloudflare DNS: replace the Vercel records of `www` and `@` with CNAMEs to the Railway target. Cloudflare
+   flattens the CNAME of the bare domain. Keep the records proxied (orange cloud), and add the TXT records.
+4. Cloudflare SSL/TLS mode: **Full**. Railway's guide says Full (Strict) "will not work as intended";
+   `api.cracklabs.app` already runs on Railway this way.
+5. When Railway shows both domains as active and the site answers on them: remove the domains from the Vercel
+   project and pause or delete it.
+6. Turn off the cron-job.org call to `/api/keep-alive`. It kept the old Render backend awake; the Railway backend
+   does not sleep, and each call costs CPU.
+
+**What does not change:**
+
+* the backend's `FRONTEND_URL`, `CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS`;
+* Google's Authorized JavaScript origins.
+
+All of these name the same domains.
+
+### Frontend variables
 
 | Name | Value |
 |---|---|
