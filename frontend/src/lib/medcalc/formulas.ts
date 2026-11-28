@@ -671,3 +671,53 @@ export function negativeMarkingScore(right: number, wrong: number, markPerQuesti
 export function revisionDates(start: Date, gaps: number[] = [1, 3, 7, 14, 30]): Date[] {
     return gaps.map((g) => addDays(start, g));
 }
+
+// ── Respiratory support, renal acidification, energy, preterm age ────────────
+
+/** ROX index (Roca et al., 2016): (SpO₂ in % ÷ FiO₂ as a fraction) ÷ respiratory rate; FiO₂ is entered in %. */
+export function roxIndex(spo2Percent: number, fio2Percent: number, respiratoryRate: number): number {
+    return spo2Percent / (fio2Percent / 100) / respiratoryRate;
+}
+
+/** Urine anion gap (Goldstein et al., 1986): urine Na⁺ + K⁺ − Cl⁻, all in mEq/L (= mmol/L). */
+export const urineAnionGap = (na: number, k: number, cl: number): number => na + k - cl;
+
+/** Resting energy expenditure in kcal/day (Mifflin et al., 1990): 10 W + 6.25 H − 5 A, + 5 for men or − 161 for women. */
+export function mifflinStJeor(weightKg: number, heightCm: number, ageYears: number, sex: 'male' | 'female'): number {
+    return 10 * weightKg + 6.25 * heightCm - 5 * ageYears + (sex === 'male' ? 5 : -161);
+}
+
+/**
+ * Whole calendar months and the remaining days from `from` to a later `to` (UTC calendar dates). A day of the month
+ * that the target month lacks (31 April) counts from that month's last day. `totalDays` is negative when `to` is earlier.
+ */
+export function calendarAge(from: Date, to: Date): { months: number; days: number; totalDays: number } {
+    const totalDays = daysBetween(from, to);
+    if (totalDays < 0) return { months: 0, days: 0, totalDays };
+    const end = Date.UTC(to.getUTCFullYear(), to.getUTCMonth(), to.getUTCDate());
+    const anchor = (m: number): Date => {
+        const d = new Date(Date.UTC(from.getUTCFullYear(), from.getUTCMonth() + m, from.getUTCDate()));
+        return d.getUTCDate() === from.getUTCDate() ? d : new Date(Date.UTC(from.getUTCFullYear(), from.getUTCMonth() + m + 1, 0));
+    };
+    let months = (to.getUTCFullYear() - from.getUTCFullYear()) * 12 + (to.getUTCMonth() - from.getUTCMonth());
+    while (months > 0 && anchor(months).getTime() > end) months -= 1;
+    return { months, days: daysBetween(anchor(months), to), totalDays };
+}
+
+/**
+ * Age of a baby born preterm (AAP, Engle 2004): the corrected age is the chronological age minus the weeks born
+ * before 40 weeks; it is counted from the term-equivalent date, birth + (280 days − gestational age at birth). The
+ * postmenstrual age is the gestational age at birth plus the chronological age.
+ */
+export function correctedAge(birth: Date, gestationDaysAtBirth: number, on: Date) {
+    const chronological = calendarAge(birth, on);
+    const earlyDays = Math.max(0, 280 - gestationDaysAtBirth);
+    const termEquivalent = addDays(birth, earlyDays);
+    return {
+        chronological,
+        corrected: calendarAge(termEquivalent, on),
+        earlyDays,
+        termEquivalent,
+        postmenstrualDays: gestationDaysAtBirth + chronological.totalDays,
+    };
+}

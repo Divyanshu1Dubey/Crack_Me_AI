@@ -355,6 +355,7 @@ test('no calculator slug clashes with a tool that has its own page folder', () =
 test('every calculator computes from its defaults (date tools once given a date)', () => {
     const dates: Record<string, Record<string, string>> = {
         'due-date-calculator': { lmp: '2026-01-01', on: '2026-03-01' },
+        'corrected-age-calculator': { birth: '2026-01-01', on: '2026-07-01' },
         'revision-planner': { start: '2026-11-14' },
         'exam-countdown': { exam: '2999-01-01' },
     };
@@ -621,6 +622,138 @@ test('blog links for the added tools, and the articles a tool page lists', () =>
     assert.match(page, /<ArticleFeedback slug=\{slug\} kind="tool" \/>/);
     assert.match(page, /<ToolFavouriteButton slug=\{slug\} title=\{def\.title\} recordVisit \/>/);
     assert.match(page, /export const revalidate = 300;/);
+});
+
+test('8.0 formulas: ROX index, urine anion gap, Mifflin-St Jeor, calendar age and preterm corrected age', () => {
+    near(f.roxIndex(92, 60, 28), 92 / 0.6 / 28, 1e-12);
+    near(f.roxIndex(88, 100, 30), 88 / 30, 1e-12);
+    assert.equal(f.urineAnionGap(40, 30, 100), -30);
+    assert.equal(f.urineAnionGap(50, 40, 60), 30);
+    assert.equal(f.mifflinStJeor(60, 160, 30, 'female'), 600 + 1000 - 150 - 161);
+    assert.equal(f.mifflinStJeor(70, 175, 40, 'male'), 700 + 1093.75 - 200 + 5);
+    // 31 January + 1 month has no 31st: February's last day anchors the count.
+    assert.deepEqual(f.calendarAge(utc('2026-01-31'), utc('2026-03-01')), { months: 1, days: 1, totalDays: 29 });
+    assert.deepEqual(f.calendarAge(utc('2026-01-15'), utc('2026-07-14')), { months: 5, days: 29, totalDays: 180 });
+    assert.deepEqual(f.calendarAge(utc('2026-01-15'), utc('2026-01-15')), { months: 0, days: 0, totalDays: 0 });
+    assert.equal(f.calendarAge(utc('2026-02-01'), utc('2026-01-01')).totalDays, -31);
+    // Born at 32+0 weeks on 1 Jan 2026: 8 weeks early, term-equivalent date 26 Feb 2026.
+    const baby = f.correctedAge(utc('2026-01-01'), 32 * 7, utc('2026-07-01'));
+    assert.equal(baby.earlyDays, 56);
+    assert.equal(iso(baby.termEquivalent), '2026-02-26');
+    assert.deepEqual(baby.chronological, { months: 6, days: 0, totalDays: 181 });
+    assert.deepEqual(baby.corrected, { months: 4, days: 5, totalDays: 125 });
+    assert.equal(baby.postmenstrualDays, 224 + 181);
+    assert.equal(f.correctedAge(utc('2026-01-01'), 41 * 7, utc('2026-02-01')).earlyDays, 0, 'no negative correction after 40 weeks');
+});
+
+test('articles link the 8.0 tools on precise topics only, after the tools they already listed', () => {
+    const slugs = (post: Parameters<typeof relatedToolsForPost>[0]) => relatedToolsForPost(post).map((t) => t.slug);
+    assert.deepEqual(slugs({ title: 'Pulmonary embolism: diagnosis', category: 'Medicine' }),
+        ['wells-score-dvt-calculator', 'wells-score-pe-calculator', 'revised-geneva-score-calculator']);
+    assert.deepEqual(slugs({ title: 'Croup in children', category: 'Paediatrics' }), ['westley-croup-score-calculator']);
+    assert.deepEqual(slugs({ title: 'Minor head injury in adults', category: 'Surgery' }),
+        ['glasgow-coma-scale-calculator', 'canadian-ct-head-rule-calculator']);
+    assert.deepEqual(slugs({ title: 'Ankle sprain or fracture?', category: 'Orthopaedics' }), ['ottawa-ankle-rules-calculator']);
+    assert.deepEqual(slugs({ title: 'Follow-up of preterm babies', category: 'Paediatrics' }), ['corrected-age-calculator']);
+    assert.deepEqual(slugs({ title: 'Alcohol use disorders in primary care', category: 'Psychiatry' }),
+        ['phq-9-calculator', 'gad-7-calculator', 'audit-c-calculator']);
+    assert.deepEqual(slugs({ title: 'Alcohol use disorders in primary care', category: 'Medicine' }), ['audit-c-calculator']);
+    assert.deepEqual(slugs({ title: 'Safe drinking water standards', category: 'PSM' }), ['vital-statistics-calculator'],
+        'drinking water is not alcohol screening');
+    assert.deepEqual(slugs({ title: 'Renal tubular acidosis', category: 'Medicine' }),
+        ['anion-gap-calculator', 'serum-osmolality-calculator', 'urine-anion-gap-calculator']);
+    assert.deepEqual(slugs({ title: 'High-flow nasal oxygen in the ward', category: 'Medicine' }), ['rox-index-calculator']);
+    assert.deepEqual(slugs({ title: 'Energy requirements in pregnancy', category: 'PSM' }),
+        ['due-date-calculator', 'vital-statistics-calculator', 'mifflin-st-jeor-calculator']);
+});
+
+test('registry results of the 8.0 scores: every band boundary and rule branch', () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const get = (slug: string, values: Record<string, string | boolean> = {}): any => {
+        const def = getCalculator(slug)!;
+        return runCalculator(def, { ...def.defaults, ...values });
+    };
+    const item = (r: { items: { label: string; value: string }[] }, label: string) => r.items.find((i) => i.label === label)?.value;
+
+    assert.equal(get('perc-rule-calculator').primary.value, 'Negative');
+    const perc = get('perc-rule-calculator', { hormones: true });
+    assert.equal(perc.primary.value, 'Positive');
+    assert.equal(item(perc, 'Criteria present'), '1 of 8');
+    assert.equal(getCalculator('perc-rule-calculator')!.inputs.length, 8);
+
+    const geneva = (values: Record<string, string | boolean>) => get('revised-geneva-score-calculator', values);
+    assert.equal(item(geneva({ hr: '3' }), 'Three-level'), 'Low clinical probability');
+    assert.match(item(geneva({ hr: '3' }), 'Simplified score')!, /^1 of 9: low probability; PE unlikely/);
+    assert.equal(item(geneva({ age: true, previous: true }), 'Three-level'), 'Intermediate clinical probability');
+    assert.equal(item(geneva({ age: true, previous: true }), 'Two-level'), 'PE unlikely (0–5)');
+    assert.equal(item(geneva({ previous: true, legPain: true }), 'Two-level'), 'PE likely (6 or more)');
+    assert.match(item(geneva({ previous: true, legPain: true }), 'Simplified score')!, /^2 of 9: intermediate probability; PE unlikely \(0–2\)/);
+    assert.equal(item(geneva({ previous: true, legPain: true, hr: '5' }), 'Three-level'), 'High clinical probability', '3 + 3 + 5 = 11');
+    assert.equal(item(geneva({ previous: true, legPain: true, palpation: true }), 'Three-level'), 'Intermediate clinical probability', '10');
+    const allGeneva = geneva({ age: true, previous: true, surgery: true, cancer: true, legPain: true, haemoptysis: true, palpation: true, hr: '5' });
+    assert.equal(allGeneva.primary.value, '22');
+    assert.match(item(allGeneva, 'Simplified score')!, /^9 of 9: high probability; PE likely/);
+
+    assert.equal(item(get('spesi-calculator'), 'Risk of death within 30 days'), 'Low (0 points)');
+    assert.equal(get('spesi-calculator', { sbp: true }).interpretation.level, 'high');
+
+    assert.equal(get('sirs-criteria-calculator', { hr: true }).interpretation.level, 'normal');
+    assert.equal(get('sirs-criteria-calculator', { hr: true, wbc: true }).primary.value, '2 of 4');
+    assert.equal(get('sirs-criteria-calculator', { hr: true, wbc: true }).interpretation.level, 'caution');
+
+    assert.equal(item(get('padua-prediction-score-calculator', { cancer: true }), 'Risk of VTE'), 'Low (below 4)');
+    assert.equal(item(get('padua-prediction-score-calculator', { cancer: true, age: true }), 'Risk of VTE'), 'High (4 or more)');
+    const allPadua = Object.fromEntries(getCalculator('padua-prediction-score-calculator')!.inputs.map((i) => [i.id, true]));
+    assert.equal(get('padua-prediction-score-calculator', allPadua).primary.value, '20');
+
+    const ottawa = (values: Record<string, boolean>) => get('ottawa-ankle-rules-calculator', values).primary.value;
+    assert.equal(ottawa({ anklePain: true }), 'Not required');
+    assert.equal(ottawa({ lateral: true }), 'Not required', 'tenderness without pain in the zone');
+    assert.equal(ottawa({ anklePain: true, medial: true }), 'Ankle series');
+    assert.equal(ottawa({ footPain: true, weight: true }), 'Foot series');
+    assert.equal(ottawa({ footPain: true, navicular: true }), 'Foot series');
+    assert.equal(ottawa({ anklePain: true, footPain: true, weight: true }), 'Ankle and foot series');
+
+    assert.equal(get('canadian-ct-head-rule-calculator').primary.value, 'Not required');
+    assert.equal(get('canadian-ct-head-rule-calculator', { mechanism: true }).interpretation.level, 'caution');
+    assert.equal(get('canadian-ct-head-rule-calculator', { age: true, amnesia: true }).interpretation.level, 'high');
+    assert.equal(item(get('canadian-ct-head-rule-calculator', { age: true, amnesia: true }), 'High-risk findings'), '1 of 5');
+
+    const westley = (values: Record<string, string>) => item(get('westley-croup-score-calculator', values), 'Severity');
+    assert.equal(westley({ stridor: '2' }), 'Mild (0–2)');
+    assert.equal(westley({ stridor: '2', retractions: '1' }), 'Moderate (3–7)');
+    assert.equal(westley({ stridor: '2', retractions: '3', air: '2' }), 'Moderate (3–7)', '7');
+    assert.equal(westley({ cyanosis: '5', retractions: '3' }), 'Severe (8–11)');
+    assert.equal(westley({ cyanosis: '5', consciousness: '5', stridor: '1' }), 'Severe (8–11)', '11');
+    assert.equal(westley({ cyanosis: '5', consciousness: '5', stridor: '2' }), 'Impending respiratory failure (12–17)');
+
+    assert.equal(get('audit-c-calculator', { q1: '0', q2: '4', q3: '4' }).primary.value, '0', 'never drinks: questions 2 and 3 score 0');
+    assert.equal(item(get('audit-c-calculator', { q1: '2', q2: '1' }), 'Screen'), 'Negative (below 4)');
+    assert.equal(item(get('audit-c-calculator', { q1: '2', q2: '1', sex: 'female' }), 'Screen'), 'Positive (3 or more)');
+    assert.equal(item(get('audit-c-calculator', { q1: '4', q2: '4', q3: '4' }), 'Screen'), 'Positive (4 or more)');
+
+    const corrected = get('corrected-age-calculator', { birth: '2026-01-01', gaWeeks: '32', on: '2026-07-01' });
+    assert.equal(corrected.primary.label, 'Corrected age');
+    assert.equal(corrected.primary.value, '4 months 5 days');
+    assert.equal(item(corrected, 'Chronological age'), '6 months 0 days (25 weeks 6 days)');
+    const neonate = get('corrected-age-calculator', { birth: '2026-01-01', gaWeeks: '28', on: '2026-02-01' });
+    assert.equal(neonate.primary.label, 'Postmenstrual age');
+    assert.equal(neonate.primary.value, '32 weeks 3 days');
+    assert.match(neonate.interpretation.text, /26 Mar 2026/);
+    assert.match(get('corrected-age-calculator', { birth: '2026-01-01', gaWeeks: '39', on: '2026-03-01' }).interpretation.text, /^Born at term/);
+    assert.match(get('corrected-age-calculator', { birth: '2026-01-01', on: '2025-12-01' }).error, /before the date of birth/);
+    assert.match(get('corrected-age-calculator', { birth: '' }).error, /date of birth/);
+
+    assert.equal(get('mifflin-st-jeor-calculator').primary.value, '1,289');
+    assert.equal(get('urine-anion-gap-calculator').primary.value, '-30');
+    assert.equal(get('urine-anion-gap-calculator').interpretation.level, 'info');
+    assert.equal(get('urine-anion-gap-calculator', { na: '60', k: '40', cl: '90' }).interpretation.level, 'caution');
+
+    assert.equal(get('rox-index-calculator').primary.value, '5.48');
+    assert.equal(get('rox-index-calculator').interpretation.level, 'normal');
+    assert.equal(get('rox-index-calculator', { spo2: '88', fio2: '100', rr: '30', hours: '6' }).interpretation.level, 'high', '2.93 < 3.47');
+    assert.equal(get('rox-index-calculator', { spo2: '88', fio2: '100', rr: '30', hours: '2' }).interpretation.level, 'caution', '2.85 ≤ 2.93 < 4.88');
+    assert.match(get('rox-index-calculator', { fio2: '0.6' }).error, /between 21 and 100/, 'FiO₂ as a fraction is refused');
 });
 
 test('PHQ-9 and GAD-7: published wording, every band boundary, the item-9 safety prompt and the helpline', () => {

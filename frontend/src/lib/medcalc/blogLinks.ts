@@ -65,6 +65,18 @@ const RULES: [RegExp, string[]][] = [
     [/\b(normal distribution|z.scores?|standard normal)\b/, ['z-score-percentile-calculator']],
     [/\b(negative marking|guessing|elimination technique)\b/, ['negative-marking-guess-calculator']],
     [/\b(kappa|inter-?observer|inter-?rater|observer (variation|agreement|error))\b/, ['cohens-kappa-calculator']],
+    // 8.0 tools: after the older rules, so an article keeps the tools it already listed first.
+    [/\b(pulmonary embolism)\b/, ['revised-geneva-score-calculator', 'perc-rule-calculator', 'spesi-calculator']],
+    [/\b(thromboprophylaxis|vte prophylaxis|vte risk)\b/, ['padua-prediction-score-calculator']],
+    [/\b(sirs|systemic inflammatory response)\b/, ['sirs-criteria-calculator']],
+    [/\b(head injur\w*|head trauma|concussion|traumatic brain injur\w*)\b/, ['canadian-ct-head-rule-calculator']],
+    [/\b(ankle (sprains?|injur\w*|fractures?)|ottawa ankle)\b/, ['ottawa-ankle-rules-calculator']],
+    [/\b(croup|laryngotracheobronchitis)\b/, ['westley-croup-score-calculator']],
+    [/\b(preterm|prematurity|premature (babies|baby|infants?|birth))\b/, ['corrected-age-calculator']],
+    [/\b(alcohol use|alcohol misuse|alcohol dependence|alcoholism|alcohol use disorders?|hazardous drinking|binge drinking|audit-c)\b/, ['audit-c-calculator']],
+    [/\b(basal metabolic rate|bmr|resting energy expenditure|energy requirements?|calorie requirements?)\b/, ['mifflin-st-jeor-calculator']],
+    [/\b(renal tubular acidosis|rta|normal anion gap|non-anion gap|hyperchlor\w* (metabolic )?acidosis)\b/, ['urine-anion-gap-calculator']],
+    [/\b(high.flow nasal|hfnc|nasal high.flow)\b/, ['rox-index-calculator']],
 ];
 
 export interface BlogLinkInput {

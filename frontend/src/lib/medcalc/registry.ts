@@ -13,14 +13,14 @@ import type { CalcResult, CalculatorDef, CategoryId, Computed, InputDef, Level, 
 export type { CalculatorDef, CategoryId } from './types';
 
 export const CATEGORIES: { id: CategoryId; title: string; blurb: string }[] = [
-    { id: 'body', title: 'Body measurements', blurb: 'BMI with Indian cut-offs, body surface area, dosing weights and mid-parental height.' },
-    { id: 'pregnancy', title: 'Pregnancy dating', blurb: "Due date by Naegele's rule, gestational age and dating by crown–rump length." },
-    { id: 'labs', title: 'Labs & electrolytes', blurb: "Corrected calcium and sodium, anion gap, osmolality, Light's criteria, SAAG, Mentzer index, LDL, iron saturation, reticulocyte index and a unit converter." },
-    { id: 'respiratory', title: 'Blood gases & respiratory', blurb: "Winter's formula, the delta ratio, the A–a gradient and the P/F ratio (Berlin ARDS)." },
+    { id: 'body', title: 'Body measurements', blurb: 'BMI with Indian cut-offs, body surface area, dosing weights, mid-parental height and resting energy expenditure (Mifflin-St Jeor).' },
+    { id: 'pregnancy', title: 'Pregnancy & newborn dating', blurb: "Due date by Naegele's rule, gestational age, dating by crown–rump length and the corrected age of babies born preterm." },
+    { id: 'labs', title: 'Labs & electrolytes', blurb: "Corrected calcium and sodium, anion gap, urine anion gap, osmolality, Light's criteria, SAAG, Mentzer index, LDL, iron saturation, reticulocyte index and a unit converter." },
+    { id: 'respiratory', title: 'Blood gases & respiratory', blurb: "Winter's formula, the delta ratio, the A–a gradient, the P/F ratio (Berlin ARDS) and the ROX index for high-flow oxygen." },
     { id: 'kidney', title: 'Kidney function', blurb: 'eGFR (CKD-EPI 2021), Cockcroft-Gault creatinine clearance and fractional excretion (FENa, FEUrea).' },
     { id: 'cardio', title: 'Cardiovascular', blurb: 'MAP, QTc, ECG heart rate, HEART score, shock index, ankle–brachial index and atrial fibrillation risk scores.' },
-    { id: 'scores', title: 'Clinical scores', blurb: 'GCS, APGAR, Bishop, CURB-65, Wells, Centor, qSOFA, NEWS2, Alvarado, Ranson, BISAP, Glasgow–Blatchford, ABCD², RCRI, Child-Pugh, MELD, burns and pack-years.' },
-    { id: 'mental', title: 'Mental health screening', blurb: 'PHQ-9 for depression and GAD-7 for anxiety: free, validated questionnaires with their score bands and a safety prompt.' },
+    { id: 'scores', title: 'Clinical scores', blurb: 'GCS, APGAR, Bishop, CURB-65, Wells, revised Geneva, PERC, sPESI, Padua, SIRS, Centor, qSOFA, NEWS2, Alvarado, Ranson, BISAP, Glasgow–Blatchford, ABCD², RCRI, Child-Pugh, MELD, Ottawa ankle, Canadian CT head, Westley croup, burns and pack-years.' },
+    { id: 'mental', title: 'Mental health screening', blurb: 'PHQ-9 for depression, GAD-7 for anxiety and AUDIT-C for alcohol use: free, validated questionnaires with their score bands and a safety prompt.' },
     { id: 'biostat', title: 'Biostatistics & PSM', blurb: "Diagnostic tests, post-test probability, kappa, risk ratios, chi-square, confidence intervals, z-scores, sample size, herd immunity and vital statistics." },
     { id: 'study', title: 'Study tools', blurb: 'UPSC CMS score, whether to guess under negative marking, study plan, revision dates, countdown and a focus timer.' },
 ];
@@ -688,6 +688,150 @@ const burnsInputs: InputDef[] = BURN_REGIONS.map(([id, label, share]) => ({
     kind: 'select' as const, id, label: `${label} (${share}%)`,
     options: [{ value: '0', label: 'Not burnt' }, { value: '0.5', label: 'About half burnt' }, { value: '1', label: 'Entirely burnt' }],
 }));
+
+// ── 8.0: scores for interns, residents and MBBS students ─────────────────────
+
+const percInputs: InputDef[] = [
+    yes('age', 'Age 50 years or older'),
+    yes('hr', 'Heart rate 100/min or more'),
+    yes('sat', 'Oxygen saturation below 95% on room air'),
+    yes('leg', 'Unilateral leg swelling'),
+    yes('haemoptysis', 'Haemoptysis'),
+    yes('surgery', 'Surgery or trauma within the last 4 weeks', 1,
+        'As defined in the PERC studies: surgery or trauma that needed general (endotracheal) or epidural anaesthesia.'),
+    yes('previous', 'Previous DVT or pulmonary embolism'),
+    yes('hormones', 'Oestrogen use (oral contraceptive, hormone replacement or other oestrogen therapy)'),
+];
+
+const genevaInputs: InputDef[] = [
+    yes('age', 'Age over 65 years', 1),
+    yes('previous', 'Previous DVT or pulmonary embolism', 3),
+    yes('surgery', 'Surgery under general anaesthesia or a lower-limb fracture within the last month', 2),
+    yes('cancer', 'Active cancer (solid or haematological; active, or considered cured less than 1 year ago)', 2),
+    yes('legPain', 'Unilateral lower-limb pain', 3),
+    yes('haemoptysis', 'Haemoptysis', 2),
+    { kind: 'select', id: 'hr', label: 'Heart rate', options: [
+        { value: '0', label: 'Below 75/min' }, { value: '3', label: '75–94/min' }, { value: '5', label: '95/min or more' }] },
+    yes('palpation', 'Pain on deep venous palpation of the lower limb and unilateral oedema', 4),
+];
+
+const spesiInputs: InputDef[] = [
+    yes('age', 'Age over 80 years'),
+    yes('cancer', 'Cancer'),
+    yes('cardiopulmonary', 'Chronic cardiopulmonary disease (heart failure or chronic lung disease)'),
+    yes('hr', 'Heart rate 110/min or more'),
+    yes('sbp', 'Systolic blood pressure below 100 mmHg'),
+    yes('sat', 'Arterial oxyhaemoglobin saturation below 90%'),
+];
+
+const sirsInputs: InputDef[] = [
+    yes('temp', 'Temperature above 38 °C or below 36 °C'),
+    yes('hr', 'Heart rate above 90/min'),
+    yes('rr', 'Respiratory rate above 20/min, or PaCO₂ below 32 mmHg'),
+    yes('wbc', 'White cell count above 12,000/mm³ or below 4,000/mm³, or more than 10% immature (band) forms'),
+];
+
+const paduaInputs: InputDef[] = [
+    yes('cancer', 'Active cancer (local or distant metastases, or chemotherapy or radiotherapy in the previous 6 months)', 3),
+    yes('previous', 'Previous venous thromboembolism (excluding superficial vein thrombosis)', 3),
+    yes('mobility', 'Reduced mobility (bed rest with bathroom privileges for at least 3 days)', 3),
+    yes('thrombophilia', 'Known thrombophilic condition (e.g. antithrombin, protein C or S deficiency, factor V Leiden, prothrombin G20210A, antiphospholipid syndrome)', 3),
+    yes('trauma', 'Recent (within 1 month) trauma or surgery', 2),
+    yes('age', 'Age 70 years or older', 1),
+    yes('failure', 'Heart or respiratory failure', 1),
+    yes('miStroke', 'Acute myocardial infarction or ischaemic stroke', 1),
+    yes('infection', 'Acute infection or rheumatological disorder', 1),
+    yes('obesity', 'Obesity (BMI 30 or more)', 1),
+    yes('hormones', 'Ongoing hormonal treatment', 1),
+];
+
+const ottawaInputs: InputDef[] = [
+    yes('anklePain', 'Pain in the malleolar zone'),
+    yes('lateral', 'Bone tenderness at the posterior edge or tip of the lateral malleolus (lower 6 cm)'),
+    yes('medial', 'Bone tenderness at the posterior edge or tip of the medial malleolus (lower 6 cm)'),
+    yes('footPain', 'Pain in the midfoot zone'),
+    yes('fifth', 'Bone tenderness at the base of the fifth metatarsal'),
+    yes('navicular', 'Bone tenderness at the navicular'),
+    yes('weight', 'Unable to bear weight both immediately after the injury and when examined', 1,
+        'Unable to take four steps (two on each foot), whether or not limping.'),
+];
+
+const CT_HEAD_HIGH = ['gcs', 'fracture', 'basal', 'vomiting', 'age'];
+const CT_HEAD_MEDIUM = ['amnesia', 'mechanism'];
+const ctHeadInputs: InputDef[] = [
+    yes('gcs', 'GCS below 15 at 2 hours after the injury'),
+    yes('fracture', 'Suspected open or depressed skull fracture'),
+    yes('basal', "Any sign of basal skull fracture (haemotympanum, 'raccoon' eyes, CSF otorrhoea or rhinorrhoea, Battle's sign)"),
+    yes('vomiting', 'Vomiting two or more times'),
+    yes('age', 'Age 65 years or older'),
+    yes('amnesia', 'Amnesia for events before the impact of more than 30 minutes'),
+    yes('mechanism', 'Dangerous mechanism: pedestrian struck by a motor vehicle, occupant ejected from a motor vehicle, or fall from more than 3 feet or five stairs'),
+];
+
+const westleyInputs: InputDef[] = [
+    { kind: 'select', id: 'stridor', label: 'Stridor', options: [
+        { value: '0', label: '0 · None' }, { value: '1', label: '1 · With agitation' }, { value: '2', label: '2 · At rest' }] },
+    { kind: 'select', id: 'retractions', label: 'Chest wall retractions', options: [
+        { value: '0', label: '0 · None' }, { value: '1', label: '1 · Mild' }, { value: '2', label: '2 · Moderate' }, { value: '3', label: '3 · Severe' }] },
+    { kind: 'select', id: 'air', label: 'Air entry', options: [
+        { value: '0', label: '0 · Normal' }, { value: '1', label: '1 · Decreased' }, { value: '2', label: '2 · Markedly decreased' }] },
+    { kind: 'select', id: 'cyanosis', label: 'Cyanosis', options: [
+        { value: '0', label: '0 · None' }, { value: '4', label: '4 · With agitation' }, { value: '5', label: '5 · At rest' }] },
+    { kind: 'select', id: 'consciousness', label: 'Level of consciousness', options: [
+        { value: '0', label: '0 · Normal (including asleep)' }, { value: '5', label: '5 · Disoriented' }] },
+];
+
+const auditCInputs: InputDef[] = [
+    { kind: 'select', id: 'q1', label: 'How often do you have a drink containing alcohol?', options: [
+        { value: '0', label: 'Never' }, { value: '1', label: 'Monthly or less' }, { value: '2', label: '2 to 4 times a month' },
+        { value: '3', label: '2 to 3 times a week' }, { value: '4', label: '4 or more times a week' }] },
+    { kind: 'select', id: 'q2', label: 'How many drinks containing alcohol do you have on a typical day when you are drinking?', options: [
+        { value: '0', label: '1 or 2' }, { value: '1', label: '3 or 4' }, { value: '2', label: '5 or 6' },
+        { value: '3', label: '7, 8 or 9' }, { value: '4', label: '10 or more' }],
+      help: 'A "drink" is a standard drink; the WHO AUDIT manual uses 10 g of pure alcohol.' },
+    { kind: 'select', id: 'q3', label: 'How often do you have six or more drinks on one occasion?', options: [
+        { value: '0', label: 'Never' }, { value: '1', label: 'Less than monthly' }, { value: '2', label: 'Monthly' },
+        { value: '3', label: 'Weekly' }, { value: '4', label: 'Daily or almost daily' }] },
+    sexInput,
+];
+
+const correctedAgeInputs: InputDef[] = [
+    { kind: 'date', id: 'birth', label: 'Date of birth' },
+    { kind: 'number', id: 'gaWeeks', label: 'Gestational age at birth (completed weeks)', unit: 'weeks', min: 22, max: 42, step: 1 },
+    { kind: 'number', id: 'gaDays', label: 'Plus days', unit: 'days', min: 0, max: 6, step: 1, optional: true },
+    { kind: 'date', id: 'on', label: 'Age on (date)', optional: true, help: 'Leave empty for today.' },
+];
+
+const mifflinInputs: InputDef[] = [
+    { kind: 'number', id: 'weight', label: 'Weight', unit: 'kg', min: 20, max: 300, step: 0.1 },
+    { kind: 'number', id: 'height', label: 'Height', unit: 'cm', min: 100, max: 250, step: 0.1 },
+    { kind: 'number', id: 'age', label: 'Age', unit: 'years', min: 18, max: 100, step: 1 },
+    sexInput,
+];
+
+const uagInputs: InputDef[] = [
+    { kind: 'number', id: 'na', label: 'Urine sodium', unit: 'mEq/L', min: 0, max: 300, step: 1 },
+    { kind: 'number', id: 'k', label: 'Urine potassium', unit: 'mEq/L', min: 0, max: 300, step: 1 },
+    { kind: 'number', id: 'cl', label: 'Urine chloride', unit: 'mEq/L', min: 0, max: 400, step: 1 },
+];
+
+const roxInputs: InputDef[] = [
+    { kind: 'number', id: 'spo2', label: 'SpO₂', unit: '%', min: 50, max: 100, step: 1 },
+    { kind: 'number', id: 'fio2', label: 'FiO₂', unit: '%', min: 21, max: 100, step: 1, help: 'As a percentage: 60% is entered as 60.' },
+    { kind: 'number', id: 'rr', label: 'Respiratory rate', unit: 'breaths/min', min: 4, max: 80, step: 1 },
+    { kind: 'select', id: 'hours', label: 'Time since high-flow nasal oxygen was started', options: [
+        { value: '2', label: '2 hours' }, { value: '6', label: '6 hours' }, { value: '12', label: '12 hours' }, { value: 'other', label: 'Another time' }] },
+];
+/** ROX values below these at 2, 6 and 12 hours predicted failure of high-flow oxygen (Roca 2019); 4.88 or more, success. */
+const ROX_FAILURE: Record<string, number> = { '2': 2.85, '6': 3.47, '12': 3.85 };
+
+const PRACTICE_MEDICINE = { label: 'Practise medicine PYQs', href: '/questions?exam=cms&subject=general-medicine' };
+const PRACTICE_SURGERY = { label: 'Practise surgery PYQs', href: '/questions?exam=cms&subject=surgery' };
+const PRACTICE_PAEDIATRICS = { label: 'Practise paediatrics PYQs', href: '/questions?exam=cms&subject=paediatrics' };
+const PRACTICE_PSM = { label: 'Practise PSM PYQs', href: '/questions?exam=cms&subject=psm' };
+
+const monthsDays = (a: { months: number; days: number }) =>
+    `${a.months} month${a.months === 1 ? '' : 's'} ${a.days} day${a.days === 1 ? '' : 's'}`;
 
 export const CALCULATORS: CalculatorDef[] = [
     {
@@ -3107,8 +3251,600 @@ export const CALCULATORS: CalculatorDef[] = [
             { q: 'What GAD-7 score needs further evaluation?', a: 'A score of 10 or more. Scores of 5, 10 and 15 mark mild, moderate and severe anxiety.' },
             { q: 'Can the GAD-7 diagnose an anxiety disorder?', a: 'No. It is a screening and severity questionnaire; the diagnosis needs a clinical assessment.' },
         ],
-        related: ['phq-9-calculator'],
+        related: ['phq-9-calculator', 'audit-c-calculator'],
         practice: { label: 'Practise medicine PYQs', href: '/questions?exam=cms&subject=general-medicine' },
+    },
+    {
+        slug: 'audit-c-calculator',
+        title: 'AUDIT-C alcohol screening calculator',
+        category: 'mental',
+        summary: 'AUDIT-C: the three alcohol consumption questions of the WHO AUDIT, scored 0–12, with the screening cut-offs for men and women.',
+        keywords: ['AUDIT-C', 'AUDIT-C calculator', 'alcohol screening', 'Alcohol Use Disorders Identification Test', 'hazardous drinking'],
+        inputs: auditCInputs,
+        defaults: { q1: '0', q2: '0', q3: '0', sex: 'male' },
+        compute: (v) => {
+            const never = str(v, 'q1') === '0';
+            const score = never ? 0 : scorePoints(auditCInputs, v);
+            const cut = sexOf(v) === 'female' ? 3 : 4;
+            const positive = score >= cut;
+            return {
+                primary: { label: 'AUDIT-C score', value: fmt(score, 0), unit: 'of 12' },
+                items: [{ label: 'Screen', value: positive ? `Positive (${cut} or more)` : `Negative (below ${cut})` }],
+                interpretation: positive
+                    ? { level: 'caution', text: 'Positive screen for hazardous drinking or an alcohol use disorder: the next step is a fuller assessment, such as the 10-item AUDIT and a clinical interview.' }
+                    : { level: 'normal', text: 'Negative screen.' },
+                notes: [...(never ? ['Questions 2 and 3 score 0 for someone who never drinks.'] : []), SCREEN_NOTE],
+            };
+        },
+        formula: ['AUDIT-C = questions 1–3 of the WHO AUDIT (how often, how many on a typical day, how often six or more), each 0–4; range 0–12'],
+        interpretation: [
+            'A positive screen is 4 or more for men and 3 or more for women; higher scores make alcohol-related harm more likely.',
+            'The full 10-item AUDIT adds questions on dependence and alcohol-related harm, and places a person in one of four risk zones.',
+        ],
+        limitations: [
+            'A "drink" is a standard drink, whose alcohol content differs between countries; the WHO AUDIT manual uses 10 g of pure alcohol.',
+            'The cut-offs come mainly from studies in United States primary care; other populations may need different ones.',
+            EDU,
+        ],
+        references: [
+            { text: 'Bush K, Kivlahan DR, McDonell MB, Fihn SD, Bradley KA. The AUDIT alcohol consumption questions (AUDIT-C): an effective brief screening test for problem drinking. Arch Intern Med. 1998;158(16):1789-1795.', pubmed: 'The AUDIT alcohol consumption questions (AUDIT-C): an effective brief screening test for problem drinking' },
+            { text: 'Bradley KA, DeBenedetti AF, Volk RJ, Williams EC, Frank D, Kivlahan DR. AUDIT-C as a brief screen for alcohol misuse in primary care. Alcohol Clin Exp Res. 2007;31(7):1208-1217.', pubmed: 'AUDIT-C as a brief screen for alcohol misuse in primary care' },
+            { text: 'Babor TF, Higgins-Biddle JC, Saunders JB, Monteiro MG. AUDIT: the Alcohol Use Disorders Identification Test. Guidelines for use in primary care. 2nd ed. World Health Organization; 2001.', url: 'https://www.who.int/publications/i/item/WHO-MSD-MSB-01.6a' },
+        ],
+        faqs: [
+            { q: 'What AUDIT-C score is positive?', a: '4 or more for men and 3 or more for women with the commonly used cut-offs. A positive screen needs a fuller assessment, not a diagnosis.' },
+            { q: 'What is the difference between AUDIT and AUDIT-C?', a: 'AUDIT-C is the first three questions of the 10-item WHO AUDIT, about how much and how often a person drinks. The full AUDIT also asks about dependence and alcohol-related harm.' },
+        ],
+        related: ['phq-9-calculator', 'gad-7-calculator', 'pack-years-calculator'],
+        practice: PRACTICE_MEDICINE,
+    },
+    {
+        slug: 'perc-rule-calculator',
+        title: 'PERC rule for pulmonary embolism calculator',
+        category: 'scores',
+        summary: 'Pulmonary Embolism Rule-out Criteria: eight findings that, all absent in a patient already at low pre-test probability, rule out PE without a D-dimer.',
+        keywords: ['PERC rule', 'pulmonary embolism rule-out criteria', 'PERC calculator', 'rule out PE', 'PE D-dimer'],
+        inputs: percInputs,
+        defaults: {},
+        compute: (v) => {
+            const present = percInputs.filter((i) => flag(v, i.id));
+            const negative = present.length === 0;
+            return {
+                primary: { label: 'PERC', value: negative ? 'Negative' : 'Positive' },
+                items: [
+                    { label: 'Criteria present', value: `${present.length} of 8` },
+                    ...(present.length ? [{ label: 'Present', value: present.map((i) => i.label).join('; ') }] : []),
+                ],
+                interpretation: negative
+                    ? { level: 'normal', text: "PERC negative: all eight criteria are absent. Only when the clinician's pre-test probability is already low (below 15%) does this rule out PE without a D-dimer test." }
+                    : { level: 'caution', text: 'PERC positive: the rule cannot rule out PE. The usual pathway follows: a probability score (Wells or Geneva) with D-dimer or imaging.' },
+            };
+        },
+        formula: ['PERC negative = none of: age ≥ 50 · heart rate ≥ 100/min · SpO₂ < 95% · unilateral leg swelling · haemoptysis · surgery or trauma ≤ 4 weeks · previous DVT or PE · oestrogen use'],
+        interpretation: [
+            "The rule is used only after the clinician judges the pre-test probability of PE to be low (below 15%).",
+            'In that group, PERC negative means the probability of PE is low enough that no D-dimer or imaging is needed; any positive criterion means the usual work-up continues.',
+            'In the PROPER randomised trial (France, 2018), a PERC-based strategy in low-risk emergency patients was non-inferior to usual care for thromboembolic events at 3 months.',
+        ],
+        limitations: [
+            'Not for patients with an intermediate or high pre-test probability: a negative rule does not exclude PE in them.',
+            'Derived and validated in emergency department patients; how well it works depends on how common PE is in the population.',
+            EDU,
+        ],
+        references: [
+            { text: 'Kline JA, Mitchell AM, Kabrhel C, Richman PB, Courtney DM. Clinical criteria to prevent unnecessary diagnostic testing in emergency department patients with suspected pulmonary embolism. J Thromb Haemost. 2004;2(8):1247-1255.', pubmed: 'Clinical criteria to prevent unnecessary diagnostic testing in emergency department patients with suspected pulmonary embolism' },
+            { text: 'Kline JA, Courtney DM, Kabrhel C, et al. Prospective multicenter evaluation of the pulmonary embolism rule-out criteria. J Thromb Haemost. 2008;6(5):772-780.', pubmed: 'Prospective multicenter evaluation of the pulmonary embolism rule-out criteria' },
+            { text: 'Freund Y, Cachanado M, Aubry A, et al. Effect of the Pulmonary Embolism Rule-Out Criteria on subsequent thromboembolic events among low-risk emergency department patients: the PROPER randomized clinical trial. JAMA. 2018;319(6):559-566.', pubmed: 'Effect of the Pulmonary Embolism Rule-Out Criteria on Subsequent Thromboembolic Events Among Low-Risk Emergency Department Patients' },
+        ],
+        faqs: [
+            { q: 'When can the PERC rule be used?', a: 'Only when the clinician already judges the probability of PE to be low (below 15%). If all eight criteria are then absent, PE is considered ruled out without a D-dimer.' },
+            { q: 'Is PERC the same as the Wells score?', a: 'No. The Wells and Geneva scores estimate the probability of PE; PERC is a rule-out tool for patients already judged to be at low risk.' },
+        ],
+        related: ['wells-score-pe-calculator', 'revised-geneva-score-calculator', 'spesi-calculator'],
+        practice: PRACTICE_MEDICINE,
+    },
+    {
+        slug: 'revised-geneva-score-calculator',
+        title: 'Revised Geneva score for pulmonary embolism calculator',
+        category: 'scores',
+        summary: 'Revised Geneva score for the clinical probability of pulmonary embolism, with the simplified version and the three-level and two-level readings.',
+        keywords: ['revised Geneva score', 'Geneva score PE', 'simplified Geneva score', 'pulmonary embolism probability'],
+        inputs: genevaInputs,
+        defaults: { hr: '0' },
+        compute: (v) => {
+            const score = scorePoints(genevaInputs, v);
+            const hr = str(v, 'hr');
+            const simplified = genevaInputs.filter((i) => i.kind === 'toggle' && flag(v, i.id)).length + (hr === '5' ? 2 : hr === '3' ? 1 : 0);
+            const three = score <= 3 ? 'Low' : score <= 10 ? 'Intermediate' : 'High';
+            const threeSimplified = simplified <= 1 ? 'low' : simplified <= 4 ? 'intermediate' : 'high';
+            return {
+                primary: { label: 'Revised Geneva score', value: fmt(score, 0), unit: 'of 22' },
+                items: [
+                    { label: 'Three-level', value: `${three} clinical probability` },
+                    { label: 'Two-level', value: score <= 5 ? 'PE unlikely (0–5)' : 'PE likely (6 or more)' },
+                    { label: 'Simplified score', value: `${simplified} of 9: ${threeSimplified} probability; ${simplified <= 2 ? 'PE unlikely (0–2)' : 'PE likely (3 or more)'}` },
+                ],
+                interpretation: { level: three === 'High' ? 'high' : three === 'Intermediate' ? 'caution' : 'normal', text: `${three} clinical probability of PE.` },
+            };
+        },
+        formula: [
+            'Age > 65 y 1 · previous DVT or PE 3 · surgery under general anaesthesia or lower-limb fracture ≤ 1 month 2 · active cancer 2 · unilateral lower-limb pain 3 · haemoptysis 2 · heart rate 75–94/min 3 or ≥ 95/min 5 · pain on deep venous palpation with unilateral oedema 4',
+            'Simplified version: every item 1 point, except heart rate ≥ 95/min, 2 points',
+        ],
+        interpretation: [
+            'Revised score: 0–3 low, 4–10 intermediate, 11 or more high clinical probability; as two levels, 0–5 PE unlikely and 6 or more PE likely.',
+            'Simplified score: 0–1 low, 2–4 intermediate, 5 or more high; as two levels, 0–2 PE unlikely and 3 or more PE likely.',
+            'In the validation set of the original study, PE was confirmed in about 8%, 28% and 74% of the low, intermediate and high groups.',
+        ],
+        limitations: [
+            'Uses only objective items, unlike the Wells score, which includes the judgement that PE is the most likely diagnosis.',
+            'A low or "unlikely" result is combined with a D-dimer test; on its own it does not exclude PE.',
+            EDU,
+        ],
+        references: [
+            { text: 'Le Gal G, Righini M, Roy PM, et al. Prediction of pulmonary embolism in the emergency department: the revised Geneva score. Ann Intern Med. 2006;144(3):165-171.', pubmed: 'Prediction of pulmonary embolism in the emergency department: the revised Geneva score' },
+            { text: 'Klok FA, Mos IC, Nijkeuter M, et al. Simplification of the revised Geneva score for assessing clinical probability of pulmonary embolism. Arch Intern Med. 2008;168(19):2131-2136.', pubmed: 'Simplification of the revised Geneva score for assessing clinical probability of pulmonary embolism' },
+            { text: 'Konstantinides SV, Meyer G, Becattini C, et al. 2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism developed in collaboration with the European Respiratory Society (ERS). Eur Heart J. 2020;41(4):543-603.', pubmed: '2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism' },
+        ],
+        faqs: [
+            { q: 'What is the difference between the Wells and revised Geneva scores?', a: "Both estimate the clinical probability of PE. The revised Geneva score uses only objective findings, while the Wells score includes the clinician's judgement that PE is the most likely diagnosis." },
+            { q: 'What is the simplified revised Geneva score?', a: 'A version in which every item counts 1 point (a heart rate of 95/min or more counts 2). PE is "unlikely" at 0–2 and "likely" at 3 or more.' },
+        ],
+        related: ['wells-score-pe-calculator', 'perc-rule-calculator', 'spesi-calculator'],
+        practice: PRACTICE_MEDICINE,
+    },
+    {
+        slug: 'spesi-calculator',
+        title: 'sPESI: simplified pulmonary embolism severity index',
+        category: 'scores',
+        summary: 'Simplified PESI for acute pulmonary embolism: six items, one point each; 0 points means a low risk of death within 30 days.',
+        keywords: ['sPESI', 'simplified PESI', 'pulmonary embolism severity index', 'PE prognosis', 'PE risk stratification'],
+        inputs: spesiInputs,
+        defaults: {},
+        compute: (v) => {
+            const score = scorePoints(spesiInputs, v);
+            return {
+                primary: { label: 'sPESI', value: fmt(score, 0), unit: 'of 6' },
+                items: [{ label: 'Risk of death within 30 days', value: score === 0 ? 'Low (0 points)' : 'High (1 point or more)' }],
+                interpretation: score === 0
+                    ? { level: 'normal', text: 'Low risk of death within 30 days (0 points).' }
+                    : { level: 'high', text: 'Not low risk: 1 point or more.' },
+                notes: ['The ESC 2019 guideline combines PESI or sPESI with right-ventricular imaging and troponin to classify the early risk of death.'],
+            };
+        },
+        formula: ['One point each: age > 80 y · cancer · chronic heart failure or chronic lung disease · heart rate ≥ 110/min · systolic BP < 100 mmHg · arterial oxyhaemoglobin saturation < 90%'],
+        interpretation: [
+            '0 points: low risk; 1 point or more: high risk of death within 30 days.',
+            'In the derivation study, 30-day mortality was 1.0% in the low-risk group and 10.9% in the high-risk group.',
+        ],
+        limitations: [
+            'For patients with confirmed acute PE; it is not a diagnostic score.',
+            'A prognostic score only: decisions also depend on blood pressure, right-ventricular function and biomarkers.',
+            EDU,
+        ],
+        references: [
+            { text: 'Jiménez D, Aujesky D, Moores L, et al. Simplification of the pulmonary embolism severity index for prognostication in patients with acute symptomatic pulmonary embolism. Arch Intern Med. 2010;170(15):1383-1389.', pubmed: 'Simplification of the pulmonary embolism severity index for prognostication in patients with acute symptomatic pulmonary embolism' },
+            { text: 'Konstantinides SV, Meyer G, Becattini C, et al. 2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism developed in collaboration with the European Respiratory Society (ERS). Eur Heart J. 2020;41(4):543-603.', pubmed: '2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism' },
+        ],
+        faqs: [
+            { q: 'What is the difference between PESI and sPESI?', a: 'The original PESI has 11 weighted items and five risk classes; sPESI keeps six items, one point each, and splits patients into low risk (0) and high risk (1 or more).' },
+            { q: 'Does a sPESI of 0 mean the embolism is mild?', a: 'It means a low risk of death within 30 days in the studies. The overall risk class also depends on blood pressure, right-ventricular function and troponin.' },
+        ],
+        related: ['revised-geneva-score-calculator', 'wells-score-pe-calculator', 'shock-index-calculator'],
+        practice: PRACTICE_MEDICINE,
+    },
+    {
+        slug: 'sirs-criteria-calculator',
+        title: 'SIRS criteria calculator',
+        category: 'scores',
+        summary: 'Systemic inflammatory response syndrome criteria (ACCP/SCCM 1992): temperature, heart rate, respiration and white cell count; two or more meet SIRS.',
+        keywords: ['SIRS criteria', 'systemic inflammatory response syndrome', 'SIRS calculator', 'sepsis criteria'],
+        inputs: sirsInputs,
+        defaults: {},
+        compute: (v) => {
+            const n = scorePoints(sirsInputs, v);
+            return {
+                primary: { label: 'SIRS criteria met', value: `${n} of 4` },
+                interpretation: n >= 2
+                    ? { level: 'caution', text: 'SIRS: two or more criteria are met.' }
+                    : { level: 'normal', text: 'Fewer than two criteria: SIRS is not met.' },
+                notes: ['Sepsis-3 (2016) defines sepsis by organ dysfunction (a SOFA score rise of 2 or more), not by SIRS; qSOFA is a bedside prompt.'],
+            };
+        },
+        formula: ['SIRS = 2 or more of: temperature > 38 °C or < 36 °C · heart rate > 90/min · respiratory rate > 20/min or PaCO₂ < 32 mmHg · WBC > 12,000/mm³, < 4,000/mm³ or > 10% band forms'],
+        interpretation: [
+            'Two or more criteria meet the 1992 definition of SIRS; in that definition, SIRS caused by infection was called sepsis.',
+            'The Third International Consensus (Sepsis-3, 2016) replaced it: sepsis is life-threatening organ dysfunction caused by a dysregulated host response to infection.',
+        ],
+        limitations: [
+            'SIRS is common in hospital patients without infection, and some patients with sepsis do not meet it: it is neither specific nor fully sensitive.',
+            EDU,
+        ],
+        references: [
+            { text: 'Bone RC, Balk RA, Cerra FB, et al. Definitions for sepsis and organ failure and guidelines for the use of innovative therapies in sepsis. The ACCP/SCCM Consensus Conference Committee. Chest. 1992;101(6):1644-1655.', pubmed: 'Definitions for sepsis and organ failure and guidelines for the use of innovative therapies in sepsis' },
+            { text: 'Singer M, Deutschman CS, Seymour CW, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA. 2016;315(8):801-810.', pubmed: 'The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3)' },
+        ],
+        faqs: [
+            { q: 'Is SIRS still used to define sepsis?', a: 'No. Since Sepsis-3 (2016), sepsis is defined by organ dysfunction. The SIRS criteria are still widely taught and asked in exams.' },
+            { q: 'What are the four SIRS criteria?', a: 'Temperature above 38 °C or below 36 °C; heart rate above 90/min; respiratory rate above 20/min or PaCO₂ below 32 mmHg; white cell count above 12,000 or below 4,000/mm³, or more than 10% band forms.' },
+        ],
+        related: ['qsofa-calculator', 'news2-calculator', 'shock-index-calculator'],
+        practice: PRACTICE_MEDICINE,
+    },
+    {
+        slug: 'padua-prediction-score-calculator',
+        title: 'Padua prediction score for VTE risk calculator',
+        category: 'scores',
+        summary: 'Padua prediction score: the risk of venous thromboembolism in hospitalised medical patients; 4 points or more means high risk.',
+        keywords: ['Padua score', 'Padua prediction score', 'VTE risk assessment', 'thromboprophylaxis risk', 'medical inpatients VTE'],
+        inputs: paduaInputs,
+        defaults: {},
+        compute: (v) => {
+            const score = scorePoints(paduaInputs, v);
+            const high = score >= 4;
+            return {
+                primary: { label: 'Padua score', value: fmt(score, 0), unit: 'of 20' },
+                items: [{ label: 'Risk of VTE', value: high ? 'High (4 or more)' : 'Low (below 4)' }],
+                interpretation: { level: high ? 'high' : 'normal', text: high ? 'High risk of venous thromboembolism.' : 'Low risk of venous thromboembolism.' },
+            };
+        },
+        formula: ['Active cancer 3 · previous VTE 3 · reduced mobility 3 · known thrombophilia 3 · trauma or surgery ≤ 1 month 2 · age ≥ 70 1 · heart or respiratory failure 1 · acute MI or ischaemic stroke 1 · acute infection or rheumatological disorder 1 · BMI ≥ 30 1 · hormonal treatment 1'],
+        interpretation: [
+            '4 points or more: high risk; below 4: low risk.',
+            'In the derivation cohort, VTE occurred in 11.0% of high-risk patients who did not receive prophylaxis and in 0.3% of low-risk patients.',
+        ],
+        limitations: [
+            'Built for adult medical (not surgical) inpatients.',
+            'Bleeding risk is assessed separately before any decision about prophylaxis.',
+            EDU,
+        ],
+        references: [
+            { text: 'Barbar S, Noventa F, Rossetto V, et al. A risk assessment model for the identification of hospitalized medical patients at risk for venous thromboembolism: the Padua Prediction Score. J Thromb Haemost. 2010;8(11):2450-2457.', pubmed: 'A risk assessment model for the identification of hospitalized medical patients at risk for venous thromboembolism: the Padua Prediction Score' },
+            { text: 'Kahn SR, Lim W, Dunn AS, et al. Prevention of VTE in nonsurgical patients: Antithrombotic Therapy and Prevention of Thrombosis, 9th ed: American College of Chest Physicians Evidence-Based Clinical Practice Guidelines. Chest. 2012;141(2 Suppl):e195S-e226S.', pubmed: 'Prevention of VTE in nonsurgical patients Antithrombotic Therapy and Prevention of Thrombosis 9th ed' },
+        ],
+        faqs: [
+            { q: 'What Padua score is high risk?', a: '4 points or more. The score has 11 items; active cancer, previous VTE, reduced mobility and a known thrombophilia carry 3 points each.' },
+            { q: 'Is the Padua score used for surgical patients?', a: 'No. It was built for hospitalised medical patients; surgical patients are assessed with other tools, such as the Caprini score.' },
+        ],
+        related: ['wells-score-dvt-calculator', 'wells-score-pe-calculator', 'bmi-calculator'],
+        practice: PRACTICE_MEDICINE,
+    },
+    {
+        slug: 'ottawa-ankle-rules-calculator',
+        title: 'Ottawa ankle rules calculator',
+        category: 'scores',
+        summary: 'Ottawa ankle and foot rules: which ankle and midfoot injuries need an X-ray, from bone tenderness and the ability to bear weight.',
+        keywords: ['Ottawa ankle rules', 'Ottawa foot rules', 'ankle X-ray rule', 'ankle sprain fracture', 'ankle injury'],
+        inputs: ottawaInputs,
+        defaults: {},
+        compute: (v) => {
+            const weight = flag(v, 'weight');
+            const ankle = flag(v, 'anklePain') && (flag(v, 'lateral') || flag(v, 'medial') || weight);
+            const foot = flag(v, 'footPain') && (flag(v, 'fifth') || flag(v, 'navicular') || weight);
+            return {
+                primary: { label: 'X-ray by the rules', value: ankle && foot ? 'Ankle and foot series' : ankle ? 'Ankle series' : foot ? 'Foot series' : 'Not required' },
+                items: [
+                    { label: 'Ankle X-ray series', value: ankle ? 'Indicated' : 'Not indicated' },
+                    { label: 'Foot X-ray series', value: foot ? 'Indicated' : 'Not indicated' },
+                ],
+                interpretation: ankle || foot
+                    ? { level: 'caution', text: 'The rules call for an X-ray of the zone marked "Indicated".' }
+                    : { level: 'normal', text: 'The rules do not call for an X-ray.' },
+            };
+        },
+        formula: [
+            'Ankle series if pain in the malleolar zone and any of: bone tenderness at the posterior edge or tip of the lateral malleolus (lower 6 cm) · the same at the medial malleolus · inability to bear weight both immediately and when examined',
+            'Foot series if pain in the midfoot zone and any of: bone tenderness at the base of the fifth metatarsal · bone tenderness at the navicular · inability to bear weight both immediately and when examined',
+        ],
+        interpretation: [
+            '"Unable to bear weight" means unable to take four steps (two on each foot), whether or not limping.',
+            'The rules were built to be highly sensitive: when they call for no X-ray, a clinically important fracture is very unlikely.',
+        ],
+        limitations: [
+            'Derived in adults; children are assessed with approaches validated for them.',
+            'Unreliable when the examination is: intoxication, head injury, multiple painful injuries or reduced sensation in the legs.',
+            EDU,
+        ],
+        references: [
+            { text: 'Stiell IG, Greenberg GH, McKnight RD, Nair RC, McDowell I, Worthington JR. A study to develop clinical decision rules for the use of radiography in acute ankle injuries. Ann Emerg Med. 1992;21(4):384-390.', pubmed: 'A study to develop clinical decision rules for the use of radiography in acute ankle injuries' },
+            { text: 'Stiell IG, Greenberg GH, McKnight RD, et al. Decision rules for the use of radiography in acute ankle injuries. Refinement and prospective validation. JAMA. 1993;269(9):1127-1132.', pubmed: 'Decision rules for the use of radiography in acute ankle injuries. Refinement and prospective validation' },
+            { text: 'Bachmann LM, Kolb E, Koller MT, Steurer J, ter Riet G. Accuracy of Ottawa ankle rules to exclude fractures of the ankle and mid-foot: systematic review. BMJ. 2003;326(7386):417.', pubmed: 'Accuracy of Ottawa ankle rules to exclude fractures of the ankle and mid-foot: systematic review' },
+        ],
+        faqs: [
+            { q: 'What are the Ottawa ankle rules?', a: 'An ankle X-ray is needed only with pain in the malleolar zone plus bone tenderness at the back edge or tip of either malleolus, or inability to bear weight; a foot X-ray only with midfoot pain plus tenderness at the fifth metatarsal base or the navicular, or inability to bear weight.' },
+            { q: 'What does "unable to bear weight" mean in the rules?', a: 'Unable to take four steps, two on each foot, both immediately after the injury and when examined, even with a limp.' },
+        ],
+        related: ['canadian-ct-head-rule-calculator', 'glasgow-coma-scale-calculator'],
+        practice: PRACTICE_SURGERY,
+    },
+    {
+        slug: 'canadian-ct-head-rule-calculator',
+        title: 'Canadian CT head rule calculator',
+        category: 'scores',
+        summary: 'Canadian CT Head Rule for adults with minor head injury: five high-risk and two medium-risk findings that call for a CT scan.',
+        keywords: ['Canadian CT head rule', 'CT head rule', 'minor head injury CT', 'head injury imaging', 'CCHR'],
+        inputs: ctHeadInputs,
+        defaults: {},
+        compute: (v) => {
+            const high = CT_HEAD_HIGH.filter((id) => flag(v, id)).length;
+            const medium = CT_HEAD_MEDIUM.filter((id) => flag(v, id)).length;
+            return {
+                primary: { label: 'CT by the rule', value: high + medium > 0 ? 'Indicated' : 'Not required' },
+                items: [
+                    { label: 'High-risk findings', value: `${high} of 5` },
+                    { label: 'Medium-risk findings', value: `${medium} of 2` },
+                ],
+                interpretation: high
+                    ? { level: 'high', text: 'High risk (of needing neurosurgical intervention): the rule calls for a CT scan.' }
+                    : medium
+                        ? { level: 'caution', text: 'Medium risk (of brain injury on CT): the rule calls for a CT scan.' }
+                        : { level: 'normal', text: 'No high-risk or medium-risk finding: the rule does not call for a CT scan.' },
+            };
+        },
+        formula: [
+            'High risk: GCS < 15 at 2 h · suspected open or depressed skull fracture · any sign of basal skull fracture · vomiting ≥ 2 times · age ≥ 65',
+            'Medium risk: amnesia before the impact > 30 min · dangerous mechanism',
+        ],
+        interpretation: [
+            'A high-risk finding means a risk of needing neurosurgical intervention; a medium-risk finding means a risk of clinically important brain injury on CT.',
+            'In the derivation study, the high-risk findings were 100% sensitive for the need for neurosurgical intervention, and the whole rule 98.4% sensitive for clinically important brain injury.',
+        ],
+        limitations: [
+            'Only for patients aged 16 or more with minor head injury: a GCS of 13–15 after witnessed loss of consciousness, definite amnesia or witnessed disorientation.',
+            'Not for patients on anticoagulants or with a bleeding disorder, or with an obvious open skull fracture.',
+            'National guidance differs; NICE, for example, uses its own criteria.',
+            EDU,
+        ],
+        references: [
+            { text: 'Stiell IG, Wells GA, Vandemheen K, et al. The Canadian CT Head Rule for patients with minor head injury. Lancet. 2001;357(9266):1391-1396.', pubmed: 'The Canadian CT Head Rule for patients with minor head injury' },
+            { text: 'Stiell IG, Clement CM, Rowe BH, et al. Comparison of the Canadian CT Head Rule and the New Orleans Criteria in patients with minor head injury. JAMA. 2005;294(12):1511-1518.', pubmed: 'Comparison of the Canadian CT Head Rule and the New Orleans Criteria in patients with minor head injury' },
+        ],
+        faqs: [
+            { q: 'Who is the Canadian CT head rule for?', a: 'Patients aged 16 or more with minor head injury: a GCS of 13–15 after witnessed loss of consciousness, definite amnesia or witnessed disorientation. It does not apply to patients on anticoagulants.' },
+            { q: 'What are the high-risk findings?', a: 'A GCS below 15 two hours after the injury, a suspected open or depressed skull fracture, any sign of basal skull fracture, vomiting twice or more, and age 65 or more.' },
+        ],
+        related: ['glasgow-coma-scale-calculator', 'ottawa-ankle-rules-calculator'],
+        practice: PRACTICE_SURGERY,
+    },
+    {
+        slug: 'westley-croup-score-calculator',
+        title: 'Westley croup score calculator',
+        category: 'scores',
+        summary: 'Westley croup score from stridor, retractions, air entry, cyanosis and consciousness, with the mild, moderate, severe and impending failure bands.',
+        keywords: ['Westley croup score', 'croup severity', 'croup score', 'laryngotracheobronchitis', 'stridor in children'],
+        inputs: westleyInputs,
+        defaults: { stridor: '0', retractions: '0', air: '0', cyanosis: '0', consciousness: '0' },
+        compute: (v) => {
+            const score = scorePoints(westleyInputs, v);
+            const [band, level]: [string, Level] = score >= 12 ? ['Impending respiratory failure (12–17)', 'high']
+                : score >= 8 ? ['Severe (8–11)', 'high'] : score >= 3 ? ['Moderate (3–7)', 'caution'] : ['Mild (0–2)', 'normal'];
+            return {
+                primary: { label: 'Westley score', value: fmt(score, 0), unit: 'of 17' },
+                items: [{ label: 'Severity', value: band }],
+                interpretation: { level, text: score >= 12 ? 'Impending respiratory failure.' : `${band.split(' (')[0]} croup.` },
+            };
+        },
+        formula: ['Stridor 0–2 · retractions 0–3 · air entry 0–2 · cyanosis 0, 4 or 5 · level of consciousness 0 or 5; total 0–17'],
+        interpretation: ['2 or less: mild; 3–7: moderate; 8–11: severe; 12 or more: impending respiratory failure.'],
+        limitations: [
+            'First used to measure change in a clinical trial (Westley 1978); it supports, but does not replace, clinical assessment.',
+            'Agitation changes stridor, retractions and cyanosis, so the score is read together with how settled the child is.',
+            EDU,
+        ],
+        references: [
+            { text: 'Westley CR, Cotton EK, Brooks JG. Nebulized racemic epinephrine by IPPB for the treatment of croup: a double-blind study. Am J Dis Child. 1978;132(5):484-487.', pubmed: 'Nebulized racemic epinephrine by IPPB for the treatment of croup: a double-blind study' },
+            { text: 'Bjornson CL, Johnson DW. Croup in children. CMAJ. 2013;185(15):1317-1323.', pubmed: 'Bjornson Johnson Croup in children CMAJ 2013' },
+        ],
+        faqs: [
+            { q: 'What Westley score is severe croup?', a: '8 to 11. Scores of 2 or less are mild, 3–7 moderate, and 12 or more impending respiratory failure.' },
+            { q: 'Why do cyanosis and consciousness carry so many points?', a: 'They are late signs of severe obstruction: cyanosis scores 4 or 5 and disorientation 5, so either alone moves the child into a higher band.' },
+        ],
+        related: ['corrected-age-calculator', 'apgar-score-calculator'],
+        practice: PRACTICE_PAEDIATRICS,
+    },
+    {
+        slug: 'corrected-age-calculator',
+        title: 'Corrected age calculator for preterm babies',
+        category: 'pregnancy',
+        summary: 'Corrected age of a baby born preterm: chronological age minus the weeks born early, with the postmenstrual age and the term-equivalent date.',
+        keywords: ['corrected age calculator', 'adjusted age premature baby', 'preterm corrected age', 'postmenstrual age', 'chronological age'],
+        inputs: correctedAgeInputs,
+        defaults: { birth: '', gaWeeks: '32', gaDays: '0', on: '' },
+        compute: (v) => {
+            const birth = parseDate(str(v, 'birth'));
+            if (!birth) return { error: 'Enter the date of birth.' };
+            const x = numbers(correctedAgeInputs, v, ['gaWeeks', 'gaDays']);
+            if (typeof x === 'string') return { error: x };
+            const onRaw = str(v, 'on');
+            const on = onRaw ? parseDate(onRaw) : new Date();
+            if (!on) return { error: 'Enter a valid date for the age.' };
+            const gestation = x.gaWeeks * 7 + (x.gaDays ?? 0);
+            const r = F.correctedAge(birth, gestation, on);
+            if (r.chronological.totalDays < 0) return { error: 'The date is before the date of birth.' };
+            const term = gestation >= 37 * 7;
+            const beforeTerm = r.corrected.totalDays < 0;
+            const items = [
+                { label: 'Chronological age', value: `${monthsDays(r.chronological)} (${weeksDays(r.chronological.totalDays)})` },
+                { label: 'Weeks born before 40 weeks', value: weeksDays(r.earlyDays) },
+                { label: 'Term-equivalent date (40 weeks)', value: day(r.termEquivalent) },
+                { label: 'Postmenstrual age', value: weeksDays(r.postmenstrualDays) },
+            ];
+            if (term) {
+                return {
+                    primary: { label: 'Chronological age', value: monthsDays(r.chronological) },
+                    items,
+                    interpretation: { level: 'info', text: 'Born at term (37 weeks or more): corrected age is not used; the chronological age applies.' },
+                };
+            }
+            if (beforeTerm) {
+                return {
+                    primary: { label: 'Postmenstrual age', value: weeksDays(r.postmenstrualDays) },
+                    items,
+                    interpretation: { level: 'info', text: `Not yet at the term-equivalent age: the baby is described by postmenstrual age. Corrected age starts on ${day(r.termEquivalent)}.` },
+                };
+            }
+            const overThree = r.chronological.months >= 36;
+            return {
+                primary: { label: 'Corrected age', value: monthsDays(r.corrected) },
+                items: [{ label: 'Corrected age in weeks', value: weeksDays(r.corrected.totalDays) }, ...items],
+                interpretation: overThree
+                    ? { level: 'info', text: 'Over 3 years of age: corrected age is no longer used; the chronological age applies.' }
+                    : { level: 'normal', text: `Corrected age ${monthsDays(r.corrected)}: the age used to judge growth and development of a child born preterm, up to 3 years.` },
+                steps: [`${monthsDays(r.chronological)} chronological − ${weeksDays(r.earlyDays)} early = ${monthsDays(r.corrected)} corrected`],
+            };
+        },
+        formula: [
+            'Corrected age = chronological age − (40 weeks − gestational age at birth), counted from the term-equivalent date',
+            'Postmenstrual age = gestational age at birth + chronological age',
+        ],
+        interpretation: [
+            'The American Academy of Pediatrics uses "corrected age" for children up to 3 years of age who were born preterm.',
+            'Before the term-equivalent date, the baby is described by postmenstrual age (weeks) rather than by corrected age.',
+        ],
+        limitations: [
+            'Depends on an accurate gestational age at birth (ideally from an early ultrasound).',
+            'Born at 37 weeks or later, no correction is applied.',
+            EDU,
+        ],
+        references: [
+            { text: 'Engle WA; American Academy of Pediatrics Committee on Fetus and Newborn. Age terminology during the perinatal period. Pediatrics. 2004;114(5):1362-1364.', pubmed: 'Age terminology during the perinatal period' },
+        ],
+        faqs: [
+            { q: 'How is corrected age calculated?', a: 'Subtract the number of weeks the baby was born before 40 weeks from the chronological age. A baby born at 32 weeks, now 6 months old, has a corrected age of about 4 months.' },
+            { q: 'Until what age is corrected age used?', a: 'The American Academy of Pediatrics uses the term for children up to 3 years of age who were born preterm.' },
+            { q: 'What is postmenstrual age?', a: 'Gestational age at birth plus the time since birth. It describes preterm babies in the neonatal period, before they reach the term-equivalent age.' },
+        ],
+        related: ['due-date-calculator', 'apgar-score-calculator', 'mid-parental-height-calculator'],
+        practice: PRACTICE_PAEDIATRICS,
+    },
+    {
+        slug: 'mifflin-st-jeor-calculator',
+        title: 'Mifflin-St Jeor BMR calculator (resting energy expenditure)',
+        category: 'body',
+        summary: 'Resting energy expenditure (basal metabolic rate) by the Mifflin-St Jeor equation, in kcal and kJ a day, from weight, height, age and sex.',
+        keywords: ['Mifflin-St Jeor', 'BMR calculator', 'basal metabolic rate', 'resting energy expenditure', 'calorie requirement'],
+        inputs: mifflinInputs,
+        defaults: { weight: '60', height: '160', age: '30', sex: 'female' },
+        compute: (v) => withNumbers(mifflinInputs, v, ['weight', 'height', 'age'], (x) => {
+            const sex = sexOf(v);
+            const ree = F.mifflinStJeor(x.weight, x.height, x.age, sex);
+            return {
+                primary: { label: 'Resting energy expenditure', value: fmt(ree, 0), unit: 'kcal/day' },
+                items: [{ label: 'In kilojoules', value: `${fmt(ree * 4.184, 0)} kJ/day` }],
+                steps: [`10 × ${fmt(x.weight, 1)} + 6.25 × ${fmt(x.height, 1)} − 5 × ${fmt(x.age, 0)} ${sex === 'male' ? '+ 5' : '− 161'} = ${fmt(ree, 0)} kcal/day`],
+                notes: ['Total daily energy needs are higher: resting expenditure plus physical activity and the energy used to digest food.'],
+            };
+        }),
+        formula: [
+            'Men: REE (kcal/day) = 10 × weight (kg) + 6.25 × height (cm) − 5 × age (years) + 5',
+            'Women: REE (kcal/day) = 10 × weight (kg) + 6.25 × height (cm) − 5 × age (years) − 161',
+        ],
+        interpretation: [
+            'The result estimates the energy used at rest in a day (1 kcal = 4.184 kJ).',
+            'A systematic review (Frankenfield 2005) found Mifflin-St Jeor the most reliable of the common equations in healthy non-obese and obese adults: it came within 10% of the measured value more often than the others.',
+        ],
+        limitations: [
+            'For healthy adults; in critical illness, injury or extremes of body size, energy needs are measured (indirect calorimetry) or estimated by condition-specific methods.',
+            'An estimate: one person can differ from it by more than 10%.',
+            EDU,
+        ],
+        references: [
+            { text: 'Mifflin MD, St Jeor ST, Hill LA, Scott BJ, Daugherty SA, Koh YO. A new predictive equation for resting energy expenditure in healthy individuals. Am J Clin Nutr. 1990;51(2):241-247.', pubmed: 'A new predictive equation for resting energy expenditure in healthy individuals' },
+            { text: 'Frankenfield D, Roth-Yousey L, Compher C. Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review. J Am Diet Assoc. 2005;105(5):775-789.', pubmed: 'Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review' },
+        ],
+        faqs: [
+            { q: 'What is the Mifflin-St Jeor equation?', a: 'An equation for resting energy expenditure published in 1990: 10 × weight in kg + 6.25 × height in cm − 5 × age in years, plus 5 for men or minus 161 for women.' },
+            { q: 'Is BMR the same as daily calorie needs?', a: 'No. BMR (or resting energy expenditure) is the energy used at rest; daily needs add physical activity and the energy used to digest food.' },
+        ],
+        related: ['bmi-calculator', 'ideal-body-weight-calculator', 'body-surface-area-calculator'],
+        practice: PRACTICE_PSM,
+    },
+    {
+        slug: 'urine-anion-gap-calculator',
+        title: 'Urine anion gap calculator',
+        category: 'labs',
+        summary: 'Urine anion gap (Na + K − Cl) in normal anion gap metabolic acidosis: negative points to gut bicarbonate loss, positive to renal tubular acidosis.',
+        keywords: ['urine anion gap', 'urinary anion gap', 'renal tubular acidosis', 'normal anion gap metabolic acidosis', 'hyperchloraemic acidosis'],
+        inputs: uagInputs,
+        defaults: { na: '40', k: '30', cl: '100' },
+        compute: (v) => withNumbers(uagInputs, v, ['na', 'k', 'cl'], (x) => {
+            const gap = F.urineAnionGap(x.na, x.k, x.cl);
+            return {
+                primary: { label: 'Urine anion gap', value: fmt(gap, 0), unit: 'mEq/L' },
+                items: [{ label: 'Sign', value: gap < 0 ? 'Negative' : gap > 0 ? 'Positive' : 'Zero' }],
+                interpretation: gap < 0
+                    ? { level: 'info', text: 'Negative: ammonium excretion is high, the normal response to acidosis. In a normal anion gap acidosis this points to a cause outside the kidney, such as diarrhoea.' }
+                    : { level: 'caution', text: 'Zero or positive: ammonium excretion is low for an acidosis. In a normal anion gap acidosis this points to impaired renal acidification, such as distal renal tubular acidosis.' },
+                steps: [`${fmt(x.na, 0)} + ${fmt(x.k, 0)} − ${fmt(x.cl, 0)} = ${fmt(gap, 0)} mEq/L`],
+            };
+        }),
+        formula: ['Urine anion gap = urine Na⁺ + urine K⁺ − urine Cl⁻ (mEq/L)'],
+        interpretation: [
+            'Ammonium (NH₄⁺) is excreted with chloride, so high ammonium excretion makes urine chloride exceed sodium plus potassium and the gap negative.',
+            'In normal anion gap (hyperchloraemic) metabolic acidosis: negative suggests gastrointestinal bicarbonate loss; positive suggests a renal cause such as distal (type 1) renal tubular acidosis.',
+        ],
+        limitations: [
+            'Only for normal anion gap metabolic acidosis.',
+            'Misleading when the urine contains other unmeasured anions (ketoacids, hippurate after toluene exposure, or bicarbonate when the urine pH is high), or when volume depletion keeps urine sodium very low.',
+            EDU,
+        ],
+        references: [
+            { text: 'Goldstein MB, Bear R, Richardson RM, Marsden PA, Halperin ML. The urine anion gap: a clinically useful index of ammonium excretion. Am J Med Sci. 1986;292(4):198-202.', pubmed: 'The urine anion gap: a clinically useful index of ammonium excretion' },
+            { text: 'Batlle DC, Hizon M, Cohen E, Gutterman C, Gupta R. The use of the urinary anion gap in the diagnosis of hyperchloremic metabolic acidosis. N Engl J Med. 1988;318(10):594-599.', pubmed: 'The use of the urinary anion gap in the diagnosis of hyperchloremic metabolic acidosis' },
+        ],
+        faqs: [
+            { q: 'What does a negative urine anion gap mean?', a: 'That the kidneys are excreting plenty of ammonium, the normal response to acidosis. In a normal anion gap acidosis it points to a cause outside the kidney, usually diarrhoea.' },
+            { q: 'What does a positive urine anion gap mean?', a: 'Low ammonium excretion despite acidosis, which points to impaired renal acidification such as distal renal tubular acidosis.' },
+        ],
+        related: ['anion-gap-calculator', 'serum-osmolality-calculator', 'winters-formula-calculator'],
+        practice: PRACTICE_MEDICINE,
+    },
+    {
+        slug: 'rox-index-calculator',
+        title: 'ROX index calculator for high-flow nasal oxygen',
+        category: 'respiratory',
+        summary: 'ROX index (SpO₂/FiO₂ divided by respiratory rate) for adults on high-flow nasal oxygen, with the published thresholds at 2, 6 and 12 hours.',
+        keywords: ['ROX index', 'ROX index calculator', 'high-flow nasal cannula', 'HFNC failure', 'SpO2/FiO2'],
+        inputs: roxInputs,
+        defaults: { spo2: '92', fio2: '60', rr: '28', hours: '6' },
+        compute: (v) => withNumbers(roxInputs, v, ['spo2', 'fio2', 'rr'], (x) => {
+            const rox = F.roxIndex(x.spo2, x.fio2, x.rr);
+            const hours = str(v, 'hours');
+            const failBelow = ROX_FAILURE[hours];
+            const interpretation: { level: Level; text: string } = rox >= 4.88
+                ? { level: 'normal', text: 'ROX 4.88 or more: associated with success of high-flow oxygen (a lower risk of intubation).' }
+                : failBelow !== undefined && rox < failBelow
+                    ? { level: 'high', text: `Below ${failBelow} at ${hours} hours: in the validation study, this predicted failure of high-flow oxygen.` }
+                    : { level: 'caution', text: failBelow !== undefined
+                        ? 'Between the thresholds: the index predicts neither success nor failure, and is measured again later.'
+                        : 'Below 4.88. The failure thresholds were set at 2, 6 and 12 hours only.' };
+            return {
+                primary: { label: 'ROX index', value: fmt(rox, 2) },
+                items: [{ label: 'SpO₂/FiO₂ ratio', value: fmt(x.spo2 / (x.fio2 / 100), 0) }],
+                interpretation,
+                steps: [`(${fmt(x.spo2, 0)} ÷ ${fmt(x.fio2 / 100, 2)}) ÷ ${fmt(x.rr, 0)} = ${fmt(rox, 2)}`],
+            };
+        }),
+        formula: ['ROX = (SpO₂ in % ÷ FiO₂ as a fraction) ÷ respiratory rate (breaths/min)'],
+        interpretation: [
+            'In adults with pneumonia on high-flow nasal oxygen, a ROX of 4.88 or more at 2, 6 or 12 hours was associated with a lower risk of intubation.',
+            'Values below 2.85 at 2 hours, 3.47 at 6 hours and 3.85 at 12 hours predicted failure.',
+        ],
+        limitations: [
+            'Derived in adults with pneumonia and acute hypoxaemic respiratory failure treated with high-flow nasal oxygen.',
+            'A trend over time matters more than a single value.',
+            EDU,
+        ],
+        references: [
+            { text: 'Roca O, Messika J, Caralt B, et al. Predicting success of high-flow nasal cannula in pneumonia patients with hypoxemic respiratory failure: the utility of the ROX index. J Crit Care. 2016;35:200-205.', pubmed: 'Predicting success of high-flow nasal cannula in pneumonia patients with hypoxemic respiratory failure: The utility of the ROX index' },
+            { text: 'Roca O, Caralt B, Messika J, et al. An index combining respiratory rate and oxygenation to predict outcome of nasal high-flow therapy. Am J Respir Crit Care Med. 2019;199(11):1368-1376.', pubmed: 'An Index Combining Respiratory Rate and Oxygenation to Predict Outcome of Nasal High-Flow Therapy' },
+        ],
+        faqs: [
+            { q: 'What is a good ROX index?', a: 'In the validation study, 4.88 or more at 2, 6 or 12 hours after starting high-flow nasal oxygen was associated with a lower risk of needing intubation.' },
+            { q: 'Is FiO₂ entered as a percentage?', a: 'Here, yes: 60% is entered as 60 and converted to 0.60. The formula itself uses FiO₂ as a fraction.' },
+        ],
+        related: ['pf-ratio-calculator', 'a-a-gradient-calculator', 'news2-calculator'],
+        practice: PRACTICE_MEDICINE,
     },
 ];
 
