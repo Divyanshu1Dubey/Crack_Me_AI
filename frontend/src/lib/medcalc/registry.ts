@@ -34,6 +34,14 @@ const day = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 
 const flag = (v: Values, id: string) => v[id] === true;
 const str = (v: Values, id: string) => (typeof v[id] === 'string' ? (v[id] as string) : '');
 
+/**
+ * Today's calendar date where the reader is, as UTC midnight: the date tools count whole UTC days, and reading the
+ * UTC date of `new Date()` made "today" yesterday in India between midnight and 05:30.
+ */
+export function todayUtc(now: Date = new Date()): Date {
+    return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+}
+
 function parseDate(raw: string): Date | null {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return null;
     const d = new Date(`${raw}T00:00:00Z`);
@@ -694,11 +702,11 @@ const burnsInputs: InputDef[] = BURN_REGIONS.map(([id, label, share]) => ({
 const percInputs: InputDef[] = [
     yes('age', 'Age 50 years or older'),
     yes('hr', 'Heart rate 100/min or more'),
-    yes('sat', 'Oxygen saturation below 95% on room air'),
+    yes('sat', 'Oxygen saturation below 95%'),
     yes('leg', 'Unilateral leg swelling'),
     yes('haemoptysis', 'Haemoptysis'),
     yes('surgery', 'Surgery or trauma within the last 4 weeks', 1,
-        'As defined in the PERC studies: surgery or trauma that needed general (endotracheal) or epidural anaesthesia.'),
+        'In the 2008 validation study: surgery or trauma that required hospitalisation.'),
     yes('previous', 'Previous DVT or pulmonary embolism'),
     yes('hormones', 'Oestrogen use (oral contraceptive, hormone replacement or other oestrogen therapy)'),
 ];
@@ -990,7 +998,7 @@ export const CALCULATORS: CalculatorDef[] = [
             const x = numbers(dueInputs, v, ['cycle']);
             if (typeof x === 'string') return { error: x };
             const onRaw = str(v, 'on');
-            const on = onRaw ? parseDate(onRaw) : new Date();
+            const on = onRaw ? parseDate(onRaw) : todayUtc();
             if (!on) return { error: 'Enter a valid date for the gestational age.' };
             const edd = F.dueDateFromLmp(lmp, x.cycle);
             const ga = F.gestationalAge(lmp, on, x.cycle);
@@ -3131,7 +3139,7 @@ export const CALCULATORS: CalculatorDef[] = [
         compute: (v) => {
             const exam = parseDate(str(v, 'exam'));
             if (!exam) return { error: 'Choose your exam date.' };
-            const left = F.daysBetween(new Date(), exam);
+            const left = F.daysBetween(todayUtc(), exam);
             if (left < 0) return { error: 'That date has passed.' };
             const items = [{ label: 'Weeks left', value: fmt(left / 7, 1) }];
             const target = Number(str(v, 'target'));
@@ -3377,7 +3385,7 @@ export const CALCULATORS: CalculatorDef[] = [
             'In the validation set of the original study, PE was confirmed in about 8%, 28% and 74% of the low, intermediate and high groups.',
         ],
         limitations: [
-            'Uses only objective items, unlike the Wells score, which includes the judgement that PE is the most likely diagnosis.',
+            'Built entirely on clinical variables, without the clinician\'s implicit judgement that the Wells score includes (whether PE is the most likely diagnosis).',
             'A low or "unlikely" result is combined with a D-dimer test; on its own it does not exclude PE.',
             EDU,
         ],
@@ -3387,7 +3395,7 @@ export const CALCULATORS: CalculatorDef[] = [
             { text: 'Konstantinides SV, Meyer G, Becattini C, et al. 2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism developed in collaboration with the European Respiratory Society (ERS). Eur Heart J. 2020;41(4):543-603.', pubmed: '2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism' },
         ],
         faqs: [
-            { q: 'What is the difference between the Wells and revised Geneva scores?', a: "Both estimate the clinical probability of PE. The revised Geneva score uses only objective findings, while the Wells score includes the clinician's judgement that PE is the most likely diagnosis." },
+            { q: 'What is the difference between the Wells and revised Geneva scores?', a: "Both estimate the clinical probability of PE. The revised Geneva score uses clinical variables only, while the Wells score includes the clinician's judgement that PE is the most likely diagnosis." },
             { q: 'What is the simplified revised Geneva score?', a: 'A version in which every item counts 1 point (a heart rate of 95/min or more counts 2). PE is "unlikely" at 0–2 and "likely" at 3 or more.' },
         ],
         related: ['wells-score-pe-calculator', 'perc-rule-calculator', 'spesi-calculator'],
@@ -3408,7 +3416,7 @@ export const CALCULATORS: CalculatorDef[] = [
                 items: [{ label: 'Risk of death within 30 days', value: score === 0 ? 'Low (0 points)' : 'High (1 point or more)' }],
                 interpretation: score === 0
                     ? { level: 'normal', text: 'Low risk of death within 30 days (0 points).' }
-                    : { level: 'high', text: 'Not low risk: 1 point or more.' },
+                    : { level: 'high', text: 'Not low risk: 1 point or more. In the ESC 2019 classification, a patient with normal blood pressure and this result is at intermediate risk; "high-risk PE" there means haemodynamic instability.' },
                 notes: ['The ESC 2019 guideline combines PESI or sPESI with right-ventricular imaging and troponin to classify the early risk of death.'],
             };
         },
@@ -3491,7 +3499,7 @@ export const CALCULATORS: CalculatorDef[] = [
         formula: ['Active cancer 3 · previous VTE 3 · reduced mobility 3 · known thrombophilia 3 · trauma or surgery ≤ 1 month 2 · age ≥ 70 1 · heart or respiratory failure 1 · acute MI or ischaemic stroke 1 · acute infection or rheumatological disorder 1 · BMI ≥ 30 1 · hormonal treatment 1'],
         interpretation: [
             '4 points or more: high risk; below 4: low risk.',
-            'In the derivation cohort, VTE occurred in 11.0% of high-risk patients who did not receive prophylaxis and in 0.3% of low-risk patients.',
+            'In the prospective cohort study of Barbar and colleagues, VTE occurred in 11.0% of high-risk patients who did not receive prophylaxis and in 0.3% of low-risk patients.',
         ],
         limitations: [
             'Built for adult medical (not surgical) inpatients.',
@@ -3541,8 +3549,8 @@ export const CALCULATORS: CalculatorDef[] = [
             'The rules were built to be highly sensitive: when they call for no X-ray, a clinically important fracture is very unlikely.',
         ],
         limitations: [
-            'Derived in adults; children are assessed with approaches validated for them.',
-            'Unreliable when the examination is: intoxication, head injury, multiple painful injuries or reduced sensation in the legs.',
+            'Derived and validated in adults; studies in children found a similar sensitivity, on fewer data (Bachmann 2003).',
+            'The rules depend on a reliable examination: they do not fit a patient who cannot report tenderness reliably, for example because of intoxication or reduced sensation in the legs.',
             EDU,
         ],
         references: [
@@ -3592,6 +3600,7 @@ export const CALCULATORS: CalculatorDef[] = [
         limitations: [
             'Only for patients aged 16 or more with minor head injury: a GCS of 13–15 after witnessed loss of consciousness, definite amnesia or witnessed disorientation.',
             'Not for patients on anticoagulants or with a bleeding disorder, or with an obvious open skull fracture.',
+            'The thresholds follow the published rule card (vomiting two or more times, age 65 or more); the 2001 abstract words these two as more than two episodes and over 65.',
             'National guidance differs; NICE, for example, uses its own criteria.',
             EDU,
         ],
@@ -3617,15 +3626,19 @@ export const CALCULATORS: CalculatorDef[] = [
         compute: (v) => {
             const score = scorePoints(westleyInputs, v);
             const [band, level]: [string, Level] = score >= 12 ? ['Impending respiratory failure (12–17)', 'high']
-                : score >= 8 ? ['Severe (8–11)', 'high'] : score >= 3 ? ['Moderate (3–7)', 'caution'] : ['Mild (0–2)', 'normal'];
+                : score >= 6 ? ['Severe (6–11)', 'high'] : score >= 3 ? ['Moderate (3–5)', 'caution'] : ['Mild (0–2)', 'normal'];
             return {
                 primary: { label: 'Westley score', value: fmt(score, 0), unit: 'of 17' },
                 items: [{ label: 'Severity', value: band }],
                 interpretation: { level, text: score >= 12 ? 'Impending respiratory failure.' : `${band.split(' (')[0]} croup.` },
+                notes: ['Severity cut-offs differ between sources; these follow the Alberta guideline categories as mapped to the Westley score by Johnson (2014).'],
             };
         },
         formula: ['Stridor 0–2 · retractions 0–3 · air entry 0–2 · cyanosis 0, 4 or 5 · level of consciousness 0 or 5; total 0–17'],
-        interpretation: ['2 or less: mild; 3–7: moderate; 8–11: severe; 12 or more: impending respiratory failure.'],
+        interpretation: [
+            '0–2: mild; 3–5: moderate; 6–11: severe; 12 or more: impending respiratory failure (Johnson 2014, mapping the Alberta guideline categories).',
+            'Other sources split the bands differently (some use 3–7 for moderate and 8–11 for severe), so check which version a question or protocol uses.',
+        ],
         limitations: [
             'First used to measure change in a clinical trial (Westley 1978); it supports, but does not replace, clinical assessment.',
             'Agitation changes stridor, retractions and cyanosis, so the score is read together with how settled the child is.',
@@ -3633,10 +3646,10 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         references: [
             { text: 'Westley CR, Cotton EK, Brooks JG. Nebulized racemic epinephrine by IPPB for the treatment of croup: a double-blind study. Am J Dis Child. 1978;132(5):484-487.', pubmed: 'Nebulized racemic epinephrine by IPPB for the treatment of croup: a double-blind study' },
-            { text: 'Bjornson CL, Johnson DW. Croup in children. CMAJ. 2013;185(15):1317-1323.', pubmed: 'Bjornson Johnson Croup in children CMAJ 2013' },
+            { text: 'Johnson DW. Croup. BMJ Clin Evid. 2014;2014:0321.', pubmed: 'Johnson DW Croup BMJ Clin Evid 2014' },
         ],
         faqs: [
-            { q: 'What Westley score is severe croup?', a: '8 to 11. Scores of 2 or less are mild, 3–7 moderate, and 12 or more impending respiratory failure.' },
+            { q: 'What Westley score is severe croup?', a: '6 to 11 in the bands used here (Johnson 2014). Scores of 0–2 are mild, 3–5 moderate, and 12 or more impending respiratory failure; some sources use 8–11 for severe instead.' },
             { q: 'Why do cyanosis and consciousness carry so many points?', a: 'They are late signs of severe obstruction: cyanosis scores 4 or 5 and disorientation 5, so either alone moves the child into a higher band.' },
         ],
         related: ['corrected-age-calculator', 'apgar-score-calculator'],
@@ -3655,8 +3668,11 @@ export const CALCULATORS: CalculatorDef[] = [
             if (!birth) return { error: 'Enter the date of birth.' };
             const x = numbers(correctedAgeInputs, v, ['gaWeeks', 'gaDays']);
             if (typeof x === 'string') return { error: x };
+            if (!Number.isInteger(x.gaWeeks) || !Number.isInteger(x.gaDays ?? 0)) {
+                return { error: 'Enter the gestational age in completed weeks and whole days (for example 32 weeks 4 days).' };
+            }
             const onRaw = str(v, 'on');
-            const on = onRaw ? parseDate(onRaw) : new Date();
+            const on = onRaw ? parseDate(onRaw) : todayUtc();
             if (!on) return { error: 'Enter a valid date for the age.' };
             const gestation = x.gaWeeks * 7 + (x.gaDays ?? 0);
             const r = F.correctedAge(birth, gestation, on);
@@ -3680,7 +3696,7 @@ export const CALCULATORS: CalculatorDef[] = [
                 return {
                     primary: { label: 'Postmenstrual age', value: weeksDays(r.postmenstrualDays) },
                     items,
-                    interpretation: { level: 'info', text: `Not yet at the term-equivalent age: the baby is described by postmenstrual age. Corrected age starts on ${day(r.termEquivalent)}.` },
+                    interpretation: { level: 'info', text: `Not yet at the term-equivalent age. In the neonatal period, postmenstrual age is the preferred description of a preterm baby's age; corrected age counts from ${day(r.termEquivalent)}.` },
                 };
             }
             const overThree = r.chronological.months >= 36;
@@ -3699,7 +3715,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         interpretation: [
             'The American Academy of Pediatrics uses "corrected age" for children up to 3 years of age who were born preterm.',
-            'Before the term-equivalent date, the baby is described by postmenstrual age (weeks) rather than by corrected age.',
+            'During the perinatal period and the neonatal hospital stay, the AAP prefers postmenstrual age (in weeks) to describe a preterm baby\'s age.',
         ],
         limitations: [
             'Depends on an accurate gestational age at birth (ideally from an early ultrasound).',
@@ -3719,9 +3735,9 @@ export const CALCULATORS: CalculatorDef[] = [
     },
     {
         slug: 'mifflin-st-jeor-calculator',
-        title: 'Mifflin-St Jeor BMR calculator (resting energy expenditure)',
+        title: 'Mifflin-St Jeor calculator: resting energy expenditure (BMR)',
         category: 'body',
-        summary: 'Resting energy expenditure (basal metabolic rate) by the Mifflin-St Jeor equation, in kcal and kJ a day, from weight, height, age and sex.',
+        summary: 'Resting energy expenditure (often called BMR) by the Mifflin-St Jeor equation, in kcal and kJ a day, from weight, height, age and sex.',
         keywords: ['Mifflin-St Jeor', 'BMR calculator', 'basal metabolic rate', 'resting energy expenditure', 'calorie requirement'],
         inputs: mifflinInputs,
         defaults: { weight: '60', height: '160', age: '30', sex: 'female' },
@@ -3732,7 +3748,10 @@ export const CALCULATORS: CalculatorDef[] = [
                 primary: { label: 'Resting energy expenditure', value: fmt(ree, 0), unit: 'kcal/day' },
                 items: [{ label: 'In kilojoules', value: `${fmt(ree * 4.184, 0)} kJ/day` }],
                 steps: [`10 × ${fmt(x.weight, 1)} + 6.25 × ${fmt(x.height, 1)} − 5 × ${fmt(x.age, 0)} ${sex === 'male' ? '+ 5' : '− 161'} = ${fmt(ree, 0)} kcal/day`],
-                notes: ['Total daily energy needs are higher: resting expenditure plus physical activity and the energy used to digest food.'],
+                notes: [
+                    'Total daily energy needs are higher: resting expenditure plus physical activity and the energy used to digest food.',
+                    ...(x.age < 19 || x.age > 78 ? ['This age is outside the ages of the study the equation came from (19 to 78 years).'] : []),
+                ],
             };
         }),
         formula: [
@@ -3744,7 +3763,8 @@ export const CALCULATORS: CalculatorDef[] = [
             'A systematic review (Frankenfield 2005) found Mifflin-St Jeor the most reliable of the common equations in healthy non-obese and obese adults: it came within 10% of the measured value more often than the others.',
         ],
         limitations: [
-            'For healthy adults; in critical illness, injury or extremes of body size, energy needs are measured (indirect calorimetry) or estimated by condition-specific methods.',
+            'Derived in healthy adults aged 19 to 78; in critical illness, injury or extremes of body size, energy needs are measured (indirect calorimetry) or estimated by condition-specific methods.',
+            'It predicts resting energy expenditure, the quantity measured by indirect calorimetry at rest; "BMR" is often used loosely for it.',
             'An estimate: one person can differ from it by more than 10%.',
             EDU,
         ],
@@ -3791,6 +3811,7 @@ export const CALCULATORS: CalculatorDef[] = [
         references: [
             { text: 'Goldstein MB, Bear R, Richardson RM, Marsden PA, Halperin ML. The urine anion gap: a clinically useful index of ammonium excretion. Am J Med Sci. 1986;292(4):198-202.', pubmed: 'The urine anion gap: a clinically useful index of ammonium excretion' },
             { text: 'Batlle DC, Hizon M, Cohen E, Gutterman C, Gupta R. The use of the urinary anion gap in the diagnosis of hyperchloremic metabolic acidosis. N Engl J Med. 1988;318(10):594-599.', pubmed: 'The use of the urinary anion gap in the diagnosis of hyperchloremic metabolic acidosis' },
+            { text: 'Kraut JA, Madias NE. Differential diagnosis of nongap metabolic acidosis: value of a systematic approach. Clin J Am Soc Nephrol. 2012;7(4):671-679.', pubmed: 'Differential diagnosis of nongap metabolic acidosis: value of a systematic approach' },
         ],
         faqs: [
             { q: 'What does a negative urine anion gap mean?', a: 'That the kidneys are excreting plenty of ammonium, the normal response to acidosis. In a normal anion gap acidosis it points to a cause outside the kidney, usually diarrhoea.' },

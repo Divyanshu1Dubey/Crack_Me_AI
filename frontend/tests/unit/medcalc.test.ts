@@ -11,7 +11,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as f from '../../src/lib/medcalc/formulas.ts';
-import { CALCULATORS, CATEGORIES, getCalculator, pubmedUrl, runCalculator } from '../../src/lib/medcalc/registry.ts';
+import { CALCULATORS, CATEGORIES, getCalculator, pubmedUrl, runCalculator, todayUtc } from '../../src/lib/medcalc/registry.ts';
 import { CMS_TOOLS, toolCard, toolCards } from '../../src/lib/medcalc/catalog.ts';
 import { postsForTool, relatedToolsForPost } from '../../src/lib/medcalc/blogLinks.ts';
 
@@ -644,6 +644,9 @@ test('8.0 formulas: ROX index, urine anion gap, Mifflin-St Jeor, calendar age an
     assert.deepEqual(baby.corrected, { months: 4, days: 5, totalDays: 125 });
     assert.equal(baby.postmenstrualDays, 224 + 181);
     assert.equal(f.correctedAge(utc('2026-01-01'), 41 * 7, utc('2026-02-01')).earlyDays, 0, 'no negative correction after 40 weeks');
+    // "Today" is the reader's calendar date: in India at 01:30 the UTC date is still the day before.
+    assert.equal(iso(todayUtc(new Date(2026, 10, 29, 1, 30))), '2026-11-29');
+    assert.equal(iso(todayUtc(new Date(2026, 10, 29, 23, 59))), '2026-11-29');
 });
 
 test('articles link the 8.0 tools on precise topics only, after the tools they already listed', () => {
@@ -720,12 +723,14 @@ test('registry results of the 8.0 scores: every band boundary and rule branch', 
     assert.equal(item(get('canadian-ct-head-rule-calculator', { age: true, amnesia: true }), 'High-risk findings'), '1 of 5');
 
     const westley = (values: Record<string, string>) => item(get('westley-croup-score-calculator', values), 'Severity');
+    // Bands of Johnson 2014 (BMJ Clin Evid): 0–2, 3–5, 6–11, 12 or more.
     assert.equal(westley({ stridor: '2' }), 'Mild (0–2)');
-    assert.equal(westley({ stridor: '2', retractions: '1' }), 'Moderate (3–7)');
-    assert.equal(westley({ stridor: '2', retractions: '3', air: '2' }), 'Moderate (3–7)', '7');
-    assert.equal(westley({ cyanosis: '5', retractions: '3' }), 'Severe (8–11)');
-    assert.equal(westley({ cyanosis: '5', consciousness: '5', stridor: '1' }), 'Severe (8–11)', '11');
+    assert.equal(westley({ stridor: '2', retractions: '1' }), 'Moderate (3–5)');
+    assert.equal(westley({ stridor: '2', retractions: '3' }), 'Moderate (3–5)', '5');
+    assert.equal(westley({ stridor: '2', retractions: '3', air: '1' }), 'Severe (6–11)', '6');
+    assert.equal(westley({ cyanosis: '5', consciousness: '5', stridor: '1' }), 'Severe (6–11)', '11');
     assert.equal(westley({ cyanosis: '5', consciousness: '5', stridor: '2' }), 'Impending respiratory failure (12–17)');
+    assert.ok(get('westley-croup-score-calculator').notes.some((n: string) => /cut-offs differ/.test(n)));
 
     assert.equal(get('audit-c-calculator', { q1: '0', q2: '4', q3: '4' }).primary.value, '0', 'never drinks: questions 2 and 3 score 0');
     assert.equal(item(get('audit-c-calculator', { q1: '2', q2: '1' }), 'Screen'), 'Negative (below 4)');
@@ -743,8 +748,11 @@ test('registry results of the 8.0 scores: every band boundary and rule branch', 
     assert.match(get('corrected-age-calculator', { birth: '2026-01-01', gaWeeks: '39', on: '2026-03-01' }).interpretation.text, /^Born at term/);
     assert.match(get('corrected-age-calculator', { birth: '2026-01-01', on: '2025-12-01' }).error, /before the date of birth/);
     assert.match(get('corrected-age-calculator', { birth: '' }).error, /date of birth/);
+    assert.match(get('corrected-age-calculator', { birth: '2026-01-01', gaWeeks: '32.5', on: '2026-07-01' }).error, /completed weeks/);
 
     assert.equal(get('mifflin-st-jeor-calculator').primary.value, '1,289');
+    assert.ok(!get('mifflin-st-jeor-calculator').notes.some((n: string) => /outside the ages/.test(n)));
+    assert.ok(get('mifflin-st-jeor-calculator', { age: '80' }).notes.some((n: string) => /outside the ages/.test(n)), 'derived at 19–78');
     assert.equal(get('urine-anion-gap-calculator').primary.value, '-30');
     assert.equal(get('urine-anion-gap-calculator').interpretation.level, 'info');
     assert.equal(get('urine-anion-gap-calculator', { na: '60', k: '40', cl: '90' }).interpretation.level, 'caution');
