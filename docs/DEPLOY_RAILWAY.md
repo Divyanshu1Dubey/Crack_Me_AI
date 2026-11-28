@@ -61,11 +61,18 @@ Use the existing Railway service behind `api.cracklabs.app` (or create one from 
 | Volume | mount at `/data` (5 GB is plenty) |
 | Custom domain | `api.cracklabs.app` (then in Cloudflare: CNAME `api` → the `*.up.railway.app` target Railway shows; SSL mode Full) |
 
-> **Before 2026-12-01: move these settings out of `railway.json`.**
+> **Move these settings out of `railway.json` in time.**
 >
-> Railway's Config as Code is deprecated. docs.railway.com/infrastructure-as-code (checked 2026-11-26) says
-> existing files "stop being read on 2026-12-01 (hard cutoff)". After that, a deploy could start without
-> `release.sh` and `start_web.sh`. Either way below keeps them.
+> Railway's Config as Code is deprecated, and two sources give different dates:
+>
+> * docs.railway.com/infrastructure-as-code (checked 2026-11-26) says existing files "stop being read on
+>   2026-12-01 (hard cutoff)";
+> * the service's Config-as-code setting (seen 2026-11-28) says "Existing config files keep working until
+>   2027-01-01", and that since 2026-08-28 services that never used a config file cannot start using one.
+>
+> Plan for the earlier date. After the cutoff, a deploy could start without `release.sh` and `start_web.sh`.
+> Either way below keeps them. Only `/backend/railway.json` belongs in that field; `backend/q_debug.json` is a
+> leftover data dump, not a config file.
 >
 > * **Dashboard (no file).** Clear the Railway Config File field, then enter the values of `backend/railway.json`
 >   in the service settings:
@@ -200,7 +207,7 @@ Railway project of the backend → New → GitHub repo `Divyanshu1Dubey/Crack_Me
 | Setting | Value |
 |---|---|
 | Root Directory | `frontend` (Railway then copies only `frontend/`; `next.config.ts` handles that) |
-| Railway Config File | **leave empty**: Railway's Config as Code is deprecated (files stop being read on 2026-12-01) and the defaults are right |
+| Railway Config File | **leave empty**: Config as Code is deprecated, a new service cannot opt in (since 2026-08-28), and the defaults are right |
 | Build / start | Railpack's defaults: `npm run build`, then the `start` script `next start`, which listens on the `PORT` Railway sets |
 | Node.js | 22, from `frontend/.nvmrc` |
 | Healthcheck Path | `/robots.txt` (static, cheap) |
