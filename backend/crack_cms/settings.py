@@ -90,14 +90,18 @@ if SENTRY_DSN:
     except ImportError:  # pragma: no cover - older sentry-sdk
         pass
 
-    sentry_sdk.init(
+    from crack_cms.sentry_setup import init_sentry
+
+    # Never raises: an SDK that rejects an option starts with the basic ones, or not at all (crack_cms/sentry_setup.py).
+    init_sentry(
+        sentry_sdk,
         dsn=SENTRY_DSN,
         integrations=[
             DjangoIntegration(),
-            HttpxIntegration(), 
+            HttpxIntegration(),
             LoggingIntegration(
-                level=logging.INFO,       
-                event_level=logging.ERROR 
+                level=logging.INFO,
+                event_level=logging.ERROR
             ),
         ],
         traces_sample_rate=sentry_traces_rate,
