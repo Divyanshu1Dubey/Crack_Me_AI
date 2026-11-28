@@ -302,9 +302,10 @@ class FrontendSecurityHeadersTests(SimpleTestCase):
         import json
 
         config = json.loads(VERCEL_JSON.read_text(encoding="utf-8"))
-        # The site-wide block; /ads/(.*) is the sandboxed partner-ad pages (own, looser CSP).
+        # The site-wide block. /ads/(.*) (sandboxed partner ads) and /embed/(.*) (calculators other sites frame)
+        # have their own CSPs; merging them in let a later block overwrite the site-wide policy.
         cls.headers = {h["key"]: h["value"] for block in config["headers"]
-                       if block["source"] != "/ads/(.*)" for h in block["headers"]}
+                       if not block["source"].startswith(("/ads/", "/embed/")) for h in block["headers"]}
         cls.csp = {}
         for directive in cls.headers["Content-Security-Policy"].split(";"):
             parts = directive.split()

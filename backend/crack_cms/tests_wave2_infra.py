@@ -333,9 +333,10 @@ CI_YML = REPO_ROOT / ".github" / "workflows" / "ci.yml"
 class RazorpayCspTests(SimpleTestCase):
     def test_risk_detection_bundle_and_beacons_are_allowed(self):
         config = json.loads(VERCEL_JSON.read_text(encoding="utf-8"))
-        # The site-wide block; /ads/(.*) is the sandboxed partner-ad pages (own, looser CSP).
+        # The site-wide block. /ads/(.*) (sandboxed partner ads) and /embed/(.*) (calculators other sites frame)
+        # have their own CSPs; merging them in let a later block overwrite the site-wide policy.
         headers = {h["key"]: h["value"] for block in config["headers"]
-                   if block["source"] != "/ads/(.*)" for h in block["headers"]}
+                   if not block["source"].startswith(("/ads/", "/embed/")) for h in block["headers"]}
         csp = {}
         for directive in headers["Content-Security-Policy"].split(";"):
             parts = directive.split()
