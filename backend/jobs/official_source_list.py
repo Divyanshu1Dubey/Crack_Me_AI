@@ -11,6 +11,9 @@ Left out because an automated reader could not use them on CHECKED_ON (an admin 
 monitor can read them): UPSC (HTTP 403 to automated readers), AIIMS New Delhi (connection refused), the AIIMS
 examinations portal and MPSC (pages drawn by JavaScript), PGIMER (visitor counters change on every load), the AFMS
 short-service entry site, UPPSC, APPSC and APSC (certificate errors), KPSC (malformed HTTP headers) and JPSC (DNS).
+
+Added later, each opened on the date in its comment: the Armed Forces Medical Services recruitment portal
+(join.afms.gov.in; its old address amcsscentry.gov.in no longer connects).
 """
 from __future__ import annotations
 
@@ -26,6 +29,8 @@ OFFICIAL_RECRUITMENT_PAGES: list[tuple[str, str]] = [
     ('BSF: recruitment portal', 'https://rectt.bsf.gov.in/'),
     ('CRPF: recruitment', 'https://rect.crpf.gov.in/'),
     ('SSB: recruitment portal', 'https://recruitment.ssb.gov.in/'),
+    # Opened 2026-11-29: Ministry of Defence portal listing the AFMS short-service commission notices.
+    ('AFMS (Ministry of Defence): recruitment portal', 'https://join.afms.gov.in/'),
     # State recruitment boards and public service commissions
     ('Tamil Nadu MRB: notifications', 'https://www.mrb.tn.gov.in/content.php?menu_id=MTkw&dept_id=ODAw&lang=MQ=='),
     ('MPPSC (Madhya Pradesh): home', 'https://mppsc.mp.gov.in/'),
