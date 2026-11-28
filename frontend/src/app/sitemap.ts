@@ -176,6 +176,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { path: '/government-doctor-jobs', priority: 0.85, changeFrequency: 'weekly' as const },
         { path: '/government-doctor-jobs/openings', priority: 0.8, changeFrequency: 'daily' as const },
 
+        // Audience hubs (lib/audienceHubs.ts)
+        { path: '/mbbs', priority: 0.9, changeFrequency: 'weekly' as const },
+        { path: '/interns', priority: 0.85, changeFrequency: 'monthly' as const },
+        { path: '/institutions', priority: 0.7, changeFrequency: 'monthly' as const },
+
         // Guides hub + canonical guides
         { path: '/guides', priority: 0.9, changeFrequency: 'weekly' as const },
         { path: '/guides/upsc-cms-complete-guide', priority: 0.9, changeFrequency: 'monthly' as const },

@@ -50,6 +50,8 @@ export default function Footer() {
                 { label: 'USMLE Step 1', href: '/usmle' },
                 { label: 'Medical Officer', href: '/medical-officer' },
                 { label: 'Govt Doctor Jobs', href: '/government-doctor-jobs' },
+                { label: 'MBBS Students', href: '/mbbs' },
+                { label: 'Interns & Residents', href: '/interns' },
             ],
         },
         {
@@ -105,6 +107,7 @@ export default function Footer() {
             title: 'Company',
             links: [
                 { label: 'About CrackCMS', href: '/about' },
+                { label: 'For Institutions', href: '/institutions' },
                 { label: 'Contact Us', href: '/contact' },
                 { label: 'Premium Plans', href: '/subscription' },
             ],

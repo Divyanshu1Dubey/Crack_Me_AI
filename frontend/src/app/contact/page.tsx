@@ -13,6 +13,8 @@ import { useAuth } from '@/lib/auth';
 // Known ?subject= slugs used by CTAs elsewhere (e.g. /exams/usmle).
 const SUBJECT_PRESETS: Record<string, string> = {
     'usmle-waitlist': 'USMLE waitlist',
+    // lib/audienceHubs.ts PARTNERSHIP_CONTACT_HREF (the /institutions page)
+    'institution-partnership': 'Institution partnership (college, coaching institute or hospital)',
 };
 
 /** Turn a ?subject= value into a readable subject line. */
