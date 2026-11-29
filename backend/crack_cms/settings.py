@@ -180,6 +180,8 @@ INSTALLED_APPS = [
     'video_engine',
     'django_q',
     'jobs',
+    # Digital library: open books, papers and guidelines with their licences (backend/library/).
+    'library',
     'knowledge_base',
     'importers',
     # Production Content Ingestion Platform (Phase 1, additive only).
@@ -533,6 +535,9 @@ REST_FRAMEWORK = {
         'admin_control_tower': os.getenv('DRF_THROTTLE_ADMIN_CONTROL_TOWER', '180/min'),
         # Scoped rates for expensive / sensitive endpoints.
         'ai_tutor': os.getenv('DRF_THROTTLE_AI_TUTOR', '30/min'),
+        # Library search and facets (public) and hosted-file downloads.
+        'library': os.getenv('DRF_THROTTLE_LIBRARY', '120/min'),
+        'library_file': os.getenv('DRF_THROTTLE_LIBRARY_FILE', '30/min'),
         # Related PYQ figures next to a tutor answer (ai_engine/related_figures.py; no AI call, cached index).
         'ai_figures': os.getenv('DRF_THROTTLE_AI_FIGURES', '60/min'),
         'password_reset': os.getenv('DRF_THROTTLE_PASSWORD_RESET', '5/min'),

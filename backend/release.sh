@@ -23,6 +23,10 @@ python manage.py seed_question_bank
 python manage.py load_original_bank --apply || true
 python manage.py seed_free_showcase || true
 python manage.py create_practice_sets --apply || true
+# The digital library's bundled records (fixtures/library/*.json): metadata and links only, idempotent.
+python manage.py library_load_seed --apply || true
+# AI-written study notes as UNPUBLISHED drafts for review in /admin/notes (never publishes; idempotent).
+python manage.py load_study_notes --apply || true
 python manage.py seed_blogs || true
 # Unpublished blog drafts from the question bank (paper analyses, topic-wise PYQs), each slug created once; editors
 # review and publish them at /admin/blog (blog_engine/pyq_drafts.py).

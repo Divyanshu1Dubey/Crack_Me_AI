@@ -140,6 +140,7 @@ urlpatterns = [
     # (The empty api/video/ mount is gone: video_engine.urls exposes nothing;
     # video generation is the questions endpoint + video_engine.tasks.)
     path("api/jobs/", include("jobs.urls")),
+    path("api/library/", include("library.urls")),
     path("api/imports/neetpg/", include("importers.neetpg.urls")),
     # INI-CET recall importer: the same admin-only (IsControlTowerAdmin) views
     # as NEET PG, dispatching importers.inicet.tasks.run_recall_import.

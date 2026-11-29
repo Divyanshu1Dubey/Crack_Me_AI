@@ -1,0 +1,1053 @@
+<?xml version="1.0" encoding="UTF-8"?><OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd"><responseDate>2026-11-29T12:00:04Z</responseDate><request verb="ListRecords" metadataPrefix="xoai" set="com_20.500.12854_5">https://directory.doabooks.org/oai/request</request><ListRecords>
+<record><header><identifier>oai:directory.doabooks.org:20.500.12854/129910</identifier><datestamp>2024-03-31T22:44:09Z</datestamp><setSpec>com_20.500.12854_5</setSpec><setSpec>col_20.500.12854_6</setSpec></header><metadata><metadata xmlns="http://www.lyncode.com/xoai" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.lyncode.com/xoai http://www.lyncode.com/xsd/xoai.xsd">
+<element name="dc">
+<element name="contributor">
+<element name="editor">
+<element name="none">
+<field name="value">Drevenšek, Gorazd</field>
+<field name="authority">93c40bc0-aa98-4097-8aeb-cf2d42021758</field>
+<field name="confidence">300</field>
+</element>
+</element>
+</element>
+<element name="date">
+<element name="accessioned">
+<element name="none">
+<field name="value">2023-12-01T16:26:33Z</field>
+</element>
+</element>
+<element name="available">
+<element name="none">
+<field name="value">2023-12-01T16:26:33Z</field>
+</element>
+</element>
+<element name="issued">
+<element name="none">
+<field name="value">2018</field>
+</element>
+</element>
+</element>
+<element name="identifier">
+<element name="none">
+<field name="value">ONIX_20231201_9781789230154_1019</field>
+</element>
+<element name="uri">
+<element name="none">
+<field name="value">https://directory.doabooks.org/handle/20.500.12854/129910</field>
+</element>
+</element>
+</element>
+<element name="description">
+<element name="abstract">
+<element name="none">
+<field name="value">The book provides chapters on sex hormones and their modulation in neurodegenerative processes and pathologies, from basic molecular mechanisms, physiology, gender differences, to neuroprotection and clinical aspects for potential novel pharmacotherapy approaches. The book contains 14 chapters written by authors from various biomedical professions, from basic researchers in biology and physiology to medicine and veterinary medicine, pharmacologists, psychiatrist, etc. Chapters sum up the past and current knowledge on sex hormones, representing original new insights into their role in brain functioning, mental disorders and neurodegenerative diseases. The book is written for a broad range of audience, from biomedical students to highly profiled medical specialists and biomedical researchers, helping them to expand their knowledge on sex hormones in neurodegenerative processes and opening new questions for further investigation.</field>
+</element>
+</element>
+</element>
+<element name="language">
+<element name="none">
+<field name="value">eng</field>
+</element>
+</element>
+<element name="subject">
+<element name="classification">
+<element name="en_US">
+<field name="value">thema EDItEUR::M Medicine and Nursing::MJ Clinical and internal medicine::MJG Endocrinology</field>
+</element>
+</element>
+<element name="other">
+<element name="none">
+<field name="value">alzheimer’s disease, neuroprotection, estrogens, testosterone, androgens, progesterone</field>
+</element>
+</element>
+</element>
+<element name="title">
+<element name="none">
+<field name="value">Sex Hormones in Neurodegenerative Processes and Diseases</field>
+</element>
+</element>
+<element name="type">
+<element name="none">
+<field name="value">book</field>
+</element>
+</element>
+</element>
+<element name="oapen">
+<element name="identifier">
+<element name="doi">
+<element name="none">
+<field name="value">10.5772/66585</field>
+</element>
+</element>
+</element>
+<element name="relation">
+<element name="isPublishedBy">
+<element name="none">
+<field name="value">78a36484-2c0c-47cb-ad67-2b9f5cd4a8f6</field>
+<field name="authority">78a36484-2c0c-47cb-ad67-2b9f5cd4a8f6</field>
+<field name="confidence">600</field>
+</element>
+</element>
+<element name="isbn">
+<element name="none">
+<field name="value">9781789230154</field>
+<field name="value">9781789230147</field>
+<field name="value">9781838812652</field>
+</element>
+</element>
+</element>
+<element name="imprint">
+<element name="none">
+<field name="value">IntechOpen</field>
+</element>
+</element>
+<element name="pages">
+<element name="none">
+<field name="value">358</field>
+</element>
+</element>
+</element>
+<element name="bundles">
+<element name="bundle">
+<field name="name">THUMBNAIL</field>
+<element name="bitstreams">
+<element name="bitstream">
+<field name="name">web_image.jpg</field>
+<field name="originalName">web_image.jpg</field>
+<field name="format">image/jpeg</field>
+<field name="size">79376</field>
+<field name="url">https://directory.doabooks.org/bitstream/20.500.12854/129910/1/web_image.jpg</field>
+<field name="checksum">dbed8ddaea73b820f5c4dfa5c13ba0ec</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">1</field>
+<field name="oapenidentifierdownloadUrl">https://mts.intechopen.com/storage/books/5994/authors_book/authors_book.pdf</field>
+<field name="oapenrelationisbn">9781789230154</field>
+<field name="dcidentifierurlwebshop">https://www.intechopen.com/books/5994</field>
+<field name="rightsuri">https://creativecommons.org/licenses/by/3.0/</field>
+<field name="rights">CC-BY</field>
+</element>
+</element>
+</element>
+<element name="bundle">
+<field name="name">EXPORT</field>
+<element name="bitstreams">
+<element name="bitstream">
+<field name="name">0004847e-ab80-435d-9a35-50f7f1b13b00.marc.xml</field>
+<field name="format">application/octet-stream</field>
+<field name="size">5716</field>
+<field name="url">https://directory.doabooks.org/bitstream/20.500.12854/129910/2/0004847e-ab80-435d-9a35-50f7f1b13b00.marc.xml</field>
+<field name="checksum">0470879b79e022d2a1be9c95c442a5c3</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">2</field>
+</element>
+<element name="bitstream">
+<field name="name">0004847e-ab80-435d-9a35-50f7f1b13b00.onix_3.0.xml</field>
+<field name="format">application/octet-stream</field>
+<field name="size">5782</field>
+<field name="url">https://directory.doabooks.org/bitstream/20.500.12854/129910/3/0004847e-ab80-435d-9a35-50f7f1b13b00.onix_3.0.xml</field>
+<field name="checksum">2fe25fd1c5f44ce4b64349b33a213e91</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">3</field>
+</element>
+<element name="bitstream">
+<field name="name">0004847e-ab80-435d-9a35-50f7f1b13b00.ris</field>
+<field name="format">application/octet-stream</field>
+<field name="size">1469</field>
+<field name="url">https://directory.doabooks.org/bitstream/20.500.12854/129910/4/0004847e-ab80-435d-9a35-50f7f1b13b00.ris</field>
+<field name="checksum">f065934480848c5904a46913471a2c82</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">4</field>
+</element>
+<element name="bitstream">
+<field name="name">0004847e-ab80-435d-9a35-50f7f1b13b00.tsv</field>
+<field name="format">application/octet-stream</field>
+<field name="size">435</field>
+<field name="url">https://directory.doabooks.org/bitstream/20.500.12854/129910/-1/0004847e-ab80-435d-9a35-50f7f1b13b00.tsv</field>
+<field name="checksum">8a2b73f10d866a9299cd638e91a5fdb6</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">-1</field>
+</element>
+</element>
+</element>
+</element>
+<element name="others">
+<field name="uuid">0004847e-ab80-435d-9a35-50f7f1b13b00</field>
+<field name="handle">20.500.12854/129910</field>
+<field name="identifier">oai:directory.doabooks.org:20.500.12854/129910</field>
+<field name="lastModifyDate">2024-03-31 22:44:09.556</field>
+</element>
+<element name="repository">
+<field name="name">DOAB PROD Instance</field>
+<field name="mail">info@oapen.org</field>
+</element>
+<element name="linkedItemsMetadata">
+<element name="oapen.relation.isPublishedBy">
+<field name="uuid">78a36484-2c0c-47cb-ad67-2b9f5cd4a8f6</field>
+<field name="handle">20.500.12854/25750</field>
+<element name="publisher.name">
+<field name="value">IntechOpen</field>
+</element>
+</element>
+</element>
+</metadata></metadata></record>
+<record><header><identifier>oai:directory.doabooks.org:20.500.12854/116121</identifier><datestamp>2025-03-06T10:06:11Z</datestamp><setSpec>com_20.500.12854_5</setSpec><setSpec>col_20.500.12854_6</setSpec></header><metadata><metadata xmlns="http://www.lyncode.com/xoai" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.lyncode.com/xoai http://www.lyncode.com/xsd/xoai.xsd">
+<element name="dc">
+<element name="contributor">
+<element name="author">
+<element name="none">
+<field name="value">Leibing, Annette</field>
+<field name="authority">7e0ebd14-d794-4427-bfba-3ab8b02c5e8b</field>
+<field name="confidence">500</field>
+<field name="value">Schicktanz, Silke</field>
+<field name="authority">e14df4f5-d242-4def-ae24-58c264ee7f9a</field>
+<field name="confidence">300</field>
+</element>
+</element>
+</element>
+<element name="date">
+<element name="accessioned">
+<element name="none">
+<field name="value">2023-10-05T10:56:36Z</field>
+</element>
+</element>
+<element name="available">
+<element name="none">
+<field name="value">2023-10-05T10:56:36Z</field>
+</element>
+</element>
+<element name="issued">
+<element name="none">
+<field name="value">2021</field>
+</element>
+</element>
+</element>
+<element name="identifier">
+<element name="none">
+<field name="value">ONIX_20231005_9781789209105_1856</field>
+</element>
+<element name="uri">
+<element name="none">
+<field name="value">https://directory.doabooks.org/handle/20.500.12854/116121</field>
+</element>
+</element>
+</element>
+<element name="description">
+<element name="abstract">
+<element name="none">
+<field name="value">The conceptualization of dementia has changed dramatically in recent years with the claim that, through early detection and by controlling several risk factors, a prevention of dementia is possible. Although encouraging and providing hope against this feared condition, this claim is open to scrutiny. This volume looks at how this new conceptualization ignores many of the factors which influence a dementia sufferers’ prognosis, including their history with education, food and exercise as well as their living in different epistemic cultures. The central aim is to question the concept of prevention and analyze its impact on aging people and aging societies.</field>
+</element>
+</element>
+</element>
+<element name="language">
+<element name="none">
+<field name="value">eng</field>
+</element>
+</element>
+<element name="relation">
+<element name="ispartofseries">
+<element name="none">
+<field name="value">Life Course, Culture and Aging: Global Transformations</field>
+</element>
+</element>
+</element>
+<element name="subject">
+<element name="classification">
+<element name="en_US">
+<field name="value">thema EDItEUR::M Medicine and Nursing::MQ Nursing and ancillary services::MQC Nursing::MQCL Nursing specialties::MQCL4 Geriatric nursing</field>
+<field name="value">thema EDItEUR::J Society and Social Sciences::JH Sociology and anthropology::JHM Anthropology::JHMC Social and cultural anthropology</field>
+</element>
+</element>
+<element name="other">
+<element name="none">
+<field name="value">Health Sciences</field>
+<field name="value">Anthropology</field>
+</element>
+</element>
+</element>
+<element name="title">
+<element name="none">
+<field name="value">Preventing Dementia?</field>
+</element>
+<element name="alternative">
+<element name="none">
+<field name="value">Critical Perspectives on a New Paradigm of Preparing for Old Age</field>
+</element>
+</element>
+</element>
+<element name="type">
+<element name="none">
+<field name="value">book</field>
+</element>
+</element>
+</element>
+<element name="oapen">
+<element name="identifier">
+<element name="doi">
+<element name="none">
+<field name="value">10.2307/j.ctv29sfzcw</field>
+</element>
+</element>
+</element>
+<element name="relation">
+<element name="isPublishedBy">
+<element name="none">
+<field name="value">8d7e77e2-a9ef-4fa2-9734-1f126d55c330</field>
+<field name="authority">8d7e77e2-a9ef-4fa2-9734-1f126d55c330</field>
+<field name="confidence">600</field>
+</element>
+</element>
+<element name="isFundedBy">
+<element name="none">
+<field name="value">faf3d82e-c0d7-4af9-8fb5-0da6c02e8fb1</field>
+<field name="authority">faf3d82e-c0d7-4af9-8fb5-0da6c02e8fb1</field>
+<field name="confidence">600</field>
+</element>
+</element>
+<element name="isbn">
+<element name="none">
+<field name="value">9781789209105</field>
+<field name="value">9781789209099</field>
+</element>
+</element>
+</element>
+<element name="grant">
+<element name="number">
+<element name="none">
+<field name="value">[...]</field>
+</element>
+</element>
+</element>
+</element>
+<element name="bundles">
+<element name="bundle">
+<field name="name">THUMBNAIL</field>
+<element name="bitstreams">
+<element name="bitstream">
+<field name="name">9781789209105.jpg</field>
+<field name="originalName">9781789209105.jpg</field>
+<field name="format">image/jpeg</field>
+<field name="size">52171</field>
+<field name="url">https://directory.doabooks.org/bitstream/20.500.12854/116121/1/9781789209105.jpg</field>
+<field name="checksum">382b2f9b9f6c81342201a5315186a6d1</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">1</field>
+<field name="oapenidentifierdownloadUrl">www.jstor.org/stable/10.2307/jj.7079965</field>
+<field name="oapenrelationisbn">9781789209105</field>
+<field name="rightsuri">https://creativecommons.org/licenses/by-nc-nd/4.0/</field>
+<field name="rights">CC-BY-NC-ND</field>
+</element>
+</element>
+</element>
+
+</element>
+<element name="others">
+<field name="uuid">027b610b-f41a-4f85-ae72-c54a3bcbd26d</field>
+<field name="handle">20.500.12854/116121</field>
+<field name="identifier">oai:directory.doabooks.org:20.500.12854/116121</field>
+<field name="lastModifyDate">2025-03-06 10:06:11.931</field>
+</element>
+<element name="repository">
+<field name="name">DOAB PROD Instance</field>
+<field name="mail">info@oapen.org</field>
+</element>
+<element name="linkedItemsMetadata">
+<element name="oapen.relation.isFundedBy">
+<field name="uuid">faf3d82e-c0d7-4af9-8fb5-0da6c02e8fb1</field>
+<field name="handle">20.500.12854/116120</field>
+<element name="grantor.name"/>
+<element name="grantor.program"/>
+<element name="grantor.number"/>
+<element name="grantor.acronym"/>
+<element name="grantor.doi"/>
+<element name="grantor.project"/>
+<element name="grantor.identifier.fundref"/>
+</element>
+<element name="oapen.relation.isPublishedBy">
+<field name="uuid">8d7e77e2-a9ef-4fa2-9734-1f126d55c330</field>
+<field name="handle">20.500.12854/25404</field>
+<element name="publisher.name">
+<field name="value">Berghahn Books</field>
+</element>
+</element>
+</element>
+</metadata></metadata></record>
+<record><header><identifier>oai:directory.doabooks.org:20.500.12854/139242</identifier><datestamp>2024-07-04T09:31:28Z</datestamp><setSpec>com_20.500.12854_5</setSpec><setSpec>col_20.500.12854_6</setSpec></header><metadata><metadata xmlns="http://www.lyncode.com/xoai" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.lyncode.com/xoai http://www.lyncode.com/xsd/xoai.xsd">
+<element name="dc">
+<element name="contributor">
+<element name="editor">
+<element name="none">
+<field name="value">Berrada, Houda</field>
+<field name="authority">03f1d5c8-99e3-4ceb-a24c-94048f668464</field>
+<field name="confidence">300</field>
+<field name="value">Ruiz Leal, María José</field>
+<field name="authority">64e005b9-cb97-4cfb-a6b6-18ad33c689b8</field>
+<field name="confidence">300</field>
+</element>
+</element>
+</element>
+<element name="date">
+<element name="accessioned">
+<element name="none">
+<field name="value">2024-07-04T09:31:19Z</field>
+</element>
+</element>
+<element name="available">
+<element name="none">
+<field name="value">2024-07-04T09:31:19Z</field>
+</element>
+</element>
+<element name="issued">
+<element name="none">
+<field name="value">2024</field>
+</element>
+</element>
+</element>
+<element name="identifier">
+<element name="none">
+<field name="value">ONIX_20240704_9783725808854_38</field>
+</element>
+<element name="uri">
+<element name="none">
+<field name="value">https://directory.doabooks.org/handle/20.500.12854/139242</field>
+</element>
+</element>
+</element>
+<element name="description">
+<element name="abstract">
+<element name="none">
+<field name="value">Over the last few decades, mycotoxins, toxic fungal secondary metabolites that frequently contaminate foods and feeds, have attracted great interest at both scientific and industrial levels. The toxicity of these compounds has led to several regulations in many countries to control and quantify these contaminants for their subsequent risk assessment. Many analytical methods have been developed, from rapid screening tests to mass spectrometry technology and the establishment of multi-mycotoxin-validated methods. At present, the food processing industry is looking for technologies to remove or reduce mycotoxins from food materials, with the aim of maintaining the nutritive value and palatability of the products treated. New non-destructive strategies, also known as innovative non-thermal food processing technologies, are being explored as an alternative to conventional thermal treatments for mycotoxin decontamination. The aim of the Special Issue “Evaluation and Prevention of Mycotoxin Contamination and Toxicological Effects” was to provide a space of exchange to address analytical methodology for mycotoxin determination for subsequent risk assessment as well as the identification of toxicological effects and the prevention of contamination. More specifically, the Special Issue covers two main aspects: experimental data and literature reviews. The methodology covered molecular methods for mycotoxin assessment to high-throughput mass spectrometry techniques with the inclusion of emerging mycotoxins in occurrence data and the use of computational methods in mycotoxin risk assessment.</field>
+</element>
+</element>
+</element>
+<element name="language">
+<element name="none">
+<field name="value">eng</field>
+</element>
+</element>
+<element name="subject">
+<element name="classification">
+<element name="none">
+<field name="value">thema EDItEUR::M Medicine and Nursing</field>
+<field name="value">thema EDItEUR::M Medicine and Nursing::MK Medical specialties, branches of medicine::MKG Pharmacology::MKGT Medical toxicology</field>
+</element>
+</element>
+<element name="other">
+<element name="none">
+<field name="value">genotoxicity</field>
+<field name="value">liver S9</field>
+<field name="value">kidney S9</field>
+<field name="value">in vitro</field>
+<field name="value">bioactivation</field>
+<field name="value">toxigenic fungi</field>
+<field name="value">ochratoxin A</field>
+<field name="value">aflatoxins</field>
+<field name="value">wheat</field>
+<field name="value">rice</field>
+<field name="value">maize</field>
+<field name="value">oats</field>
+<field name="value">breakfast cereals</field>
+<field name="value">biocontrol</field>
+<field name="value">food safety</field>
+<field name="value">Fusarium graminearum</field>
+<field name="value">mycotoxin</field>
+<field name="value">water activity</field>
+<field name="value">temperature</field>
+<field name="value">transcriptome</field>
+<field name="value">biopesticides</field>
+<field name="value">cyclosporin C</field>
+<field name="value">diamondback moth</field>
+<field name="value">toxicity</field>
+<field name="value">antifeedant activity</field>
+<field name="value">fecundity</field>
+<field name="value">enzyme activities</field>
+<field name="value">bioaccessibility</field>
+<field name="value">aflatoxin B1</field>
+<field name="value">zearalenone</field>
+<field name="value">bread</field>
+<field name="value">beetroot</field>
+<field name="value">LC-Q-TOF-MS</field>
+<field name="value">fumonisin B1</field>
+<field name="value">lanthanum chloride</field>
+<field name="value">Clarias gariepinus</field>
+<field name="value">hematology</field>
+<field name="value">serum biochemistry</field>
+<field name="value">space exposure</field>
+<field name="value">entomopathogenic fungi</field>
+<field name="value">pathogenicity</field>
+<field name="value">secondary metabolites</field>
+<field name="value">deoxynivalenol</field>
+<field name="value">fumonisin</field>
+<field name="value">tillage system</field>
+<field name="value">nitrogen fertilisation</field>
+<field name="value">crop diversification</field>
+<field name="value">Fusarium</field>
+<field name="value">Lumbricus terrestris</field>
+<field name="value">brain</field>
+<field name="value">hippocampus</field>
+<field name="value">neurogenic niche</field>
+<field name="value">neurotoxicity</field>
+<field name="value">cell morphology</field>
+<field name="value">lactic acid bacteria</field>
+<field name="value">Aspergillus spp.</field>
+<field name="value">Penicillium verrucosum</field>
+<field name="value">fungal growth</field>
+<field name="value">machine learning</field>
+<field name="value">aflatoxin</field>
+<field name="value">gastrointestinal tract</field>
+<field name="value">natural adsorbent</field>
+<field name="value">probiotic</field>
+<field name="value">Saccharomyces cerevisiae</field>
+<field name="value">Lactobacillus rhamnosus</field>
+<field name="value">chocolate contamination</field>
+<field name="value">chocolate safety</field>
+<field name="value">alternative methods</field>
+<field name="value">3D culture</field>
+<field name="value">spheroids</field>
+<field name="value">in vitro toxicology</field>
+<field name="value">mycotoxins</field>
+<field name="value">aflatoxin M1</field>
+<field name="value">raw cow milk samples</field>
+<field name="value">Tunisia</field>
+<field name="value">HPLC-FD</field>
+<field name="value">risk assessment</field>
+</element>
+</element>
+</element>
+<element name="title">
+<element name="none">
+<field name="value">Evaluation and Prevention of Mycotoxin Contamination and Toxicological Effects</field>
+</element>
+</element>
+<element name="type">
+<element name="none">
+<field name="value">book</field>
+</element>
+</element>
+</element>
+<element name="oapen">
+<element name="identifier">
+<element name="doi">
+<element name="none">
+<field name="value">10.3390/books978-3-7258-0886-1</field>
+</element>
+</element>
+</element>
+<element name="relation">
+<element name="isPublishedBy">
+<element name="none">
+<field name="value">46cabcaa-dd94-4bfe-87b4-55023c1b36d0</field>
+<field name="authority">46cabcaa-dd94-4bfe-87b4-55023c1b36d0</field>
+<field name="confidence">600</field>
+</element>
+</element>
+<element name="isbn">
+<element name="none">
+<field name="value">9783725808854</field>
+<field name="value">9783725808861</field>
+</element>
+</element>
+</element>
+<element name="pages">
+<element name="none">
+<field name="value">214</field>
+</element>
+</element>
+</element>
+<element name="bundles">
+<element name="bundle">
+<field name="name">THUMBNAIL</field>
+<element name="bitstreams">
+<element name="bitstream">
+<field name="name">Evaluation_and_Prevention_of_Mycotoxin_Contamination_and_Toxicological_Effects.jpg?v=1720074031</field>
+<field name="originalName">Evaluation_and_Prevention_of_Mycotoxin_Contamination_and_Toxicological_Effects.jpg?v=1720074031</field>
+<field name="format">application/octet-stream</field>
+<field name="size">178068</field>
+<field name="url">https://directory.doabooks.org/bitstream/20.500.12854/139242/1/Evaluation_and_Prevention_of_Mycotoxin_Contamination_and_Toxicological_Effects.jpg%3fv%3d1720074031</field>
+<field name="checksum">d59dfa05fb2e7a0f73b391dbff9a8721</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">1</field>
+<field name="oapenidentifierdownloadUrl">https://mdpi.com/books/pdfview/book/9237</field>
+<field name="oapenrelationisbn">9783725808854</field>
+<field name="dcidentifierurlwebshop">https://mdpi.com/books/pdfview/book/9237</field>
+<field name="rightsuri">https://creativecommons.org/licenses/by-nc-nd/4.0/</field>
+<field name="rights">CC-BY-NC-ND</field>
+</element>
+</element>
+</element>
+
+</element>
+<element name="others">
+<field name="uuid">0020e5e3-0d6d-4071-8819-24de3b07b972</field>
+<field name="handle">20.500.12854/139242</field>
+<field name="identifier">oai:directory.doabooks.org:20.500.12854/139242</field>
+<field name="lastModifyDate">2024-07-04 09:31:28.602</field>
+</element>
+<element name="repository">
+<field name="name">DOAB PROD Instance</field>
+<field name="mail">info@oapen.org</field>
+</element>
+<element name="linkedItemsMetadata">
+<element name="oapen.relation.isPublishedBy">
+<field name="uuid">46cabcaa-dd94-4bfe-87b4-55023c1b36d0</field>
+<field name="handle">20.500.12854/25340</field>
+<element name="publisher.name">
+<field name="value">MDPI - Multidisciplinary Digital Publishing Institute</field>
+</element>
+</element>
+</element>
+</metadata></metadata></record>
+<record><header><identifier>oai:directory.doabooks.org:20.500.12854/66255</identifier><datestamp>2024-04-01T14:12:03Z</datestamp><setSpec>com_20.500.12854_5</setSpec><setSpec>col_20.500.12854_6</setSpec></header><metadata><metadata xmlns="http://www.lyncode.com/xoai" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.lyncode.com/xoai http://www.lyncode.com/xsd/xoai.xsd">
+<element name="dc">
+<element name="contributor">
+<element name="editor">
+<element name="none">
+<field name="value">Ceccherini-Nelli, Luca</field>
+<field name="authority">17e39f35-12e2-4abc-af90-44ca9532f547</field>
+<field name="confidence">300</field>
+<field name="value">Matteoli, Barbara</field>
+<field name="authority">f6bb7178-23e1-466b-bed1-deda30b14e6b</field>
+<field name="confidence">300</field>
+</element>
+</element>
+</element>
+<element name="date">
+<element name="accessioned">
+<element name="none">
+<field name="value">2021-04-20T15:38:18Z</field>
+</element>
+</element>
+<element name="available">
+<element name="none">
+<field name="value">2021-04-20T15:38:18Z</field>
+</element>
+</element>
+<element name="issued">
+<element name="none">
+<field name="value">2012</field>
+</element>
+</element>
+</element>
+<element name="identifier">
+<element name="none">
+<field name="value">ONIX_20210420_9789535107880_1613</field>
+</element>
+<element name="uri">
+<element name="none">
+<field name="value">https://directory.doabooks.org/handle/20.500.12854/66255</field>
+</element>
+</element>
+</element>
+<element name="description">
+<element name="abstract">
+<element name="none">
+<field name="value">This book describes many aspects of tissue culture models in an extensive manner. The book includes many topics like, the development of cultural methods to produce massive neuronal syncytial connections and induce their fusion with formation of bi- and multinucleated cells, the applicability in research of cell lines derived from the cultivation of placenta derived cells and cell populations with properties of progenitor/stem cells, the procedures that may be used to regenerate cartilage tissue with appropriate mechanical properties, the improvements made in the use of cell culture for virus isolation, tissue-based models for HCV replication in vitro, cultures to study the pathogenicity of enteropathogenic bacteria, the use of viral DNA and cDNA Array in the diagnosis of respiratory tract infections (RTI) in comparison with routine diagnosis methods.</field>
+</element>
+</element>
+</element>
+<element name="language">
+<element name="none">
+<field name="value">eng</field>
+</element>
+</element>
+<element name="subject">
+<element name="classification">
+<element name="en_US">
+<field name="value">thema EDItEUR::M Medicine and Nursing::MQ Nursing and ancillary services::MQW Biomedical engineering</field>
+</element>
+</element>
+<element name="other">
+<element name="none">
+<field name="value">Biomedical engineering</field>
+</element>
+</element>
+</element>
+<element name="title">
+<element name="none">
+<field name="value">Biomedical Tissue Culture</field>
+</element>
+</element>
+<element name="type">
+<element name="none">
+<field name="value">book</field>
+</element>
+</element>
+</element>
+<element name="oapen">
+<element name="identifier">
+<element name="doi">
+<element name="none">
+<field name="value">10.5772/3071</field>
+</element>
+</element>
+</element>
+<element name="relation">
+<element name="isPublishedBy">
+<element name="none">
+<field name="value">78a36484-2c0c-47cb-ad67-2b9f5cd4a8f6</field>
+<field name="authority">78a36484-2c0c-47cb-ad67-2b9f5cd4a8f6</field>
+<field name="confidence">600</field>
+</element>
+</element>
+<element name="isbn">
+<element name="none">
+<field name="value">9789535107880</field>
+<field name="value">9789535153337</field>
+</element>
+</element>
+</element>
+<element name="imprint">
+<element name="none">
+<field name="value">IntechOpen</field>
+</element>
+</element>
+<element name="pages">
+<element name="none">
+<field name="value">250</field>
+</element>
+</element>
+</element>
+<element name="bundles">
+<element name="bundle">
+<field name="name">THUMBNAIL</field>
+<element name="bitstreams">
+<element name="bitstream">
+<field name="name">web_image.jpg</field>
+<field name="originalName">web_image.jpg</field>
+<field name="format">image/jpeg</field>
+<field name="size">109643</field>
+<field name="url">https://directory.doabooks.org/bitstream/20.500.12854/66255/1/web_image.jpg</field>
+<field name="checksum">186f1dacbe8b8cf7a1b1cc635127a0f4</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">1</field>
+<field name="oapenidentifierdownloadUrl">https://mts.intechopen.com/storage/books/2699/authors_book/authors_book.pdf</field>
+<field name="oapenrelationisbn">9789535107880</field>
+<field name="dcidentifierurlwebshop">https://www.intechopen.com/books</field>
+<field name="rightsuri">https://creativecommons.org/licenses/by/3.0/</field>
+<field name="rights">CC-BY</field>
+</element>
+</element>
+</element>
+
+</element>
+<element name="others">
+<field name="uuid">051d9604-e8f3-42db-9ffa-e54aa03241e6</field>
+<field name="handle">20.500.12854/66255</field>
+<field name="identifier">oai:directory.doabooks.org:20.500.12854/66255</field>
+<field name="lastModifyDate">2024-04-01 14:12:03.817</field>
+</element>
+<element name="repository">
+<field name="name">DOAB PROD Instance</field>
+<field name="mail">info@oapen.org</field>
+</element>
+<element name="linkedItemsMetadata">
+<element name="oapen.relation.isPublishedBy">
+<field name="uuid">78a36484-2c0c-47cb-ad67-2b9f5cd4a8f6</field>
+<field name="handle">20.500.12854/25750</field>
+<element name="publisher.name">
+<field name="value">IntechOpen</field>
+</element>
+</element>
+</element>
+</metadata></metadata></record>
+<record><header><identifier>oai:directory.doabooks.org:20.500.12854/89171</identifier><datestamp>2024-04-02T22:12:37Z</datestamp><setSpec>com_20.500.12854_5</setSpec><setSpec>col_20.500.12854_6</setSpec></header><metadata><metadata xmlns="http://www.lyncode.com/xoai" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.lyncode.com/xoai http://www.lyncode.com/xsd/xoai.xsd">
+<element name="dc">
+<element name="contributor">
+<element name="author">
+<element name="none">
+<field name="value">Grant, Susan</field>
+<field name="authority">ea9dcf80-c307-4e5e-89bd-a0c33f32463b</field>
+<field name="confidence">300</field>
+</element>
+</element>
+</element>
+<element name="date">
+<element name="accessioned">
+<element name="none">
+<field name="value">2022-07-15T15:22:10Z</field>
+</element>
+</element>
+<element name="available">
+<element name="none">
+<field name="value">2022-07-15T15:22:10Z</field>
+</element>
+</element>
+<element name="issued">
+<element name="none">
+<field name="value">2022</field>
+</element>
+</element>
+</element>
+<element name="identifier">
+<element name="none">
+<field name="value">ONIX_20220715_9781501762611_918</field>
+</element>
+<element name="uri">
+<element name="none">
+<field name="value">https://directory.doabooks.org/handle/20.500.12854/89171</field>
+</element>
+</element>
+</element>
+<element name="description">
+<element name="abstract">
+<element name="none">
+<field name="value">In Soviet Nightingales, Susan Grant tracks nursing care in the Soviet Union from its nineteenth-century origins in Russia through the end of the Soviet state. With the advent of the USSR, nurses were instrumental in helping to build the New Soviet Person and in constructing a socialist society.Disease and illness were rampant in the early 1920s after years of war, revolution, and famine. The demand for nurses was great, but how might these workers best serve the country's needs? By examining living and working conditions, nurse-patient relations, education, and attempts at international nursing cooperation, Grant recounts the history of the Bolshevik effort to define the "Soviet" nurse and organize a new system of socialist care for the masses. Although the Bolsheviks aimed to transform healthcare along socialist lines, they ultimately failed as the struggle to train skilled medical workers became entangled in politics. Soviet Nightingales draws on rich archival research from Russia, the United States, and Britain to describe how ideology reinvented the role of the nurse and shaped the profession.</field>
+</element>
+</element>
+</element>
+<element name="language">
+<element name="none">
+<field name="value">eng</field>
+</element>
+</element>
+<element name="subject">
+<element name="classification">
+<element name="en_US">
+<field name="value">thema EDItEUR::N History and Archaeology::NH History::NHQ History of other geographical groupings and regions</field>
+</element>
+</element>
+<element name="other">
+<element name="none">
+<field name="value">History of specific lands</field>
+</element>
+</element>
+</element>
+<element name="title">
+<element name="none">
+<field name="value">Soviet Nightingales</field>
+</element>
+<element name="alternative">
+<element name="none">
+<field name="value">Care under Communism</field>
+</element>
+</element>
+</element>
+<element name="type">
+<element name="none">
+<field name="value">book</field>
+</element>
+</element>
+</element>
+<element name="oapen">
+<element name="identifier">
+<element name="doi">
+<element name="none">
+<field name="value">10.1353/book.97603</field>
+</element>
+</element>
+</element>
+<element name="relation">
+<element name="isPublishedBy">
+<element name="none">
+<field name="value">05937e7b-c222-4680-9580-c09c5ce7a11e</field>
+<field name="authority">05937e7b-c222-4680-9580-c09c5ce7a11e</field>
+<field name="confidence">600</field>
+</element>
+</element>
+<element name="isbn">
+<element name="none">
+<field name="value">9781501762611</field>
+</element>
+</element>
+</element>
+<element name="pages">
+<element name="none">
+<field name="value">336</field>
+</element>
+</element>
+</element>
+<element name="bundles">
+<element name="bundle">
+<field name="name">THUMBNAIL</field>
+<element name="bitstreams">
+<element name="bitstream">
+<field name="name">9781501762611.jpg</field>
+<field name="originalName">9781501762611.jpg</field>
+<field name="format">image/jpeg</field>
+<field name="size">2692353</field>
+<field name="url">https://directory.doabooks.org/bitstream/20.500.12854/89171/1/9781501762611.jpg</field>
+<field name="checksum">744229af88e3aed31e75a47eace09cd7</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">1</field>
+<field name="oapenidentifierdownloadUrl">https://muse.jhu.edu/book/97603</field>
+<field name="oapenrelationisbn">9781501762611</field>
+<field name="rightsuri">https://creativecommons.org/licenses/by/4.0/</field>
+<field name="rights">CC-BY</field>
+</element>
+</element>
+</element>
+
+</element>
+<element name="others">
+<field name="uuid">00046100-27f0-45a0-995f-401364788142</field>
+<field name="handle">20.500.12854/89171</field>
+<field name="identifier">oai:directory.doabooks.org:20.500.12854/89171</field>
+<field name="lastModifyDate">2024-04-02 22:12:37.346</field>
+</element>
+<element name="repository">
+<field name="name">DOAB PROD Instance</field>
+<field name="mail">info@oapen.org</field>
+</element>
+<element name="linkedItemsMetadata">
+<element name="oapen.relation.isPublishedBy">
+<field name="uuid">05937e7b-c222-4680-9580-c09c5ce7a11e</field>
+<field name="handle">20.500.12854/25522</field>
+<element name="publisher.name">
+<field name="value">Cornell University Press</field>
+</element>
+</element>
+</element>
+</metadata></metadata></record>
+<record><header><identifier>oai:directory.doabooks.org:20.500.12854/55026</identifier><datestamp>2026-05-04T15:40:41Z</datestamp><setSpec>com_20.500.12854_5</setSpec><setSpec>col_20.500.12854_6</setSpec></header><metadata><metadata xmlns="http://www.lyncode.com/xoai" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.lyncode.com/xoai http://www.lyncode.com/xsd/xoai.xsd">
+<element name="dc">
+<element name="contributor">
+<element name="author">
+<element name="*">
+<field name="value">Paulo Amarante</field>
+<field name="authority">86cda12d-a9ce-4a08-9aba-0f1bc666fd6c</field>
+<field name="confidence">300</field>
+</element>
+</element>
+</element>
+<element name="date">
+<element name="accessioned">
+<element name="none">
+<field name="value">2021-02-11T21:26:51Z</field>
+</element>
+</element>
+<element name="available">
+<element name="none">
+<field name="value">2021-02-11T21:26:51Z</field>
+</element>
+</element>
+<element name="issued">
+<element name="*">
+<field name="value">1996</field>
+</element>
+</element>
+<element name="submitted">
+<element name="*">
+<field name="value">2020-07-11 11:36:15</field>
+</element>
+</element>
+</element>
+<element name="identifier">
+<element name="*">
+<field name="value">46497</field>
+</element>
+<element name="uri">
+<element name="none">
+<field name="value">https://directory.doabooks.org/handle/20.500.12854/55026</field>
+</element>
+</element>
+</element>
+<element name="description">
+<element name="abstract">
+<element name="*">
+<field name="value">Inspirado em uma fábula contada por Franco Basaglia, assim como em seu pensamento e ações, este trabalho introduz a discussão sobre o paradigma que instituiu a doença mental no campo dos saberes psiquiátricos e o asilo como o lugar da verdade médica sobre a loucura. Escrito em linguagem e estilo claros e acessíveis, o livro desenvolve-se em torno de algumas reflexões que têm como objetivo demarcar um campo epistemológico para a reforma psiquiátrica, no contexto teórico do debate contemporâneo dos saberes e das ciências.</field>
+</element>
+</element>
+</element>
+<element name="language">
+<element name="*">
+<field name="value">por</field>
+</element>
+</element>
+<element name="subject">
+<element name="*">
+<field name="value">R5-920</field>
+</element>
+<element name="classification">
+<element name="en_US">
+<field name="value">thema EDItEUR::M Medicine and Nursing</field>
+</element>
+</element>
+</element>
+<element name="title">
+<element name="*">
+<field name="value">O homem e a serpente : outras histórias para a loucura e a psiquiatria</field>
+</element>
+</element>
+<element name="type">
+<element name="none">
+<field name="value">book</field>
+</element>
+</element>
+</element>
+<element name="oapen">
+<element name="identifier">
+<element name="doi">
+<element name="*">
+<field name="value">10.7476/9788575413272</field>
+</element>
+</element>
+</element>
+<element name="relation">
+<element name="isPublishedBy">
+<element name="*">
+<field name="value">7e898e93-04ba-4e12-8dea-054c5e901fb7</field>
+<field name="authority">7e898e93-04ba-4e12-8dea-054c5e901fb7</field>
+<field name="confidence">600</field>
+</element>
+<element name="none">
+<field name="value">25e4c99e-33a2-4954-93be-e10583be7ffa</field>
+<field name="authority">25e4c99e-33a2-4954-93be-e10583be7ffa</field>
+<field name="confidence">-1</field>
+</element>
+</element>
+<element name="isbn">
+<element name="*">
+<field name="value">9788575413272</field>
+</element>
+</element>
+</element>
+</element>
+<element name="bundles">
+<element name="bundle">
+<field name="name">THUMBNAIL</field>
+<element name="bitstreams">
+<element name="bitstream">
+<field name="name">cover_thumbnail.jpeg</field>
+<field name="originalName">cover_thumbnail.jpeg</field>
+<field name="format">image/jpeg</field>
+<field name="size">3744</field>
+<field name="url">https://directory.doabooks.org/bitstream/20.500.12854/55026/1/cover_thumbnail.jpeg</field>
+<field name="checksum">bc8712337894feba0388a46c95468ebc</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">1</field>
+<field name="oapenidentifierdownloadUrl">http://books.scielo.org/id/prmpv</field>
+<field name="rightsuri">https://creativecommons.org/licenses/by/4.0/</field>
+<field name="rights">CC-BY</field>
+</element>
+</element>
+</element>
+
+</element>
+<element name="others">
+<field name="uuid">001bdf74-a86d-4723-ae84-562c8d185176</field>
+<field name="handle">20.500.12854/55026</field>
+<field name="identifier">oai:directory.doabooks.org:20.500.12854/55026</field>
+<field name="lastModifyDate">2026-05-04 15:40:41.639</field>
+</element>
+<element name="repository">
+<field name="name">DOAB PROD Instance</field>
+<field name="mail">info@oapen.org</field>
+</element>
+<element name="linkedItemsMetadata">
+<element name="oapen.relation.isPublishedBy">
+<field name="uuid">7e898e93-04ba-4e12-8dea-054c5e901fb7</field>
+<field name="handle">20.500.12854/25381</field>
+<element name="publisher.name">
+<field name="value">SciELO Books - Editora FIOCRUZ</field>
+</element>
+</element>
+<element name="oapen.relation.isPublishedBy">
+<field name="uuid">25e4c99e-33a2-4954-93be-e10583be7ffa</field>
+<field name="handle">20.500.12854/75125</field>
+<element name="publisher.name">
+<field name="value">Editora FIOCRUZ</field>
+</element>
+</element>
+</element>
+</metadata></metadata></record>
+<record><header status="deleted"><identifier>oai:directory.doabooks.org:20.500.12854/79864</identifier><datestamp>2022-04-01T10:03:02Z</datestamp><setSpec>com_20.500.12854_5</setSpec><setSpec>col_20.500.12854_6</setSpec></header></record>
+<resumptionToken completeListSize="7" cursor="0"/></ListRecords></OAI-PMH>
