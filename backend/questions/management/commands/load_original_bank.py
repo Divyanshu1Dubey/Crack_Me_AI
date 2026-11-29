@@ -5,6 +5,9 @@ one by an independent checker (backend/fixtures/original/README.md). Only questi
 loaded, as ``recall_status='original'`` with no exam year (``year=0``) and an AI-origin explanation
 (``questions.editorial.save_explanation``), so the site never presents them as past papers or as human-reviewed.
 
+A verified question that repeats another one (``"duplicate_of": "<id>"``, set when the banks are compared) is
+skipped, so a practice test never serves both twins.
+
 Idempotent and non-destructive: a question is identified by its stable id (``Question.source =
 "original:<bank>:<id>"``). An existing one is never changed (an editor may have edited it in the admin), and nothing
 is deleted. Dry run by default; ``--apply`` writes (release.sh runs it with --apply).
@@ -79,6 +82,22 @@ def read_bank_files(bank: str) -> list[tuple[Path, dict]]:
         files.append((path, data))
     return files
 
+def reference_fields(reference):
+    """The reference as students see it and in full. ``book_name`` (a 200-character column, shown on the question)
+    takes as many whole sources as fit (sources are separated by "; "); only a single source longer than that is cut
+    at a word, with an ellipsis. ``textbook_references`` keeps every source, ``[{"book": ...}]``."""
+    parts = [part.strip() for part in reference.split('; ') if part.strip()]
+    book = ''
+    for part in parts:
+        candidate = f'{book}; {part}' if book else part
+        if len(candidate) > 200:
+            break
+        book = candidate
+    if parts and not book:
+        cut = parts[0][:199]
+        book = (cut.rsplit(' ', 1)[0] if ' ' in cut else cut).rstrip(' ,;:') + '\u2026'
+    return book, [{'book': part} for part in parts]
+
 
 class Command(BaseCommand):
     help = 'Load the original nursing and BCBR question banks (verified questions only; never changes existing rows).'
@@ -90,7 +109,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         banks = [options['bank']] if options['bank'] else sorted(BANK_SOURCE)
         apply = options['apply']
-        totals = {'created': 0, 'existing': 0, 'unverified': 0, 'invalid': 0}
+        totals = {'created': 0, 'existing': 0, 'unverified': 0, 'duplicate': 0, 'invalid': 0}
         for bank in banks:
             for path, data in read_bank_files(bank):
                 counts = self.load_file(bank, path, data, apply=apply)
@@ -100,10 +119,11 @@ class Command(BaseCommand):
         mode = 'loaded' if apply else 'would load (dry run; --apply writes)'
         self.stdout.write(self.style.SUCCESS(
             f'Original banks {mode}: {totals["created"]} new questions; {totals["existing"]} already present, '
-            f'{totals["unverified"]} not verified, {totals["invalid"]} invalid (skipped).'))
+            f'{totals["unverified"]} not verified, {totals["duplicate"]} duplicates, {totals["invalid"]} invalid '
+            '(skipped).'))
 
     def load_file(self, bank: str, path: Path, data: dict, *, apply: bool) -> dict:
-        counts = {'created': 0, 'existing': 0, 'unverified': 0, 'invalid': 0}
+        counts = {'created': 0, 'existing': 0, 'unverified': 0, 'duplicate': 0, 'invalid': 0}
         spec = data.get('subject') or {}
         code, name = str(spec.get('code', '')).strip(), str(spec.get('name', '')).strip()
         if not code or not name or len(code) > 10:
@@ -113,6 +133,9 @@ class Command(BaseCommand):
         for item in items:
             if item.get('verified') is not True:
                 counts['unverified'] += 1
+                continue
+            if item.get('duplicate_of'):
+                counts['duplicate'] += 1
                 continue
             if problems(item, code):
                 counts['invalid'] += 1
@@ -146,6 +169,7 @@ class Command(BaseCommand):
                         topic, _ = Topic.objects.get_or_create(subject=subject, name=topic_name)
                         topics[topic_name] = topic
                 options_ = item['options']
+                book_name, references = reference_fields(str(item.get('reference') or ''))
                 question = Question.objects.create(
                     exam_type=bank,
                     exam_source=BANK_SOURCE[bank],
@@ -161,7 +185,8 @@ class Command(BaseCommand):
                     topic=topic,
                     difficulty=item['difficulty'],
                     concept_tags=[topic_name] if topic_name else [],
-                    book_name=str(item.get('reference') or '').strip()[:200],
+                    book_name=book_name,
+                    textbook_references=references,
                     source=source_id(bank, item['id']),
                     recall_status='original',
                     recall_text_hash=text_hash(item['question']),

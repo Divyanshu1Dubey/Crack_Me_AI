@@ -72,6 +72,24 @@ class LoadOriginalBankTests(TestCase):
         self.assertEqual(q.topic.name, 'Vital signs')
         self.assertTrue(q.book_name.startswith('Open RN'))
 
+    def test_a_marked_duplicate_is_skipped_so_tests_never_serve_both_twins(self):
+        self.write([_item('NUR-FON', 1), _item('NUR-FON', 2, duplicate_of='NUR-MSN-004')])
+        output = self.run_loader('--apply')
+        self.assertIn('1 duplicates', output)
+        self.assertEqual(list(Question.objects.filter(exam_type='nursing').values_list('source', flat=True)),
+                         ['original:nursing:NUR-FON-001'])
+
+    def test_long_references_show_whole_sources_and_keep_every_source(self):
+        sources = [f'Source {n}: ' + 'word ' * 16 for n in range(1, 4)]  # about 90 characters each
+        self.write([_item('NUR-FON', 1, reference='; '.join(s.strip() for s in sources))])
+        self.run_loader('--apply')
+        q = Question.objects.get(source='original:nursing:NUR-FON-001')
+        self.assertEqual(q.book_name, '; '.join(s.strip() for s in sources[:2]))  # never cut mid-citation
+        self.assertEqual([r['book'] for r in q.textbook_references], [s.strip() for s in sources])
+        book, refs = loader.reference_fields('One very long source ' + 'x' * 300)
+        self.assertTrue(book.endswith('…') and len(book) <= 200)
+        self.assertEqual(len(refs), 1)
+
     def test_a_loaded_question_is_never_changed_and_reruns_add_only_new_ones(self):
         self.run_loader('--apply')
         q = Question.objects.get(source='original:nursing:NUR-FON-001')
