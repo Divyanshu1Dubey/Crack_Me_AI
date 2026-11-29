@@ -132,6 +132,9 @@ export const privateNoIndexPrefixes = [
   "/topic-notes",
   "/recall",
   "/jobs",
+  // The personal library and the PDF reader (the library itself, /library, is public).
+  "/my-library",
+  "/library/read",
   "/auth/",
   "/reset-password",
   "/forgot-password",

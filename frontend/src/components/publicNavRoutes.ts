@@ -25,6 +25,7 @@ export const PUBLIC_NAV_PREFIXES = [
     '/nursing',
     '/bcbr',
     '/free-medical-books',
+    '/library',
     '/account-deletion',
     '/guides',
     '/tools',

@@ -46,3 +46,6 @@ next-env.d.ts
 tests/e2e/visual-snapshots/**/*-actual.png
 tests/e2e/visual-snapshots/**/*-diff.png
 
+
+# pdf.js worker copied from node_modules by scripts/copy-pdf-worker.mjs (npm predev / prebuild)
+public/pdfjs/

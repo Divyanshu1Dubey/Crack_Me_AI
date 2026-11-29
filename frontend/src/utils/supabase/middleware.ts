@@ -14,6 +14,7 @@ const PROTECTED_ROUTE_PREFIXES = [
   '/tokens',
   '/feedback',
   '/bookmarks',
+  '/my-library',
   '/flashcards',
   '/generate',
   '/ai-tutor',

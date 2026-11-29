@@ -62,6 +62,7 @@ export default function Footer() {
                 { label: 'Exam Simulator', href: '/simulator' },
                 // Install the website as an app (no app store): app/download/page.tsx.
                 { label: 'Download the App', href: '/download' },
+                { label: 'Free Medical Library', href: '/library' },
                 { label: 'Free Medical Books', href: '/free-medical-books' },
                 { label: 'Nursing Officer Exams', href: '/nursing' },
                 { label: 'BCBR Practice', href: '/bcbr' },

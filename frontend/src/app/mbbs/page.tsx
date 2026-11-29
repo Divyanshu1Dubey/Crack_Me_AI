@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Brain, Calculator, CalendarCheck, Image as ImageIcon, Layers, Newspaper, Search } from 'lucide-react';
+import { ArrowRight, BookOpen, Brain, Calculator, CalendarCheck, Image as ImageIcon, Layers, Library, Newspaper, Search } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { buildGuideMetadata } from '@/components/GuideLayout';
 import { MBBS_GROUPS, MBBS_SUBJECTS, neetPgPracticeHref, postsForSubject, type MbbsSubject } from '@/lib/audienceHubs';
@@ -8,6 +8,7 @@ import { NEET_PG_QUESTION_COUNT } from '@/lib/bankStats';
 import { loadBlogCatalog, type BlogPost } from '@/lib/blog';
 import { getDiagram, type Diagram } from '@/lib/diagrams';
 import { toolCard, type ToolCard } from '@/lib/medcalc/catalog';
+import { librarySubjectPath } from '@/lib/libraryShared';
 import { jsonLdString } from '@/lib/metadata';
 import { siteName, siteUrl } from '@/lib/seo';
 
@@ -48,6 +49,12 @@ function SubjectSection({ subject, posts }: { subject: MbbsSubject; posts: BlogP
             <Link href={neetPgPracticeHref(subject)}
                 className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-semibold text-foreground hover:bg-primary/10">
                 <span className="flex items-center gap-2"><BookOpen className="h-4 w-4 text-primary" aria-hidden="true" /> Practise {subject.name} questions from the NEET PG bank</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Link>
+            {/* The library's subjects use the same slugs as these hubs (lib/libraryShared.ts). */}
+            <Link href={librarySubjectPath(subject.slug)}
+                className="mt-2 flex items-center justify-between gap-2 rounded-xl border border-border px-4 py-3 text-sm font-medium text-foreground hover:bg-muted/50">
+                <span className="flex items-center gap-2"><Library className="h-4 w-4 text-primary" aria-hidden="true" /> Free {subject.name} books, guidelines and reviews in the Library</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
 

@@ -7,6 +7,8 @@ import { getAllCmsBookSlugs } from '@/lib/bookDeepDiveData';
 import { getAllCmsStrategySlugs } from '@/lib/strategyData';
 import { CALCULATOR_SLUGS } from '@/lib/medcalc/registry';
 import { jobPath, loadVerifiedJobs } from '@/lib/publicJobs';
+import { LIBRARY_SUBJECTS, libraryResourcePath, librarySubjectPath } from '@/lib/libraryShared';
+import { loadLibrarySitemap } from '@/lib/libraryServer';
 import {
     MIN_INDEXABLE_TAG_POSTS,
     authorSlugsOf,
@@ -41,7 +43,7 @@ function newestPostDate(list: BlogPost[]): Date | undefined {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const [blogPosts, jobs] = await Promise.all([loadBlogCatalog(), loadVerifiedJobs()]);
+    const [blogPosts, jobs, libraryRecords] = await Promise.all([loadBlogCatalog(), loadVerifiedJobs(), loadLibrarySitemap()]);
 
     // Verified openings ([] when there are none or the API is unreachable): each has its own page.
     const jobRoutes = jobs.map((job) => ({
@@ -49,6 +51,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...dated(new Date(job.verifiedAt ?? job.postedAt)),
         changeFrequency: 'daily' as const,
         priority: 0.7,
+    }));
+
+    // The library's indexable records ([] when the API is unreachable): curated, editor-checked, and books and
+    // guidelines with a description. Article records with only an abstract are noindex and left out.
+    const libraryRoutes = libraryRecords.map((r) => ({
+        url: `${siteUrl}${libraryResourcePath(r)}`,
+        ...dated(new Date(r.updated_at)),
+        changeFrequency: 'monthly' as const,
+        priority: 0.5,
     }));
 
     // Programmatic year-PYQ routes — keep in sync with PyqYearLandingLayout data.
@@ -186,6 +197,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { path: '/nursing', priority: 0.9, changeFrequency: 'weekly' as const },
         { path: '/bcbr', priority: 0.8, changeFrequency: 'monthly' as const },
         { path: '/free-medical-books', priority: 0.8, changeFrequency: 'monthly' as const },
+        { path: '/library', priority: 0.9, changeFrequency: 'daily' as const },
+        ...LIBRARY_SUBJECTS.map((s) => ({ path: librarySubjectPath(s.slug), priority: 0.75, changeFrequency: 'weekly' as const })),
+        { path: '/account-deletion', priority: 0.3, changeFrequency: 'yearly' as const },
 
         // Guides hub + canonical guides
         { path: '/guides', priority: 0.9, changeFrequency: 'weekly' as const },
@@ -253,6 +267,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...hubRoutes,
         ...blogRoutes,
         ...jobRoutes,
+        ...libraryRoutes,
     ];
 
     // Each URL once (first entry wins) — duplicates make the sitemap invalid

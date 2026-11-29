@@ -75,6 +75,8 @@ export const SIDEBAR_SECTIONS: readonly NavSectionDef[] = [
         items: [
             { id: 'resources', href: '/resources', iconName: 'resources-folder', label: 'Resources' },
             { id: 'textbooks', href: '/textbooks', iconName: 'textbooks-open-book', label: 'Textbooks' },
+            // The digital library: open books, guidelines and reviews for every track (app/library).
+            { id: 'library', href: '/library', iconName: 'library-shelf', label: 'Library' },
             // Government doctor jobs concern every MBBS graduate, whatever the exam (not USMLE candidates).
             { id: 'jobs', href: '/jobs', iconName: 'briefcase', label: 'Jobs Portal', requireTrack: ['cms', 'neet_pg', 'ini_cet', 'fmge', 'mbbs', 'state_mo'] },
             { id: 'trends', href: '/trends', iconName: 'trends-graph', label: 'Exam Trends' },

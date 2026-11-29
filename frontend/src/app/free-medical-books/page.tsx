@@ -10,7 +10,7 @@ import { siteName, siteUrl } from '@/lib/seo';
 // licences checked 29 Nov 2026). The site links to the publishers' copies and hosts none of them: several are free to
 // read but not licensed for reuse in a paid product (OpenStax CC BY-NC-SA, WHO CC BY-NC-SA IGO).
 const TITLE = 'Free medical, nursing and research books';
-const DESCRIPTION = 'Free textbooks, guidelines and image libraries for MBBS, nursing, PG and research-methods students, from their publishers: OpenStax, Open RN, LibreTexts, NCBI Bookshelf, WHO, ICMR, NTEP and more.';
+const DESCRIPTION = 'Free medical, nursing and research books and guidelines from their publishers: OpenStax, Open RN, LibreTexts, NCBI Bookshelf, WHO, ICMR and NTEP.';
 
 export const metadata: Metadata = {
     ...buildGuideMetadata({ title: TITLE, description: DESCRIPTION, slug: 'free-medical-books', path: '/free-medical-books' }),
@@ -27,7 +27,7 @@ const SECTIONS: { id: string; title: string; icon: typeof BookOpen; intro: strin
             { name: 'Anatomy and Physiology 2e', by: 'OpenStax (Rice University)', what: 'A full A&P textbook with figures, review questions and summaries, readable online or as a free PDF.', href: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/preface', licence: 'Free to read and download for your own study (CC BY-NC-SA 4.0)' },
             { name: 'Microbiology', by: 'OpenStax (Rice University)', what: 'Bacteria, viruses, immunity, infection control and the main infections by body system.', href: 'https://openstax.org/books/microbiology/pages/preface', licence: 'Free to read and download for your own study (CC BY-NC-SA 4.0)' },
             { name: 'Biology 2e', by: 'OpenStax (Rice University)', what: 'Cell biology, genetics and physiology at foundation level: useful before anatomy and biochemistry.', href: 'https://openstax.org/books/biology-2e/pages/preface', licence: 'Free to read and download for your own study (CC BY-NC-SA 4.0)' },
-            { name: 'Anatomy & Physiology (2nd edition)', by: 'Oregon State University (an OpenStax adaptation)', what: 'An adapted A&P text with the OpenStax figures.', href: 'https://open.oregonstate.education/anatomy2e/', licence: 'Openly licensed (CC BY-SA for the text)' },
+            { name: 'Anatomy & Physiology (2nd edition)', by: 'Oregon State University (an OpenStax adaptation)', what: 'An adapted A&P text with the OpenStax figures.', href: 'https://open.oregonstate.education/anatomy2e/', licence: 'Free to read and download for your own study (CC BY-NC-SA 4.0)' },
             { name: 'Medicine bookshelf', by: 'LibreTexts', what: 'Open textbooks in anatomy, physiology, pharmacology, nursing and basic sciences; each book states its own licence.', href: 'https://med.libretexts.org/', licence: 'Free; licence shown on each book' },
         ],
     },
@@ -35,7 +35,7 @@ const SECTIONS: { id: string; title: string; icon: typeof BookOpen; intro: strin
         id: 'nursing', title: 'Nursing', icon: HeartPulse,
         intro: 'Textbooks for B.Sc Nursing, GNM and nursing-officer exam preparation.',
         items: [
-            { name: 'Open RN nursing textbooks', by: 'Open RN (Wisconsin Technical College System), on NCBI Bookshelf', what: 'Nursing Fundamentals, Nursing Pharmacology, Nursing Skills, Mental Health and Community Concepts, Management and Professional Concepts, and more.', href: 'https://ncbi.nlm.nih.gov/books/n/openrncollect', licence: 'Free; openly licensed (CC BY 4.0 for most books)' },
+            { name: 'Open RN nursing textbooks', by: 'Open RN (Wisconsin Technical College System), on NCBI Bookshelf', what: 'Nursing Fundamentals, Nursing Pharmacology, Nursing Skills, Mental Health and Community Concepts, Management and Professional Concepts, and more.', href: 'https://ncbi.nlm.nih.gov/books/n/openrncollect', licence: 'Free; most titles CC BY 4.0, some CC BY-NC-SA (each book shows its licence)' },
             { name: 'OpenStax nursing series', by: 'OpenStax (Rice University)', what: 'An eight-book nursing series, completed in 2024: browse the nursing subjects on the OpenStax site.', href: 'https://openstax.org', licence: 'Free to read and download for your own study (CC BY-NC-SA 4.0)' },
             { name: 'Pharmacology for Nurses', by: 'OpenStax (Rice University)', what: 'Drug classes, nursing responsibilities and patient teaching.', href: 'https://openstax.org/books/pharmacology/pages/preface', licence: 'Free to read and download for your own study (CC BY-NC-SA 4.0)' },
             { name: 'Clinical Procedures for Safer Patient Care', by: 'BCcampus Open Education', what: 'Step-by-step clinical procedures: infection control, vital signs, medication administration, wound care.', href: 'https://collection.bccampus.ca/textbook/mgn77MdK', licence: 'Openly licensed (CC BY 4.0)' },
@@ -129,7 +129,15 @@ export default function FreeMedicalBooksPage() {
                     </nav>
                 </header>
 
-                <main className="mx-auto max-w-5xl space-y-12 px-4 pb-16 sm:px-6">
+                {/* A div: the root layout already provides the page's main landmark. */}
+                <div className="mx-auto max-w-5xl space-y-12 px-4 pb-16 sm:px-6">
+                    <Link href="/library" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-4 hover:bg-primary/10">
+                        <span>
+                            <span className="block font-semibold">Search the CrackCMS Library</span>
+                            <span className="block text-sm text-muted-foreground">Thousands of open-access reviews, guidelines and books by subject and exam, each with its licence.</span>
+                        </span>
+                        <span className="text-sm font-semibold text-primary">Open the library →</span>
+                    </Link>
                     {SECTIONS.map((section) => (
                         <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="scroll-mt-24">
                             <h2 id={`${section.id}-title`} className="flex items-center gap-2 text-2xl font-bold">
@@ -179,7 +187,7 @@ export default function FreeMedicalBooksPage() {
                             ))}
                         </dl>
                     </section>
-                </main>
+                </div>
             </div>
         </>
     );

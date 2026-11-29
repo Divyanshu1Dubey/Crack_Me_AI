@@ -58,7 +58,7 @@ SIDEBAR_SECTION_IDS = (
 SIDEBAR_ITEM_IDS = (
     'dashboard', 'questions', 'tests', 'flashcards', 'simulator', 'mistake-notebook', 'study-time',
     'ai-tutor', 'generate', 'roadmap',
-    'resources', 'textbooks', 'jobs', 'trends', 'upload',
+    'resources', 'textbooks', 'library', 'jobs', 'trends', 'upload',
     'analytics', 'leaderboard', 'bookmarks', 'subscription', 'feedback', 'contact', 'quests', 'topic-notes',
 )
 # Dashboard widgets, in their default order.

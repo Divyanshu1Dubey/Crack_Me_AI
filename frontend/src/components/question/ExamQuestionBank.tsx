@@ -33,6 +33,7 @@
 import { useEffect, useMemo, useState, useRef, useCallback } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { librarySubjectFor, librarySubjectPath, LIBRARY_SUBJECT_BY_SLUG } from '@/lib/libraryShared';
 import { useAuth } from '@/lib/auth';
 import { questionsAPI, aiAPI, testsAPI, extractApiErrorMessage } from '@/lib/api';
 import {
@@ -1080,6 +1081,10 @@ function ExamQuestionBankInner({
     // does not map yet) would only claim "0 PYQs" next to a full list.
     const showBankStats = !!qbankStats && bankStats.hasRows;
     const filtersActive = !!(selectedSubject || selectedDifficulty || selectedYear || searchQuery || bookmarkedOnly);
+    // The library's reading list for the chosen subject (app/library/subject/[slug]).
+    const librarySlug = selectedSubject
+        ? librarySubjectFor(subjects.find(s => String(s.id) === String(selectedSubject))?.name)
+        : null;
 
     // ── Render ────────────────────────────────────────────
     // NOTE: do NOT add the shell's `main-content` class here. The page
@@ -1393,6 +1398,14 @@ function ExamQuestionBankInner({
                                     <Filter className="w-3.5 h-3.5 mr-1 group-hover:rotate-12 transition-transform" /> Filter
                                 </Button>
                             </div>
+                            {librarySlug && (
+                                <p className="text-[11px] text-muted-foreground">
+                                    Free reading for this subject:{' '}
+                                    <Link href={librarySubjectPath(librarySlug)} className="font-semibold text-primary hover:underline underline-offset-2">
+                                        {LIBRARY_SUBJECT_BY_SLUG[librarySlug]?.name} in the Library
+                                    </Link>
+                                </p>
+                            )}
                             {sortOrder === 'mixed' && !selectedYear && (
                                 <p className="text-[11px] text-muted-foreground">
                                     Past-year questions first, in a fresh mix of years and subjects every day. Pick a year, or sort by newest or oldest papers, to go through a paper in order.
