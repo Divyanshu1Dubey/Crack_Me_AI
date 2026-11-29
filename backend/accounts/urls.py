@@ -1,5 +1,5 @@
 from django.urls import path
-from . import native_auth, preferences, views, views_coupons
+from . import native_auth, preferences, views, views_account_deletion, views_coupons
 
 urlpatterns = [
     # Which sign-in the backend runs (both modes) and the Django-native
@@ -23,6 +23,8 @@ urlpatterns = [
     path('register/', views.RegisterView.as_view(), name='register'),
     path('login/', views.LoginView.as_view(), name='login'),
     path('profile/', views.ProfileView.as_view(), name='profile'),
+    # Self-service account deletion (Google Play requirement; accounts/account_deletion.py).
+    path('account/delete/', views_account_deletion.AccountDeleteView.as_view(), name='account_delete'),
     path('preferences/', preferences.UIPreferencesView.as_view(), name='ui_preferences'),
     path('subscribe/', views.SubscribeView.as_view(), name='subscribe'),
     path('subscribe/order/', views.SubscribeOrderView.as_view(), name='subscribe_order'),

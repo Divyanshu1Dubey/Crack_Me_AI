@@ -459,6 +459,8 @@ export const authAPI = {
   login: (data: { username: string; password: string }) => api.post('/auth/login/', data),
   getProfile: () => api.get('/auth/profile/'),
   updateProfile: (data: Record<string, unknown>) => api.patch('/auth/profile/', data),
+  // Self-service account deletion (backend accounts/account_deletion.py): personal data deleted, payments kept.
+  deleteAccount: () => api.post('/auth/account/delete/', { confirm: 'DELETE' }),
   subscribe: () => api.post('/auth/subscribe/order/'),
   // couponCode: a code from /subscription (src/lib/couponsAPI.ts); priced on the server only.
   subscribeOrder: (plan?: string, requestId?: string, couponCode?: string) =>

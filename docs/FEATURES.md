@@ -738,6 +738,35 @@ A progressive web app: no Play Store, App Store or APK.
 
 ---
 
+## 28. State medical officer, nursing and BCBR tracks (2026-11-29)
+
+Three more exams in `questions/exam_catalog.py` (mirrored in `frontend/src/lib/examCatalog.ts`), with no
+unverified mock pattern:
+
+- **State Medical Officer** (`state_mo`): practises from the 19-subject NEET PG bank; the published "Rajasthan
+  Medical Officer 2026: practice set" (100 questions: 60 NEET PG + 40 UPSC CMS, 120 minutes, no negative marking,
+  labelled practice) is built on deploy by `create_practice_sets`; `/medical-officer` has the Rajasthan section.
+- **Nursing Officer** (`nursing`, bank `nursing`): an original 12-subject bank (`backend/fixtures/original/nursing/`)
+  for NORCET, state staff-nurse, CHO and M.Sc Nursing practice; two 100-question practice tests; `/nursing`.
+- **BCBR** (`bcbr`, bank `bcbr`): original questions for the 11 module groups of the ICMR-NIE course
+  (`backend/fixtures/original/bcbr/`), a 50-question practice final; `/bcbr`.
+
+Original questions are written to the rules of `backend/fixtures/original/README.md`, checked one by one by an
+independent checker, and loaded on deploy by `load_original_bank` (verified questions only, never overwriting an
+edited one): `recall_status='original'`, `year=0`, AI-origin explanations, `exam_source` `Nursing` / `BCBR`. Their
+free showcase questions come from `seed_free_showcase`. `/free-medical-books` links free textbooks and guidelines
+from their publishers (licences in `docs/strategy/crack-cms-8/open_content_sources.md`).
+
+## 29. Google Play app and account deletion (2026-11-29)
+
+The Android app is a Trusted Web Activity of the website (`android/README.md`; owner guide
+`docs/mobile/PLAY_STORE_GUIDE.md`). `/.well-known/assetlinks.json` is served from `ANDROID_APP_PACKAGE` and
+`ANDROID_APP_SHA256_FINGERPRINTS` (`frontend/src/lib/assetLinks.ts`). The app opens `/dashboard?app=android`; for
+that session the plans page and the upgrade dialog sell nothing (`frontend/src/lib/playApp.ts`, Google Play's
+payments policy; `NEXT_PUBLIC_PLAY_APP_PURCHASES=web` re-enables the checkout once allowed). Settings > Delete
+account and the public `/account-deletion` page meet Play's account-deletion requirement
+(`backend/accounts/account_deletion.py`).
+
 ## Cross-Cutting Capabilities
 
 | Capability | Implementation |

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import DeleteAccountCard from '@/components/settings/DeleteAccountCard';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
@@ -447,6 +448,9 @@ export default function SettingsPage() {
                             Logout
                         </button>
                     </div>
+
+                    {/* Self-service account deletion (Google Play requirement; /account-deletion explains it). */}
+                    <DeleteAccountCard />
                 </div>
                 </div>
             </div>

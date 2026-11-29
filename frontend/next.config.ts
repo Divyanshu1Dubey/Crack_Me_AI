@@ -34,6 +34,14 @@ export function canonicalHostRedirects(vercel = onVercel, site = siteUrl) {
   }];
 }
 
+/**
+ * The Android app (a Trusted Web Activity, android/README.md) proves it may open this site full screen through
+ * /.well-known/assetlinks.json, served from the ANDROID_* environment variables by app/api/assetlinks/route.ts.
+ */
+export function wellKnownRewrites() {
+  return [{ source: "/.well-known/assetlinks.json", destination: "/api/assetlinks" }];
+}
+
 const nextConfig: NextConfig = {
   outputFileTracingRoot: workspaceRoot,
   turbopack: {
@@ -44,6 +52,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return canonicalHostRedirects();
+  },
+  async rewrites() {
+    return wellKnownRewrites();
   },
 };
 

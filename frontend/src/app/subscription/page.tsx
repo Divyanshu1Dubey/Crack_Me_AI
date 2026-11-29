@@ -8,6 +8,8 @@ import { authAPI, getApiErrorCode, type ScholarshipChallengeQuestion } from '@/l
 import { PREMIUM_PLANS, SCHOLARSHIP_PRICE_INR, type PurchasablePlanId } from './plans';
 import { CMS_MARKS_PER_QUESTION, CMS_PENALTY_PER_WRONG, round2 } from '@/lib/examPatterns';
 import { CMS_PYQ_YEARS, NEET_PG_QUESTION_COUNT } from '@/lib/bankStats';
+import { usePlayApp } from '@/lib/hooks/usePlayApp';
+import PlayAppPlans from '@/components/paywall/PlayAppPlans';
 import {
     Crown, BookOpen, FileText, Clock,
     Sparkles, MessageSquare, ShieldCheck,
@@ -112,6 +114,8 @@ const PLAN_TIER: Record<string, number> = { scholarship_1_month: 1, '1_month': 1
 export default function SubscriptionPage() {
     const { user, refreshProfile, setUser } = useAuth();
     useRequireAuth();
+    // Inside the Google Play app plans are not sold (lib/playApp.ts): PlayAppPlans replaces the page below.
+    const { hidePurchases } = usePlayApp();
     const [subscribing, setSubscribing] = useState(false);
     const [verifying, setVerifying] = useState(false);
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -785,6 +789,8 @@ export default function SubscriptionPage() {
             desc: "Timed mock tests and year-wise PYQ simulations with negative marking, and a full review after you submit."
         }
     ];
+
+    if (hidePurchases) return <PlayAppPlans />;
 
     return (
         <div className="min-h-screen bg-slate-50/60 dark:bg-slate-950">

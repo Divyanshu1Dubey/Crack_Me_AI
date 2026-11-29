@@ -89,6 +89,17 @@ The full field list is `accounts.serializers.UserSerializer` (it also carries `i
 
 `is_subscribed` and `subscription_info` come from `Subscription` rows only (an active row; `is_premium` is also true for admins and superusers). The `CustomUser.is_subscribed` column is a mirror: a bare flag without a row no longer yields a "Legacy Early Bird (Lifetime)" plan. Accounts flagged before `accounts.0011` got real rows from migration `accounts.0026` where a signed payment is on record ([`DATA_MODEL.md`](./DATA_MODEL.md#subscription)).
 
+### `POST /api/auth/account/delete/`
+Self-service account deletion (2026-11-29; Google Play requires it in the app and on the web, see
+`/account-deletion`). Body `{"confirm": "DELETE"}`, else `400 {"code": "confirmation_required"}`. Deletes the
+student's personal data and content (attempts, practice state, bookmarks, notes, flashcards, mistakes, quests,
+discussions and votes, AI chats and usage, progress, streaks, badges, feedback and contact messages, job bookmarks,
+uploads, their unpublished generated tests) and every sign-in link (Google identities, sessions, devices); keeps
+payment records (PaymentAttempt, Subscription, CouponRedemption) and the token ledger on the account, which is
+anonymised (`deleted-<id>`, email `deleted-<id>@deleted.invalid`, profile fields cleared, unusable password,
+`is_active=false`). Question error reports stay without the reporter. Admin and staff accounts: `403
+{"code": "account_protected"}`. Response `200 {"deleted": true}`. **Auth**: required (`accounts/account_deletion.py`).
+
 ### `PUT / PATCH /api/auth/profile/`
 
 Study profile fields (2026-11-14, private): `education_status`, `graduation_year`, `state`, `exam_attempt`,
@@ -97,7 +108,8 @@ Study profile fields (2026-11-14, private): `education_status`, `graduation_year
 
 `target_exam` (2026-11-29) is the exam the student prepares for, one of `questions/exam_catalog.py`: any key, slug
 or label (`neet_pg`, `neet-pg`, `NEET PG`) is stored as the exam's profile label (`UPSC CMS`, `NEET PG`, `INI-CET`,
-`FMGE`, `MBBS`, `USMLE`); anything else is `400 {"target_exam": ["Choose one of: …"]}`. The web app saves it from
+`FMGE`, `MBBS`, `State Medical Officer`, `Nursing Officer`, `BCBR`, `USMLE`; aliases such as `NORCET` work);
+anything else is `400 {"target_exam": ["Choose one of: …"]}`. The web app saves it from
 the onboarding page (`/welcome`, after sign-up), the header exam switcher and Settings; the AI endpoints and the
 tests engine read it when a request names no exam.
 **Auth**: required.

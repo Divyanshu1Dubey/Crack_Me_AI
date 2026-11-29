@@ -15,11 +15,14 @@ import { paywallView, paywallDismissed, upgradeClick } from '@/lib/analytics';
 import { usePaywall } from '@/lib/paywall/paywallContext';
 import { LARGE_BATCH_FEATURE } from '@/components/QuestionComposer/limits';
 import { PREMIUM_PLANS } from '@/app/subscription/plans';
+import { usePlayApp } from '@/lib/hooks/usePlayApp';
 
 const YEAR_PLAN = PREMIUM_PLANS.find((plan) => plan.id === '1_year');
 
 export function UpgradeModal() {
   const { state, dismiss } = usePaywall();
+  // Inside the Google Play app plans are not sold (lib/playApp.ts): no purchase link, no other way to pay.
+  const { hidePurchases } = usePlayApp();
   // 20-MCQ generator batches come with unlimited AI, i.e. the 1-year plan only.
   const yearPlanOnly = state.feature === LARGE_BATCH_FEATURE && !!YEAR_PLAN;
 
@@ -87,6 +90,22 @@ export function UpgradeModal() {
             <li className="flex items-start gap-2"><span className="text-amber-400" aria-hidden="true">✓</span> Every discussion thread and the answers in your Mistake Notebook</li>
           </ul>
 
+          {hidePurchases ? (
+            <div className="flex flex-col gap-2">
+              <p className="text-sm text-slate-300">
+                This is a Premium feature. Plans are not sold in the Android app; if you have one, sign in with the same account.
+              </p>
+              <Dialog.Close asChild>
+                <button
+                  type="button"
+                  onClick={() => { paywallDismissed(state.feature); dismiss(); }}
+                  className="w-full text-center rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm py-2 transition-colors"
+                >
+                  Close
+                </button>
+              </Dialog.Close>
+            </div>
+          ) : (
           <div className="flex flex-col gap-2">
             <Link
               href={`/subscription?feature=${encodeURIComponent(state.feature)}`}
@@ -110,9 +129,13 @@ export function UpgradeModal() {
             </Dialog.Close>
           </div>
 
-          <p className="mt-4 text-center text-xs text-slate-400">
-            One-time payment · No auto-renewal
-          </p>
+          )}
+
+          {!hidePurchases && (
+            <p className="mt-4 text-center text-xs text-slate-400">
+              One-time payment · No auto-renewal
+            </p>
+          )}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
