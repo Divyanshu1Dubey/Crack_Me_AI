@@ -41,6 +41,7 @@ For hands-on work:
 | [API_REFERENCE.md](./API_REFERENCE.md) | Every endpoint: auth, request/response, status codes, errors, examples |
 | [AUTHENTICATION.md](./AUTHENTICATION.md) | JWT/session/refresh, roles, authorization, security model, protected routes |
 | [ADMIN_SYSTEM.md](./ADMIN_SYSTEM.md) | Admin dashboard, permissions, admin APIs, moderation, management features |
+| [LIBRARY.md](./LIBRARY.md) | The digital library (2026-11-29): models, licence rules, sources and ingestion, commands, API, pages, indexing, owner steps, limitations |
 
 ### Audits
 
@@ -49,6 +50,7 @@ For hands-on work:
 | [SECURITY_AUDIT.md](./SECURITY_AUDIT.md) | JWT / CSRF / CORS / XSS / SQLi / secrets / rate limit / uploads / dependency vulnerabilities |
 | [PERFORMANCE.md](./PERFORMANCE.md) | Slow queries, missing indexes, N+1, bundle size, caching, memory, recommendations |
 | [SEO.md](./SEO.md) | Titles, descriptions, OG, Twitter, schema, sitemap, Core Web Vitals, accessibility |
+| [audit/PLATFORM_AUDIT_2026-11-29.md](./audit/PLATFORM_AUDIT_2026-11-29.md) | Whole-platform audit (SEO, AEO/GEO, security, performance, dependencies, background jobs): 25 findings with evidence, what was fixed on 2026-11-29, what remains for the owner |
 | [CODE_QUALITY.md](./CODE_QUALITY.md) | Dead code, duplicate logic, large classes/functions, technical-debt score |
 
 ### Strategy
@@ -65,6 +67,7 @@ For hands-on work:
 | [strategy/crack-cms-7/new_articles_review.md](./strategy/crack-cms-7/new_articles_review.md) | Review sheet for the 41 new articles: category, size, sources, who reviews, independent fact-check status |
 | [strategy/CRACK_CMS_8_WIDER_PLATFORM.md](./strategy/CRACK_CMS_8_WIDER_PLATFORM.md) | Crack CMS 8.0 (2026-11-29): `/mbbs`, `/interns`, `/institutions`; 13 more clinical scores (81 calculators), source-checked; 9 career and exam drafts; corrected medical officer guide and guarantee claims; the money plan, risks (NEET PG recall NDA, CCPA, NMC advertising) and owner decisions |
 | [mobile/PLAY_STORE_GUIDE.md](./mobile/PLAY_STORE_GUIDE.md) | Publishing the Android app (a Trusted Web Activity of the website) on Google Play, step by step: account checks, building the .aab, Digital Asset Links, store listing, every App content declaration, closed test, production; with [store_listing.md](./mobile/store_listing.md) (ready-to-paste text) and [play_policy_research.md](./mobile/play_policy_research.md) (Google's rules, quoted and dated) |
+| [strategy/library/open_sources_verified.md](./strategy/library/open_sources_verified.md) | Open-access sources for the library, checked 2026-11-29: APIs, licences, terms, rate limits, what may be hosted, linked or skipped |
 | [strategy/crack-cms-8/market_research.md](./strategy/crack-cms-8/market_research.md) | Audience sizes (MBBS, NEET PG, FMGE, NORCET, doctors, nurses), the MBBS curriculum by phase, competitor offers and prices, how medical education earns, top five products, regulatory risks; every figure with its source and confidence |
 | [strategy/crack-cms-8/new_articles_review.md](./strategy/crack-cms-8/new_articles_review.md) | Review sheet for the 9 new career and exam articles: size, sources, what was left out, independent fact-check status |
 | [strategy/crack-cms-5/](./strategy/crack-cms-5/) | 5.0 research: competitor matrix, 148 keyword topics (autocomplete evidence, volume unknown), 100 ranked opportunities, reference link check |

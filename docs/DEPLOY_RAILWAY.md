@@ -319,3 +319,11 @@ page, Vercel `MIDDLEWARE_INVOCATION_FAILED`, when the Supabase keys were removed
    question with an image.
 7. Rotate the Railway database password (Railway → Postgres → Variables) and update `DATABASE_URL`
    wherever it is used outside the private network.
+
+## Library and study notes (2026-11-29)
+
+`release.sh` also runs `library_load_seed --apply` (the bundled library records in `fixtures/library/`, idempotent;
+about 10,800 records on the first deploy) and `load_study_notes --apply` (84 study notes as unpublished drafts;
+never publishes). The frontend build copies pdf.js's worker to `public/pdfjs/` (`prebuild` script). Hosting library
+PDFs is optional and needs a persistent volume for `MEDIA_ROOT`, the source's "Host files" switch in
+`/admin/library`, and `python manage.py library_fetch_files --limit 200 --apply` (see [LIBRARY.md](./LIBRARY.md#owner-steps)).

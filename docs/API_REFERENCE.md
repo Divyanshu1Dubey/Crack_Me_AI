@@ -1052,3 +1052,11 @@ curl https://crackcms-vsthc.ondigitalocean.app/api/questions/ \
 `session_invalid` (the old single-session code) is no longer emitted; `api.ts` still treats it as session-ending for older backends.
 
 See [`AUTHENTICATION.md`](./AUTHENTICATION.md) for the auth flow; [`ADMIN_SYSTEM.md`](./ADMIN_SYSTEM.md) for admin-only endpoints.
+
+## Library (`/api/library/`, 2026-11-29)
+
+Public: `home/`, `resources/` (search and filters), `facets/`, `resources/<id>/`, `resources/<id>/view/`,
+`resources/<id>/file/` (hostable records only), `sitemap/`. Login: bookmarks, reading progress, notes, `me/`,
+collections, `resources/<id>/summary/` (1 AI token the first time, refunded on failure). Admin: `admin/stats/`,
+`admin/runs/` (+ detail, retry), `admin/import-url/`, `admin/resources/` (+ `bulk/`), `admin/sources/<id>/`.
+Parameters, responses and rules: [LIBRARY.md](./LIBRARY.md#api-apilibrary).

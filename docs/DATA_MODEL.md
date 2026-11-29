@@ -906,3 +906,14 @@ Rules, commands and the review queue: [`ANSWER_KEY_AUDIT.md`](./ANSWER_KEY_AUDIT
 
 Blog images are files, not rows: `MEDIA_ROOT/blog/<yyyy>/<mm>/<sha256-32>.<ext>` (`blog_engine/images.py`), written by
 `POST /api/blog/images/` and referenced from post bodies as `/api/blog/images/...`.
+
+## Library models (`backend/library`, 2026-11-29)
+
+`LibrarySource`, `LibraryResource` (licence `access_status`, identifiers, `,slug,` subject and exam tags,
+`search_text`, optional hosted file, cached `ai_summary`, workflow status), `LibraryImportRun` / `LibraryImportLog`,
+and the personal `LibraryBookmark`, `LibraryCollection` + `LibraryCollectionItem`, `LibraryReadingProgress`,
+`LibraryNote` (deleted with the account). Unique: (source, source_record_id) when the id is set; one bookmark,
+progress row and collection name per user. Details: [LIBRARY.md](./LIBRARY.md#data-model).
+
+`TopicNote.exam_type` choices gain `nursing` and `bcbr` (questions 0054); study-note drafts carry
+`source_fingerprint = "study:<sha256>"`.

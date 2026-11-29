@@ -798,3 +798,17 @@ Play policies built into the site (`docs/mobile/play_policy_research.md`):
 | **CI/CD** | `.github/workflows/ci.yml` |
 | **Pre-commit secret scan** | `.pre-commit-config.yaml` |
 | **Git LFS for binaries** | `.gitattributes` |
+
+## Digital library (2026-11-29)
+
+Free medical books, guidelines, review articles and official pages with their licences, for every track:
+`/library` (search, 21 subject pages, record pages with citations, AI summaries of reusable abstracts, a PDF reader for
+hosted files), `/my-library` (bookmarks, collections, reading history, private notes) and `/admin/library` (review
+queue, licence checks, imports and logs). Full reference: [LIBRARY.md](./LIBRARY.md).
+
+## Study notes as AI drafts (2026-11-29)
+
+84 original revision notes (4 per subject: 19 MBBS subjects, nursing, research methods) in
+`backend/fixtures/study_notes/`, loaded on deploy by `load_study_notes --apply` as UNPUBLISHED `TopicNote` drafts
+(`ai_generated`, fingerprint `study:...`). A doctor reviews and publishes each one in `/admin/notes`; the PYQ note
+builder never rebuilds over them. Published notes show an "AI-assisted" badge and a "Save as PDF" button.
