@@ -22,7 +22,7 @@ const post: BlogPost = {
     primaryCta: { label: 'Practice PYQs on Medicine (free)', href: '/questions?subject=general-medicine' },
     relatedExamPaths: ['/cms'],
     faqs: [
-        { q: 'Are one-liners really effective for UPSC CMS?', a: 'Yes. UPSC CMS has a high proportion of direct-knowledge one-liner questions. Memorizing these gives you guaranteed marks with minimal effort. Many toppers credit one-liner revision for 30-40 extra marks.' },
+        { q: 'Are one-liners really effective for UPSC CMS?', a: 'They help with the direct-recall questions that UPSC CMS papers include. No method guarantees marks: use one-liners for quick revision alongside practice with previous-year questions.' },
         { q: 'How should I use one-liners for revision?', a: 'Create flashcards (physical or digital) with the fact on one side and the explanation on the other. Review daily using spaced repetition. Focus on Medicine, Surgery, PSM, and Microbiology for maximum ROI.' },
         { q: 'Do one-liners work for NEET PG too?', a: 'Absolutely. NEET PG has even more one-liner style questions. The same collection works for both exams with minor additions for INI-CET image-based questions.' },
     ],

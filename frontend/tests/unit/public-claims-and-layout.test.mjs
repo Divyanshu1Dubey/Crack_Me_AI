@@ -453,3 +453,16 @@ test('footer: same logo as the rest of the site; no login-only links for signed-
         assert.ok(!footer.includes(`href: '${href}'`), href);
     }
 });
+
+test('no page promises guaranteed questions, marks or results (CCPA coaching advertisement guidelines, 2024)', () => {
+    // "Guaranteed questions" labels on /trends and "guaranteed marks" in a blog FAQ were removed on 2026-11-29;
+    // "not a guarantee" disclaimers are fine.
+    const PROMISE = /(?<!\b(?:no|not|never|nothing)\b[^.!?]{0,40})guarantee[ds]?\s+(questions?|marks|results?|selection|success|ranks?|pass)\b|\b(pass|selection|rank|success|results?)\s+guarantee/i;
+    const files = [...PUBLIC_SOURCES, path.join(FRONTEND, 'src/app/trends/page.tsx'), path.join(FRONTEND, 'src/app/mbbs/page.tsx'),
+        path.join(FRONTEND, 'src/app/interns/page.tsx'), path.join(FRONTEND, 'src/app/institutions/page.tsx')];
+    const offenders = files.filter((f) => PROMISE.test(readFileSync(f, 'utf8'))).map((f) => path.relative(FRONTEND, f));
+    assert.deepEqual(offenders, []);
+    assert.ok(PROMISE.test('Guaranteed questions, high-yield') && PROMISE.test('a pass guarantee'));
+    assert.ok(!PROMISE.test('Treat this as a planning guide, not a guarantee.'));
+    assert.ok(!PROMISE.test('No method guarantees marks: use one-liners for revision.'), 'a disclaimer is not a promise');
+});
