@@ -34,6 +34,11 @@ One JSON file per subject: `backend/fixtures/original/<bank>/<SUBJECT_CODE>.json
 - `answer`: exactly one of `A`, `B`, `C`, `D`. Spread keys evenly (each letter about a quarter).
 - `verified` / `verification_note`: written only by the independent checker (see below). The loader imports only
   questions with `"verified": true`.
+- `duplicate_of` (optional): the id of the question this one repeats. Set when the banks are compared across files
+  (two writers can cover the same fact); the loader skips it, so a practice test never serves both twins. The
+  checker's `verified` verdict stays as it was.
+- `reference`: separate several sources with `"; "`. Students see as many whole sources as fit in 200 characters;
+  every source is kept (`Question.textbook_references`).
 
 ## Writing rules
 

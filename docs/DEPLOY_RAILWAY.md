@@ -261,6 +261,12 @@ All of these name the same domains.
 | `NEXT_PUBLIC_API_URL` | `https://api.cracklabs.app/api` |
 | `NEXT_PUBLIC_AUTH_MODE` | `django` |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | the same Google web client id |
+| `ANDROID_APP_PACKAGE` | `app.cracklabs.twa`, once the Android app exists (`docs/mobile/PLAY_STORE_GUIDE.md`, Step 5) |
+| `ANDROID_APP_SHA256_FINGERPRINTS` | the app's signing-key fingerprints from Play Console, comma-separated (served at `/.well-known/assetlinks.json`; read at request time, no rebuild) |
+| `NEXT_PUBLIC_PLAY_APP_PURCHASES` | leave **unset** (`web` would sell plans inside the Play app, against Google Play's payments policy) |
+
+Backend, for the Google Play reviewer account: `DEVICE_LIMIT_EXEMPT_EMAILS` = that account's email (comma-separated
+list; lifts the 2/4-device limit for those accounts only).
 
 Remove `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 (ignored in django mode; the build works without them). A build with `NEXT_PUBLIC_AUTH_MODE` unset and no

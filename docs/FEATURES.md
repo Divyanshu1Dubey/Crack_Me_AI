@@ -767,6 +767,21 @@ payments policy; `NEXT_PUBLIC_PLAY_APP_PURCHASES=web` re-enables the checkout on
 account and the public `/account-deletion` page meet Play's account-deletion requirement
 (`backend/accounts/account_deletion.py`).
 
+Play policies built into the site (`docs/mobile/play_policy_research.md`):
+
+- **Nothing sold, no ads in the app.** An inline `<head>` script (`playAppBootScript`) recognises the app before the
+  first paint (`?app=android`, the sign-in redirect's `next=`, or the `android-app://` referrer), keeps it for the
+  session and marks `<html>` (`data-play-app`, `data-play-app-sales="off"`). Elements that show a price or offer a
+  purchase carry `data-sale` and are hidden by one CSS rule; AdSense and the partner unit never load.
+- **Reporting AI output**: Helpful / Report under AI tutor answers and generated question sets
+  (`components/ai/AiAnswerFeedback.tsx` → `/api/ai/feedback/`; Django admin > AI feedback).
+- **User-generated content**: Report and Block on every discussion post; three open reports hide a post until a
+  moderator hides or keeps it (Django admin > Discussion reports); Settings > Blocked learners lifts blocks
+  (`questions` 0053: `Discussion.is_hidden`, `DiscussionReport`, `UserBlock`).
+- **Independence statement** in the footer (not affiliated with UPSC, NBEMS, AIIMS, NMC, ICMR or any government
+  body; official sites linked).
+- **Reviewer account**: `DEVICE_LIMIT_EXEMPT_EMAILS` (backend) lifts the device limit for listed accounts.
+
 ## Cross-Cutting Capabilities
 
 | Capability | Implementation |

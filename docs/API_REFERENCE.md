@@ -558,6 +558,13 @@ Listing reports, `feedback/admin-queue/`, `PATCH feedback/<id>/status/` and `PAT
 | GET | `/api/questions/discussions/<id>/replies/` | Replies of a thread (read-only) |
 | GET / PATCH / DELETE | `/api/questions/discussions/<id>/` | Authors edit (`text` only) or delete their own posts; admins / staff may delete any post |
 | POST | `/api/questions/discussions/<id>/vote/` | `{ "vote_type": "up" }` or `{ "vote_type": "down" }`; the same vote again removes it |
+| POST | `/api/questions/discussions/<id>/report/` | `{ "reason": "spam\|abuse\|sexual_violent\|harmful_medical\|other", "details": "..." }` (Google Play's user-generated content policy). 201 `{reported, already_reported: false, hidden}`; a repeat 200 `already_reported: true`; 400 `invalid_reason` / `own_post`; 404 for a post the learner cannot see. Three open reports hide the post from everyone but its author and staff until a moderator hides or keeps it (Django admin > Discussion reports) |
+| POST | `/api/questions/discussions/<id>/block/` | Block the post's author: their posts and replies disappear for the blocker (201; 400 `own_post`) |
+| GET | `/api/questions/blocked-users/` | The learners this learner blocked: `[{blocked, handle, created_at}]` (not paginated; Settings) |
+| DELETE | `/api/questions/blocked-users/<user_id>/` | Unblock (204; 404 if not blocked) |
+
+Every discussion row carries `is_own` (the viewer's post: no Report / Block on it). Hidden posts and blocked
+learners' posts are left out of every list, and of `reply_count`.
 
 Threads discuss the answer, so they follow the answer entitlement: on a question whose answer the viewer may not see (a free account outside the free showcase, or any scholarship question) the viewer sees only their own posts. Admins, staff and premium users see everything.
 
@@ -784,7 +791,7 @@ Failure contract: when no provider answers, the view gives back what it charged 
 
 | Method | Path | Description |
 |---|---|---|
-| POST | `/api/ai/feedback/` | `{ "message_id": 12, "feedback_type": "accurate\|inaccurate\|harmful", "comment": "..." }` — verified feedback awards +2 tokens |
+| POST | `/api/ai/feedback/` | `{ "query", "response_text", "is_helpful": false, "report_reason": "ai_tutor: offensive", "comments" }`: Helpful / Report on an AI answer (Google Play's AI-generated content policy; `components/ai/AiAnswerFeedback.tsx`). Fields are bounded (`report_reason` 255 characters) and a string `"false"` is not helpful. Read in Django admin > AI feedback |
 
 ---
 

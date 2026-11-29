@@ -21,7 +21,8 @@ Owner's step-by-step publishing guide (every Play Console field, what to write):
 | Web app manifest (name, icons, start URL, shortcuts) | `frontend/public/manifest.json` |
 | Offline page when the network fails | `frontend/public/sw.js`, `frontend/public/offline.html` |
 | Digital Asset Links (proves the app may open the site full screen) | `/.well-known/assetlinks.json`, from the `ANDROID_APP_PACKAGE` and `ANDROID_APP_SHA256_FINGERPRINTS` environment variables of the frontend service (`frontend/src/lib/assetLinks.ts`) |
-| App mode: the app opens `/dashboard?app=android`; plans are not sold inside the app | `frontend/src/lib/playApp.ts` (`NEXT_PUBLIC_PLAY_APP_PURCHASES=web` turns the website checkout back on in the app) |
+| App mode: the app opens `/dashboard?app=android`; nothing is sold and no ads load inside the app | `frontend/src/lib/playApp.ts` (the `<head>` boot script marks the page; `data-sale` elements are hidden; `NEXT_PUBLIC_PLAY_APP_PURCHASES=web` would turn the website checkout back on in the app) |
+| Reporting AI answers and discussion posts, blocking learners | `components/ai/AiAnswerFeedback.tsx`, `components/DiscussionThread.tsx`, Settings > Blocked learners |
 | Account deletion (in the app and on the web) | Settings > Delete account; https://www.cracklabs.app/account-deletion |
 | Store graphics | `docs/mobile/assets/` (`node frontend/scripts/generate-play-assets.mjs` regenerates them) |
 

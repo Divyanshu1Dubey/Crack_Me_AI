@@ -380,8 +380,13 @@ Track AI-driven import jobs (PDF → questions). `QuestionExtractionItem` holds 
 
 Threaded discussions under questions.
 
-`Discussion`: `user`, `question`, `content`, `parent` (self-FK for replies), `created_at`.
+`Discussion`: `user`, `question`, `content`, `parent` (self-FK for replies), `created_at`; `is_hidden` (2026-11-29:
+hidden from everyone but its author and staff, after three open reports or by a moderator).
 `DiscussionVote`: `user`, `discussion`, `value` (+1/-1), unique together.
+`DiscussionReport` (2026-11-29, Google Play's user-generated content policy): `discussion`, `reporter`, `reason`
+(spam / abuse / sexual_violent / harmful_medical / other), `details`, `status` (open / removed / kept); one per
+reporter and post. `UserBlock`: `blocker`, `blocked`, unique pair; the blocker no longer sees the blocked
+learner's posts. Account deletion removes a learner's reports and blocks (both directions).
 
 ---
 
