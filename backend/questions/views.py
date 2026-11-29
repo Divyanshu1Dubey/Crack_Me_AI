@@ -18,8 +18,11 @@ from rest_framework.views import APIView
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from django_filters.rest_framework import DjangoFilterBackend
-from django.db.models import Count, F, Max, Q, Subquery, Sum, Value, OuterRef, IntegerField, Case, When, Exists
-from django.db.models.functions import Greatest
+from django.db.models import (
+    BigIntegerField, Count, ExpressionWrapper, F, Max, Q, Subquery, Sum, Value, OuterRef, IntegerField, Case, When,
+    Exists,
+)
+from django.db.models.functions import Cast, Greatest
 from accounts.permissions import IsControlTowerAdmin
 from accounts.utils import is_premium as _is_premium
 from crack_cms.filters import BoundedSearchFilter
@@ -503,6 +506,25 @@ def _question_list_related(queryset, prefix: str = ''):
     ).prefetch_related(f'{prefix}images', _cluster_memberships_prefetch(prefix))
 
 
+#: Modulus of the question bank's daily mix: a prime larger than any question id.
+_MIX_PRIME = 1_000_003
+
+
+def daily_mix_key(day=None):
+    """The question bank's "Mixed for you" order (``?order=mixed``): a daily shuffle that puts different years,
+    papers and subjects side by side. The bank used to open on the newest-imported block (``-id``: one year, one
+    subject). The order is the same all day, so pages never repeat or skip a question, and changes every day. Integer
+    arithmetic only (a quadratic hash of the id modulo a prime), so SQLite and PostgreSQL order alike."""
+    n = (day or timezone.localdate()).toordinal()
+    big = BigIntegerField()
+    qid = Cast(F('id'), big)
+    return ExpressionWrapper(
+        (qid * qid * Value(7919 + n % 9973, output_field=big) + qid * Value((n * 104729) % _MIX_PRIME, output_field=big)
+         + Value(n % 997, output_field=big)) % Value(_MIX_PRIME, output_field=big),
+        output_field=big,
+    )
+
+
 class IdTiebreakOrderingFilter(filters.OrderingFilter):
     """``?ordering=`` with a final ``id`` tiebreak.
 
@@ -811,12 +833,13 @@ class QuestionViewSet(viewsets.ModelViewSet):
             #
             # `extra(select=...)` is the simplest cross-DB way to expose a
             # computed column to order_by.
-            if (
+            free_user = (
                 user is not None
                 and getattr(user, 'is_authenticated', False)
                 and not is_admin
                 and not self._user_is_premium()
-            ):
+            )
+            if free_user:
                 queryset = queryset.annotate(
                     shuffle_slot=Case(
                         When(is_showcase=True, then=F('id') % 23),
@@ -824,6 +847,17 @@ class QuestionViewSet(viewsets.ModelViewSet):
                         output_field=IntegerField(),
                     ),
                 ).order_by('shuffle_slot', '-id')
+            # ?order=mixed (the student question bank's default, frontend lib/questionOrder.ts): a daily mix of
+            # years, papers and subjects; free accounts still see their free questions first. Other callers (admin
+            # pages, exam mode, search) keep the order above, and an explicit ?ordering= wins
+            # (IdTiebreakOrderingFilter).
+            if (
+                (self.request.query_params.get('order') or '').strip().lower() == 'mixed'
+                and not self.request.query_params.get('ordering')
+            ):
+                queryset = queryset.annotate(mix_rank=daily_mix_key()).order_by(
+                    *(['-is_showcase'] if free_user else []), 'mix_rank', 'id',
+                )
             if user and getattr(user, 'is_authenticated', False):
                 from django.db.models import BooleanField
                 from questions.models import QuestionAttempt

@@ -287,6 +287,12 @@ Response: a plain (unpaginated) array of topics; `parent` carries the hierarchy.
 **Auth**: required for full data; public for preview.
 Query params: `?subject=1&topic=5&year=2022&difficulty=medium&is_active=true&search=&page=1&page_size=20`
 
+Order: without parameters the newest-imported rows come first (`-id`; admin pages, exam mode and search rely on
+it). `?order=mixed` (the student question bank's default, 2026-11-29) is a daily mix of years, papers and subjects
+(`questions.views.daily_mix_key`: the same all day, so pages never repeat or skip a row; free accounts see their free
+questions first). `?ordering=-year,paper,display_number` (fields: `year`, `difficulty`, `created_at`, `paper`,
+`display_number`, `id`) always wins.
+
 Response `200` (student row, abbreviated):
 ```json
 {

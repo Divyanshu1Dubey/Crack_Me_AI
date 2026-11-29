@@ -70,6 +70,7 @@ import {
     fetchPageScreenshot, isPremiumUser, normaliseTextbookReferences, normaliseYears, pickExplanation, resolveSubjectParam,
     retryAfterSeconds, summariseBankStats, upgradeRequiredFeature, type SubjectOption, type TextbookReference,
 } from '@/components/question/practiceData';
+import { DEFAULT_SORT, SORT_OPTIONS, sortParams, subjectAccent, type SortOrder } from '@/lib/questionOrder';
 
 /** Bank metadata loaded next to the list (filters + stats strip). */
 type MetaPart = 'subjects' | 'years' | 'stats';
@@ -241,6 +242,9 @@ function ExamQuestionBankInner({
     const [selectedSubject, setSelectedSubject] = useState('');
     const [selectedDifficulty, setSelectedDifficulty] = useState('');
     const [selectedYear, setSelectedYear] = useState<string>(defaultYear ?? '');
+    // "Mixed for you": a daily mix of years, papers and subjects (lib/questionOrder.ts). The bank used to open on the
+    // newest-imported block (one year, one subject).
+    const [sortOrder, setSortOrder] = useState<SortOrder>(DEFAULT_SORT);
     const [years, setYears] = useState<number[]>([]);
     const [qbankStats, setQbankStats] = useState<any>(null);
     // Metadata parts whose request failed for good (after the one automatic
@@ -635,10 +639,11 @@ function ExamQuestionBankInner({
         if (searchQuery) params.search = searchQuery;
         if (bookmarkedOnly) params.bookmarked = 'true';
         params.exam_type = selectedExam;
+        Object.assign(params, sortParams(sortOrder));
         setPage(1);
         fetchQuestions(params);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [isAuthenticated, subjectPending, selectedSubject, selectedDifficulty, selectedYear, selectedExam, searchQuery, bookmarkedOnly]);
+    }, [isAuthenticated, subjectPending, selectedSubject, selectedDifficulty, selectedYear, selectedExam, searchQuery, bookmarkedOnly, sortOrder]);
 
     const handlePageChange = (newPage: number) => {
         setPage(newPage);
@@ -649,6 +654,7 @@ function ExamQuestionBankInner({
         if (searchQuery) params.search = searchQuery;
         if (bookmarkedOnly) params.bookmarked = 'true';
         params.exam_type = selectedExam;
+        Object.assign(params, sortParams(sortOrder));
         fetchQuestions(params);
     };
 
@@ -1328,7 +1334,7 @@ function ExamQuestionBankInner({
                                     )}
                                 </div>
                             </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_140px_120px_120px] gap-2 lg:gap-2 items-center">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_140px_120px_150px_120px] gap-2 lg:gap-2 items-center">
                                 <select
                                     aria-label="Filter by subject"
                                     className={`${FILTER_SELECT_CLS} truncate`}
@@ -1365,6 +1371,16 @@ function ExamQuestionBankInner({
                                         <option key={y} value={y}>{y}</option>
                                     ))}
                                 </select>
+                                <select
+                                    aria-label="Sort questions"
+                                    className={FILTER_SELECT_CLS}
+                                    value={sortOrder}
+                                    onChange={e => setSortOrder(e.target.value as SortOrder)}
+                                >
+                                    {SORT_OPTIONS.map(o => (
+                                        <option key={o.value} value={o.value}>{o.label}</option>
+                                    ))}
+                                </select>
                                 <Button
                                     variant="neon"
                                     onClick={handleSearch}
@@ -1374,6 +1390,11 @@ function ExamQuestionBankInner({
                                     <Filter className="w-3.5 h-3.5 mr-1 group-hover:rotate-12 transition-transform" /> Filter
                                 </Button>
                             </div>
+                            {sortOrder === 'mixed' && !selectedYear && (
+                                <p className="text-[11px] text-muted-foreground">
+                                    A fresh mix of years and subjects every day. Pick a year, or sort by newest or oldest papers, to go through a paper in order.
+                                </p>
+                            )}
                             {metaRetryNeeded && (
                                 <div role="status" className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
                                     <span>
@@ -1433,8 +1454,9 @@ function ExamQuestionBankInner({
                                         // /api/questions/{id}/ retrieve for free non-showcase users
                                         // as a hard server-side gate.
                                         const isLockedForFreeUser = !isPremium && !q.is_showcase;
+                                        const accent = subjectAccent(q.subject_name);
                                         return (
-                                        <Card key={q.id} className={`relative cursor-pointer border-border/80 bg-card/90 p-3 md:p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md ${selectedQuestion === q.id ? 'border-primary/70 ring-2 ring-inset ring-primary/60 shadow-md' : ''} ${isLockedForFreeUser ? 'overflow-hidden' : ''}`}
+                                        <Card key={q.id} style={{ borderLeftColor: accent, borderLeftWidth: 3 }} className={`relative cursor-pointer border-border/80 bg-card/90 p-3 md:p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md ${selectedQuestion === q.id ? 'border-primary/70 ring-2 ring-inset ring-primary/60 shadow-md' : ''} ${isLockedForFreeUser ? 'overflow-hidden' : ''}`}
                                             onClick={() => {
                                                 if (isLockedForFreeUser) {
                                                     showPaywall('PYQ answers');
@@ -1449,7 +1471,7 @@ function ExamQuestionBankInner({
                                                         The "Imported" Subject row is renamed to "Expert Curated"
                                                         in the UI so users never see the raw loader literal. */}
                                                     {q.year && q.year > 0 ? (
-                                                        <>{q.year} &bull; {q.subject_name}</>
+                                                        <><span aria-hidden="true" className="mr-1.5 inline-block h-2 w-2 rounded-full" style={{ background: accent }} />{q.year} &bull; {q.subject_name}</>
                                                     ) : (
                                                         <>Expert Curated</>
                                                     )}
