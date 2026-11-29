@@ -114,7 +114,7 @@ This post gives you **two realistic study plans** — 8 months (for final-year i
 |---|---|
 | **Mode** | Computer-Based Test (CBT) |
 | **Duration** | 3.5 hours |
-| **Questions** | 200 (out of 800 marks) |
+| **Questions** | 180 (720 marks) from 2026; 200 before |
 | **Negative marking** | Yes — 1 mark deducted per wrong answer |
 | **Subjects** | 19 (Pre-clinical: 3, Para-clinical: 4, Clinical: 12) |
 | **Subject weightage** | Clinical subjects account for ~60% of marks |

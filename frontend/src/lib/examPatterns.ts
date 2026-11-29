@@ -176,14 +176,16 @@ export function upcomingExamDates(now: Date = new Date(), dates: ExamDate[] = EX
         .sort((a, b) => (a.date < b.date ? -1 : 1));
 }
 
+// NEET PG 2026: "rationalised to 180 questions to be answered in 210 minutes" (PIB release 2293072, 1 Aug 2026);
+// it was 200 questions before.
 export const NEET_PG_PATTERN = {
     examName: 'NEET PG',
     conductingBody: 'National Board of Examinations in Medical Sciences (NBEMS)',
     mode: 'Computer-Based Test (CBT)',
-    totalQuestions: 200,
+    totalQuestions: 180,
     marksPerQuestion: 4,
     penaltyPerWrong: 1,
-    totalMarks: 800,
+    totalMarks: 720,
     durationMinutes: 210,
     negativeMarkingText: 'Yes — −1 per wrong answer (+4 per correct answer)',
 } as const;

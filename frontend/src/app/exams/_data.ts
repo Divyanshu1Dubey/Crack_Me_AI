@@ -154,7 +154,7 @@ export const EXAM_CONFIGS: Record<ExamConfig['slug'], ExamConfig> = {
     },
     pattern: {
       type: 'Computer-Based Test (CBT)',
-      totalMarks: '800 Marks · 200 MCQs',
+      totalMarks: '720 Marks · 180 MCQs',
       duration: '3 hours 30 minutes',
       negativeMarking: '+4 for Correct, -1 for Incorrect',
     },

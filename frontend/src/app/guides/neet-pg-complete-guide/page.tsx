@@ -4,14 +4,14 @@ import type { Metadata } from 'next';
 import { NEET_PG_QUESTION_COUNT } from '@/lib/bankStats';
 
 const title = 'NEET PG Complete Guide 2026 — Pattern, Syllabus, Books, Strategy';
-const description = 'Complete NEET PG 2026 guide — exam pattern (200 MCQs, -1 negative marking), subject-wise syllabus, topper-recommended books, image-based questions, and a 6-month study plan.';
+const description = 'Complete NEET PG 2026 guide — exam pattern (180 MCQs, -1 negative marking), subject-wise syllabus, topper-recommended books, image-based questions, and a 6-month study plan.';
 const slug = 'neet-pg-complete-guide';
 
 export const metadata: Metadata = buildGuideMetadata({ title, description, slug });
 
 const faqs = [
     { q: 'What is NEET PG?', a: 'NEET PG (National Eligibility cum Entrance Test - Postgraduate) is the single-window entrance exam for MD/MS/PG Diploma courses in India, conducted by the National Board of Examinations (NBE).' },
-    { q: 'How many questions are in NEET PG 2026?', a: 'NEET PG has 200 MCQs covering pre-clinical, para-clinical, and clinical subjects. Total marks: 800. Time: 210 minutes. Negative marking: -1 per wrong answer.' },
+    { q: 'How many questions are in NEET PG 2026?', a: 'NEET PG 2026 had 180 MCQs covering pre-clinical, para-clinical, and clinical subjects, to be answered in 210 minutes (it was 200 before). Total marks: 720. Negative marking: -1 per wrong answer.' },
     { q: 'What is the NEET PG cutoff for MD/MS?', a: 'NEET PG cutoff varies by specialty and category. Top clinical branches (MD Medicine, MD Paediatrics, MD Radio) typically require 600-700+ out of 800. Cutoffs are published by MCC after each counselling round.' },
     { q: 'Can I prepare for NEET PG in 6 months?', a: 'Yes — a disciplined 6-month plan with 6-8 hours/day of study, weekly mocks, and AI-tutor-supported revision is sufficient for most candidates to clear NEET PG cutoff.' },
     { q: 'Does NEET PG have image-based questions?', a: 'Yes — since 2019, NEET PG includes image-based questions in radiology, histopathology, dermatology, and clinical photographs. Allocate at least 30 minutes daily to image-based practice.' },
@@ -51,7 +51,7 @@ export default function NEETPGGuide() {
                 <thead><tr><th>Component</th><th>Detail</th></tr></thead>
                 <tbody>
                     <tr><td>Mode</td><td>Computer-Based Test (CBT) at designated centres</td></tr>
-                    <tr><td>Total MCQs</td><td>200</td></tr>
+                    <tr><td>Total MCQs</td><td>180 (from 2026; 200 before)</td></tr>
                     <tr><td>Time</td><td>210 minutes (3.5 hours)</td></tr>
                     <tr><td>Marks per question</td><td>4 marks</td></tr>
                     <tr><td>Negative marking</td><td>-1 per wrong answer</td></tr>
@@ -85,7 +85,7 @@ export default function NEETPGGuide() {
 
             <h2>NEET PG Syllabus — Subject-wise Weightage</h2>
             <p>
-                The NEET PG syllabus is derived from the MBBS curriculum as prescribed by the NMC. The 200 MCQs are
+                The NEET PG syllabus is derived from the MBBS curriculum as prescribed by the NMC. The 180 MCQs are
                 distributed across:
             </p>
             <table>
@@ -173,7 +173,7 @@ export default function NEETPGGuide() {
             <h2>NEET PG vs INI-CET — Which is harder?</h2>
             <p>
                 <strong>INI-CET</strong> (for AIIMS, PGIMER, JIPMER, NIMHANS, SCTIMST) is considered more
-                conceptual and image-heavy, with a faster pace (200 questions in 180 minutes vs 210 for NEET PG).
+                conceptual and image-heavy, with a faster pace (200 questions in 180 minutes, against 180 questions in 210 minutes for NEET PG).
                 Both have negative marking: NEET PG deducts 1 of a question&apos;s 4 marks (25%), INI-CET one-third of its 1 mark (33%). Most serious candidates attempt both.
                 See our detailed <Link href="/neet-pg/vs-ini-cet" className="text-primary underline">NEET PG vs INI-CET</Link> comparison.
             </p>

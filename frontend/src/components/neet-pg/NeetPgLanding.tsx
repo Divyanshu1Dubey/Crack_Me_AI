@@ -107,7 +107,7 @@ const HOW_IT_WORKS = [
 
 const FAQS = [
   { q: 'What is NEET PG?', a: 'NEET PG is the single-window entrance exam for MD / MS / PG Diploma admissions across India, conducted by the National Board of Examinations (NBE).' },
-  { q: 'How many questions in NEET PG?', a: '200 MCQs, 800 marks, 3 hours 30 minutes. Negative marking: -1 for wrong, +4 for correct.' },
+  { q: 'How many questions in NEET PG?', a: 'NEET PG 2026: 180 MCQs (720 marks) in 3 hours 30 minutes; it was 200 before. Negative marking: -1 for wrong, +4 for correct.' },
   { q: 'How many NEET PG PYQs are on CrackCMS?', a: `${NEET_PG_QUESTION_COUNT} NEET PG questions across the PG subjects, mostly image-rich exam recalls. NBE does not publish its papers, so these are recalls rather than an official question paper.` },
   { q: 'Does it support image-based questions?', a: 'Yes — image-heavy recalls (radiology, histopathology, dermatology, ECG) are pinned to the question and shown in a zoomable viewer.' },
   { q: 'Does the AI tutor work on NEET PG?', a: 'Yes. The AI tutor is grounded on Harrison, Robbins, Bailey & Love, Ghai, Park, and KD Tripathi. It pulls the closest matching recall chunks for every question.' },
@@ -301,7 +301,7 @@ export default function NeetPgLanding() {
       <section className="border-y border-border/60 bg-card/60 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
           <PatternStat icon={Target} label="Mode" value="CBT" />
-          <PatternStat icon={BookOpen} label="Questions" value="200 MCQs" />
+          <PatternStat icon={BookOpen} label="Questions" value="180 MCQs" />
           <PatternStat icon={Clock} label="Time" value="3h 30m" />
           <PatternStat icon={Award} label="Marks" value="+4 / −1" />
           <PatternStat icon={GraduationCap} label="Total Marks" value="800" />
