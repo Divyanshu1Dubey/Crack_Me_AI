@@ -1559,6 +1559,22 @@ export default function LandingPage() {
               </Link>
             ))}
           </div>
+          {/* Audience hubs (lib/audienceHubs.ts): learners who are not preparing for one exam yet. */}
+          <nav aria-label="More ways in" className="mt-8 grid gap-3 sm:grid-cols-3">
+            {[
+              { href: '/mbbs', title: 'MBBS students', text: 'All 19 subjects: practice questions, calculators, diagrams and articles.' },
+              { href: '/interns', title: 'Interns and residents', text: 'Clinical scores and decision rules, by the situation you meet them in.' },
+              { href: '/institutions', title: 'Colleges and coaching institutes', text: 'Free embeds for your website, and partnerships.' },
+            ].map((hub) => (
+              <Link key={hub.href} href={hub.href}
+                className="group rounded-2xl border-2 border-border/60 bg-card/80 p-4 transition-colors hover:border-primary/40">
+                <span className="flex items-center justify-between font-semibold text-foreground">
+                  {hub.title} <ArrowRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+                <span className="mt-1 block text-sm text-muted-foreground">{hub.text}</span>
+              </Link>
+            ))}
+          </nav>
         </div>
       </section>
 

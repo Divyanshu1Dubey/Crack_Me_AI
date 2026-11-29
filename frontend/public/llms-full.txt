@@ -42,7 +42,7 @@ CrackCMS (by CrackLabs AI) is an online preparation platform for Indian medical 
 5. Flashcards: SM-2 spaced repetition for high-yield facts.
 6. Analytics (free for every account): subject and topic accuracy, weak and strong topics, streaks and a predicted paper score.
 7. Practice modes: year-wise, subject-wise, topic-wise, weak topics, bookmarked, wrong answers, image-only, rapid revision, high yield, clinical cases and timed.
-8. Medical tools (free, no account): 60+ calculators for clinical scores, labs and electrolytes, kidney and cardiac function, pregnancy dating, PSM biostatistics and mental health screening (PHQ-9, GAD-7), plus UPSC CMS planning tools. Each page gives the formula, worked steps, limitations and the original sources; many offer practice numericals checked by the tool's own formula, and colleges and blogs can embed them. No tool gives drug doses: https://cracklabs.app/tools
+8. Medical tools (free, no account): 80+ calculators for clinical scores and decision rules (among them revised Geneva, PERC, sPESI, Padua, SIRS, Canadian CT head, Ottawa ankle and Westley croup), labs and electrolytes, kidney and cardiac function, pregnancy and newborn dating, PSM biostatistics and screening questionnaires (PHQ-9, GAD-7, AUDIT-C), plus UPSC CMS planning tools. Each page gives the formula, worked steps, limitations and the original sources; many offer practice numericals checked by the tool's own formula, and colleges and blogs can embed them. No tool gives drug doses: https://cracklabs.app/tools
 9. UPSC CMS question of the day: one previous-year question a day, answered only from UPSC's official answer key: https://cracklabs.app/daily-question
 10. Verified government doctor openings: each listing is checked against the official notification before it is shown: https://cracklabs.app/government-doctor-jobs/openings
 11. Original medical diagrams for revision, free to reuse with credit (CC BY-NC-SA 4.0): https://cracklabs.app/diagrams
@@ -96,6 +96,9 @@ CrackCMS (by CrackLabs AI) is an online preparation platform for Indian medical 
 | FMGE | https://cracklabs.app/fmge |
 | USMLE | https://cracklabs.app/usmle |
 | Medical Officer exams | https://cracklabs.app/medical-officer |
+| MBBS students (all 19 subjects) | https://cracklabs.app/mbbs |
+| Interns and residents (calculators by clinical situation) | https://cracklabs.app/interns |
+| Colleges and coaching institutes (embeds, partnerships) | https://cracklabs.app/institutions |
 | Government doctor jobs | https://cracklabs.app/government-doctor-jobs |
 | Guides | https://cracklabs.app/guides |
 | Medical tools and calculators | https://cracklabs.app/tools |

@@ -34,7 +34,7 @@ CrackCMS (by CrackLabs AI, cracklabs.app) is an AI-powered medical exam preparat
 
 5. Analytics: Performance tracking, weak-topic identification, streak tracking
 
-6. Medical tools (free): 60+ calculators (clinical scores, labs, kidney and cardiac function, pregnancy dating, PSM biostatistics, mental health screening with PHQ-9 and GAD-7) and UPSC CMS planning tools, each with its formula, worked steps and sources; no drug doses
+6. Medical tools (free): 80+ calculators (clinical scores and decision rules such as revised Geneva, PERC, Canadian CT head and Ottawa ankle, labs, kidney and cardiac function, pregnancy and newborn dating, PSM biostatistics, screening with PHQ-9, GAD-7 and AUDIT-C) and UPSC CMS planning tools, each with its formula, worked steps and sources; no drug doses
 
 7. UPSC CMS question of the day, answered only from UPSC's official answer key
 
@@ -59,6 +59,9 @@ CrackCMS (by CrackLabs AI, cracklabs.app) is an AI-powered medical exam preparat
 | FMGE | https://cracklabs.app/fmge | FMGE exam preparation for foreign medical graduates |
 | USMLE | https://cracklabs.app/usmle | USMLE Step 1 & Step 2 CK prep |
 | Medical Officer | https://cracklabs.app/medical-officer | Medical officer recruitment exam prep |
+| MBBS Students | https://cracklabs.app/mbbs | All 19 MBBS subjects: practice questions, calculators, diagrams and articles |
+| Interns and Residents | https://cracklabs.app/interns | Clinical calculators grouped by clinical situation |
+| Institutions | https://cracklabs.app/institutions | Free embeds for colleges and coaching sites; partnerships |
 | AI Tutor | https://cracklabs.app/ai-tutor | RAG-grounded AI medical tutor |
 | Blog | https://cracklabs.app/blog | Medical exam preparation articles and guides |
 | Medical Tools | https://cracklabs.app/tools | Calculators with formulas, worked steps and sources |
