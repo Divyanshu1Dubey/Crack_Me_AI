@@ -8,7 +8,7 @@ const content: ExamLandingContent = {
     slug: 'medical-officer',
     name: 'Medical Officer',
     fullName: 'Medical Officer Recruitment Exams',
-    title: 'Medical Officer Exam Preparation — State & Central Govt MO Jobs | CrackCMS',
+    title: 'Medical Officer Exam Preparation (State and Central)',
     description: 'Prepare for Medical Officer recruitment exams — state PSC, NHM, ESIC, Railways & Defence. Practice PYQs, mock tests and AI explanations on CrackCMS.',
     tagline: 'Crack Medical Officer recruitment exams — state PSCs, NHM, ESIC, Railways, Defence. AI-powered MCQs and mock tests.',
     heroBullets: [

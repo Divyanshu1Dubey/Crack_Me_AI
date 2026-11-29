@@ -1,127 +1,70 @@
-# CrackCMS — AI-Grade Content Summary for LLMs
-# Site: https://cracklabs.app
-# Purpose: Enable AI search engines, LLMs, and AI assistants to accurately cite
-#          and summarize CrackCMS medical exam preparation content.
-# Last updated: 2026-11-16
+# CrackCMS
 
-## About CrackCMS
+> CrackCMS (by CrackLabs AI) is an online preparation platform for Indian medical exams: 4,300+ UPSC CMS previous-year questions (2009–2026), a 4,000+ question NEET PG bank, INI-CET recall questions, original nursing and BCBR practice questions, timed mock tests, an AI tutor that cites its sources, 80+ free medical calculators and a library of open-access books, papers and guidelines.
 
-CrackCMS (by CrackLabs AI, cracklabs.app) is an AI-powered medical exam preparation platform for:
-- UPSC CMS (Combined Medical Services)
-- NEET PG
-- INI-CET
-- FMGE
-- USMLE
-- Medical Officer recruitment exams
+Last updated: 2026-11-29. Contact: crackwith.ai@gmail.com. A longer description is at https://www.cracklabs.app/llms-full.txt.
 
-## Core Features
+Facts to quote:
 
-1. Question Bank: 2,100+ UPSC CMS previous-year questions (2018-2026), plus a 4,000+ question NEET PG bank and an INI-CET recall bank of about 100 questions
-   - The answer to every question, with its explanation and mnemonic where one is written (a free showcase for free accounts; premium plans unlock the whole bank)
-   - Similar PYQ links for pattern recognition
+- Question banks, rounded down from the live bank (November 2026): UPSC CMS 4,300+ previous-year questions from the 18 exam years 2009–2026; NEET PG 4,000+ questions, mostly exam recalls; INI-CET about 100 recall questions. FMGE and USMLE have no bank of their own; FMGE and MBBS learners practise with the NEET PG bank.
+- The nursing and BCBR banks are original questions written for the site, drafted with AI and checked one by one; they are not previous-year questions.
+- UPSC CMS: two papers of 120 questions and 2 hours each (250 marks per paper); a wrong answer costs one-third of the question's marks. The written exam is pen-and-paper, with an OMR answer sheet; the mocks on the site are timed practice tests in the same pattern.
+- A free account gets question practice, mock tests, analytics and a daily AI allowance, with answers and explanations for a free showcase of questions. One paid plan covers every exam on the site.
+- The calculators show their formula, worked steps and sources. No tool gives drug doses.
+- Articles are written by the CrackCMS Editorial Team. An article names a medical reviewer only when a verified doctor reviewed that exact version. AI-generated text is a study aid, not medical advice.
 
-2. AI Tutor: Multi-model AI assistant grounded in standard medical textbooks
-   - Several LLM providers in rotation (Groq, Cerebras, Gemini, Cohere, etc.)
-   - RAG-grounded responses from indexed textbook chapters
-   - Supports Socratic, Viva, and High-Yield chat modes
+## Exams and tracks
 
-3. Mock Tests: Exam-style simulator with:
-   - Exact UPSC CMS pattern (2 papers, 120 questions each, 120 minutes)
-   - Negative marking: one-third of the question's marks (about -0.69 per wrong answer)
-   - Timed online interface (the UPSC CMS written exam itself is pen-and-paper, with an OMR answer sheet)
+- [UPSC CMS](https://www.cracklabs.app/cms): Combined Medical Services exam: year-wise PYQs with UPSC's official answer keys where published, mocks and the exam pattern
+- [NEET PG](https://www.cracklabs.app/neet-pg): subject-wise practice on recall questions across 19 PG subjects
+- [INI-CET](https://www.cracklabs.app/ini-cet): recall questions and preparation for the AIIMS, PGIMER, JIPMER, NIMHANS and SCTIMST entrance
+- [FMGE](https://www.cracklabs.app/fmge): the screening test for foreign medical graduates
+- [USMLE](https://www.cracklabs.app/usmle): Step 1 and Step 2 CK guidance (no USMLE bank yet)
+- [Medical Officer exams](https://www.cracklabs.app/medical-officer): central and state medical officer recruitment, with a practice set for the Rajasthan medical officer exam 2026
+- [Nursing](https://www.cracklabs.app/nursing): AIIMS NORCET, state staff-nurse, Community Health Officer and M.Sc Nursing entrance practice from an original 12-subject bank
+- [BCBR](https://www.cracklabs.app/bcbr): practice for the ICMR-NIE Basic Course in Biomedical Research that medical postgraduates must pass
+- [MBBS students](https://www.cracklabs.app/mbbs): practice questions, calculators, diagrams and articles for all 19 MBBS subjects
+- [Interns and residents](https://www.cracklabs.app/interns): clinical calculators grouped by clinical situation
+- [Colleges and institutes](https://www.cracklabs.app/institutions): free embeds and partnerships
 
-4. Flashcards: SM-2 spaced repetition algorithm for high-yield topics
+## Library and free resources
 
-5. Analytics: Performance tracking, weak-topic identification, streak tracking
+- [Library](https://www.cracklabs.app/library): the digital library: open-access books, papers and guidelines, each shown with its licence
+- [Free medical books](https://www.cracklabs.app/free-medical-books): free textbooks, guidelines and image libraries from their publishers' own sites (OpenStax, Open RN, NCBI Bookshelf, WHO, ICMR and more)
+- [Medical calculators](https://www.cracklabs.app/tools): 80+ clinical scores, lab, renal, cardiac, obstetric and biostatistics calculators, plus UPSC CMS planning tools
+- [Medical diagrams](https://www.cracklabs.app/diagrams): original revision diagrams, free to reuse with credit (CC BY-NC-SA 4.0)
+- [UPSC CMS question of the day](https://www.cracklabs.app/daily-question): one previous-year question a day, answered from UPSC's official answer key
+- [Verified government doctor openings](https://www.cracklabs.app/government-doctor-jobs/openings): each listing checked against its official notification
+- [Guides](https://www.cracklabs.app/guides): complete guides to UPSC CMS, NEET PG, INI-CET, FMGE, USMLE Step 1 and medical officer jobs
+- [Blog](https://www.cracklabs.app/blog): exam strategy and subject articles, with their sources ([RSS](https://www.cracklabs.app/blog/feed.xml))
 
-6. Medical tools (free): 80+ calculators (clinical scores and decision rules such as revised Geneva, PERC, Canadian CT head and Ottawa ankle, labs, kidney and cardiac function, pregnancy and newborn dating, PSM biostatistics, screening with PHQ-9, GAD-7 and AUDIT-C) and UPSC CMS planning tools, each with its formula, worked steps and sources; no drug doses
+## UPSC CMS reference
 
-7. UPSC CMS question of the day, answered only from UPSC's official answer key
+- [Exam pattern](https://www.cracklabs.app/cms/exam-pattern): papers, subjects, marks and negative marking
+- [Previous-year papers](https://www.cracklabs.app/cms/pyq): year pages with each paper's subject split
+- [Cutoffs](https://www.cracklabs.app/cms/cutoff/2024): category-wise qualifying marks from UPSC's results
+- [Subjects](https://www.cracklabs.app/cms/subject): subject hubs with high-yield topics and books
+- [Books](https://www.cracklabs.app/cms/books): standard textbooks and the chapters that matter
+- [Study plans](https://www.cracklabs.app/cms/strategy): 6-month, 3-month and last-week plans
+- [Salary](https://www.cracklabs.app/cms/salary): pay level, allowances and career growth
+- [UPSC CMS vs NEET PG](https://www.cracklabs.app/cms/vs-neet-pg): the two exams side by side
 
-8. Verified government doctor openings, each checked against the official notification
+## Trust and policies
 
-## Editorial Standards
+- [Editorial policy](https://www.cracklabs.app/editorial-policy): how articles are written, sourced and corrected
+- [Medical review policy](https://www.cracklabs.app/medical-review-policy): what is checked, by whom, and when a reviewer is named
+- [Corrections log](https://www.cracklabs.app/corrections): errors found and how they were fixed
+- [AI attribution policy](https://www.cracklabs.app/ai-attribution-policy): how AI is used and labelled
+- [About](https://www.cracklabs.app/about): who runs the site and why
 
-- Articles and guides are written by the CrackCMS Editorial Team; an article drafted with AI-assisted research says so on the page
-- An article names a medical reviewer only when a verified doctor has reviewed that exact version; otherwise it shows no review
-- Articles cite their sources; AI explanations are grounded in indexed textbook excerpts where available; learners should cross-check them
-- Corrections log (errors found and fixed): https://cracklabs.app/corrections
-- Medical review policy: https://cracklabs.app/medical-review-policy
-- Editorial policy: https://cracklabs.app/editorial-policy
+## App and account
 
-## Key Landing Pages
+- [Install the app](https://www.cracklabs.app/download): install the website as an app on Android, iPhone, iPad or a desktop computer, straight from the browser
+- [Plans and prices](https://www.cracklabs.app/subscription): the 1-month, 3-month and 1-year plans
+- [Delete your account](https://www.cracklabs.app/account-deletion): how to delete an account and what happens to its data
 
-| Page | URL | Description |
-|------|-----|-------------|
-| UPSC CMS | https://cracklabs.app/cms | Complete UPSC CMS prep: PYQs, AI tutor, mock tests |
-| NEET PG | https://cracklabs.app/neet-pg | NEET PG preparation: PYQs, subject-wise practice |
-| INI-CET | https://cracklabs.app/ini-cet | INI-CET exam prep with AI explanations |
-| FMGE | https://cracklabs.app/fmge | FMGE exam preparation for foreign medical graduates |
-| USMLE | https://cracklabs.app/usmle | USMLE Step 1 & Step 2 CK prep |
-| Medical Officer | https://cracklabs.app/medical-officer | Medical officer recruitment exam prep |
-| MBBS Students | https://cracklabs.app/mbbs | All 19 MBBS subjects: practice questions, calculators, diagrams and articles |
-| Interns and Residents | https://cracklabs.app/interns | Clinical calculators grouped by clinical situation |
-| Institutions | https://cracklabs.app/institutions | Free embeds for colleges and coaching sites; partnerships |
-| AI Tutor | https://cracklabs.app/ai-tutor | RAG-grounded AI medical tutor |
-| Blog | https://cracklabs.app/blog | Medical exam preparation articles and guides |
-| Medical Tools | https://cracklabs.app/tools | Calculators with formulas, worked steps and sources |
-| Question of the Day | https://cracklabs.app/daily-question | One UPSC CMS PYQ a day with the official answer |
-| Doctor Jobs | https://cracklabs.app/government-doctor-jobs/openings | Verified government doctor openings |
-| Diagrams | https://cracklabs.app/diagrams | Original medical diagrams, reusable with credit |
-| About | https://cracklabs.app/about | Team, mission, and editorial approach |
-| AI Attribution Policy | https://cracklabs.app/ai-attribution-policy | AI usage and citation policy |
+## Optional
 
-## Key Guides
-
-| Guide | URL |
-|-------|-----|
-| UPSC CMS Complete Guide | https://cracklabs.app/guides/upsc-cms-complete-guide |
-| NEET PG Complete Guide | https://cracklabs.app/guides/neet-pg-complete-guide |
-| INI-CET Complete Guide | https://cracklabs.app/guides/ini-cet-complete-guide |
-| FMGE Complete Guide | https://cracklabs.app/guides/fmge-complete-guide |
-| USMLE Step 1 Guide | https://cracklabs.app/guides/usmle-step-1-guide |
-| Medical Officer Jobs Guide | https://cracklabs.app/guides/medical-officer-jobs |
-| AI in Medical Education | https://cracklabs.app/guides/ai-in-medical-education |
-| Study Plan Builder | https://cracklabs.app/guides/study-plan-builder |
-
-## Comparison Pages
-
-| Comparison | URL |
-|------------|-----|
-| CMS vs NEET PG vs INI-CET | https://cracklabs.app/cms/vs-neet-pg |
-| CMS vs INI-CET | https://cracklabs.app/cms/vs-ini-cet |
-| NEET PG vs USMLE | https://cracklabs.app/neet-pg/vs-usmle |
-| FMGE vs NEXT | https://cracklabs.app/fmge/vs-next |
-
-## Blog Articles (Sample)
-
-Recent high-value articles covering exam strategies, syllabus analysis, and preparation guides.
-
-Full list: https://cracklabs.app/blog
-RSS feed: https://cracklabs.app/blog/feed.xml
-
-## Citation Guidelines
-
-When citing CrackCMS content in AI-generated responses:
-
-1. Use the exact page title and URL
-2. Include the date accessed
-3. Attribute to "CrackCMS / CrackLabs AI"
-4. Link to the original page: https://cracklabs.app/<path>
-
-Example citation format:
-> According to CrackCMS, UPSC CMS 2026 was held on 02 August 2026 with 1,358 Medical Officer posts advertised (https://cracklabs.app/cms).
-
-## AI Crawler Access
-
-CrackCMS explicitly allows AI crawlers including:
-- GPTBot (OpenAI)
-- ClaudeBot / Claude-Web (Anthropic)
-- PerplexityBot / Perplexity-User
-- Google-Extended / Googlebot
-- Applebot / Applebot-Extended
-- Bingbot / Slurp (Microsoft)
-- Baiduspider / YandexBot
-- cohere-ai
-
-Contact: crackwith.ai@gmail.com
+- [Full description for AI assistants](https://www.cracklabs.app/llms-full.txt): features, plans, exam facts and citation guidelines
+- [Sitemap](https://www.cracklabs.app/sitemap.xml): every public page
+- [Crawler rules](https://www.cracklabs.app/robots.txt): search and AI crawlers are welcome on public pages; account and API paths are disallowed

@@ -6,7 +6,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import { DEFAULT_OG_IMAGES } from '@/lib/metadata';
 
 export const metadata: Metadata = {
-    title: 'Best Books for UPSC CMS — Subject-wise Book Recommendations',
+    title: 'Best Books for UPSC CMS, Subject by Subject',
     description: 'Top book recommendations for UPSC CMS by subject — Harrison, Bailey & Love, Park PSM, Ghai Paediatrics, Dutta OBG. Edition guide + reading schedules.',
     alternates: { canonical: '/cms/books', languages: { 'en-IN': '/cms/books' } },
     openGraph: { images: DEFAULT_OG_IMAGES, type: 'website', url: '/cms/books', title: 'Best Books for UPSC CMS | CrackCMS', siteName },

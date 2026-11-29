@@ -6,7 +6,7 @@ import { siteName, siteUrl } from '@/lib/seo';
 import { CMS_PYQ_COUNT, CMS_PYQ_YEARS, NEET_PG_QUESTION_COUNT } from '@/lib/bankStats';
 
 const title = 'About CrackCMS — AI-Assisted Medical Exam Preparation';
-const description = 'CrackCMS (by CrackLabs AI) is an AI-assisted preparation platform for UPSC CMS and NEET PG, with guides for INI-CET, FMGE, USMLE and medical officer exams. Our mission, team, and story.';
+const description = 'CrackCMS by CrackLabs AI: an AI-assisted study platform for UPSC CMS, NEET PG, INI-CET, FMGE, medical officer and nursing exams. Our mission, team and story.';
 const canonical = '/about';
 
 export const metadata: Metadata = buildLegalMetadata({ title, description, canonical });

@@ -11,7 +11,7 @@ import { DEFAULT_OG_IMAGES } from '@/lib/metadata';
 export const metadata: Metadata = {
   title: `UPSC CMS — Crack PYQs ${CMS_PYQ_YEARS}`,
   description:
-    `Crack the UPSC Combined Medical Services exam with ${CMS_PYQ_COUNT} PYQs from ${CMS_PYQ_YEARS}, full mock tests, and an AI tutor trained on Harrison, Bailey & Love and Park.`,
+    `Crack the UPSC Combined Medical Services exam with ${CMS_PYQ_COUNT} PYQs from ${CMS_PYQ_YEARS}, full mock tests, and an AI tutor that cites its sources.`,
   // Same exam as /cms (the maintained landing page): point search engines there.
   alternates: { canonical: '/cms' },
   openGraph: {

@@ -8,7 +8,7 @@ const content: ExamLandingContent = {
     name: 'USMLE',
     fullName: 'United States Medical Licensing Examination',
     title: 'USMLE Step 1 Preparation — Guide, AI Tutor, Study Plan',
-    description: 'USMLE Step 1 preparation for Indian medical graduates: exam pattern, eligibility, resources and an AI tutor. A CrackCMS USMLE question bank is in development — join the waitlist.',
+    description: 'USMLE Step 1 preparation for Indian medical graduates: exam pattern, eligibility, resources and an AI tutor. A USMLE question bank is in development.',
     tagline: 'Plan USMLE Step 1 with our guide and AI tutor. A USMLE question bank is in development — join the waitlist for early access.',
     heroBullets: [
         'USMLE Step 1 / Step 2 CK question bank in development — join the waitlist',

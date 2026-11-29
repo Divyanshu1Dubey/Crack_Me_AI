@@ -27,6 +27,34 @@ export function stripBrandSuffix(title: string): string {
 }
 
 /**
+ * A page's metadata `title`. The root layout's template appends " | CrackCMS", so a title that already names the
+ * brand ("Download the CrackCMS app") is returned as an absolute title: it renders once, not as
+ * "Download the CrackCMS app | CrackCMS". Any own brand suffix is dropped first.
+ */
+export function pageTitle(title: string): string | { absolute: string } {
+    const clean = stripBrandSuffix(title);
+    return /\bCrack(?:CMS|Labs)\b/i.test(clean) ? { absolute: clean } : clean;
+}
+
+/**
+ * `dateModified` for a page's JSON-LD: the date its content last changed, but never earlier than its
+ * `datePublished` (the 2026 cutoff page used to say it was modified six weeks before it was published).
+ * Both are ISO dates (YYYY-MM-DD), which compare correctly as strings.
+ */
+export function dateModifiedFor(datePublished: string, lastUpdated: string): string {
+    return lastUpdated > datePublished ? lastUpdated : datePublished;
+}
+
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+    "October", "November", "December"];
+
+/** "2026-11-29" → "29 November 2026", for a visible "Last updated" line (no locale data needed). */
+export function formatIsoDateLong(iso: string): string {
+    const [year, month, day] = iso.split("-").map(Number);
+    return `${day} ${MONTH_NAMES[month - 1]} ${year}`;
+}
+
+/**
  * Default OG image URL (absolute). Uses the brand logo shipped with the app.
  */
 export function buildOgImage(path = defaultOgImage): string {
@@ -61,7 +89,7 @@ export function buildPageMetadata({
     const canonical = buildCanonical(path);
     const ogImage = buildOgImage(image);
     return {
-        title: stripBrandSuffix(title),
+        title: pageTitle(title),
         description,
         keywords,
         alternates: {
@@ -129,7 +157,7 @@ export function orgSchema() {
             height: 1254,
         },
         description:
-            `CrackCMS is a study platform for MBBS graduates preparing for UPSC CMS and NEET PG, organised around ${CMS_PYQ_COUNT} UPSC CMS previous-year questions (${CMS_PYQ_YEARS}) with AI explanations, mock tests and analytics.`,
+            `CrackCMS is a study platform for MBBS graduates, medical students and nurses preparing for UPSC CMS, NEET PG, INI-CET, FMGE, medical officer and nursing officer exams. It is organised around ${CMS_PYQ_COUNT} UPSC CMS previous-year questions (${CMS_PYQ_YEARS}), with AI explanations, mock tests and analytics.`,
         sameAs: [
             "https://github.com/Divyanshu1Dubey/Crack_Me_AI",
             "https://twitter.com/cracklabs",
@@ -191,6 +219,7 @@ export function articleSchema({
     datePublished,
     dateModified,
     authorName,
+    authorType = "Person",
     image,
     authorUrl,
     reviewedByName,
@@ -206,6 +235,8 @@ export function articleSchema({
     datePublished: string;
     dateModified: string;
     authorName: string;
+    /** "Organization" for a team byline such as the CrackCMS Editorial Team (no person is named). */
+    authorType?: "Person" | "Organization";
     image?: string;
     authorUrl?: string;
     reviewedByName?: string;
@@ -220,7 +251,7 @@ export function articleSchema({
     medicalPageType?: boolean;
 }) {
     const baseAuthor = {
-        "@type": "Person",
+        "@type": authorType,
         name: authorName,
         ...(authorUrl ? { url: authorUrl } : {}),
     };
@@ -307,6 +338,37 @@ export function personSchema({
         ...(expertise && expertise.length > 0 ? { knowsAbout: expertise } : {}),
         ...(sameAs && sameAs.length > 0 ? { sameAs } : {}),
         ...(url ? { url } : {}),
+    };
+}
+
+/**
+ * JSON-LD for a team byline (the CrackCMS Editorial Team): an `Organization` that is part of the site's
+ * Organization (`#organization`, emitted by the root layout on every page). It has no `jobTitle` or credential: a
+ * team is not a person, and no clinical role is claimed for it.
+ */
+export function editorialTeamSchema({
+    name,
+    bio,
+    expertise,
+    sameAs,
+    url,
+}: {
+    name: string;
+    bio?: string;
+    expertise?: string[];
+    sameAs?: string[];
+    url: string;
+}) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": `${url}#team`,
+        name,
+        url,
+        ...(bio ? { description: bio } : {}),
+        ...(expertise && expertise.length > 0 ? { knowsAbout: expertise } : {}),
+        ...(sameAs && sameAs.length > 0 ? { sameAs } : {}),
+        parentOrganization: { "@id": `${siteUrl}/#organization` },
     };
 }
 

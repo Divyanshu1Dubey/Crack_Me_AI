@@ -56,7 +56,7 @@ export default function ToolsHubPage() {
                         Every calculator shows its formula, how to read the result, its limitations and the published source it comes from.
                     </p>
                 </header>
-                <main className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+                <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
                     <ToolsExplorer groups={TOOL_GROUPS} cards={cards} />
                     <section className="mt-14 rounded-2xl border border-border bg-card p-6 text-sm text-muted-foreground">
                         <h2 className="text-base font-bold text-foreground">How these tools are built</h2>
@@ -67,7 +67,7 @@ export default function ToolsHubPage() {
                             <li>They are for learning and exam preparation; clinical decisions belong to a clinician and local protocols.</li>
                         </ul>
                     </section>
-                </main>
+                </div>
             </div>
         </>
     );

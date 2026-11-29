@@ -7,7 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { defaultOgImage, defaultOgImageSize, questionBankHref, siteName, siteUrl, type QuestionBankExam } from '@/lib/seo';
-import { jsonLdString, stripBrandSuffix } from '@/lib/metadata';
+import { jsonLdString, pageTitle } from '@/lib/metadata';
 import { premiumAggregateOffer } from '@/app/subscription/plans';
 import { getPostBySlug } from '@/lib/blog';
 
@@ -99,8 +99,8 @@ export type ExamLandingLayoutProps =
 export function buildExamMetadata(c: ExamLandingContent): Metadata {
     const canonical = `/${c.slug}`;
     return {
-        // The root template appends " | CrackCMS"; drop any own suffix.
-        title: stripBrandSuffix(c.title),
+        // The root template appends " | CrackCMS": an own suffix is dropped, a title that names the brand renders once.
+        title: pageTitle(c.title),
         description: c.description,
         keywords: [
             `${c.name} preparation`,

@@ -2,7 +2,7 @@ import { GuideLayout, buildGuideMetadata } from '@/components/GuideLayout';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-const title = 'How AI Is Transforming Medical Education — UPSC CMS, NEET PG';
+const title = 'How AI Is Changing Medical Exam Preparation';
 const description = 'How AI tutors, large language models and weak-topic practice are changing medical exam preparation — what they do well, and where they fall short.';
 const slug = 'ai-in-medical-education';
 

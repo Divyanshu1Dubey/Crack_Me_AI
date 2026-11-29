@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { defaultOgImage, defaultOgImageSize, siteName, siteUrl } from '@/lib/seo';
 import { jsonLdString } from '@/lib/metadata';
+import { comparisonPageTitle } from '@/lib/seoTitles';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import FAQSection from '@/components/FAQSection';
 
@@ -52,7 +53,7 @@ export interface ComparisonContent {
 }
 
 export function buildComparisonMetadata(c: ComparisonContent, path: string): Metadata {
-    const title = c.metaTitle ?? `${c.examAName} vs ${c.examBName}: Full Comparison — Pattern, Salary, Difficulty, Cutoff`;
+    const title = c.metaTitle ?? comparisonPageTitle(c);
     const description = c.metaDescription ?? `Compare ${c.examAName} vs ${c.examBName} in 2026. Side-by-side on exam pattern, negative marking, total marks, salary, success rate, and which exam suits your career goals.`;
     return {
         title,

@@ -326,12 +326,12 @@ export default function RoadmapPage() {
                 <Sidebar />
                 <div className="main-content">
                     <Header />
-                    <main className="p-6 page-container space-y-6">
+                    <div className="p-6 page-container space-y-6">
                         <Skeleton className="h-8 w-64" />
                         <div className="grid gap-4">
                             {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-24 rounded-xl" />)}
                         </div>
-                    </main>
+                    </div>
                 </div>
             </>
         );
@@ -342,7 +342,7 @@ export default function RoadmapPage() {
             <Sidebar />
             <div className="main-content">
                 <Header />
-                <main className="p-6 page-container space-y-6">
+                <div className="p-6 page-container space-y-6">
                     {/* Page Header */}
                     <div className="flex items-center gap-3 mb-2">
                         <div className="w-12 h-12 rounded-xl bg-linear-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg">
@@ -681,7 +681,7 @@ export default function RoadmapPage() {
                             )}
                         </div>
                     )}
-                </main>
+                </div>
             </div>
         </>
     );

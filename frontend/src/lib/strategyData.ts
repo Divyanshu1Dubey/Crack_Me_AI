@@ -1,14 +1,29 @@
 import type { StrategyContent } from '@/components/StrategyLayout';
+import { CMS_PYQ_LATEST_YEAR } from '@/lib/bankStats';
+import { UPSC_CMS_PATTERN } from '@/lib/examPatterns';
 
-// Same reviewer as cutoffData.ts. The previous named reviewer and "AIR-1"
-// credential could not be verified, which is not acceptable on medical (YMYL)
-// pages; name a real, consenting reviewer here only with their credentials.
-const REVIEWER = { name: 'CrackCMS Editorial Team', credentials: 'Editorial team — CrackCMS' };
+// No reviewer (removed 2026-11-29): no named, verified doctor has reviewed these plans, so
+// they carry no reviewedBy JSON-LD (the earlier named "AIR-1" reviewer could
+// not be verified either). Name a real, consenting reviewer only after a
+// recorded review.
+
+// Subject weights in the FAQ come from the official pattern (lib/examPatterns.ts):
+// 96 Medicine and 24 Paediatrics questions in Paper I; 40 each of Surgery,
+// Obstetrics & Gynaecology and PSM in Paper II; every question carries the same marks.
+const CMS_SUBJECTS = UPSC_CMS_PATTERN.papers.flatMap((p) => p.subjects);
+const cmsQuestions = (name: string): number => CMS_SUBJECTS.find((s) => s.name === name)?.questions ?? 0;
+const cmsShare = (questions: number): string => `${Math.round((questions / UPSC_CMS_PATTERN.totalQuestions) * 100)}%`;
+const MEDICINE = cmsQuestions('General Medicine');
+const PAEDIATRICS = cmsQuestions('Paediatrics');
+const SURGERY = cmsQuestions('Surgery');
+const PSM = cmsQuestions('Preventive & Social Medicine');
+// The last ten papers in the bank (2017–2026 in 2026-11).
+const LAST_TEN_PAPERS = `${CMS_PYQ_LATEST_YEAR - 9}–${CMS_PYQ_LATEST_YEAR}`;
 
 export const CMS_STRATEGY_6M: StrategyContent = {
     examSlug: 'cms', examName: 'UPSC CMS', examLandingPath: '/cms',
     strategySlug: '6-month', strategyTitle: '6-Month UPSC CMS Study Plan', strategySubtitle: 'Month-by-month plan',
-    description: 'A 26-week comprehensive plan for working doctors and final-year MBBS students. ~6 hours/day, 900+ study hours, 5,000+ practice MCQs (UPSC CMS PYQs plus NEET PG).',
+    description: 'A 26-week plan for working doctors and final-year MBBS students: about 6 hours a day, 900+ study hours and 5,000+ practice MCQs (UPSC CMS PYQs plus NEET PG).',
     totalHours: 900, durationLabel: '26 weeks',
     weeks: [
         { week: 1, focus: 'Foundation — General Medicine cardio + ECG interpretation', hoursPerDay: 5,
@@ -88,13 +103,12 @@ export const CMS_STRATEGY_6M: StrategyContent = {
         { subject: 'Orthopaedics', color: 'bg-orange-500/15 text-orange-700 border-orange-500/30' },
     ],
     faqs: [
-        { q: 'Is 6 months enough for UPSC CMS?', a: 'Yes — 6 months is the standard timeline most CMS toppers use. With 5-6 hours/day, you can comfortably cover Harrison + Bailey + Park + Ghai + Dutta and solve 5,000+ PYQs.' },
-        { q: 'Can I work as an intern and prepare for UPSC CMS in 6 months?', a: 'Yes — most CMS qualifiers are interns. Reduce daily study to 3-4 hours on duty days and 6-7 hours on off-days. Front-load Medicine and PSM which carry the most weight.' },
-        { q: 'Which subjects should I cover first?', a: 'Start with General Medicine (40% weightage) and PSM (13%) — these together carry over half the marks. Then Surgery (36%), then Paediatrics + OBG.' },
+        { q: 'Is 6 months enough for UPSC CMS?', a: 'Yes — 6 months is a common preparation timeline. With 5-6 hours/day, you can cover Harrison + Bailey + Park + Ghai + Dutta and solve 5,000+ practice MCQs.' },
+        { q: 'Can I work as an intern and prepare for UPSC CMS in 6 months?', a: 'Yes — many candidates prepare during internship. Reduce daily study to 3-4 hours on duty days and 6-7 hours on off-days. Front-load Medicine and PSM, which carry the most weight.' },
+        { q: 'Which subjects should I cover first?', a: `Start with General Medicine (${MEDICINE} of the ${UPSC_CMS_PATTERN.totalQuestions} questions, ${cmsShare(MEDICINE)}) and PSM (${PSM} questions, ${cmsShare(PSM)}), which together carry ${cmsShare(MEDICINE + PSM)} of the marks. Then Surgery and Obstetrics & Gynaecology (${SURGERY} questions each, ${cmsShare(SURGERY)}), then Paediatrics (${PAEDIATRICS} questions, ${cmsShare(PAEDIATRICS)}).` },
         { q: 'Should I read Harrison cover to cover?', a: 'No — read the high-yield chapters only. We cover the full chapter list in our Book Deep-Dive for Harrison.' },
-        { q: 'How many PYQs should I solve?', a: 'Solve the last 10 years of UPSC CMS papers (2014-2023), plus NEET PG last 5 years for cross-pattern practice. Total: 5,000+ MCQs minimum.' },
+        { q: 'How many PYQs should I solve?', a: `Solve the last 10 UPSC CMS papers (${LAST_TEN_PAPERS}), plus NEET PG recall questions for cross-pattern practice. Total: 5,000+ MCQs minimum.` },
     ],
-    reviewer: REVIEWER,
 };
 
 export const CMS_STRATEGY_3M: StrategyContent = {
@@ -152,7 +166,6 @@ export const CMS_STRATEGY_3M: StrategyContent = {
         { q: 'Should I skip Harrison if I am short on time?', a: 'For 3-month prep, use Davidson + Harrison selectively for cardio/endo/ID only. Skip Harrison chapters on rare diseases.' },
         { q: 'How many mocks should I take in 3 months?', a: 'Minimum 5-6 full mocks. Each mock reveals gaps and refines time-management. Take mocks every 2-3 weeks.' },
     ],
-    reviewer: REVIEWER,
 };
 
 export const CMS_STRATEGY_LASTWEEK: StrategyContent = {
@@ -196,7 +209,6 @@ export const CMS_STRATEGY_LASTWEEK: StrategyContent = {
         { q: 'How do I manage exam anxiety in the last week?', a: 'Exercise 30 minutes daily, sleep 7-8 hours, eat regularly, and limit social media. Trust your 6+ months of prep — last-minute cramming hurts more than it helps.' },
         { q: 'What if I forgot a topic during revision?', a: 'Accept it and move on. Re-reading the same topic 5 times in the last week creates anxiety without retention. Focus on what you DO know.' },
     ],
-    reviewer: REVIEWER,
 };
 
 export const ALL_STRATEGIES: Record<string, StrategyContent> = {

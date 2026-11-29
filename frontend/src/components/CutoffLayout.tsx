@@ -7,8 +7,12 @@ import { Badge } from '@/components/ui/badge';
 import { questionBankHref, siteName, siteUrl } from '@/lib/seo';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import FAQSection from '@/components/FAQSection';
-import { jsonLdString, DEFAULT_OG_IMAGES } from '@/lib/metadata';
+import { dateModifiedFor, jsonLdString, DEFAULT_OG_IMAGES } from '@/lib/metadata';
 import { cutoffMetaDescription, cutoffSummary } from '@/lib/cutoffCopy';
+import { cutoffPageTitle } from '@/lib/seoTitles';
+
+/** When the copy of the cutoff pages last changed (JSON-LD dateModified, never before a page's datePublished). */
+const LAST_UPDATED = '2026-11-29';
 
 export interface CutoffContent {
     examSlug: 'cms' | 'neet-pg';
@@ -26,11 +30,11 @@ export interface CutoffContent {
     /** Year-over-year trend */
     trend: { category: string; prevYear: number; thisYear: number }[];
     faqs: { q: string; a: string }[];
-    reviewer: { name: string; credentials: string };
+    // No reviewer field: review markup belongs only on a page with a recorded review by a named, verified clinician.
 }
 
 export function buildCutoffMetadata(c: CutoffContent, path: string): Metadata {
-    const title = `${c.examName} ${c.year} Cutoff Marks — Category-wise Qualifying Marks`;
+    const title = cutoffPageTitle(c);
     // Copy promises only what the page shows (no topper scores or trends
     // without data, no cutoff table before the result): lib/cutoffCopy.ts.
     const description = cutoffMetaDescription(c);
@@ -47,6 +51,7 @@ export function buildCutoffMetadata(c: CutoffContent, path: string): Metadata {
 export default function CutoffLayout(c: CutoffContent) {
     const path = `/${c.examSlug}/cutoff/${c.year}`;
     const summary = cutoffSummary(c);
+    const datePublished = `${c.year}-09-01`;
     const jsonLd = {
         '@context': 'https://schema.org',
         '@graph': [
@@ -55,11 +60,10 @@ export default function CutoffLayout(c: CutoffContent) {
                 headline: `${c.examName} ${c.year} Cutoff Marks`,
                 description: summary,
                 inLanguage: 'en-IN',
-                datePublished: `${c.year}-09-01`,
-                dateModified: '2026-07-21',
+                datePublished,
+                dateModified: dateModifiedFor(datePublished, LAST_UPDATED),
                 author: { '@type': 'Organization', name: siteName, url: siteUrl },
                 publisher: { '@type': 'Organization', name: siteName, url: siteUrl },
-                reviewedBy: { '@type': 'Person', name: c.reviewer.name, credentials: c.reviewer.credentials },
                 mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}${path}` },
             },
             {
@@ -216,7 +220,7 @@ export default function CutoffLayout(c: CutoffContent) {
                         </div>
                     </div>
                     <p className="mt-6 text-center text-xs text-muted-foreground">
-                        Source: UPSC official press release / result PDF. Reviewed by <span className="font-semibold text-foreground">{c.reviewer.name}</span>, {c.reviewer.credentials}.
+                        Source: UPSC official press release / result PDF. Compiled by the <Link href="/editorial-policy" className="font-semibold text-foreground hover:underline">CrackCMS Editorial Team</Link>.
                     </p>
                 </section>
             </div>

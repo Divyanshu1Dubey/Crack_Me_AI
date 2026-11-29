@@ -90,7 +90,7 @@ export const EXAM_CONFIGS: Record<ExamConfig['slug'], ExamConfig> = {
     fullName: 'UPSC Combined Medical Services',
     tagline: `Crack the UPSC CMS exam with ${CMS_PYQ_COUNT} PYQs, mock tests & AI tutoring.`,
     description:
-      `UPSC CMS is the gateway to central government medical officer posts — the Central Health Service, Railways, NDMC and MCD. CrackCMS gives you ${CMS_PYQ_COUNT} PYQs from ${CMS_PYQ_YEARS}, full mock papers, and an AI tutor trained on Harrison, Bailey & Love, and Park.`,
+      `UPSC CMS is the gateway to central government medical officer posts — the Central Health Service, Railways, NDMC and MCD. CrackCMS gives you ${CMS_PYQ_COUNT} PYQs from ${CMS_PYQ_YEARS}, full mock papers, and an AI tutor that cites its sources.`,
     // theme.badgeText ('UPSC') is rendered first, so it is not repeated here.
     tags: ['Govt Job', 'Permanent', 'Class-I Officer'],
     primaryCta: { label: 'Start Year-wise PYQ', href: questionBankHref('cms') },
@@ -141,7 +141,7 @@ export const EXAM_CONFIGS: Record<ExamConfig['slug'], ExamConfig> = {
     fullName: 'NEET PG (National Eligibility cum Entrance Test — Postgraduate)',
     tagline: `Crack NEET PG with ${NEET_PG_QUESTION_COUNT} questions, full mocks & AI explanations — designed for PG aspirants.`,
     description:
-      `NEET PG is the single window for MD / MS / PG Diploma admissions across India. CrackCMS brings you ${NEET_PG_QUESTION_COUNT} NEET PG questions (mostly exam recalls), 19-subject high-yield maps, and an AI tutor trained on standard PG reference books.`,
+      `NEET PG is the single window for MD / MS / PG Diploma admissions across India. CrackCMS brings you ${NEET_PG_QUESTION_COUNT} NEET PG questions (mostly exam recalls), 19-subject high-yield maps, and an AI tutor that cites its sources.`,
     // theme.badgeText ('NEET PG') is rendered first, so it is not repeated here.
     tags: ['Postgraduate', 'NBE', 'All India 50% Quota'],
     primaryCta: { label: 'Start NEET PG PYQ', href: questionBankHref('neet-pg') },

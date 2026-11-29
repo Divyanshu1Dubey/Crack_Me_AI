@@ -50,8 +50,8 @@ const PUBLIC_SOURCES = [
     ...['llms.txt', 'llms-full.txt', 'manifest.json'].map((f) => path.join(FRONTEND, 'public', f)),
 ].filter((f) => /\.(tsx?|txt|json|webmanifest)$/.test(f));
 
-// Bank claims the data does not support (prod: 1,880 active dated CMS PYQs,
-// ~4,200 NEET PG, ~100 INI-CET; no FMGE/USMLE bank).
+// Bank claims the data does not support (prod, 29 Nov 2026: 4,311 active dated
+// CMS PYQs 2009–2026, 4,385 NEET PG, 100 INI-CET; no FMGE/USMLE bank).
 const INFLATED = [
     /\b2,000\+\s*(UPSC|PYQ|previous|Verified|year-wise)/i,
     /\b2000\+\s*(active|Verified|PYQ)/i,
@@ -66,9 +66,10 @@ const INFLATED = [
 ];
 
 test('bank figures: one shared constant, rounded down from the production bank', () => {
-    assert.equal(bank.CMS_PYQ_COUNT, '2,100+');   // 2,106 active once the 2026 papers are imported
-    assert.equal(bank.CMS_PYQ_YEARS, '2018–2026');
-    assert.equal(bank.CMS_PYQ_YEAR_COUNT, 9);
+    assert.equal(bank.CMS_PYQ_COUNT, '4,300+');   // 4,311 active, dated 2009–2026 (public API, 29 Nov 2026)
+    assert.equal(bank.CMS_PYQ_YEARS, '2009–2026');
+    assert.equal(bank.CMS_PYQ_YEAR_COUNT, 18);
+    assert.equal(bank.CMS_PYQ_PHRASE, '4,300+ UPSC CMS PYQs (2009–2026)');
     assert.equal(bank.NEET_PG_QUESTION_COUNT, '4,000+');
     assert.equal(bank.INI_CET_QUESTION_COUNT, 'about 100');
     assert.equal(bank.INI_CET_BANK_HREF, '/questions/inicet/practice');
@@ -88,10 +89,12 @@ test('no public page, data file or static text repeats an inflated bank size', (
         }
     }
     assert.deepEqual(offenders, []);
-    // Static files carry the same figure as the constant.
+    // Static files carry the same figure and year range as the constants (they do not import bankStats).
     // (public/site.webmanifest, an unlinked duplicate of manifest.json, was removed 2026-11-29.)
-    for (const f of ['public/llms.txt', 'public/manifest.json']) {
+    for (const f of ['public/llms.txt', 'public/llms-full.txt', 'public/manifest.json']) {
         assert.ok(read(f).includes(bank.CMS_PYQ_COUNT), `${f} states ${bank.CMS_PYQ_COUNT}`);
+        assert.ok(read(f).includes(bank.CMS_PYQ_YEARS), `${f} states ${bank.CMS_PYQ_YEARS}`);
+        assert.doesNotMatch(read(f), /2,100\+|2018[-–]2026/, `${f}: no stale bank size`);
     }
 });
 

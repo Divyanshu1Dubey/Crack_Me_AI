@@ -469,7 +469,7 @@ export default function DashboardPage() {
                                 },
                                 {
                                     title: 'AI Study Assistant',
-                                    desc: 'Chat with medical AI trained on standard textbooks like Harrison & Ghai.',
+                                    desc: 'Chat with a medical AI tutor that cites its sources.',
                                     href: '/ai-tutor',
                                     icon: BookOpen,
                                     color: 'text-cyan-500 bg-cyan-500/10'

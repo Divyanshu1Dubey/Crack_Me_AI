@@ -9,10 +9,11 @@ export { buildCanonical } from './metadata';
 
 export const siteName = "CrackCMS";
 export const brandName = "CrackLabs AI";
+// Search results show about 60 characters of a title and 160 of a description (lib/seoTitles.ts).
 export const siteTitle =
-  "CrackCMS - UPSC CMS Preparation App with AI Tutor, PYQs and Mock Tests";
+  "CrackCMS: UPSC CMS, NEET PG and Medical Exam Preparation";
 export const siteDescription =
-  `Prepare for UPSC CMS and medical PG exams with CrackCMS by CrackLabs AI. Practice ${CMS_PYQ_PHRASE}, AI-explained MCQs, mock tests, and full exam simulations.`;
+  `Practise ${CMS_PYQ_PHRASE}, NEET PG and INI-CET questions, full mocks in each exam's pattern and an AI tutor that cites its sources.`;
 
 /** 1200x630 social card generated from the logo (scripts/generate-brand-icons.mjs). */
 export const defaultOgImage = "/brand/og-image.png";
@@ -72,20 +73,21 @@ export const pageMetadata: Record<string, { title: string; description: string }
     title: "Login to CrackCMS",
     description: "Sign in to continue UPSC CMS PYQs, mock tests, AI tutor sessions and medical revision on CrackCMS.",
   },
+  // The root template appends " | CrackCMS": these titles do not name the brand again.
   "/register": {
-    title: "Create Free CrackCMS Account",
+    title: "Create your free account",
     description: "Start UPSC CMS preparation with PYQs, AI explanations, mock tests, flashcards and performance analytics.",
   },
   "/subscription": {
-    title: "CrackCMS Premium Plans for UPSC CMS Preparation",
-    description: "Compare CrackCMS premium plans (1 month, 3 months, 1 year) for UPSC CMS preparation: AI tutor credits (unlimited on the yearly plan), answers and explanations across the whole question bank, and exam-style mock tests.",
+    title: "Premium plans: one plan for every exam",
+    description: "Compare the 1-month, 3-month and 1-year plans. One plan covers every exam: every answer and explanation, full mock tests and AI credits (unlimited yearly).",
   },
   "/resources": {
     title: "UPSC CMS Resources, Syllabus, Booklist and Exam Guide",
     description: "Explore UPSC CMS syllabus guidance, book recommendations, FAQs, preparation strategy and high-yield resources for medical graduates.",
   },
   "/contact": {
-    title: "Contact CrackCMS Support",
+    title: "Contact support",
     description: "Contact CrackCMS for UPSC CMS preparation support, subscription help, feedback and platform assistance.",
   },
 };

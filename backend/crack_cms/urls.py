@@ -1,5 +1,9 @@
 """crack_cms URL Configuration"""
 
+import logging
+import os
+import re
+
 from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
@@ -7,6 +11,33 @@ from django.conf.urls.static import static
 from django.http import JsonResponse
 
 from .diagnostics import ClientIpDiagnosticsView
+
+
+DEFAULT_ADMIN_PATH = "admin/"
+# One or more URL segments of letters, digits, '.', '_', '~' or '-' (no leading or trailing slash after trimming).
+_ADMIN_PATH_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._~-]*(?:/[A-Za-z0-9._~-]+)*$")
+# Prefixes the site already serves; the admin must not shadow them.
+_RESERVED_ADMIN_PREFIXES = ("api", "sentry-debug", "media", "static")
+
+
+def admin_url_path(raw=None):
+    """The Django admin's URL prefix: DJANGO_ADMIN_PATH (e.g. "staff-7f3c9a"), default "admin/".
+
+    Moving the admin off the default path keeps bots that probe /admin/ away from its login form
+    (docs/DEPLOY_RAILWAY.md). Leading and trailing slashes are ignored. An unusable value (unsafe characters, or a
+    path the site already serves such as api/) is ignored with a warning, so a typo cannot take the API down.
+    """
+    value = (os.getenv("DJANGO_ADMIN_PATH", "") if raw is None else raw).strip().strip("/")
+    if not value:
+        return DEFAULT_ADMIN_PATH
+    if not _ADMIN_PATH_RE.match(value) or value.split("/")[0].lower() in _RESERVED_ADMIN_PREFIXES:
+        logging.getLogger(__name__).warning("DJANGO_ADMIN_PATH ignored (unsafe or reserved path); using /%s",
+                                            DEFAULT_ADMIN_PATH)
+        return DEFAULT_ADMIN_PATH
+    return f"{value}/"
+
+
+ADMIN_URL_PATH = admin_url_path()
 
 
 # Phase 4 — production-only safety nets.  Never raises in dev/CI. In
@@ -96,7 +127,8 @@ urlpatterns = [
     # Admin-only: which address headers reach Django (NUM_PROXIES /
     # TRUSTED_CLIENT_IP_HEADER setup, see settings.py).
     path("api/health/client-ip/", ClientIpDiagnosticsView.as_view(), name="health-client-ip"),
-    path("admin/", admin.site.urls),
+    # Django admin: /admin/ unless DJANGO_ADMIN_PATH moves it (admin_url_path above).
+    path(ADMIN_URL_PATH, admin.site.urls),
     path("api/auth/", include("accounts.urls")),
     path("api/questions/", include("questions.urls")),
     path("api/tests/", include("tests_engine.urls")),

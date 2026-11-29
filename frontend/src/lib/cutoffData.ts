@@ -1,6 +1,7 @@
 import type { CutoffContent } from '@/components/CutoffLayout';
 
-const REVIEWER = { name: 'CrackCMS Editorial Team', credentials: 'Editorial team — CrackCMS' };
+// No reviewer (removed 2026-11-29): no named, verified doctor has reviewed these pages, so
+// they carry no "Reviewed by" line or reviewedBy JSON-LD.
 
 /**
  * UPSC CMS cutoff data — verified ranges only.
@@ -39,7 +40,6 @@ export const CMS_CUTOFFS: Record<number, CutoffContent> = {
                 a: 'The official UPSC CMS 2026 notification advertises 1,358 Medical Officer posts across central government services (Central Health Service, Indian Railways, NDMC, MCD, and other central postings). The exact category-wise split is in the official notification PDF.',
             },
         ],
-        reviewer: REVIEWER,
     },
     2024: {
         examSlug: 'cms', examName: 'UPSC CMS', examLandingPath: '/cms', year: 2024,
@@ -66,7 +66,6 @@ export const CMS_CUTOFFS: Record<number, CutoffContent> = {
                 a: 'UPSC publishes the topper list in the official result notice on upsc.gov.in. We do not reproduce topper names without a primary UPSC source. Please check the official UPSC press release for the verified topper list.',
             },
         ],
-        reviewer: REVIEWER,
     },
     2023: {
         examSlug: 'cms', examName: 'UPSC CMS', examLandingPath: '/cms', year: 2023,
@@ -84,7 +83,6 @@ export const CMS_CUTOFFS: Record<number, CutoffContent> = {
                 a: 'UPSC CMS 2023 qualifying cutoff ranges (verified from publicly available UPSC notices): General ~290–300, OBC ~255–265, SC ~215–225, ST ~195–205. Verify the exact number on the official UPSC press release.',
             },
         ],
-        reviewer: REVIEWER,
     },
     2022: {
         examSlug: 'cms', examName: 'UPSC CMS', examLandingPath: '/cms', year: 2022,
@@ -102,7 +100,6 @@ export const CMS_CUTOFFS: Record<number, CutoffContent> = {
                 a: 'UPSC CMS 2022 qualifying cutoff ranges (verified from publicly available UPSC notices): General ~275–285, OBC ~240–250, SC ~205–215, ST ~190–200. Verify the exact number on the official UPSC press release.',
             },
         ],
-        reviewer: REVIEWER,
     },
 };
 

@@ -850,7 +850,7 @@ export default function SubscriptionPage() {
                                         <ShieldCheck className="w-6 h-6 text-emerald-500" />
                                     </div>
                                     <div>
-                                        <h3 className="text-lg font-bold text-foreground">✅ Active Membership</h3>
+                                        <h2 className="text-lg font-bold text-foreground">✅ Active Membership</h2>
                                         <p className="text-xs text-muted-foreground">Your premium access is fully activated</p>
                                     </div>
                                 </div>
@@ -954,10 +954,10 @@ export default function SubscriptionPage() {
                         <div className="rounded-3xl border border-border bg-card p-6 md:p-8 shadow-sm">
                             <div className="flex items-center justify-between mb-4">
                                 <div>
-                                    <h3 className="text-base font-bold flex items-center gap-2">
+                                    <h2 className="text-base font-bold flex items-center gap-2">
                                         <History className="w-4 h-4 text-emerald-500" />
                                         Subscription History
-                                    </h3>
+                                    </h2>
                                     <p className="text-xs text-muted-foreground mt-1">
                                         Every plan you&apos;ve purchased on this account, newest first.
                                     </p>
@@ -1041,9 +1041,9 @@ export default function SubscriptionPage() {
                                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
                                     <Sparkles className="w-3.5 h-3.5" /> Scholarship Offer · ₹{scholarshipOfferPrice} Monthly Pass
                                 </span>
-                                <h3 className="text-xl font-extrabold text-foreground">
+                                <h2 className="text-xl font-extrabold text-foreground">
                                     Answer 5/5 Correctly to Get the Monthly Pass for ₹{scholarshipOfferPrice}
-                                </h3>
+                                </h2>
                                 <p className="text-sm text-muted-foreground max-w-2xl">
                                     Take our 5-question test of UPSC CMS previous-year questions. Results are instant: score a perfect 5/5 to claim the ₹{scholarshipOfferPrice}/month scholarship price. You get 2 attempts: ₹{SCHOLARSHIP_PRICE_INR} if you pass on the first, ₹{SECOND_ATTEMPT_SCHOLARSHIP_PRICE_INR} on the second.
                                 </p>
@@ -1140,7 +1140,7 @@ export default function SubscriptionPage() {
                                     )}
 
                                     <div className="space-y-2 text-left mb-6">
-                                        <h3 className="text-xl font-bold">{plan.name}</h3>
+                                        <h2 className="text-xl font-bold">{plan.name}</h2>
                                         <p className={`text-xs ${isRecommended ? 'text-slate-300' : 'text-muted-foreground'}`}>{plan.description}</p>
                                     </div>
 
@@ -1246,10 +1246,10 @@ export default function SubscriptionPage() {
                     {/* Premium Benefits Grid Section */}
                     <div className="space-y-6 pt-6">
                         <div className="text-left">
-                            <h3 className="text-xl font-bold flex items-center gap-2">
+                            <h2 className="text-xl font-bold flex items-center gap-2">
                                 <Sparkles className="w-5 h-5 text-amber-500" />
                                 Premium Inclusions & Resource Coverage
-                            </h3>
+                            </h2>
                             <p className="text-muted-foreground text-sm mt-1">
                                 Everything you need to secure your Medical Officer selection or branch matching.
                             </p>
@@ -1262,7 +1262,7 @@ export default function SubscriptionPage() {
                                         {feat.icon}
                                     </div>
                                     <div className="space-y-1.5 text-left">
-                                        <h4 className="font-bold text-foreground text-base">{feat.title}</h4>
+                                        <h3 className="font-bold text-foreground text-base">{feat.title}</h3>
                                         <p className="text-muted-foreground text-xs leading-relaxed">
                                             {feat.desc}
                                         </p>
@@ -1279,7 +1279,7 @@ export default function SubscriptionPage() {
                     {isSubscribed && (
                         <div className="mt-12 p-6 rounded-4xl border border-emerald-500/20 bg-emerald-950/5 flex flex-col md:flex-row items-center justify-between gap-6">
                             <div className="text-left space-y-1">
-                                <h4 className="text-base font-bold text-foreground">Your Premium account is active!</h4>
+                                <h3 className="text-base font-bold text-foreground">Your Premium account is active!</h3>
                                 <p className="text-xs text-muted-foreground">Start using your premium features and materials right now.</p>
                             </div>
                             <div className="flex flex-wrap gap-3">
@@ -1313,10 +1313,10 @@ export default function SubscriptionPage() {
 
                                 <div className="p-6 md:p-8 space-y-6 text-left">
                                     <div className="border-b border-border pb-4">
-                                        <h3 id="manage-sub-title" className="text-xl font-bold flex items-center gap-2">
+                                        <h2 id="manage-sub-title" className="text-xl font-bold flex items-center gap-2">
                                             <Bell className="w-5 h-5 text-emerald-500" />
                                             Manage Your Subscription
-                                        </h3>
+                                        </h2>
                                         <p className="text-xs text-muted-foreground mt-1">Renew, upgrade, or check renewal details.</p>
                                     </div>
 
@@ -1432,10 +1432,10 @@ export default function SubscriptionPage() {
 
                                 <div className="p-6 md:p-8 space-y-6">
                                     <div className="text-left border-b border-border pb-4">
-                                        <h3 className="text-xl font-bold flex items-center gap-2">
+                                        <h2 className="text-xl font-bold flex items-center gap-2">
                                             <Brain className="w-5 h-5 text-amber-500" />
                                             Clinical Scholarship Challenge
-                                        </h3>
+                                        </h2>
                                         <p className="text-xs text-muted-foreground mt-1">
                                             Get 5/5 correct to unlock the ₹{scholarshipOfferPrice} Monthly Pass
                                         </p>
@@ -1456,9 +1456,9 @@ export default function SubscriptionPage() {
                                                     <AlertTriangle className="w-6 h-6 shrink-0 mt-0.5 text-red-500" />
                                                 )}
                                                 <div>
-                                                    <h4 className="font-extrabold text-base">
+                                                    <h3 className="font-extrabold text-base">
                                                         {testResult.status === 'passed' ? 'Challenge Passed! 🎉' : 'Challenge Failed'}
-                                                    </h4>
+                                                    </h3>
                                                     <p className="text-sm mt-1">{testResult.message}</p>
                                                 </div>
                                             </div>
@@ -1472,7 +1472,7 @@ export default function SubscriptionPage() {
                                                 <div className="p-6 rounded-3xl border border-border bg-card shadow-sm space-y-6 text-sm leading-relaxed text-foreground overflow-y-auto max-h-100 custom-scrollbar">
                                                     <div className="flex items-center gap-3 border-b border-border pb-4">
                                                         <Brain className="w-6 h-6 text-purple-500" />
-                                                        <h3 className="text-lg font-bold text-foreground">Clinical Skill Score Breakdown</h3>
+                                                        <h2 className="text-lg font-bold text-foreground">Clinical Skill Score Breakdown</h2>
                                                     </div>
                                                     
                                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1507,9 +1507,9 @@ export default function SubscriptionPage() {
                                                     )}
 
                                                     <div className="space-y-4">
-                                                        <h4 className="text-base font-bold flex items-center gap-2">
+                                                        <h3 className="text-base font-bold flex items-center gap-2">
                                                             <span className="text-xl">🔍</span> Performance Summary
-                                                        </h4>
+                                                        </h3>
                                                         <p className="text-muted-foreground">Based on your test attempt, you answered <strong className="text-foreground">{aiAnalysis.correctCount} out of 5</strong> questions correctly.</p>
                                                         {aiAnalysis.correctCount < 5 ? (
                                                             <p className="text-muted-foreground">We noticed some gaps in your recall of these high-yield topics. Clinical exams require strong pattern recognition for both straightforward presentations and differential diagnoses.</p>
@@ -1519,9 +1519,9 @@ export default function SubscriptionPage() {
                                                     </div>
 
                                                     <div className="space-y-4 pt-4 border-t border-border">
-                                                        <h4 className="text-base font-bold flex items-center gap-2">
+                                                        <h3 className="text-base font-bold flex items-center gap-2">
                                                             <span className="text-xl">💡</span> Clinical Recommendation
-                                                        </h4>
+                                                        </h3>
                                                         {aiAnalysis.correctCount < 5 ? (
                                                             <ul className="space-y-3">
                                                                 <li className="flex items-start gap-2">

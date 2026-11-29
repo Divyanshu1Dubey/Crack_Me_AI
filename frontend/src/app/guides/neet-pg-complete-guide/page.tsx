@@ -3,8 +3,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { NEET_PG_QUESTION_COUNT } from '@/lib/bankStats';
 
-const title = 'NEET PG Complete Guide 2026 — Pattern, Syllabus, Books, Strategy';
-const description = 'Complete NEET PG 2026 guide — exam pattern (180 MCQs, -1 negative marking), subject-wise syllabus, topper-recommended books, image-based questions, and a 6-month study plan.';
+const title = 'NEET PG Complete Guide 2026: Pattern, Syllabus, Books';
+const description = 'NEET PG 2026 guide: the pattern (180 MCQs, -1 negative marking), the syllabus by subject, the standard books, image-based questions and a 6-month study plan.';
 const slug = 'neet-pg-complete-guide';
 
 export const metadata: Metadata = buildGuideMetadata({ title, description, slug });
@@ -24,7 +24,7 @@ export default function NEETPGGuide() {
             description={description}
             slug={slug}
             heading="NEET PG Complete Guide 2026"
-            lede="Crack NEET PG in 6 months — exam pattern, subject-wise syllabus, topper books, image-based MCQs, and a week-by-week study plan."
+            lede="Crack NEET PG in 6 months — exam pattern, subject-wise syllabus, standard books, image-based MCQs, and a week-by-week study plan."
             author="CrackCMS Editorial Team"
             lastUpdated="July 21, 2026"
             readingTime="11 min"
@@ -188,7 +188,7 @@ export default function NEETPGGuide() {
             <h2>Why CrackCMS for NEET PG?</h2>
             <ul>
                 <li>{NEET_PG_QUESTION_COUNT} NEET PG questions (mostly exam recalls) across the 19 subjects</li>
-                <li>AI tutor trained on Harrison, Robbins, Bailey, Ghai, Park, Dutta</li>
+                <li>An AI tutor that cites its sources</li>
                 <li>Spaced-repetition flashcards adapted to your weak areas</li>
                 <li>Image-based recall questions (radiology, histopathology, ECG) in a zoomable viewer</li>
             </ul>

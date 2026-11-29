@@ -9,7 +9,7 @@ import { CALCULATORS } from '@/lib/medcalc/registry';
 import { jsonLdString } from '@/lib/metadata';
 import { siteName, siteUrl } from '@/lib/seo';
 
-const TITLE = 'For medical colleges, coaching institutes and hospitals';
+const TITLE = 'For medical colleges, coaching institutes, hospitals';
 const DESCRIPTION = 'Free embeds of our medical calculators and the UPSC CMS question of the day for teaching websites, and partnerships for group access.';
 
 export const metadata: Metadata = {
@@ -86,7 +86,7 @@ export default function InstitutionsPage() {
                     </div>
                 </header>
 
-                <main className="mx-auto max-w-5xl space-y-12 px-4 pb-16 sm:px-6">
+                <div className="mx-auto max-w-5xl space-y-12 px-4 pb-16 sm:px-6">
                     <section aria-labelledby="embed-title">
                         <h2 id="embed-title" className="flex items-center gap-2 text-2xl font-bold">
                             <Code2 className="h-6 w-6 text-primary" aria-hidden="true" /> Free today: embeds
@@ -155,7 +155,7 @@ export default function InstitutionsPage() {
                             ))}
                         </div>
                     </section>
-                </main>
+                </div>
             </div>
         </>
     );

@@ -11,7 +11,7 @@ const PATH = '/diagrams';
 const LICENSE_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
 
 export const metadata: Metadata = buildPageMetadata({
-    title: 'Medical diagrams for exam revision (free to reuse with credit)',
+    title: 'Medical diagrams for exam revision, free to reuse',
     description: 'Original CrackCMS diagrams: ECG intervals, oxygen dissociation curve, normal distribution, 2×2 table, prevention and more, with sources and licence.',
     path: PATH,
 });

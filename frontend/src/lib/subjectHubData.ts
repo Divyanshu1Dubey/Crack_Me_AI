@@ -17,10 +17,10 @@ import type { SubjectHubContent } from '@/components/SubjectHubLayout';
 
 type CmsSubject = Omit<SubjectHubContent, 'examSlug' | 'examName' | 'examLandingPath'>;
 
-// Same reviewer as cutoffData.ts. SubjectHubLayout shows this as "Reviewed
-// by" and in reviewedBy JSON-LD, so it must be a verifiable reviewer; the
-// previous named "AIR-1" reviewer could not be verified.
-const REVIEWER = { name: 'CrackCMS Editorial Team', credentials: 'Editorial team — CrackCMS' };
+// No reviewer (removed 2026-11-29): these pages showed "Reviewed by CrackCMS
+// Editorial Team" and reviewedBy JSON-LD, but no named, verified doctor has reviewed them
+// (the earlier named "AIR-1" reviewer could not be verified either). Name a
+// reviewer only after a recorded review by a verified, consenting clinician.
 
 const cmsSubjects: Record<string, CmsSubject> = {
     medicine: {
@@ -61,7 +61,6 @@ const cmsSubjects: Record<string, CmsSubject> = {
             { q: 'Which Medicine topics are most repeated?', a: 'Cardiovascular emergencies, infectious diseases (TB/malaria), endocrinology (diabetes, thyroid), and nephrology appear every year. Read these chapters first.' },
             { q: 'Are Medicine PYQs repeated in UPSC CMS?', a: 'Yes — exact and concept-level repeats are common. Practising the last 10 years of UPSC CMS Medicine PYQs covers ~60% of conceptual patterns.' },
         ],
-        reviewer: REVIEWER,
     },
     surgery: {
         subjectSlug: 'surgery',
@@ -101,7 +100,6 @@ const cmsSubjects: Record<string, CmsSubject> = {
             { q: 'Which Surgery topics are most repeated?', a: 'GI bleeding, trauma/ATLS, surgical oncology, hernias, and acute abdomen appear every year. Burn management and urology appear often.' },
             { q: 'Does UPSC ask operative steps in Surgery?', a: 'Yes — UPSC asks anatomy-based MCQs (inguinal canal, biliary tree), instruments, suture materials, and standard incision choices alongside clinical scenarios.' },
         ],
-        reviewer: REVIEWER,
     },
     paediatrics: {
         subjectSlug: 'paediatrics',
@@ -140,7 +138,6 @@ const cmsSubjects: Record<string, CmsSubject> = {
             { q: 'Which is the best book for UPSC CMS Paediatrics?', a: 'OP Ghai (10th edition, Vinod K Paul) is the standard. Supplement with Nelson for pathophysiology and IAP for Indian-context protocols.' },
             { q: 'Are IMNCI questions asked in UPSC CMS?', a: 'Yes — IMNCI classification of cough/diarrhoea/fever and the home-treatment vs referral thresholds appear frequently. Memorise the colour-coded IMNCI chart.' },
         ],
-        reviewer: REVIEWER,
     },
     obg: {
         subjectSlug: 'obg',
@@ -178,7 +175,6 @@ const cmsSubjects: Record<string, CmsSubject> = {
             { q: 'Is DC Dutta enough for UPSC CMS OBG?', a: 'Yes — DC Dutta\'s Obstetrics + DC Dutta\'s Gynecology together cover ~95% of UPSC CMS OBG questions. Add Williams for high-yield physiology.' },
             { q: 'Which OBG topics are most repeated?', a: 'High-risk pregnancy (preeclampsia, GDM), labour and partograph, contraception (especially IUCD and MTP Act), and cervical cancer screening.' },
         ],
-        reviewer: REVIEWER,
     },
     psm: {
         subjectSlug: 'psm',
@@ -215,7 +211,6 @@ const cmsSubjects: Record<string, CmsSubject> = {
             { q: 'Is Park enough for UPSC CMS PSM?', a: 'For ~90% of UPSC CMS PSM questions, Park alone is sufficient. Add Suryakantha for the most recent National Health Programme updates.' },
             { q: 'Which PSM topics are most repeated?', a: 'National Health Programmes (especially NTEP for TB), biostatistics (sensitivity / specificity / chi-square), and epidemiology study design questions appear every year.' },
         ],
-        reviewer: REVIEWER,
     },
     ent: {
         subjectSlug: 'ent',
@@ -244,7 +239,6 @@ const cmsSubjects: Record<string, CmsSubject> = {
             { q: 'How many ENT questions are in UPSC CMS?', a: 'UPSC CMS includes ~8 ENT questions, mostly in Paper II alongside Surgery and OBG.' },
             { q: 'Which book is best for UPSC CMS ENT?', a: 'Dhingra\'s ENT (7th edition) is sufficient. Read CSOM, ASOM, tonsillitis and hearing loss chapters.' },
         ],
-        reviewer: REVIEWER,
     },
     ophthalmology: {
         subjectSlug: 'ophthalmology',
@@ -273,7 +267,6 @@ const cmsSubjects: Record<string, CmsSubject> = {
             { q: 'How many Ophthalmology questions are in UPSC CMS?', a: 'UPSC CMS includes ~8 Ophthalmology questions, distributed across Paper II.' },
             { q: 'Which book is best for UPSC CMS Ophthalmology?', a: 'Parsons\' Diseases of the Eye (Sihota & Tandon) is the standard. Read cataract, glaucoma and retina chapters.' },
         ],
-        reviewer: REVIEWER,
     },
     anaesthesia: {
         subjectSlug: 'anaesthesia',
@@ -301,7 +294,6 @@ const cmsSubjects: Record<string, CmsSubject> = {
         faqs: [
             { q: 'How many Anaesthesia questions are in UPSC CMS?', a: 'UPSC CMS includes ~8 Anaesthesia questions, mostly testing local anaesthetic pharmacology and resuscitation concepts.' },
         ],
-        reviewer: REVIEWER,
     },
     orthopaedics: {
         subjectSlug: 'orthopaedics',
@@ -329,7 +321,6 @@ const cmsSubjects: Record<string, CmsSubject> = {
         faqs: [
             { q: 'How many Orthopaedics questions are in UPSC CMS?', a: 'UPSC CMS includes ~8 Orthopaedics questions, distributed across Paper II.' },
         ],
-        reviewer: REVIEWER,
     },
 };
 

@@ -11,7 +11,7 @@ import { toolCard, type ToolCard } from '@/lib/medcalc/catalog';
 import { jsonLdString } from '@/lib/metadata';
 import { siteName, siteUrl } from '@/lib/seo';
 
-const TITLE = 'MBBS students: practice, tools and articles for all 19 subjects';
+const TITLE = 'MBBS: practice, tools and articles for all 19 subjects';
 const DESCRIPTION = 'Subject by subject for MBBS students: NEET PG questions to practise, clinical calculators, diagrams and articles for all 19 subjects.';
 
 export const metadata: Metadata = {
@@ -149,7 +149,7 @@ export default async function MbbsHubPage() {
                     </div>
                 </header>
 
-                <main className="mx-auto max-w-5xl space-y-12 px-4 pb-16 sm:px-6">
+                <div className="mx-auto max-w-5xl space-y-12 px-4 pb-16 sm:px-6">
                     <section aria-labelledby="study-title">
                         <h2 id="study-title" className="text-2xl font-bold">Study with every subject</h2>
                         <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -202,7 +202,7 @@ export default async function MbbsHubPage() {
                             <li><Link href="/government-doctor-jobs/openings" className="font-medium text-primary hover:underline">Verified government doctor openings</Link></li>
                         </ul>
                     </section>
-                </main>
+                </div>
             </div>
         </>
     );

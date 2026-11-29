@@ -10,7 +10,7 @@ import { siteName, siteUrl } from '@/lib/seo';
 // Course facts from ICMR-NIE's own course page (checked 29 Nov 2026, docs/strategy/crack-cms-8/
 // expansion_exams_and_fields.md section 3.2); the final exam's length is not published there, so none is claimed.
 const TITLE = 'BCBR (Basic Course in Biomedical Research) preparation';
-const DESCRIPTION = 'Practise for the ICMR-NIE Basic Course in Biomedical Research that Indian medical postgraduates must pass: original questions for every module, a practice final and biostatistics calculators.';
+const DESCRIPTION = 'Practise for the ICMR-NIE Basic Course in Biomedical Research for medical postgraduates: questions for every module, a practice final and calculators.';
 const COURSE_URL = 'https://nie.gov.in/pages/basic-course-in-biomedical-research';
 
 export const metadata: Metadata = {
@@ -91,7 +91,7 @@ export default function BcbrPage() {
                     <p className="mt-3 text-xs text-muted-foreground">After signing up, choose <strong>BCBR</strong> as your exam.</p>
                 </header>
 
-                <main className="mx-auto max-w-5xl space-y-12 px-4 pb-16 sm:px-6">
+                <div className="mx-auto max-w-5xl space-y-12 px-4 pb-16 sm:px-6">
                     <section aria-labelledby="course-title" className="rounded-2xl border border-border p-6">
                         <h2 id="course-title" className="text-2xl font-bold">About the course</h2>
                         <ul className="mt-4 space-y-2">
@@ -142,7 +142,7 @@ export default function BcbrPage() {
                             ))}
                         </dl>
                     </section>
-                </main>
+                </div>
             </div>
         </>
     );

@@ -5,7 +5,7 @@ import { ArrowLeft, CalendarDays, Clock, User, BookOpen, GraduationCap } from 'l
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { defaultOgImage, defaultOgImageSize, siteName, siteUrl } from '@/lib/seo';
-import { jsonLdString, stripBrandSuffix } from '@/lib/metadata';
+import { jsonLdString, pageTitle } from '@/lib/metadata';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { CMS_PYQ_COUNT } from '@/lib/bankStats';
 
@@ -54,8 +54,8 @@ export function buildGuideMetadata({
     // /guides/<slug>, which does not exist for them.
     const canonical = guidePath(slug, path);
     return {
-        // The root template appends " | CrackCMS"; drop any own suffix.
-        title: stripBrandSuffix(title),
+        // The root template appends " | CrackCMS": an own suffix is dropped, a title that names the brand renders once.
+        title: pageTitle(title),
         description,
         keywords: [title, 'medical exam', 'UPSC CMS', 'NEET PG', 'crack CMS', 'crack NEET PG'],
         alternates: { canonical, languages: { 'en-IN': canonical } },

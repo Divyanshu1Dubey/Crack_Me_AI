@@ -12,7 +12,7 @@ export const revalidate = 3600;
 const PATH = '/government-doctor-jobs/openings';
 
 export const metadata: Metadata = buildPageMetadata({
-    title: 'Verified government doctor jobs in India (from official notifications)',
+    title: 'Verified government doctor jobs in India',
     description: 'Openings for MBBS doctors checked against the official recruitment notification, with the deadline and the official apply link.',
     path: PATH,
 });

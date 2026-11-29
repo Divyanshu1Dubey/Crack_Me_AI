@@ -7,7 +7,7 @@ const content: ExamLandingContent = {
     slug: 'government-doctor-jobs',
     name: 'Government Doctor Jobs',
     fullName: 'Central & State Government MBBS Doctor Posts',
-    title: 'Government Doctor Jobs 2026 — Medical Officer, Specialist, GDMO Posts',
+    title: 'Government Doctor Jobs 2026: Medical Officer Posts',
     description: 'Latest 2026 government doctor jobs guide for MBBS — UPSC CMS, state PSCs, AIIMS, ESIC, Railways & Defence. Salary, eligibility, and PYQs.',
     tagline: 'Find central and state government MBBS doctor vacancies in one place — UPSC CMS, AIIMS, PSCs, NHM, ESIC, Defence, Railways.',
     heroBullets: [

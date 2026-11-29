@@ -5,8 +5,8 @@ import { jsonLdString } from '@/lib/metadata';
 import { UPSC_CMS_PATTERN } from '@/lib/examPatterns';
 import MarksVsRankPredictor from './MarksVsRankPredictor';
 
-const title = 'Marks Vs Rank Predictor 2026 — UPSC CMS Category-Wise Rank & Percentile';
-const description = 'Get a rough, illustrative UPSC CMS rank estimate from expected marks with category-wise ranges, percentile estimates and strategy advice. Interactive calculator for General, OBC, SC and ST categories.';
+const title = 'UPSC CMS Marks vs Rank Predictor 2026';
+const description = 'A rough, illustrative UPSC CMS rank estimate from your expected marks, with category-wise ranges (General, OBC, SC, ST) and percentile estimates.';
 const slug = 'marks-vs-rank-predictor';
 
 export const metadata: Metadata = buildGuideMetadata({ title, description, slug, path: `/tools/${slug}` });

@@ -3,8 +3,8 @@ import { GuideLayout, buildGuideMetadata } from '@/components/GuideLayout';
 import type { Metadata } from 'next';
 import { CMS_PYQ_PHRASE } from '@/lib/bankStats';
 
-const title = 'Government Medical Officer Jobs After MBBS — Salary, Posts, Eligibility';
-const description = 'Central and state government doctor posts after MBBS: UPSC CMS, AIIMS, ESIC, state recruiters, NHM, Railways and the armed forces, with pay levels and where to apply.';
+const title = 'Government Medical Officer Jobs After MBBS';
+const description = 'Central and state government doctor posts after MBBS: UPSC CMS, AIIMS, ESIC, state recruiters, NHM, Railways and the armed forces, with pay and where to apply.';
 const slug = 'medical-officer-jobs';
 
 export const metadata: Metadata = buildGuideMetadata({ title, description, slug });

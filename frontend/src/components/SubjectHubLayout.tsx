@@ -10,7 +10,12 @@ import { Badge } from '@/components/ui/badge';
 import { questionBankHref, siteName, siteUrl } from '@/lib/seo';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import FAQSection from '@/components/FAQSection';
-import { jsonLdString } from '@/lib/metadata';
+import { dateModifiedFor, formatIsoDateLong, jsonLdString } from '@/lib/metadata';
+import { subjectHubDescription, subjectHubTitle } from '@/lib/seoTitles';
+
+/** When the copy of the subject hubs last changed (JSON-LD dateModified and the visible line). */
+const LAST_UPDATED = '2026-11-29';
+const DATE_PUBLISHED = '2024-08-01';
 
 export interface SubjectHubContent {
     examSlug: 'cms' | 'neet-pg' | 'ini-cet' | 'fmge' | 'usmle';
@@ -33,8 +38,8 @@ export interface SubjectHubContent {
     yearWise: { year: number; count: number }[];
     /** FAQs for FAQ schema */
     faqs: { q: string; a: string }[];
-    /** Reviewed-by byline */
-    reviewer: { name: string; credentials: string };
+    // No reviewer field: a review line and review markup belong only on a page with a recorded review by a named,
+    // verified clinician (editorial policy), and none of these pages has one.
 }
 
 const ACCENT: Record<SubjectHubContent['examSlug'], { from: string; to: string }> = {
@@ -47,8 +52,8 @@ const ACCENT: Record<SubjectHubContent['examSlug'], { from: string; to: string }
 
 export function buildSubjectHubMetadata(c: SubjectHubContent): Metadata {
     const path = `/${c.examSlug}/subject/${c.subjectSlug}`;
-    const title = `${c.examName} ${c.subjectName} — PYQs, High-Yield Topics, Books`;
-    const description = `Master ${c.subjectName} for ${c.examName}. Practice ${c.questionCount}+ ${c.subjectName} PYQs, learn high-yield topics, see year-wise question distribution and book recommendations.`;
+    const title = subjectHubTitle(c);
+    const description = subjectHubDescription(c);
     return {
         title,
         description,
@@ -87,11 +92,10 @@ export default function SubjectHubLayout(c: SubjectHubContent) {
                 headline: `${c.examName} ${c.subjectName} — PYQs, High-Yield Topics, Books`,
                 description: `Comprehensive ${c.subjectName} PYQ practice, topic-wise high-yield analysis, and book recommendations for ${c.examName}.`,
                 inLanguage: 'en-IN',
-                datePublished: '2024-08-01',
-                dateModified: '2026-07-21',
+                datePublished: DATE_PUBLISHED,
+                dateModified: dateModifiedFor(DATE_PUBLISHED, LAST_UPDATED),
                 author: { '@type': 'Organization', name: siteName, url: siteUrl },
                 publisher: { '@type': 'Organization', name: siteName, url: siteUrl },
-                reviewedBy: { '@type': 'Person', name: c.reviewer.name, credentials: c.reviewer.credentials },
                 mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}${path}` },
             },
             {
@@ -266,7 +270,7 @@ export default function SubjectHubLayout(c: SubjectHubContent) {
                         </div>
                     </div>
                     <p className="mt-6 text-center text-xs text-muted-foreground">
-                        Reviewed by <span className="font-semibold text-foreground">{c.reviewer.name}</span>, {c.reviewer.credentials}. Last reviewed 21 July 2026.
+                        Written by the <Link href="/editorial-policy" className="font-semibold text-foreground hover:underline">CrackCMS Editorial Team</Link>. Last updated {formatIsoDateLong(LAST_UPDATED)}.
                     </p>
                 </section>
             </div>

@@ -144,7 +144,21 @@ test('no public page, post or byline claims a medical review nobody performs', (
     assert.doesNotMatch(layout, /getAuthor\(post\.reviewedBy\)/);
     assert.match(layout, /This version has not been reviewed by a named doctor\./);
     assert.match(read('src/app/blog/author/[slug]/page.tsx'), /Reviewed by \{author\.name\} \(\{reviewed\.length\}\)/);
-    assert.match(read('src/components/SubjectHubLayout.tsx'), /Reviewed by <span className="font-semibold text-foreground">\{c\.reviewer\.name\}<\/span>/);
+    // No named clinician reviewed the subject, cutoff, strategy and book pages (2026-11-29): they say who wrote them
+    // and carry no reviewedBy markup (schema.org has no "credentials" property either).
+    for (const f of ['SubjectHubLayout.tsx', 'CutoffLayout.tsx', 'StrategyLayout.tsx', 'BookDeepDiveLayout.tsx']) {
+        const src = read(`src/components/${f}`);
+        assert.doesNotMatch(src, /reviewedBy|Reviewed by|credentials|c\.reviewer/, f);
+        assert.match(src, /(Written|Compiled|Plan written) by the <Link href="\/editorial-policy"[^>]*>CrackCMS Editorial Team<\/Link>/, f);
+    }
+    for (const f of ['src/lib/subjectHubData.ts', 'src/lib/cutoffData.ts', 'src/lib/strategyData.ts', 'src/lib/bookDeepDiveData.ts']) {
+        assert.doesNotMatch(read(f), /reviewer: |const REVIEWER/, f);
+    }
+    // The editorial team is a team: an Organization in JSON-LD, with no clinical job title.
+    const team = authors['crackcms-editorial'];
+    assert.equal(team.kind, 'organization');
+    assert.doesNotMatch(`${team.role} ${team.credential}`, /clinical/i);
+    assert.ok((team.summary ?? '').length > 0 && team.summary.length <= 160, 'author archive description fits a snippet');
 });
 
 test('blog: every content file is a registered post (no orphan stale drafts)', () => {
@@ -253,17 +267,31 @@ test('blog cards and tag chips use theme utilities (blog-card / blog-tag-chip we
     assert.match(card, /<Badge className="mr-2 bg-primary/);
 });
 
-test('public llms files and the AI policy: no provider count, no DeepSeek/Ollama, no internal API or env names', () => {
+test('public llms files and the AI policy: no provider count, no DeepSeek/Ollama, no internal API or env names', async () => {
+    const { privateNoIndexPrefixes } = await import('../../src/lib/seo.ts');
     const files = { 'public/llms-full.txt': read('public/llms-full.txt'), 'public/llms.txt': read('public/llms.txt') };
     for (const [name, text] of Object.entries(files)) {
         assert.doesNotMatch(text, /\b11[- ]provider|\b11 providers|\b11\+|DeepSeek|Ollama|Together|AI\/ML API/i, name);
         assert.doesNotMatch(text, /\/admin\/|_API_KEY|SECRET|RAZORPAY_KEY|SUPABASE_URL|ondigitalocean\.app|DATABASE_URL/, name);
         assert.doesNotMatch(text, /advanced analytics|Deep Analytics|single-device|0\.33 per wrong|scheduled for 02 August 2026|review board|MBBS, MD/i, name);
         assert.ok(text.includes(bank.CMS_PYQ_COUNT), `${name} states ${bank.CMS_PYQ_COUNT}`);
+        // llmstxt.org layout: one H1, then a "> " summary; sections are H2s.
+        assert.equal(text.split(/\r?\n/).filter((l) => /^# /.test(l)).length, 1, `${name}: one H1`);
+        assert.match(text, /^# CrackCMS\r?\n\r?\n> \S/, `${name}: H1 then the blockquote summary`);
+        // Every site link uses the canonical www host (an apex link 301-redirects) and no link is robots-disallowed.
+        assert.doesNotMatch(text, /https?:\/\/cracklabs\.app/, `${name}: apex link`);
+        for (const [, linkPath] of text.matchAll(/https:\/\/www\.cracklabs\.app(\/[^\s)]*)?/g)) {
+            const p = linkPath || '/';
+            // robots.txt "Disallow: /jobs" is a plain prefix match.
+            assert.ok(!privateNoIndexPrefixes.some((prefix) => p.startsWith(prefix)), `${name}: ${p} is disallowed in robots.txt`);
+        }
     }
     const short = files['public/llms.txt'];
-    assert.match(short, /https:\/\/cracklabs\.app\/ini-cet \|/);
-    assert.doesNotMatch(short, /cracklabs\.app\/inicet\b|BaiduspideryandexBot|trained on standard medical textbooks/);
+    assert.match(short, /^- \[INI-CET\]\(https:\/\/www\.cracklabs\.app\/ini-cet\): /m);
+    for (const p of ['/nursing', '/bcbr', '/medical-officer', '/free-medical-books', '/download', '/account-deletion', '/library']) {
+        assert.ok(short.includes(`](https://www.cracklabs.app${p})`), `llms.txt links ${p}`);
+    }
+    assert.doesNotMatch(short, /cracklabs\.app\/inicet\b|BaiduspideryandexBot|trained on standard medical textbooks|cracklabs\.app\/ai-tutor/);
     const policy = read('src/app/ai-attribution-policy/page.tsx');
     assert.match(policy, /\{CMS_PYQ_COUNT\} UPSC CMS previous-year questions/);
     assert.doesNotMatch(policy, /1,920\+|11 providers|FMGE, and USMLE question banks|X-AI-Trainable/);

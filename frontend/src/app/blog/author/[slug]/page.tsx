@@ -4,7 +4,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { ChevronLeft, GraduationCap, User } from 'lucide-react';
 import { BlogCard } from '@/components/BlogCard';
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { buildPageMetadata, personSchema, jsonLdString } from '@/lib/metadata';
+import { buildPageMetadata, editorialTeamSchema, personSchema, jsonLdString } from '@/lib/metadata';
 import { authorSlugsOf, loadBlogCatalog, toCardData } from '@/lib/blog';
 import { getAuthor, RETIRED_AUTHOR_SLUGS } from '@/content/authors';
 import { siteUrl } from '@/lib/seo';
@@ -24,8 +24,8 @@ export async function generateStaticParams() {
 }
 
 /**
- * Author archive page. Emits a `Person` JSON-LD entity so the author
- * profile itself becomes a crawlable node in Google's knowledge graph.
+ * Author archive page. Emits a ProfilePage whose main entity is the author:
+ * an `Organization` for the editorial team, a `Person` for a named author.
  *
  * If the slug is unknown but matches a registered Profile nonetheless
  * (e.g. an author with no posts yet), we still render the profile as
@@ -35,8 +35,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const { slug } = await params;
     const author = getAuthor(slug);
     return buildPageMetadata({
-        title: `${author.name} — ${author.credential} — CrackCMS Blog`,
-        description: author.bio,
+        // "CrackCMS Editorial Team: author profile and articles" (the brand is in the name: no " | CrackCMS").
+        title: `${author.name}: author profile and articles`,
+        description: author.summary ?? author.bio,
         path: `/blog/author/${author.slug}`,
         keywords: [author.name, author.credential, ...author.expertise],
     });
@@ -58,21 +59,28 @@ export default async function BlogAuthorPage({ params }: PageProps) {
     const reviewed = all.filter((p) => p.reviewedBy === author.slug && p.authorId !== author.slug);
 
     const canonicalPath = `/blog/author/${author.slug}`;
-    const jsonLd = {
-        '@context': 'https://schema.org',
-        '@graph': [
-            personSchema({
+    const profileUrl = `${siteUrl}${canonicalPath}`;
+    const profileNode = author.kind === 'organization'
+        ? editorialTeamSchema({ name: author.name, bio: author.bio, expertise: author.expertise, sameAs: author.sameAs, url: profileUrl })
+        : {
+            ...personSchema({
                 name: author.name,
                 credential: author.credential,
                 role: author.role,
                 bio: author.bio,
                 expertise: author.expertise,
                 sameAs: author.sameAs,
-                url: `${siteUrl}${canonicalPath}`,
+                url: profileUrl,
             }),
+            '@id': `${profileUrl}#person`,
+        };
+    const jsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            profileNode,
             {
                 '@type': 'ProfilePage',
-                mainEntity: { '@id': `${siteUrl}${canonicalPath}#person` },
+                mainEntity: { '@id': profileNode['@id'] },
                 url: `${siteUrl}${canonicalPath}`,
                 name: `${author.name} — Author profile`,
                 isPartOf: { '@type': 'Blog', name: 'CrackCMS Blog', url: `${siteUrl}/blog` },

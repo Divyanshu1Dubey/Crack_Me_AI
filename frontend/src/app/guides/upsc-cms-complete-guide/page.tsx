@@ -6,8 +6,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
-const title = 'UPSC CMS Complete Guide 2026 — Eligibility, Syllabus, Pattern, Books, Salary';
-const description = 'Everything about UPSC CMS 2026: eligibility (MBBS, age limit), exam pattern (240 MCQs, one-third negative marking), subject-wise syllabus, recommended books, salary, cutoff, and a 6-month study plan.';
+const title = 'UPSC CMS Complete Guide 2026: Syllabus, Pattern, Books';
+const description = 'UPSC CMS 2026: eligibility (MBBS, age limit), the pattern (240 MCQs, one-third negative marking), syllabus, books, salary, cutoffs and a 6-month study plan.';
 const slug = 'upsc-cms-complete-guide';
 
 export const metadata: Metadata = buildGuideMetadata({ title, description, slug });
@@ -221,7 +221,7 @@ export default function UPSCCMSGuide() {
             <ul>
                 <li>{CMS_PYQ_PHRASE} with AI explanations</li>
                 <li>Real-exam simulator with negative marking and 120-min timer</li>
-                <li>AI tutor trained on Harrison, Bailey, Ghai, Park, Dutta</li>
+                <li>An AI tutor that cites its sources</li>
                 <li>Spaced-repetition flashcards for high-yield mnemonics</li>
                 <li>Personalised analytics — see exactly which topics are dragging your rank</li>
             </ul>

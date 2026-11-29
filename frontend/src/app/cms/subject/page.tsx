@@ -6,9 +6,9 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import { DEFAULT_OG_IMAGES } from '@/lib/metadata';
 
 export const metadata: Metadata = {
-    title: 'UPSC CMS Subject Hubs — Medicine, Surgery, OBG, PSM, Paediatrics',
+    title: 'UPSC CMS Subject Hubs: Medicine, Surgery, OBG, PSM',
     description:
-        'Subject-wise UPSC CMS preparation. PYQs, high-yield topics, and book recommendations for General Medicine, Surgery, Paediatrics, OBG, PSM, ENT, Ophthalmology, Anaesthesia and Orthopaedics.',
+        'UPSC CMS PYQs, high-yield topics and books by subject: Medicine, Surgery, Paediatrics, OBG, PSM, ENT, Ophthalmology, Anaesthesia and Orthopaedics.',
     alternates: { canonical: '/cms/subject', languages: { 'en-IN': '/cms/subject' } },
     openGraph: {
         images: DEFAULT_OG_IMAGES,

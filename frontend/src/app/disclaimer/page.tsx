@@ -2,7 +2,7 @@ import { LegalLayout, buildLegalMetadata } from '@/components/LegalLayout';
 import type { Metadata } from 'next';
 
 const title = 'Medical Disclaimer — CrackCMS';
-const description = 'CrackCMS is an educational study aid. It does not provide medical advice. AI explanations should be verified against authoritative textbooks before clinical use.';
+const description = 'CrackCMS is an educational study aid, not medical advice. Verify AI explanations against authoritative textbooks before any clinical use.';
 const canonical = '/disclaimer';
 
 export const metadata: Metadata = buildLegalMetadata({ title, description, canonical });

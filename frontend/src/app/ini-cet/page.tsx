@@ -8,8 +8,8 @@ const content: ExamLandingContent = {
     slug: 'ini-cet',
     name: 'INI-CET',
     fullName: 'Institute of National Importance - Combined Entrance Test',
-    title: 'INI-CET Preparation 2026 — AIIMS, PGIMER, JIPMER, NIMHANS',
-    description: 'Prepare for INI-CET 2026 (AIIMS, PGIMER, JIPMER, NIMHANS, SCTIMST) with an AI tutor, INI-CET recall questions, NEET PG-syllabus practice and computer-based mock tests.',
+    title: 'INI-CET Preparation 2026: AIIMS, PGIMER, JIPMER',
+    description: 'Prepare for INI-CET 2026 (AIIMS, PGIMER, JIPMER, NIMHANS, SCTIMST) with an AI tutor, INI-CET recall questions, NEET PG-syllabus practice and timed mocks.',
     tagline: 'Prepare for INI-CET (AIIMS, PGIMER, JIPMER, NIMHANS, SCTIMST) with an AI tutor, INI-CET recall questions, our NEET PG question bank (same 19-subject syllabus) and mock tests.',
     heroBullets: [
         `An INI-CET recall bank (${INI_CET_QUESTION_COUNT} questions so far), plus our ${NEET_PG_QUESTION_COUNT} question NEET PG bank for the same 19 subjects`,

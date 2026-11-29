@@ -1,13 +1,14 @@
 import type { BookDeepDiveContent } from '@/components/BookDeepDiveLayout';
 
-// Same reviewer as cutoffData.ts (the previous named "AIR-1" reviewer could
-// not be verified — not acceptable on medical pages).
-const REVIEWER = { name: 'CrackCMS Editorial Team', credentials: 'Editorial team — CrackCMS' };
+// No reviewer (removed 2026-11-29): no named, verified doctor has reviewed these pages, so
+// they carry no "Reviewed by" line or reviewedBy JSON-LD (the earlier named
+// "AIR-1" reviewer could not be verified either). bookShort is the name used
+// in the page title when the full title does not fit (lib/seoTitles.ts).
 
 export const CMS_BOOKS: Record<string, BookDeepDiveContent> = {
     harrison: {
         examSlug: 'cms', examName: 'UPSC CMS', examLandingPath: '/cms',
-        bookSlug: 'harrison', bookTitle: "Harrison's Principles of Internal Medicine", bookAuthor: 'Loscalzo, Fauci, Kasper, Hauser, Longo, Jameson',
+        bookSlug: 'harrison', bookTitle: "Harrison's Principles of Internal Medicine", bookShort: 'Harrison', bookAuthor: 'Loscalzo, Fauci, Kasper, Hauser, Longo, Jameson',
         bookEdition: '21st Edition',
         subjectName: 'General Medicine', subjectPath: '/cms/subject/medicine',
         verdict: "Harrison is the gold-standard internal medicine reference for UPSC CMS Paper I. Pick it for pathophysiology depth that no Indian text matches; pair with Davidson for clinical features.",
@@ -44,11 +45,10 @@ export const CMS_BOOKS: Record<string, BookDeepDiveContent> = {
             { q: 'How many months to read Harrison?', a: 'A focused first read takes 6-8 weeks; revision pass takes 2-3 weeks. Budget 2.5-3 months total for Harrison before the exam.' },
             { q: 'Can I crack UPSC CMS with just Harrison?', a: 'Possible if you pair Harrison with a Park PSM text (Harrison doesn\'t cover PSM) and a Surgery text (Harrison is internal medicine only).' },
         ],
-        reviewer: REVIEWER,
     },
     'bailey-love': {
         examSlug: 'cms', examName: 'UPSC CMS', examLandingPath: '/cms',
-        bookSlug: 'bailey-love', bookTitle: "Bailey & Love's Short Practice of Surgery", bookAuthor: 'Williams, O\'Connell, McCaskie',
+        bookSlug: 'bailey-love', bookTitle: "Bailey & Love's Short Practice of Surgery", bookShort: 'Bailey & Love', bookAuthor: 'Williams, O\'Connell, McCaskie',
         bookEdition: '28th Edition',
         subjectName: 'General Surgery', subjectPath: '/cms/subject/surgery',
         verdict: "Bailey & Love is the standard UPSC CMS surgery reference — covers general surgery, GI, trauma and oncology at the right depth. Pair with SRB's Manual for instruments and viva topics.",
@@ -82,11 +82,10 @@ export const CMS_BOOKS: Record<string, BookDeepDiveContent> = {
             { q: 'Which Bailey edition for UPSC CMS?', a: 'The 27th or 28th edition works. The book changes slowly; older editions are still exam-relevant.' },
             { q: 'Is Bailey enough for CMS Surgery?', a: 'For ~85% of CMS Surgery questions, Bailey alone is sufficient. Add SRB\'s Manual for instruments, operative steps and Indian-context viva topics.' },
         ],
-        reviewer: REVIEWER,
     },
     park: {
         examSlug: 'cms', examName: 'UPSC CMS', examLandingPath: '/cms',
-        bookSlug: 'park', bookTitle: "Park's Textbook of Preventive and Social Medicine", bookAuthor: 'K Park',
+        bookSlug: 'park', bookTitle: "Park's Textbook of Preventive and Social Medicine", bookShort: "Park's PSM", bookAuthor: 'K Park',
         bookEdition: '26th Edition',
         subjectName: 'Preventive & Social Medicine', subjectPath: '/cms/subject/psm',
         verdict: "Park is the single most important PSM text for UPSC CMS. Read epidemiology, biostatistics, NHP and immunization sections in full.",
@@ -119,11 +118,10 @@ export const CMS_BOOKS: Record<string, BookDeepDiveContent> = {
             { q: 'Which Park edition for UPSC CMS?', a: 'The 25th or 26th edition is current. Park changes infrequently; older editions cover 90% of the syllabus.' },
             { q: 'Is Park enough for PSM?', a: 'Yes — for ~90% of UPSC CMS PSM questions, Park alone is sufficient. Add Suryakantha for the most recent programme updates.' },
         ],
-        reviewer: REVIEWER,
     },
     ghai: {
         examSlug: 'cms', examName: 'UPSC CMS', examLandingPath: '/cms',
-        bookSlug: 'ghai', bookTitle: 'OP Ghai — Essential Pediatrics', bookAuthor: 'Vinod K Paul, Arvind Bagga',
+        bookSlug: 'ghai', bookTitle: 'OP Ghai — Essential Pediatrics', bookShort: 'OP Ghai Pediatrics', bookAuthor: 'Vinod K Paul, Arvind Bagga',
         bookEdition: '10th Edition',
         subjectName: 'Paediatrics', subjectPath: '/cms/subject/paediatrics',
         verdict: "Ghai (Vinod K Paul & Bagga) is THE Indian-standard paediatrics text for UPSC CMS, NEET PG and all INI-CET exams. Read growth, nutrition, IMNCI, immunization and neonatology in full.",
@@ -154,11 +152,10 @@ export const CMS_BOOKS: Record<string, BookDeepDiveContent> = {
             { q: 'Which Ghai edition for UPSC CMS?', a: 'The 9th or 10th edition is current. Both are exam-aligned.' },
             { q: 'Is Ghai enough for UPSC CMS Paediatrics?', a: 'Yes — Ghai alone covers ~90% of UPSC CMS Paediatrics. Add IAP for the most recent Indian-context updates.' },
         ],
-        reviewer: REVIEWER,
     },
     dutta: {
         examSlug: 'cms', examName: 'UPSC CMS', examLandingPath: '/cms',
-        bookSlug: 'dutta', bookTitle: "Dutta's Textbook of Obstetrics & Gynecology", bookAuthor: 'DC Dutta',
+        bookSlug: 'dutta', bookTitle: "Dutta's Textbook of Obstetrics & Gynecology", bookShort: "DC Dutta's OBG", bookAuthor: 'DC Dutta',
         bookEdition: '9th (Obstetrics), 8th (Gynecology)',
         subjectName: 'Obstetrics & Gynaecology', subjectPath: '/cms/subject/obg',
         verdict: "DC Dutta's Obstetrics + Gynecology together cover ~95% of UPSC CMS OBG questions. Indian-standard, exam-aligned, comprehensive.",
@@ -187,7 +184,6 @@ export const CMS_BOOKS: Record<string, BookDeepDiveContent> = {
         faqs: [
             { q: 'Is DC Dutta enough for UPSC CMS OBG?', a: 'Yes — DC Dutta\'s Obstetrics + Gynecology cover ~95% of UPSC CMS OBG questions. Williams is optional for physiology depth.' },
         ],
-        reviewer: REVIEWER,
     },
 };
 

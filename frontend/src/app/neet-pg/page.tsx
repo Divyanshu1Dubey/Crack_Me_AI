@@ -25,9 +25,9 @@ import { NEET_PG_QUESTION_COUNT } from '@/lib/bankStats';
 import { DEFAULT_OG_IMAGES } from '@/lib/metadata';
 
 export const metadata: Metadata = {
-  title: `NEET PG 2026 — ${NEET_PG_QUESTION_COUNT} Questions · 19 Subjects · AI Tutor`,
+  title: `NEET PG 2026: ${NEET_PG_QUESTION_COUNT} Questions, 19 Subjects, AI Tutor`,
   description:
-    `India's dedicated NEET PG preparation platform — ${NEET_PG_QUESTION_COUNT} NEET PG questions (mostly image-rich exam recalls) across 19 PG subjects, an AI tutor trained on Harrison, Robbins, Bailey & Love, and full mock tests.`,
+    `NEET PG preparation: ${NEET_PG_QUESTION_COUNT} NEET PG questions (mostly image-rich exam recalls) across 19 PG subjects, full mock tests and an AI tutor that cites its sources.`,
   keywords: [
     'NEET PG 2026',
     'NEET PG preparation',

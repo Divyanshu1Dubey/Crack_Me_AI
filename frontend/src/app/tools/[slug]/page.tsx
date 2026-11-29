@@ -110,7 +110,7 @@ export default async function CalculatorPage({ params }: PageProps) {
                     </div>
                 </header>
 
-                <main className="mx-auto max-w-5xl space-y-10 px-4 pb-16 sm:px-6">
+                <div className="mx-auto max-w-5xl space-y-10 px-4 pb-16 sm:px-6">
                     <CalculatorWidget slug={slug} />
                     <CalcPractice slug={slug} />
 
@@ -236,7 +236,7 @@ export default async function CalculatorPage({ params }: PageProps) {
                             </Link>
                         </aside>
                     </div>
-                </main>
+                </div>
             </div>
         </>
     );

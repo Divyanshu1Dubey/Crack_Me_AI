@@ -8,8 +8,8 @@ import { CMS_PYQ_COUNT } from '@/lib/bankStats';
 import { UPSC_CMS_PATTERN } from '@/lib/examPatterns';
 
 export const metadata: Metadata = {
-    title: 'UPSC CMS vs INI-CET — Which is Better for MD/MS After MBBS?',
-    description: 'UPSC CMS vs INI-CET: Compare government Medical Officer posts (UPSC CMS) vs AIIMS/PGI PG seats (INI-CET). Salary, exam pattern, difficulty, career growth, and which exam matches your goals.',
+    title: 'UPSC CMS vs INI-CET: Which Is Better After MBBS?',
+    description: 'UPSC CMS vs INI-CET: government Medical Officer posts or AIIMS and PGIMER PG seats. Salary, exam pattern, difficulty, career growth and which suits you.',
     alternates: { canonical: '/cms/vs-ini-cet', languages: { 'en-IN': '/cms/vs-ini-cet' } },
     openGraph: {
         type: 'article',

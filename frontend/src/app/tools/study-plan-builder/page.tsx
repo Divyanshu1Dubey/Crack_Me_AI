@@ -4,8 +4,8 @@ import { siteName, siteUrl } from '@/lib/seo';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import StudyPlanBuilder from './StudyPlanBuilder';
 
-const title = 'Study Plan Builder — NEET PG / UPSC CMS / INI-CET | CrackCMS';
-const description = 'Build a personalised study plan for NEET PG, UPSC CMS, or INI-CET. Enter your exam date, available hours, and weak subjects to get a day-by-day 6-month preparation schedule.';
+const title = 'Study Plan Builder: NEET PG, UPSC CMS, INI-CET';
+const description = 'Build a study plan for NEET PG, UPSC CMS or INI-CET: enter your exam date, daily hours and weak subjects for a day-by-day schedule.';
 const slug = 'study-plan-builder';
 
 export const metadata: Metadata = buildGuideMetadata({ title, description, slug, path: `/tools/${slug}` });

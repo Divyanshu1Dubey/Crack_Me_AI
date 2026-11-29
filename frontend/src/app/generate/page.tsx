@@ -133,7 +133,7 @@ export default function GeneratePage() {
             <Sidebar />
             <div className="main-content">
                 <Header />
-                <main className="page-container p-6 md:p-8">
+                <div className="page-container p-6 md:p-8">
                     <div className="max-w-5xl mx-auto space-y-6">
                         <GenerateHero trackMeta={trackMeta} />
 
@@ -212,7 +212,7 @@ export default function GeneratePage() {
                             <GenerateEmptyState count={count} trackMeta={trackMeta} />
                         )}
                     </div>
-                </main>
+                </div>
             </div>
         </>
     );

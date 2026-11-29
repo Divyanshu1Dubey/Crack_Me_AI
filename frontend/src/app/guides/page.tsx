@@ -8,7 +8,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import { jsonLdString, DEFAULT_OG_IMAGES } from '@/lib/metadata';
 
 export const metadata: Metadata = {
-    title: 'Medical Exam Preparation Guides — UPSC CMS, NEET PG, INI-CET',
+    title: 'Medical Exam Guides: UPSC CMS, NEET PG, INI-CET',
     description: 'In-depth prep guides for UPSC CMS, NEET PG, INI-CET, FMGE, USMLE, and Medical Officer exams, from the CrackCMS editorial team.',
     alternates: { canonical: '/guides', languages: { 'en-IN': '/guides' } },
     openGraph: {

@@ -31,7 +31,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         });
     }
     return buildPageMetadata({
-        title: `${post.title} — CrackCMS Blog`,
+        // blog/layout.tsx's template adds " | CrackCMS" (it used to be " — CrackCMS Blog", 5 characters longer).
+        title: post.title,
         description: post.description,
         path: `/blog/${post.slug}`,
         image: postSocialImagePath(post),

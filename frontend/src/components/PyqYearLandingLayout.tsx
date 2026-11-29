@@ -8,7 +8,11 @@ import { Badge } from '@/components/ui/badge';
 import { questionBankHref, siteName, siteUrl } from '@/lib/seo';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import FAQSection from '@/components/FAQSection';
-import { jsonLdString } from '@/lib/metadata';
+import { dateModifiedFor, jsonLdString } from '@/lib/metadata';
+import { pyqYearPageTitle } from '@/lib/seoTitles';
+
+/** When the copy of the PYQ year pages last changed (JSON-LD dateModified, never before a page's datePublished). */
+const LAST_UPDATED = '2026-07-21';
 
 export interface PyqYearContent {
     examSlug: 'cms' | 'neet-pg' | 'ini-cet' | 'fmge' | 'usmle';
@@ -38,7 +42,7 @@ const ACCENT: Record<PyqYearContent['examSlug'], { from: string; to: string }> =
 
 export function buildPyqYearMetadata(c: PyqYearContent): Metadata {
     const path = `/${c.examSlug}/pyq/${c.year}`;
-    const title = `${c.examName} ${c.year} Previous Year Questions — PYQs, Cutoff & Analysis`;
+    const title = pyqYearPageTitle(c);
     const description = `Practice ${c.totalQuestions}+ ${c.examName} ${c.year} previous-year questions. Subject-wise PYQs, ${c.year} cutoff context, and AI explanations grounded in standard textbooks.`;
     return {
         title,
@@ -79,7 +83,7 @@ export default function PyqYearLandingLayout(c: PyqYearContent) {
                 description: `Comprehensive ${c.examName} ${c.year} PYQ practice with subject-wise breakdown, ${c.year} cutoff context, and AI explanations.`,
                 inLanguage: 'en-IN',
                 datePublished: `${c.year}-08-01`,
-                dateModified: '2026-07-21',
+                dateModified: dateModifiedFor(`${c.year}-08-01`, LAST_UPDATED),
                 author: { '@type': 'Organization', name: siteName, url: siteUrl },
                 publisher: { '@type': 'Organization', name: siteName, url: siteUrl },
                 mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}${path}` },

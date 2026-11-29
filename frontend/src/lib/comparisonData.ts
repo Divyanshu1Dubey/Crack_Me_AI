@@ -131,7 +131,7 @@ export const FMGE_VS_NEXT: ComparisonContent = {
     // research); the earlier NExT pattern, negative marking and frequency had no official source, and FMGE
     // eligibility was wrongly tied to "ECFMG equivalency".
     description: 'FMGE vs NExT for Indian students who studied MBBS abroad: what the NMC Act says NExT will do, its status in November 2026, and why FMGE still applies.',
-    metaTitle: 'FMGE vs NExT: What Applies Now and What the NMC Act Says',
+    metaTitle: 'FMGE vs NExT: What Applies Now Under the NMC Act',
     metaDescription: 'FMGE vs NExT for Indian students who studied MBBS abroad: what the NMC Act says NExT will do, its status in November 2026, and why FMGE still applies.',
     verdict: 'FMGE is the screening test foreign medical graduates take now: 300 questions in two parts, with no negative marking. The National Medical Commission Act, 2019 provides for a National Exit Test (NExT) that is to become the licensing exam, the basis for postgraduate admission and the screening test for foreign graduates, but the NMC deferred it in July 2023 and had published no exam date by November 2026.',
     chooseHeadings: ['FMGE applies to you if…', 'Follow NExT news if…'],

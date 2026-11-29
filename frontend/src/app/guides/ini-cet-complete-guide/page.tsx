@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { INI_CET_BANK_HREF, INI_CET_QUESTION_COUNT, NEET_PG_QUESTION_COUNT } from '@/lib/bankStats';
 
-const title = 'INI-CET Complete Guide 2026 — AIIMS, PGI, JIPMER, NIMHANS Strategy';
-const description = 'Complete INI-CET 2026 preparation guide for AIIMS, PIMER, JIPMER, NIMHANS, SCTIMST. Syllabus, exam pattern, books, cutoff, preparation strategy, and 4-month study plan for INI-CET January and July sessions.';
+const title = 'INI-CET 2026 Guide: AIIMS, PGIMER, JIPMER, NIMHANS';
+const description = 'INI-CET 2026 preparation guide for AIIMS, PGIMER, JIPMER, NIMHANS and SCTIMST: syllabus, pattern, books, cutoffs and a 4-month plan for both sessions.';
 const slug = 'ini-cet-complete-guide';
 
 export const metadata: Metadata = buildGuideMetadata({ title, description, slug });

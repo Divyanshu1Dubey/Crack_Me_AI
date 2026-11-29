@@ -6,8 +6,8 @@ import AdSense from '@/components/AdSense';
 import PartnerAd from '@/components/PartnerAd';
 import EligibilityChecker from './EligibilityChecker';
 
-const title = 'UPSC CMS Eligibility Checker 2026 — MBBS, Age Limit, Attempts';
-const description = 'Check if you are eligible for UPSC CMS 2026. Interactive eligibility checker for MBBS graduates: age limit, educational qualification, nationality, number of attempts, and medical fitness requirements.';
+const title = 'UPSC CMS Eligibility Checker 2026: MBBS, Age Limit';
+const description = 'Check your UPSC CMS 2026 eligibility as an MBBS graduate: age limit, qualification, nationality, attempts and medical fitness, in an interactive checker.';
 const slug = 'upsc-cms-eligibility-checker';
 
 export const metadata: Metadata = buildGuideMetadata({ title, description, slug, path: `/tools/${slug}` });

@@ -9,12 +9,12 @@ export const metadata: Metadata = {
 
 export default function NewsletterConfirmPage() {
     return (
-        <main className="mx-auto min-h-[60vh] max-w-xl px-4 py-16 sm:px-6">
+        <div className="mx-auto min-h-[60vh] max-w-xl px-4 py-16 sm:px-6">
             <h1 className="text-3xl font-black tracking-tight">Confirm your subscription</h1>
             <p className="mt-3 mb-6 text-muted-foreground">One click and you will start receiving the CrackCMS newsletter.</p>
             <Suspense fallback={null}>
                 <NewsletterTokenAction action="confirm" />
             </Suspense>
-        </main>
+        </div>
     );
 }

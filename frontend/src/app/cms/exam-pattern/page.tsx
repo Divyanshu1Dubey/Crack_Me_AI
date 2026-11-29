@@ -13,8 +13,8 @@ const perQ = round2(CMS_MARKS_PER_QUESTION).toFixed(2);
 const penalty = round2(CMS_PENALTY_PER_WRONG).toFixed(2);
 const [paper1, paper2] = UPSC_CMS_PATTERN.papers;
 
-const title = 'UPSC CMS Exam Pattern 2026 — Papers, Marks, Negative Marking, Subjects';
-const description = `Complete UPSC CMS 2026 exam pattern: ${UPSC_CMS_PATTERN.papers.length} pen-and-paper (OMR) papers, ${UPSC_CMS_PATTERN.totalQuestions} MCQs, ${UPSC_CMS_PATTERN.writtenMarks} written marks + ${UPSC_CMS_PATTERN.personalityTestMarks}-mark Personality Test, one-third negative marking. Subject-wise question distribution and marking scheme explained.`;
+const title = 'UPSC CMS Exam Pattern 2026: Papers, Marks, Subjects';
+const description = `UPSC CMS 2026 exam pattern: ${UPSC_CMS_PATTERN.papers.length} pen-and-paper (OMR) papers, ${UPSC_CMS_PATTERN.totalQuestions} MCQs, ${UPSC_CMS_PATTERN.writtenMarks} written marks plus a ${UPSC_CMS_PATTERN.personalityTestMarks}-mark Personality Test, and one-third negative marking.`;
 const slug = 'cms-exam-pattern';
 
 export const metadata: Metadata = buildGuideMetadata({ title, description, slug, path: '/cms/exam-pattern' });

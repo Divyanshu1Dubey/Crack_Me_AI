@@ -40,6 +40,7 @@ import { CMS_PYQ_COUNT, NEET_PG_QUESTION_COUNT } from '@/lib/bankStats';
 import {
     articleSchema,
     breadcrumbSchema,
+    editorialTeamSchema,
     faqSchema,
     graphSchema,
     personSchema,
@@ -97,7 +98,7 @@ function shouldEmitMedicalWebPage(post: BlogPost): boolean {
  * Trust signals (only what is true; see blog_engine/editorial.py):
  *   • Article (or MedicalWebPage) JSON-LD with citation[]; reviewedBy / lastReviewed only for a recorded
  *     medical review by a verified reviewer of this exact text (post.medicalReview)
- *   • Person JSON-LD for the author
+ *   • Author JSON-LD: an Organization for the editorial team (no jobTitle or credential), a Person for a named author
  *   • The doctor's review line in the byline only with such a review; otherwise the disclaimer says the
  *     article has not been reviewed by a named doctor. "AI-assisted research" when post.aiAssisted.
  *   • References section + revision history (updates, corrections, reviews)
@@ -111,6 +112,10 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
     const review = post.medicalReview;
     const typeLabel = articleTypeLabel(post.articleType);
     const medicalPage = shouldEmitMedicalWebPage(post);
+    const authorUrl = `${siteUrl}/blog/author/${author.slug}`;
+    // A team byline is an Organization (no jobTitle or credential); a named author is a Person.
+    const authorIsTeam = author.kind === 'organization';
+    const categorySlug = categoryToSlug(post.category);
 
     const jsonLd = graphSchema([
         articleSchema({
@@ -120,7 +125,8 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
             datePublished: post.datePublished,
             dateModified: post.dateModified,
             authorName: author.name,
-            authorUrl: `${siteUrl}/blog/author/${author.slug}`,
+            authorType: authorIsTeam ? 'Organization' : 'Person',
+            authorUrl,
             reviewedByName: review?.name,
             reviewedByCredential: review?.qualifications,
             lastReviewed: review?.reviewedOn,
@@ -129,20 +135,29 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
             medicalPageType: medicalPage,
             image: postSocialImagePath(post),
         }),
-        personSchema({
-            name: author.name,
-            credential: author.credential,
-            role: author.role,
-            bio: author.bio,
-            expertise: author.expertise,
-            sameAs: author.sameAs,
-            url: `${siteUrl}/blog/author/${author.slug}`,
-        }),
+        authorIsTeam
+            ? editorialTeamSchema({
+                name: author.name,
+                bio: author.bio,
+                expertise: author.expertise,
+                sameAs: author.sameAs,
+                url: authorUrl,
+            })
+            : personSchema({
+                name: author.name,
+                credential: author.credential,
+                role: author.role,
+                bio: author.bio,
+                expertise: author.expertise,
+                sameAs: author.sameAs,
+                url: authorUrl,
+            }),
         ...(post.faqs.length > 0 ? [faqSchema(post.faqs)] : []),
+        // The category item points at the category hub, like the visible breadcrumb (every post's category has one).
         breadcrumbSchema([
             { name: 'Home', path: '/' },
             { name: 'Blog', path: '/blog' },
-            { name: post.category, path: '/blog' },
+            { name: post.category, path: categorySlug ? `/blog/category/${categorySlug}` : '/blog' },
             { name: post.title, path: canonical },
         ]),
     ]);

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { siteName, siteUrl } from '@/lib/seo';
-import { jsonLdString, stripBrandSuffix, DEFAULT_OG_IMAGES } from '@/lib/metadata';
+import { jsonLdString, pageTitle, DEFAULT_OG_IMAGES } from '@/lib/metadata';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { ArrowLeft, CalendarDays, FileText, ShieldCheck } from 'lucide-react';
 
@@ -39,8 +39,8 @@ export function buildLegalMetadata({
     canonical,
 }: Pick<LegalLayoutProps, 'title' | 'description' | 'canonical'>): Metadata {
     return {
-        // The root template appends " | CrackCMS"; drop the page's own suffix.
-        title: stripBrandSuffix(title),
+        // The root template appends " | CrackCMS": an own suffix is dropped, a title that names the brand renders once.
+        title: pageTitle(title),
         description,
         alternates: {
             canonical,

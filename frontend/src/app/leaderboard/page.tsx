@@ -86,7 +86,7 @@ export default function LeaderboardPage() {
             <Sidebar />
             <div className="main-content">
                 <Header />
-                <main className="flex-1 p-4 md:p-6 page-container space-y-6">
+                <div className="flex-1 p-4 md:p-6 page-container space-y-6">
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-4">
                         <div className="min-w-0">
                             <h1 className="text-xl md:text-2xl font-bold text-foreground truncate">Your Leaderboard</h1>
@@ -149,7 +149,7 @@ export default function LeaderboardPage() {
                     {!loading && !error && !me && (
                         <EmptyRankCTA />
                     )}
-                </main>
+                </div>
             </div>
         </>
     );

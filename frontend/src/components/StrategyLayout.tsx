@@ -9,7 +9,12 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import FAQSection from '@/components/FAQSection';
 import AdSense from '@/components/AdSense';
 import PartnerAd from '@/components/PartnerAd';
-import { jsonLdString, DEFAULT_OG_IMAGES } from '@/lib/metadata';
+import { dateModifiedFor, formatIsoDateLong, jsonLdString, DEFAULT_OG_IMAGES } from '@/lib/metadata';
+import { strategyPageTitle } from '@/lib/seoTitles';
+
+/** When the study plans last changed (JSON-LD dateModified and the visible line). */
+const LAST_UPDATED = '2026-11-29';
+const DATE_PUBLISHED = '2025-01-01';
 
 export interface StrategyWeek {
     week: number;
@@ -38,11 +43,11 @@ export interface StrategyContent {
     /** Subjects covered by week (for visualization) */
     subjectRotation: { subject: string; color: string }[];
     faqs: { q: string; a: string }[];
-    reviewer: { name: string; credentials: string };
+    // No reviewer field: review markup belongs only on a page with a recorded review by a named, verified clinician.
 }
 
 export function buildStrategyMetadata(c: StrategyContent, path: string): Metadata {
-    const title = `${c.strategyTitle} — ${c.strategySubtitle}`;
+    const title = strategyPageTitle(c);
     return {
         title,
         description: c.description,
@@ -63,11 +68,10 @@ export default function StrategyLayout(c: StrategyContent) {
                 headline: c.strategyTitle,
                 description: c.description,
                 inLanguage: 'en-IN',
-                datePublished: '2025-01-01',
-                dateModified: '2026-07-21',
+                datePublished: DATE_PUBLISHED,
+                dateModified: dateModifiedFor(DATE_PUBLISHED, LAST_UPDATED),
                 author: { '@type': 'Organization', name: siteName, url: siteUrl },
                 publisher: { '@type': 'Organization', name: siteName, url: siteUrl },
-                reviewedBy: { '@type': 'Person', name: c.reviewer.name, credentials: c.reviewer.credentials },
                 mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}${path}` },
                 step: c.weeks.map((w) => ({
                     '@type': 'HowToStep',
@@ -225,7 +229,7 @@ export default function StrategyLayout(c: StrategyContent) {
                         </div>
                     </div>
                     <p className="mt-6 text-center text-xs text-muted-foreground">
-                        Plan designed by <span className="font-semibold text-foreground">{c.reviewer.name}</span>, {c.reviewer.credentials}. Last updated 21 July 2026.
+                        Plan written by the <Link href="/editorial-policy" className="font-semibold text-foreground hover:underline">CrackCMS Editorial Team</Link>. Last updated {formatIsoDateLong(LAST_UPDATED)}.
                     </p>
                 </section>
             </div>

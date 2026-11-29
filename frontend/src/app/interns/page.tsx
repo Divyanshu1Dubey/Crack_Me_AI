@@ -80,7 +80,7 @@ export default function InternsPage() {
                     </div>
                 </header>
 
-                <main className="mx-auto max-w-5xl space-y-12 px-4 pb-16 sm:px-6">
+                <div className="mx-auto max-w-5xl space-y-12 px-4 pb-16 sm:px-6">
                     <aside className="flex gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm text-muted-foreground" aria-label="Disclaimer">
                         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
                         <p>
@@ -152,7 +152,7 @@ export default function InternsPage() {
                             the 19 subjects to its practice questions, calculators, diagrams and articles.
                         </p>
                     </section>
-                </main>
+                </div>
             </div>
         </>
     );

@@ -333,9 +333,17 @@ class FrontendSecurityHeadersTests(SimpleTestCase):
         self.assertIn("blob:", self.csp["worker-src"])
         self.assertIn("https://giscus.app", self.csp["frame-src"])
 
-    def test_api_origin_and_question_videos_are_allowed(self):
+    def test_api_origin_is_allowed_and_the_retired_hosts_are_not(self):
         self.assertIn("https://api.cracklabs.app", self.csp["connect-src"])
-        self.assertIn("https://*.supabase.co", self.csp["media-src"])
+        # Supabase was retired on 2026-11-03: no payload links a video on its storage
+        # (questions.serializers.hide_retired_video) and the django auth mode never calls it, so the
+        # wildcard (which admitted any Supabase project) and the deleted DigitalOcean app left the CSP
+        # on 2026-11-29. object-src 'none' blocks plugins.
+        policy = " ".join(" ".join([name, *values]) for name, values in self.csp.items())
+        self.assertNotIn("supabase", policy)
+        self.assertNotIn("ondigitalocean", policy)
+        self.assertEqual(self.csp["media-src"], ["'self'", "blob:"])
+        self.assertEqual(self.csp["object-src"], ["'none'"])
 
 
 class SimpleJwtConfigTests(SimpleTestCase):

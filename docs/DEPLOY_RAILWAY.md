@@ -162,6 +162,18 @@ service → Settings → Networking) closes the obvious way around Cloudflare in
 `TRUSTED_CLIENT_IP_HEADER_FROM` set without `NUM_PROXIES` is an error (`accounts.E001`): `migrate` in the
 release step refuses to run, so that deploy stops and the previous version keeps serving.
 
+Django admin path and scheduled jobs (optional, added 2026-11-29):
+
+| Name | Value |
+|---|---|
+| `DJANGO_ADMIN_PATH` | The URL prefix of the Django admin, e.g. a hard-to-guess `staff-<random>` (no leading or trailing slash needed). Unset = `admin/`, as before. Bots probe `/admin/` for its login form; on another path `/admin/` answers 404. Letters, digits, `.`, `_`, `~`, `-` and `/` only; a value starting with `api`, `media`, `static` or `sentry-debug`, or with other characters, is ignored with a warning (`crack_cms/urls.py`, `admin_url_path`). Bookmark the new address; nothing in the frontend links to the Django admin. This hides the form, it does not protect it: a Cloudflare Access policy or WAF rule on `api.cracklabs.app/<path>*` is the stronger control (`docs/audit/PLATFORM_AUDIT_2026-11-29.md` #8). |
+| `SCHEDULE_CHECK_JOB_SOURCES` | `0` / `off` removes the daily `jobs_check_official_sources` schedule (`manage.py check_job_sources`: fetches the active official recruitment pages and flags changed ones; it never creates a listing). Unset = on. |
+| `SCHEDULE_BLOG_REVIEW_DUE` | `0` / `off` removes the weekly `blog_review_due_weekly` schedule (`manage.py blog_review_due --within 7`, read-only; the list is the task result in Django admin → Django Q → Successful tasks). Unset = on. |
+
+Both schedules are created (or updated) by `migrate` in the release step, like the stale-ingestion sweeper and the
+renewal reminders (`crack_cms/schedules.py`), and run only while a `qcluster` worker is up (`start_web.sh` starts
+one in the web container unless `RUN_QCLUSTER_IN_WEB=0`).
+
 Keep from the old deployment: the AI provider keys, `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` /
 `RAZORPAY_WEBHOOK_SECRET`, `SENTRY_DSN` (optional). Remove every `SUPABASE_*` variable.
 

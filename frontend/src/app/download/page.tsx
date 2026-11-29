@@ -10,7 +10,7 @@ import { siteName, siteUrl } from '@/lib/seo';
 
 // Install the website as an app (a progressive web app): no Play Store, App Store or APK (lib/installApp.ts).
 const TITLE = 'Download the CrackCMS app';
-const DESCRIPTION = 'Install CrackCMS on your Android phone, iPhone, iPad or computer straight from the website: no Play Store or App Store. Same account, exams and plan as the website.';
+const DESCRIPTION = 'Install CrackCMS on your Android phone, iPhone, iPad or computer from the website, with no app store. Same account, exams and plan as the website.';
 
 export const metadata: Metadata = {
     ...buildGuideMetadata({ title: TITLE, description: DESCRIPTION, slug: 'download', path: '/download' }),
@@ -108,7 +108,7 @@ export default function DownloadPage() {
                     </ul>
                 </header>
 
-                <main className="mx-auto max-w-5xl space-y-12 px-4 pb-16 sm:px-6">
+                <div className="mx-auto max-w-5xl space-y-12 px-4 pb-16 sm:px-6">
                     <section aria-labelledby="steps-title">
                         <h2 id="steps-title" className="text-2xl font-bold">Install it on your device</h2>
                         <p className="mt-2 max-w-3xl text-muted-foreground">
@@ -148,7 +148,7 @@ export default function DownloadPage() {
                             ))}
                         </dl>
                     </section>
-                </main>
+                </div>
             </div>
         </>
     );

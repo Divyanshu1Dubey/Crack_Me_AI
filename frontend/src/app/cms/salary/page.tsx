@@ -5,7 +5,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import { DA, HRA_RATES, HRA_SOURCES, NPA, PAY_CHECKED_ON, TRANSPORT_ALLOWANCE, grossMonthlyPay, rupees, type CityClass } from '@/lib/centralPay';
 import { jsonLdString } from '@/lib/metadata';
 
-const title = 'UPSC CMS Salary 2026 — Pay, Allowances, Career Growth & Promotion';
+const title = 'UPSC CMS Salary 2026: Pay, Allowances, Promotion';
 const description = 'UPSC CMS salary 2026: Pay Level 10 basic pay, 20% NPA, DA at 63% from July 2026, HRA by city class, a worked example and the promotion ladder.';
 const slug = 'cms-salary';
 

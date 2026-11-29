@@ -13,7 +13,7 @@ const PATH = '/daily-question';
 export const revalidate = 3600;
 
 export const metadata: Metadata = buildPageMetadata({
-    title: 'UPSC CMS question of the day (with the official answer)',
+    title: 'UPSC CMS question of the day, with the official answer',
     description: 'One UPSC CMS previous-year question every day, answered from UPSC\'s official answer key. Try it, then practise more from the same subject.',
     path: PATH,
 });

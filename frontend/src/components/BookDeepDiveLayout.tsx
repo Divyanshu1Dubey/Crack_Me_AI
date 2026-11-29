@@ -7,7 +7,12 @@ import { Badge } from '@/components/ui/badge';
 import { siteName, siteUrl } from '@/lib/seo';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import FAQSection from '@/components/FAQSection';
-import { jsonLdString, DEFAULT_OG_IMAGES } from '@/lib/metadata';
+import { dateModifiedFor, formatIsoDateLong, jsonLdString, DEFAULT_OG_IMAGES } from '@/lib/metadata';
+import { bookPageDescription, bookPageTitle } from '@/lib/seoTitles';
+
+/** When the book pages last changed (JSON-LD dateModified and the visible line). */
+const LAST_UPDATED = '2026-11-29';
+const DATE_PUBLISHED = '2025-01-01';
 
 export interface BookChapter {
     number: number;
@@ -22,6 +27,8 @@ export interface BookDeepDiveContent {
     examLandingPath: string;
     bookSlug: string;          // e.g. 'harrison'
     bookTitle: string;         // 'Harrison\'s Principles of Internal Medicine'
+    /** Short name for the page title when the full one does not fit ('Harrison'). */
+    bookShort?: string;
     bookAuthor: string;        // 'Loscalzo et al.'
     bookEdition?: string;      // '21st'
     /** Subject this book covers */
@@ -39,12 +46,13 @@ export interface BookDeepDiveContent {
     /** Pair-with book (companion text) */
     pairWith?: { title: string; why: string };
     faqs: { q: string; a: string }[];
-    reviewer: { name: string; credentials: string };
+    // No reviewer field: review markup belongs only on a page with a recorded review by a named, verified clinician.
 }
 
 export function buildBookDeepDiveMetadata(c: BookDeepDiveContent, path: string): Metadata {
-    const title = `${c.bookTitle} for ${c.examName} — Deep-Dive Review, High-Yield Chapters`;
-    const description = `Honest deep-dive review of ${c.bookTitle} for ${c.examName} ${c.subjectName}: high-yield chapters, 30-day reading schedule, FAQs, and verdict from a topper.`;
+    // No topper's verdict is promised: no topper wrote or reviewed these pages.
+    const title = bookPageTitle(c);
+    const description = bookPageDescription(c);
     return {
         title,
         description,
@@ -65,11 +73,10 @@ export default function BookDeepDiveLayout(c: BookDeepDiveContent) {
                 headline: `${c.bookTitle} for ${c.examName}`,
                 description: `Deep-dive review of ${c.bookTitle} for ${c.examName} ${c.subjectName}.`,
                 inLanguage: 'en-IN',
-                datePublished: '2025-01-01',
-                dateModified: '2026-07-21',
+                datePublished: DATE_PUBLISHED,
+                dateModified: dateModifiedFor(DATE_PUBLISHED, LAST_UPDATED),
                 author: { '@type': 'Organization', name: siteName, url: siteUrl },
                 publisher: { '@type': 'Organization', name: siteName, url: siteUrl },
-                reviewedBy: { '@type': 'Person', name: c.reviewer.name, credentials: c.reviewer.credentials },
                 mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}${path}` },
             },
             {
@@ -230,7 +237,7 @@ export default function BookDeepDiveLayout(c: BookDeepDiveContent) {
 
                 <section className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
                     <p className="text-center text-xs text-muted-foreground">
-                        Reviewed by <span className="font-semibold text-foreground">{c.reviewer.name}</span>, {c.reviewer.credentials}. Last reviewed 21 July 2026.
+                        Written by the <Link href="/editorial-policy" className="font-semibold text-foreground hover:underline">CrackCMS Editorial Team</Link>. Last updated {formatIsoDateLong(LAST_UPDATED)}.
                     </p>
                 </section>
             </div>

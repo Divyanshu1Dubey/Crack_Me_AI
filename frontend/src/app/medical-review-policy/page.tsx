@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 const title = 'Medical Review Policy — How We Check Accuracy';
-const description = 'How CrackCMS checks medical accuracy: AI-drafted explanations, automatic answer-key checks, editorial cross-checks against standard textbooks, and learner error reports.';
+const description = 'How CrackCMS checks medical accuracy: AI-drafted explanations, automatic answer-key checks, editorial cross-checks and learner error reports.';
 const canonical = '/medical-review-policy';
 
 export const metadata: Metadata = buildLegalMetadata({ title, description, canonical });

@@ -7,7 +7,7 @@ import Script from 'next/script';
 import { NEET_PG_QUESTION_COUNT } from '@/lib/bankStats';
 
 export const metadata: Metadata = {
-    title: 'NEET PG vs INI-CET — Which is Better? (2026 Comparison)',
+    title: 'NEET PG vs INI-CET: Which Is Better? (2026)',
     description: 'NEET PG vs INI-CET: Compare exam pattern, difficulty, negative marking, seats, stipend, institutes (AIIMS vs all India), and which exam suits your career goals.',
     alternates: { canonical: '/neet-pg/vs-ini-cet', languages: { 'en-IN': '/neet-pg/vs-ini-cet' } },
     openGraph: {

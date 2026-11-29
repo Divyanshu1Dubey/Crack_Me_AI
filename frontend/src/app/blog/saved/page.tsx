@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import SavedArticlesList from './SavedArticlesList';
 
 export const metadata: Metadata = {
-    title: 'Saved articles — CrackCMS Blog',
+    // blog/layout.tsx's template adds " | CrackCMS".
+    title: 'Saved articles',
     description: 'Articles you saved for later on this device.',
     robots: { index: false, follow: true },
     alternates: { canonical: '/blog/saved' },

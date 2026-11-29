@@ -2,8 +2,8 @@ import { GuideLayout, buildGuideMetadata } from '@/components/GuideLayout';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 
-const title = 'USMLE Step 1 Guide for Indian MBBS Students — First Aid, Pathoma, UWorld';
-const description = 'Crack USMLE Step 1 as an Indian medical graduate — eligibility, registration, study materials (First Aid, Pathoma, UWorld), 6-9 month study plan, and IMG-specific advice.';
+const title = 'USMLE Step 1 Guide for Indian MBBS Students';
+const description = 'USMLE Step 1 for Indian medical graduates: eligibility, registration, study materials (First Aid, Pathoma, UWorld), a 6-9 month plan and IMG-specific advice.';
 const slug = 'usmle-step-1-guide';
 
 export const metadata: Metadata = buildGuideMetadata({ title, description, slug });

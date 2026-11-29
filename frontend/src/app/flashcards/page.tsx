@@ -256,7 +256,7 @@ export default function FlashcardsPage() {
             <Sidebar />
             <div className="main-content">
                 <Header />
-                <main className="p-6 page-container space-y-6">
+                <div className="p-6 page-container space-y-6">
                     {/* Title */}
                     <div className="flex items-center justify-between flex-wrap gap-3">
                         <div className="flex items-center gap-3">
@@ -707,7 +707,7 @@ export default function FlashcardsPage() {
                     {loading && mode !== 'review' && (
                         <div className="text-center py-12 text-muted-foreground animate-pulse">Loading flashcards...</div>
                     )}
-                </main>
+                </div>
             </div>
         </>
     );

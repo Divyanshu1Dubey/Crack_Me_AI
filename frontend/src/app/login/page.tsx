@@ -19,11 +19,16 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <EngagingLoader
-          title="Opening secure sign-in..."
-          subtitle="One moment while we prepare your personalized UPSC CMS dashboard."
-          fullScreen
-        />
+        <>
+          {/* The server HTML holds only this fallback (LoginClient reads the URL, so it renders in the browser):
+              the visually hidden H1 gives the page its heading until AuthShell's H1 replaces it. */}
+          <h1 className="sr-only">Log in to CrackCMS</h1>
+          <EngagingLoader
+            title="Opening secure sign-in..."
+            subtitle="One moment while we prepare your personalized UPSC CMS dashboard."
+            fullScreen
+          />
+        </>
       }
     >
       <LoginClient />

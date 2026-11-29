@@ -43,6 +43,8 @@ export function wellKnownRewrites() {
 }
 
 const nextConfig: NextConfig = {
+  // No "X-Powered-By: Next.js" response header (it tells scanners which framework to probe).
+  poweredByHeader: false,
   outputFileTracingRoot: workspaceRoot,
   turbopack: {
     root: workspaceRoot,

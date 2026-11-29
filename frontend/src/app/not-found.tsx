@@ -1,8 +1,16 @@
-'use client';
-
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Home, Search, ArrowLeft, BookOpen } from 'lucide-react';
+import { Home, Search, ArrowLeft, Calculator } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+
+// A Server Component (it has nothing interactive), so it sets its own metadata: as a client component it inherited
+// the home page's title and description. `robots: null` drops the root layout's "index, follow" tag: Next.js itself
+// emits <meta name="robots" content="noindex"> on every 404 response, so the page carries that single robots tag.
+export const metadata: Metadata = {
+  title: 'Page not found',
+  description: 'This page does not exist or has moved. Go to the home page, or try the free medical tools.',
+  robots: null,
+};
 
 export default function NotFound() {
   return (
@@ -31,10 +39,11 @@ export default function NotFound() {
               Go home
             </Link>
           </Button>
+          {/* A public page: the question bank needs a sign-in. */}
           <Button asChild size="lg" variant="outline" className="min-h-12 px-6">
-            <Link href="/questions">
-              <BookOpen className="w-4 h-4 mr-2" aria-hidden="true" />
-              Browse questions
+            <Link href="/tools">
+              <Calculator className="w-4 h-4 mr-2" aria-hidden="true" />
+              Free medical tools
             </Link>
           </Button>
         </div>

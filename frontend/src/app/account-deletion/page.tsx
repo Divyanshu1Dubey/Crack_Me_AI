@@ -2,15 +2,19 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CheckCircle2, Trash2 } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { buildPageMetadata } from '@/lib/metadata';
 import { siteName } from '@/lib/seo';
+import DeletionDoneNotice from './DeletionDoneNotice';
 
 // How to delete an account (Google Play asks for this web link, usable without the app). The deletion itself:
 // Settings > Delete account (components/settings/DeleteAccountCard.tsx; backend accounts/account_deletion.py).
-export const metadata: Metadata = {
+// A static page with its own canonical and og:url, so /account-deletion?done=1 is not a second indexable URL; the
+// "account deleted" notice reads ?done=1 in the browser (DeletionDoneNotice).
+export const metadata: Metadata = buildPageMetadata({
     title: 'Delete your account',
     description: `How to delete your ${siteName} account and what happens to your data.`,
-    robots: { index: true, follow: true },
-};
+    path: '/account-deletion',
+});
 
 // The address the whole site uses (Footer, contact page, privacy policy); cracklabs.app receives no mail.
 const SUPPORT_EMAIL = 'crackwith.ai@gmail.com';
@@ -28,19 +32,14 @@ const KEPT = [
     'Reports of errors in questions, without your name, so the correction can stay.',
 ];
 
-export default async function AccountDeletionPage({ searchParams }: { searchParams: Promise<{ done?: string }> }) {
-    const { done } = await searchParams;
+export default function AccountDeletionPage() {
     return (
         <div className="min-h-screen bg-background text-foreground">
             <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6">
                 <Breadcrumbs items={[{ name: 'Delete your account', path: '/account-deletion' }]} />
             </div>
-            <main className="mx-auto max-w-3xl space-y-8 px-4 pb-16 pt-8 sm:px-6">
-                {done === '1' && (
-                    <p role="status" className="flex items-center gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm font-medium text-emerald-700 dark:text-emerald-300">
-                        <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" /> Your account has been deleted. Thank you for studying with us.
-                    </p>
-                )}
+            <div className="mx-auto max-w-3xl space-y-8 px-4 pb-16 pt-8 sm:px-6">
+                <DeletionDoneNotice />
                 <header>
                     <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-primary">
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Your data
@@ -84,7 +83,7 @@ export default async function AccountDeletionPage({ searchParams }: { searchPara
                         More in our <Link href="/privacy-policy" className="font-medium text-primary hover:underline">privacy policy</Link>.
                     </p>
                 </section>
-            </main>
+            </div>
         </div>
     );
 }

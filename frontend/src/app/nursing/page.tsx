@@ -10,10 +10,12 @@ import { siteName, siteUrl } from '@/lib/seo';
 // (backend/fixtures/original/nursing/), loaded on deploy by load_original_bank. No official exam pattern is
 // claimed: NORCET's and the state exams' patterns were not verified (docs/strategy/crack-cms-8/).
 const TITLE = 'Nursing officer exam preparation: NORCET, staff nurse and CHO';
-const DESCRIPTION = 'Practise for AIIMS NORCET, state staff-nurse, Community Health Officer and M.Sc Nursing entrance exams: an original 12-subject nursing question bank, timed practice tests and an AI tutor.';
+const DESCRIPTION = 'Practise for AIIMS NORCET, staff-nurse, CHO and M.Sc Nursing entrance exams: an original 12-subject nursing question bank, timed tests and an AI tutor.';
+// The page heading is TITLE; search results get a shorter title (65 characters with " | CrackCMS").
+const META_TITLE = 'Nursing officer exam prep: NORCET, staff nurse and CHO';
 
 export const metadata: Metadata = {
-    ...buildGuideMetadata({ title: TITLE, description: DESCRIPTION, slug: 'nursing', path: '/nursing' }),
+    ...buildGuideMetadata({ title: META_TITLE, description: DESCRIPTION, slug: 'nursing', path: '/nursing' }),
     keywords: ['NORCET preparation', 'nursing officer exam', 'staff nurse exam questions', 'CHO exam preparation', 'MSc nursing entrance', 'nursing MCQ'],
 };
 
@@ -89,7 +91,7 @@ export default function NursingPage() {
                     <p className="mt-3 text-xs text-muted-foreground">After signing up, choose <strong>Nursing Officer</strong> as your exam.</p>
                 </header>
 
-                <main className="mx-auto max-w-5xl space-y-12 px-4 pb-16 sm:px-6">
+                <div className="mx-auto max-w-5xl space-y-12 px-4 pb-16 sm:px-6">
                     <section aria-labelledby="features-title">
                         <h2 id="features-title" className="text-2xl font-bold">What you get</h2>
                         <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -142,7 +144,7 @@ export default function NursingPage() {
                             ))}
                         </dl>
                     </section>
-                </main>
+                </div>
             </div>
         </>
     );
