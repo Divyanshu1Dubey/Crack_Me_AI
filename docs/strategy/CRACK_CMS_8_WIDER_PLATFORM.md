@@ -279,3 +279,34 @@ each bank's free questions and logs `Freemium auto-seed: {... 'created_by_bank':
 
 **Not run on this machine:** `next build` (CI runs it on the PR) and a browser pass of `/welcome`, the Test
 Center and the simulator for each exam.
+
+## 11. App install and expansion research (third session, 2026-11-29)
+
+**Install the website as an app.** The header's "Download App" button was hidden on phones, missing from public
+pages and, without a browser prompt, only showed an `alert()`. Now `/download`, the public bar, the homepage, the
+footer, the phone menu and a dashboard card on phones offer it: the browser's install prompt where there is one,
+otherwise the steps for the device (no Play Store or App Store). The service worker shows an offline page and
+caches nothing else. Details: `docs/FEATURES.md` section 27.
+
+**Research** (no files downloaded; every figure cited, with confidence):
+
+- `crack-cms-8/expansion_exams_and_fields.md` (231 sources): exams, student groups and career fields beyond
+  `market_research.md`. Best fits reuse what exists: state medical-officer mocks (about 9,600 posts in seven states
+  in 2024–26; Rajasthan's exam on 13 Dec 2026), the BCBR research-methods course every PG entrant must pass
+  (47,135 registrations in one cycle), and guides for ESIC, AFMS and CAPF routes. Nursing is the largest new
+  family (one bank would serve NORCET, state nursing-officer, CHO and M.Sc entrances). NEET UG (about 20 lakh) is
+  funnel content only. International exams: guides first (USMLE calls recall-based preparation unlawful).
+- `crack-cms-8/open_content_sources.md` (112 sources): which books, guidelines, images and datasets a paid
+  product may use. OpenStax is now CC BY-NC-SA 4.0 with an AI-use ban (checked), StatPearls and WHO are not
+  public domain, and the knowledge-base register (`docs/knowledge-base/SOURCES.md`) was corrected.
+
+**Owner decisions raised.**
+
+1. **The AI tutor's library holds copyrighted textbooks** (`backend/Medura_Train/textbooks/`: Harrison, Park,
+   Ghai, Nelson), which the platform's own never-ingest list names. Remove them from the index, or license them.
+2. **The knowledge-base whitelist in code** (`knowledge_base/ontology/loader.py`) still registers StatPearls,
+   OpenStax, WHO, NHS CKS and Radiopaedia as active with the old licences: deactivate them, or get permission.
+3. **Which expansion first:** the Rajasthan medical-officer practice set (two weeks away), the BCBR pack, or the
+   nursing bank.
+4. **A lawyer's review** of the four questions at the end of `open_content_sources.md` (UPSC and state PSC paper
+   reuse among them).
