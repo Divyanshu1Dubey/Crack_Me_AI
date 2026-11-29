@@ -89,7 +89,7 @@ const post: BlogPost = {
         },
         {
             q: 'Will NExT replace both?',
-            a: 'NExT has been deferred multiple times. As of the 2026 cycle, NEET PG remains the entry exam for non-AIIMS MD/MS, and INI-CET remains the entry for AIIMS/PGIMER/JIPMER/NIMHANS. Verify against the NMC notification before any decision.',
+            a: 'The NMC deferred NExT in July 2023 and had published no exam date by November 2026. As of the 2026 cycle, NEET PG remains the entry exam for non-AIIMS MD/MS, and INI-CET remains the entry for AIIMS/PGIMER/JIPMER/NIMHANS. Verify against the NMC notification before any decision.',
         },
         {
             q: 'Which exam gives you a better salary?',
@@ -235,7 +235,7 @@ Yes. As of the 2024 cycle, all AIIMS PG seats are filled only through INI-CET. N
 
 ### Will NExT replace both?
 
-NExT has been deferred multiple times. NEET PG and INI-CET remain the entry exams for the 2026 cycle.
+The NMC deferred NExT in July 2023 and had published no exam date by November 2026. NEET PG and INI-CET remain the entry exams for the 2026 cycle.
 
 ### Which exam gives you a better salary?
 

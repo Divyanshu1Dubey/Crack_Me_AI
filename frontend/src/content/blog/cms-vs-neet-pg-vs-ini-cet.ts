@@ -95,7 +95,7 @@ const post: BlogPost = {
         },
         {
             q: 'Will NExT replace all three?',
-            a: 'NExT has been deferred multiple times. As of the 2026 cycle, NEET PG remains the entry for MD/MS (excluding AIIMS-family), INI-CET for AIIMS-family, and UPSC CMS for central-government Medical Officer posts. Verify the NMC notification before any decision.',
+            a: 'The NMC deferred NExT in July 2023 and had published no exam date by November 2026. As of the 2026 cycle, NEET PG remains the entry for MD/MS (excluding AIIMS-family), INI-CET for AIIMS-family, and UPSC CMS for central-government Medical Officer posts. Verify the NMC notification before any decision.',
         },
         {
             q: 'Which PG exam has the highest ROI?',
@@ -233,7 +233,7 @@ No single exam is "the easiest" — each rewards a different preparation profile
 
 ## Migration risk if NExT kicks in
 
-NExT has been **deferred multiple times**. If it eventually rolls out:
+The NMC **deferred NExT in July 2023** and had published no exam date by November 2026. If it eventually rolls out:
 
 - **UPSC CMS** — likely unaffected. CMS recruits for service posts (generalist), not for academic PG seats. NExT is an academic PG-entry exam.
 - **NEET PG** — likely *replaced* by NExT. The transition could be bumpy. Plan accordingly.
@@ -255,7 +255,7 @@ Yes — through UPSC CMS, which recruits Medical Officers into Central Health Se
 
 ### Will NExT replace all three?
 
-Deferred multiple times. NEET PG remains the entry for MD/MS (excluding AIIMS-family), INI-CET for AIIMS-family, UPSC CMS for central-govt MO posts.
+Deferred in July 2023; no exam date published by November 2026. NEET PG remains the entry for MD/MS (excluding AIIMS-family), INI-CET for AIIMS-family, UPSC CMS for central-govt MO posts.
 
 ### Which PG exam has the highest ROI?
 

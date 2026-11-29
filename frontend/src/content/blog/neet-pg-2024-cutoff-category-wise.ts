@@ -85,7 +85,7 @@ const post: BlogPost = {
         },
         {
             q: 'Will NEET PG 2025 cutoffs drop because of NExT?',
-            a: 'The NExT exam has been deferred multiple times. As of the 2026 cycle, NEET PG is still the entry exam for MD/MS/PG Diploma. Cutoffs will continue to follow the same pattern until NExT actually replaces NEET PG.',
+            a: 'The NMC deferred NExT in July 2023 and had published no exam date by November 2026. As of the 2026 cycle, NEET PG is still the entry exam for MD/MS/PG Diploma. Cutoffs will continue to follow the same pattern until NExT actually replaces NEET PG.',
         },
         {
             q: 'Which branch closes at the lowest cutoff for OBC in NEET PG?',
@@ -206,7 +206,7 @@ No. The 50th percentile is the qualifying floor. Clinical branches (MD Medicine,
 
 ### Will NEET PG 2025 cutoffs drop because of NExT?
 
-NExT has been deferred multiple times. NEET PG remains the entry exam. Cutoffs will follow the existing pattern.
+The NMC deferred NExT in July 2023 and had published no exam date by November 2026. NEET PG remains the entry exam. Cutoffs will follow the existing pattern.
 
 ### Which branch closes at the lowest cutoff for OBC in NEET PG?
 
