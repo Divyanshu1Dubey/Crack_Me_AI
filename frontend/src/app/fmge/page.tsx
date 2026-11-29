@@ -85,6 +85,10 @@ export default function FMGEPage() {
                             <p className="text-sm font-bold group-hover:underline">FMGE Complete Guide <ArrowRight className="inline ml-1 h-4 w-4" /></p>
                             <p className="mt-1 text-sm text-muted-foreground">Strategy, books, syllabus, and 6-month study plan for FMGE 2026.</p>
                         </Link>
+                        <Link href="/mbbs" className="group rounded-2xl border border-border bg-card p-5 transition-all hover:border-primary/40 hover:shadow-md">
+                            <p className="text-sm font-bold group-hover:underline">Practise all 19 subjects <ArrowRight className="inline ml-1 h-4 w-4" /></p>
+                            <p className="mt-1 text-sm text-muted-foreground">The MBBS subject hub links each FMGE subject to its practice questions, calculators and diagrams.</p>
+                        </Link>
                     </div>
                 </div>
             </ExamLandingLayout>

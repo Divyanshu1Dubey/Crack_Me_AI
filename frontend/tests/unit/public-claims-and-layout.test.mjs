@@ -454,6 +454,23 @@ test('footer: same logo as the rest of the site; no login-only links for signed-
     }
 });
 
+test('FMGE vs NExT states only what the NMC Act and the NMC\'s notices say about NExT', async () => {
+    const { FMGE_VS_NEXT } = await import('../../src/lib/comparisonData.ts');
+    const text = JSON.stringify(FMGE_VS_NEXT);
+    // ECFMG certifies graduates for the United States; FMGE eligibility has nothing to do with it.
+    assert.doesNotMatch(text, /ECFMG/);
+    // No NExT pattern, marking or frequency was ever officially in use.
+    assert.doesNotMatch(text, /\(proposed\)|Expected twice|repeated delays|Competency-based threshold/);
+    assert.match(FMGE_VS_NEXT.verdict, /deferred it in July 2023/);
+    assert.deepEqual(FMGE_VS_NEXT.chooseHeadings, ['FMGE applies to you if…', 'Follow NExT news if…'], 'a deferred exam is not a choice');
+    // The layout uses these instead of its generic "pattern, salary, cut-off" title and description.
+    assert.doesNotMatch(FMGE_VS_NEXT.metaTitle, /Salary|Cutoff/);
+    assert.ok(FMGE_VS_NEXT.metaDescription.length <= 160);
+    const layout = read('src/components/ComparisonLayout.tsx');
+    assert.match(layout, /const title = c\.metaTitle \?\?/);
+    assert.match(layout, /const description = c\.metaDescription \?\?/);
+});
+
 test('no page promises guaranteed questions, marks or results (CCPA coaching advertisement guidelines, 2024)', () => {
     // "Guaranteed questions" labels on /trends and "guaranteed marks" in a blog FAQ were removed on 2026-11-29;
     // "not a guarantee" disclaimers are fine.

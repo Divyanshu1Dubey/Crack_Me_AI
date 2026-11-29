@@ -36,6 +36,13 @@ export interface ComparisonContent {
     /** "Choose A if …, choose B if …" guidance */
     chooseA: string[];
     chooseB: string[];
+    /** Headings of the two guidance cards when "Choose X if…" does not fit (nobody can choose a deferred exam). */
+    chooseHeadings?: [string, string];
+    /** Label of the second card's link when B has no guide of its own. */
+    examBLinkLabel?: string;
+    /** Title and description for search results when the generic "pattern, salary, cut-off" ones would mislead. */
+    metaTitle?: string;
+    metaDescription?: string;
     /** Side-by-side comparison rows */
     rows: ComparisonRow[];
     /** FAQs for FAQPage schema */
@@ -45,8 +52,8 @@ export interface ComparisonContent {
 }
 
 export function buildComparisonMetadata(c: ComparisonContent, path: string): Metadata {
-    const title = `${c.examAName} vs ${c.examBName}: Full Comparison — Pattern, Salary, Difficulty, Cutoff`;
-    const description = `Compare ${c.examAName} vs ${c.examBName} in 2026. Side-by-side on exam pattern, negative marking, total marks, salary, success rate, and which exam suits your career goals.`;
+    const title = c.metaTitle ?? `${c.examAName} vs ${c.examBName}: Full Comparison — Pattern, Salary, Difficulty, Cutoff`;
+    const description = c.metaDescription ?? `Compare ${c.examAName} vs ${c.examBName} in 2026. Side-by-side on exam pattern, negative marking, total marks, salary, success rate, and which exam suits your career goals.`;
     return {
         title,
         description,
@@ -128,7 +135,7 @@ export default function ComparisonLayout(props: ComparisonContent | { content: C
                     <div className="grid gap-4 md:grid-cols-2">
                         <Card className="border-emerald-500/30 bg-emerald-50/30 dark:bg-emerald-950/20">
                             <CardContent className="p-6">
-                                <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Choose {c.examAName} if…</p>
+                                <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">{c.chooseHeadings?.[0] ?? `Choose ${c.examAName} if…`}</p>
                                 <ul className="mt-4 space-y-2">
                                     {c.chooseA.map((s, i) => (
                                         <li key={i} className="flex items-start gap-2 text-sm text-foreground">
@@ -144,7 +151,7 @@ export default function ComparisonLayout(props: ComparisonContent | { content: C
                         </Card>
                         <Card className="border-indigo-500/30 bg-indigo-50/30 dark:bg-indigo-950/20">
                             <CardContent className="p-6">
-                                <p className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">Choose {c.examBName} if…</p>
+                                <p className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">{c.chooseHeadings?.[1] ?? `Choose ${c.examBName} if…`}</p>
                                 <ul className="mt-4 space-y-2">
                                     {c.chooseB.map((s, i) => (
                                         <li key={i} className="flex items-start gap-2 text-sm text-foreground">
@@ -154,7 +161,7 @@ export default function ComparisonLayout(props: ComparisonContent | { content: C
                                     ))}
                                 </ul>
                                 <Link href={c.examBLandingPath} className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-indigo-700 dark:text-indigo-400 hover:underline">
-                                    Read {c.examBName} guide <ArrowRight className="h-4 w-4" />
+                                    {c.examBLinkLabel ?? `Read ${c.examBName} guide`} <ArrowRight className="h-4 w-4" />
                                 </Link>
                             </CardContent>
                         </Card>
