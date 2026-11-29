@@ -38,6 +38,10 @@ urlpatterns = [
     path('notes/<int:pk>/', views.NoteDetailView.as_view(), name='note-detail'),
     path('notes/', views.NoteListCreateView.as_view(), name='note-list'),
     # Discussions
+    path('discussions/<int:pk>/report/', views.DiscussionReportView.as_view(), name='discussion-report'),
+    path('discussions/<int:pk>/block/', views.DiscussionBlockAuthorView.as_view(), name='discussion-block-author'),
+    path('blocked-users/', views.BlockedUsersView.as_view(), name='blocked-users'),
+    path('blocked-users/<int:user_id>/', views.BlockedUserDetailView.as_view(), name='blocked-user-detail'),
     path('discussions/<int:pk>/vote/', views.DiscussionVoteView.as_view(), name='discussion-vote'),
     path('discussions/<int:pk>/replies/', views.DiscussionRepliesView.as_view(), name='discussion-replies'),
     path('discussions/<int:pk>/', views.DiscussionDetailView.as_view(), name='discussion-detail'),

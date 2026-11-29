@@ -2661,4 +2661,8 @@ html { scroll-behavior: smooth; }
   .blog-related-card:hover { border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border)); }
 }
 
-
+/* Inside the Google Play app nothing is sold (Google Play's payments policy; lib/playApp.ts). The <head> boot script
+   marks <html> before the first paint; every element that offers a purchase or shows a price carries data-sale. */
+html[data-play-app-sales="off"] [data-sale] {
+  display: none !important;
+}

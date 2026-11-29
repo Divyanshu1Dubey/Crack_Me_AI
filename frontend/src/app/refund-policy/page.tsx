@@ -88,11 +88,11 @@ export default function RefundPolicyPage() {
                 digital content has been delivered and the purchase is final.
             </p>
 
-            <h2>6. Subscription Auto-Renewal</h2>
+            <h2>6. No Automatic Renewal</h2>
             <p>
-                Premium plans auto-renew unless cancelled before the renewal date. You can cancel anytime
-                from <Link href="/settings">Settings → Subscription</Link>. Cancelling stops future renewals but
-                does not retroactively refund the current term.
+                Premium plans are one-time payments for a fixed period (one month, three months or one year) and do
+                not renew automatically. Nothing is charged again unless you buy a new plan, and your plan&apos;s end
+                date is shown on the <Link href="/subscription">Subscription</Link> page.
             </p>
 
             <h2>7. Disputes</h2>

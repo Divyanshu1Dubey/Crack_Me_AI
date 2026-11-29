@@ -270,7 +270,7 @@ export default function SubscriptionPage() {
     <tr><td class="k">Razorpay order</td><td><code style="font-size:12px;">${orderId}</code></td></tr>
     <tr><td class="k">Razorpay payment</td><td><code style="font-size:12px;">${paymentId}</code></td></tr>
   </table>
-  <footer>Thank you for supporting CrackCMS. Questions? Contact support@cracklabs.app</footer>
+  <footer>Thank you for supporting CrackCMS. Questions? Contact crackwith.ai@gmail.com</footer>
   <script>window.onload=()=>window.print();</script>
 </body></html>`);
             win.document.close();
@@ -1402,7 +1402,7 @@ export default function SubscriptionPage() {
                                             <div className="text-xs space-y-1">
                                                 <p className="font-bold text-foreground">Need help with cancellation or refund?</p>
                                                 <p className="text-muted-foreground">
-                                                    Email <a href="mailto:support@cracklabs.app" className="text-emerald-500 hover:underline">support@cracklabs.app</a> and our team will assist within 24 hours.
+                                                    Email <a href="mailto:crackwith.ai@gmail.com" className="text-emerald-500 hover:underline">crackwith.ai@gmail.com</a> and our team will assist within 24 hours.
                                                 </p>
                                             </div>
                                         </div>

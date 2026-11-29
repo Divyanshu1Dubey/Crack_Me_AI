@@ -2302,11 +2302,13 @@ class AIFeedbackView(APIView):
 
     def post(self, request):
         from .models import AIFeedback
-        query = request.data.get('query', '')
-        response_text = request.data.get('response_text', '')
-        is_helpful = request.data.get('is_helpful', True)
-        report_reason = request.data.get('report_reason', '')
-        comments = request.data.get('comments', '')
+        # Bounded and typed: report_reason is a 255-character column (Postgres rejects a longer value), and a
+        # string "false" must not count as helpful. Reports are read in Django admin (AI feedback).
+        query = str(request.data.get('query') or '')[:5000]
+        response_text = str(request.data.get('response_text') or '')[:20000]
+        is_helpful = request.data.get('is_helpful', True) not in (False, 'false', 'False', 0, '0')
+        report_reason = str(request.data.get('report_reason') or '')[:255]
+        comments = str(request.data.get('comments') or '')[:2000]
 
         AIFeedback.objects.create(
             user=request.user,

@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import DeleteAccountCard from '@/components/settings/DeleteAccountCard';
+import BlockedUsersCard from '@/components/settings/BlockedUsersCard';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
@@ -448,6 +449,9 @@ export default function SettingsPage() {
                             Logout
                         </button>
                     </div>
+
+                    {/* Learners whose discussion posts are hidden (Report / Block in discussions). */}
+                    <BlockedUsersCard />
 
                     {/* Self-service account deletion (Google Play requirement; /account-deletion explains it). */}
                     <DeleteAccountCard />

@@ -100,16 +100,17 @@ export function UsageBanner({ cap: capOverride, usedToday: usedOverride }: Usage
           {isDepleted ? (
             <>
               You&rsquo;ve used all <strong>{cap}/{cap}</strong> AI chats today.
-              <span className="hidden sm:inline"> Subscribe to remove the daily limit →</span>
+              <span data-sale className="hidden sm:inline"> Subscribe to remove the daily limit →</span>
             </>
           ) : (
             <>
               <strong>{usedToday}/{cap}</strong> AI chats used today
-              <span className="hidden sm:inline"> · Unlock every answer and all mock tests from ₹129/month →</span>
+              <span data-sale className="hidden sm:inline"> · Unlock every answer and all mock tests from ₹129/month →</span>
             </>
           )}
         </p>
         <Link
+          data-sale
           href="/subscription"
           className="shrink-0 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-900 font-semibold px-3 py-1 text-xs"
         >

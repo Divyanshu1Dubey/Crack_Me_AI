@@ -1243,9 +1243,9 @@ export default function LandingPage() {
           </section>
 
       {/* ============================================
-          PREMIUM PRICING
+          PREMIUM PRICING (hidden in the Google Play app: lib/playApp.ts)
       ============================================ */}
-      <section className="relative px-4 py-24 sm:px-6 overflow-hidden">
+      <section data-sale className="relative px-4 py-24 sm:px-6 overflow-hidden">
         <div className="mx-auto max-w-5xl">
           <div className="relative group">
             {/* Animated glow */}

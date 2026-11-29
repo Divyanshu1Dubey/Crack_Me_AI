@@ -408,6 +408,13 @@ class NativeDeviceLimitTests(_NativeTestCase):
         fifth, _ = self.device(DEVICE_E)
         self.assert_code(fifth.get(PROBE), 401, 'device_limit_reached')
 
+    @override_settings(DEVICE_LIMIT_EXEMPT_EMAILS=frozenset({'devices@example.com'}))
+    def test_an_exempt_account_has_no_device_cap(self):
+        # The Google Play reviewer account (DEVICE_LIMIT_EXEMPT_EMAILS): Google's reviewers use many phones.
+        for device_id in (DEVICE_A, DEVICE_B, DEVICE_C, DEVICE_D, DEVICE_E):
+            client, _ = self.device(device_id)
+            self.assertEqual(client.get(PROBE).status_code, 200)
+
     def test_signing_in_again_on_a_browser_keeps_one_slot(self):
         first, first_tokens = self.device(DEVICE_A)
         self.assertEqual(first.get(PROBE).status_code, 200)

@@ -77,7 +77,9 @@ test('the manifest makes the site installable for every exam and opens on the da
     assert.equal(manifest.start_url, '/dashboard');
     assert.equal(manifest.display, 'standalone');
     assert.equal(manifest.prefer_related_applications, false);
-    assert.match(manifest.name, /NEET PG/);
+    // Google Play's app-name limit is 30 characters; the exams are in the description.
+    assert.ok(manifest.name.length <= 30, manifest.name);
+    assert.match(manifest.description, /NEET PG/);
     assert.ok(manifest.icons.some((i: { sizes: string }) => i.sizes === '192x192'));
     assert.ok(manifest.icons.some((i: { sizes: string }) => i.sizes === '512x512'));
     for (const shortcut of manifest.shortcuts) {

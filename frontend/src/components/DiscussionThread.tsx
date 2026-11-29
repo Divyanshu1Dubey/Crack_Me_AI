@@ -1,12 +1,15 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
+import Link from 'next/link';
 import { discussionsAPI } from '@/lib/api';
-import { MessageSquare, ThumbsUp, ThumbsDown, Send, ChevronDown, ChevronUp } from 'lucide-react';
+import { MessageSquare, ThumbsUp, ThumbsDown, Send, ChevronDown, ChevronUp, Flag, Ban } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
 interface Discussion {
     id: number;
+    /** The author's account id (Block hides every post by it). */
+    user: number;
     /** The author's chosen handle; null when the only name would come from their email address. */
     username: string | null;
     text: string;
@@ -16,6 +19,8 @@ interface Discussion {
     user_vote: 'up' | 'down' | null;
     is_pinned: boolean;
     created_at: string;
+    /** The viewer's own post: no Report / Block on it. */
+    is_own?: boolean;
 }
 
 /** Shown for an author without a public handle. */
@@ -36,6 +41,115 @@ function voteAfter(data: unknown, voteType: 'up' | 'down', previous: 'up' | 'dow
     if (status === 'vote_removed') return null;
     if (status === 'voted' || status === 'vote_switched' || status === 'already_voted') return voteType;
     return previous;
+}
+
+const REPORT_REASONS = [
+    { value: 'spam', label: 'Spam or advertising' },
+    { value: 'abuse', label: 'Harassment, hate or abuse' },
+    { value: 'sexual_violent', label: 'Sexual or violent content' },
+    { value: 'harmful_medical', label: 'Harmful or dangerous medical advice' },
+    { value: 'other', label: 'Something else' },
+] as const;
+
+/**
+ * Report a post or block its author (Google Play's user-generated content policy). Reports go to the moderators
+ * (Django admin > Discussion reports); a post reported by several learners is hidden until they decide. Blocks are
+ * listed, and lifted, in Settings (components/settings/BlockedUsersCard.tsx).
+ */
+function PostActions({ post, onHidden, onBlocked }: {
+    post: Discussion;
+    onHidden: () => void;
+    onBlocked: (userId: number) => void;
+}) {
+    const id = useId();
+    const [panel, setPanel] = useState<'none' | 'report' | 'block'>('none');
+    const [reason, setReason] = useState<string>('abuse');
+    const [details, setDetails] = useState('');
+    const [busy, setBusy] = useState(false);
+    const [note, setNote] = useState('');
+
+    if (post.is_own) return null;
+
+    const open = (next: 'report' | 'block') => {
+        setNote('');
+        setPanel(next);
+    };
+
+    const report = async () => {
+        setBusy(true);
+        try {
+            const res = await discussionsAPI.report(post.id, reason, details.trim());
+            setPanel('none');
+            setNote('Thanks. Our team will review this post.');
+            if (res.data?.hidden) onHidden();
+        } catch {
+            setNote('Could not send the report. Please try again.');
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    const block = async () => {
+        setBusy(true);
+        try {
+            await discussionsAPI.blockAuthor(post.id);
+            onBlocked(post.user);
+        } catch {
+            setNote('Could not block this learner. Please try again.');
+            setBusy(false);
+        }
+    };
+
+    return (
+        <div className="mt-1">
+            {panel === 'none' && (
+                <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
+                    <button type="button" onClick={() => open('report')} className="inline-flex items-center gap-1 hover:text-destructive">
+                        <Flag className="w-3 h-3" aria-hidden="true" /> Report
+                    </button>
+                    <button type="button" onClick={() => open('block')} className="inline-flex items-center gap-1 hover:text-destructive">
+                        <Ban className="w-3 h-3" aria-hidden="true" /> Block
+                    </button>
+                </div>
+            )}
+            {panel === 'report' && (
+                <div className="mt-1 space-y-2 rounded-md border p-2 text-xs">
+                    <label htmlFor={`${id}-reason`} className="block font-medium">Why are you reporting this post?</label>
+                    <select
+                        id={`${id}-reason`}
+                        value={reason}
+                        onChange={e => setReason(e.target.value)}
+                        className="w-full rounded border bg-background px-2 py-1.5"
+                    >
+                        {REPORT_REASONS.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
+                    </select>
+                    <textarea
+                        aria-label="More details (optional)"
+                        placeholder="Anything else we should know? (optional)"
+                        value={details}
+                        onChange={e => setDetails(e.target.value)}
+                        maxLength={1000}
+                        rows={2}
+                        className="w-full rounded border bg-background px-2 py-1.5"
+                    />
+                    <div className="flex gap-2">
+                        <Button size="sm" variant="destructive" className="h-7 text-xs" onClick={report} disabled={busy}>Send report</Button>
+                        <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => setPanel('none')} disabled={busy}>Cancel</Button>
+                    </div>
+                </div>
+            )}
+            {panel === 'block' && (
+                <div className="mt-1 space-y-2 rounded-md border p-2 text-xs">
+                    <p>Hide every post from {authorName(post.username)}? They are not told, and you can undo this in Settings.</p>
+                    <div className="flex gap-2">
+                        <Button size="sm" variant="destructive" className="h-7 text-xs" onClick={block} disabled={busy}>Block</Button>
+                        <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => setPanel('none')} disabled={busy}>Cancel</Button>
+                    </div>
+                </div>
+            )}
+            {note && <p role="status" className="mt-1 text-[11px] text-muted-foreground">{note}</p>}
+        </div>
+    );
 }
 
 export default function DiscussionThread({ questionId }: { questionId: number }) {
@@ -111,6 +225,25 @@ export default function DiscussionThread({ questionId }: { questionId: number })
         } catch { /* ignore */ }
     };
 
+    // After Report (a post now hidden) or Block: drop what the viewer should no longer see.
+    const hidePost = (id: number) => {
+        setDiscussions(list => list.filter(d => d.id !== id));
+        setReplies(all => {
+            const next: Record<number, Discussion[]> = {};
+            for (const [key, list] of Object.entries(all)) next[Number(key)] = list.filter(r => r.id !== id);
+            return next;
+        });
+    };
+
+    const blockAuthor = (userId: number) => {
+        setDiscussions(list => list.filter(d => d.user !== userId));
+        setReplies(all => {
+            const next: Record<number, Discussion[]> = {};
+            for (const [key, list] of Object.entries(all)) next[Number(key)] = list.filter(r => r.user !== userId);
+            return next;
+        });
+    };
+
     const timeAgo = (dateStr: string) => {
         const diff = now - new Date(dateStr).getTime();
         const mins = Math.floor(diff / 60000);
@@ -149,6 +282,10 @@ export default function DiscussionThread({ questionId }: { questionId: number })
                             <Send className="w-4 h-4" aria-hidden="true" />
                         </Button>
                     </div>
+                    <p className="text-[11px] text-muted-foreground">
+                        Be kind and stay on topic: posts must follow the <Link href="/terms" className="underline">Terms</Link>.
+                        Use Report or Block on any post that breaks them.
+                    </p>
 
                     {loading ? (
                         <p className="text-xs text-muted-foreground animate-pulse">Loading...</p>
@@ -191,6 +328,7 @@ export default function DiscussionThread({ questionId }: { questionId: number })
                                             {d.reply_count > 0 ? `${d.reply_count} replies` : 'Reply'}
                                         </button>
                                     </div>
+                                    <PostActions post={d} onHidden={() => hidePost(d.id)} onBlocked={blockAuthor} />
 
                                     {/* Replies */}
                                     {replyTo === d.id && (
@@ -202,6 +340,7 @@ export default function DiscussionThread({ questionId }: { questionId: number })
                                                         <span className="text-[10px] text-muted-foreground">{timeAgo(r.created_at)}</span>
                                                     </div>
                                                     <p className="text-xs leading-relaxed">{r.text}</p>
+                                                    <PostActions post={r} onHidden={() => hidePost(r.id)} onBlocked={blockAuthor} />
                                                 </div>
                                             ))}
                                             <div className="flex gap-2">

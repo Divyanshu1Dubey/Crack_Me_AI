@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Subject, Topic, Question, QuestionBookmark, Discussion
+from .models import Subject, Topic, Question, QuestionBookmark, Discussion, DiscussionReport, UserBlock
 
 
 
@@ -115,9 +115,52 @@ class QuestionBookmarkAdmin(admin.ModelAdmin):
 @admin.register(Discussion)
 class DiscussionAdmin(admin.ModelAdmin):
     """Moderation of question discussion threads (pin / edit / delete)."""
-    list_display = ['id', 'question', 'user', 'parent', 'is_pinned', 'upvotes', 'downvotes', 'created_at']
-    list_filter = ['is_pinned', 'created_at']
+    list_display = ['id', 'question', 'user', 'parent', 'is_pinned', 'is_hidden', 'upvotes', 'downvotes', 'created_at']
+    list_filter = ['is_pinned', 'is_hidden', 'created_at']
     search_fields = ['text', 'user__username', 'user__email']
     raw_id_fields = ['question', 'user', 'parent']
     list_select_related = ['user', 'question']
     readonly_fields = ['upvotes', 'downvotes', 'created_at', 'updated_at']
+
+
+@admin.register(DiscussionReport)
+class DiscussionReportAdmin(admin.ModelAdmin):
+    """Reports of discussion posts (Google Play's user-generated content policy). Review the open ones, then hide
+    the post (it stays visible only to its author) or keep it (shown again; its open reports are closed, so new
+    reports count from zero). Posts with DISCUSSION_REPORT_HIDE_AT open reports are already hidden."""
+    list_display = ['id', 'post_excerpt', 'reason', 'status', 'post_hidden', 'created_at']
+    list_filter = ['status', 'reason', 'created_at']
+    search_fields = ['discussion__text', 'details']
+    raw_id_fields = ['discussion', 'reporter']
+    list_select_related = ['discussion']
+    readonly_fields = ['discussion', 'reporter', 'reason', 'details', 'created_at']
+    actions = ['hide_posts', 'keep_posts']
+
+    @admin.display(description='Post')
+    def post_excerpt(self, obj):
+        return (obj.discussion.text or '')[:80]
+
+    @admin.display(boolean=True, description='Hidden')
+    def post_hidden(self, obj):
+        return obj.discussion.is_hidden
+
+    @admin.action(description='Hide the reported posts (visible only to their authors)')
+    def hide_posts(self, request, queryset):
+        ids = set(queryset.values_list('discussion_id', flat=True))
+        Discussion.objects.filter(pk__in=ids).update(is_hidden=True)
+        DiscussionReport.objects.filter(discussion_id__in=ids, status='open').update(status='removed')
+        self.message_user(request, f'{len(ids)} post(s) hidden.')
+
+    @admin.action(description='Keep the reported posts (show them again and close their reports)')
+    def keep_posts(self, request, queryset):
+        ids = set(queryset.values_list('discussion_id', flat=True))
+        Discussion.objects.filter(pk__in=ids).update(is_hidden=False)
+        DiscussionReport.objects.filter(discussion_id__in=ids, status='open').update(status='kept')
+        self.message_user(request, f'{len(ids)} post(s) kept.')
+
+
+@admin.register(UserBlock)
+class UserBlockAdmin(admin.ModelAdmin):
+    """Learners who blocked another learner's discussion posts (support questions only; learners manage them)."""
+    list_display = ['id', 'blocker', 'blocked', 'created_at']
+    raw_id_fields = ['blocker', 'blocked']

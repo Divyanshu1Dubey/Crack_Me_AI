@@ -5,9 +5,10 @@
  * environment variables on the frontend host:
  *
  *   ANDROID_APP_PACKAGE               the app's package name, e.g. app.cracklabs.twa
- *   ANDROID_APP_SHA256_FINGERPRINTS   SHA-256 certificate fingerprints, comma-separated: the Play App Signing key
- *                                     (Play Console > Test and release > App integrity), plus the upload key to
- *                                     test a build installed outside Play
+ *   ANDROID_APP_SHA256_FINGERPRINTS   SHA-256 certificate fingerprints, comma-separated: every app signing key
+ *                                     Play Console shows (Protected with Play > Play Store protection > Manage
+ *                                     Play app signing; Google asks for all of them), plus the upload key to test a
+ *                                     build installed outside Play
  *
  * Until both are set (and valid) the list is empty, so no app is trusted by mistake. Free of imports for Node tests.
  */

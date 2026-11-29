@@ -263,6 +263,15 @@ export default function Footer() {
                             <Link href="/editorial-policy" className="hover:text-primary">Editorial Policy</Link>
                         </p>
                     </div>
+                    {/* Independence statement: students should know it, and Google Play's misrepresentation policy asks
+                        apps with exam and government information to say it and name the official sources. */}
+                    <p className="mx-auto max-w-7xl px-4 pb-5 text-xs leading-relaxed text-muted-foreground sm:px-6">
+                        {siteName} is an independent study platform. It is not affiliated with, endorsed by or acting for UPSC,
+                        NBEMS, AIIMS, the National Medical Commission, ICMR or any government body. Official exam information:{' '}
+                        <a href="https://upsc.gov.in" target="_blank" rel="noopener noreferrer" className="hover:text-primary">upsc.gov.in</a>,{' '}
+                        <a href="https://natboard.edu.in" target="_blank" rel="noopener noreferrer" className="hover:text-primary">natboard.edu.in</a>,{' '}
+                        <a href="https://www.aiimsexams.ac.in" target="_blank" rel="noopener noreferrer" className="hover:text-primary">aiimsexams.ac.in</a>.
+                    </p>
                 </div>
             </footer>
         </>

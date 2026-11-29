@@ -28,6 +28,7 @@ import HideOnEmbed from "@/components/HideOnEmbed";
 import PublicNav from "@/components/PublicNav";
 import { defaultOgImage, defaultOgImageSize, seoKeywords, siteDescription, siteName, siteTitle, siteUrl } from "@/lib/seo";
 import { graphSchema, jsonLdString, orgSchema, websiteSchema } from "@/lib/metadata";
+import { playAppBootScript, playAppSellsPlans } from "@/lib/playApp";
 
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-MM88RT1QQK";
 const analyticsInDev = process.env.NEXT_PUBLIC_ANALYTICS_IN_DEV === "true";
@@ -163,6 +164,10 @@ export default function RootLayout({
             URL (Organization + WebSite). Page-specific markup (WebPage, FAQ,
             Course, Breadcrumb) lives on the page that shows that content.
             A plain <script> keeps it in the server HTML for crawlers. */}
+        {/* The Google Play app (lib/playApp.ts): marks <html> before the first paint, so no price or ad shows. */}
+        <Script id="play-app-boot" strategy="beforeInteractive">
+          {playAppBootScript(playAppSellsPlans(process.env.NEXT_PUBLIC_PLAY_APP_PURCHASES))}
+        </Script>
         <script
           id="global-seo-structured-data"
           type="application/ld+json"

@@ -483,6 +483,11 @@ NATIVE_AUTH_SESSION_MAX_DAYS = _env_int('NATIVE_AUTH_SESSION_MAX_DAYS', 60)
 # rotation's answer was lost); any later reuse revokes the session.
 NATIVE_AUTH_REFRESH_REUSE_SECONDS = _env_int('NATIVE_AUTH_REFRESH_REUSE_SECONDS', 20)
 NATIVE_AUTH_ALLOW_SIGNUP = os.getenv('NATIVE_AUTH_ALLOW_SIGNUP', 'true').strip().lower() in ('1', 'true', 'yes')
+# Accounts with no device cap (accounts/device_limits.py), comma-separated email addresses: the Google Play
+# reviewer account, whose reviewers sign in from many phones (docs/mobile/PLAY_STORE_GUIDE.md). Owner-set only.
+DEVICE_LIMIT_EXEMPT_EMAILS = frozenset(
+    e.strip().lower() for e in os.getenv('DEVICE_LIMIT_EXEMPT_EMAILS', '').split(',') if e.strip()
+)
 # Password-reset links (django.contrib.auth.tokens.default_token_generator)
 # and email-verification links expire after these many seconds.
 PASSWORD_RESET_TIMEOUT = _env_int('PASSWORD_RESET_TIMEOUT', 3600)

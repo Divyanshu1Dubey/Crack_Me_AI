@@ -17,6 +17,7 @@ import ReactMarkdown from 'react-markdown';
 import { decodeMojiB } from '@/lib/textCleanup';
 import { normalizeTutorMarkdown, tutorRehypePlugins, tutorRemarkPlugins } from '@/lib/tutorMarkdown';
 import RelatedFigures from '@/components/ai/RelatedFigures';
+import { AiAnswerFeedback } from '@/components/ai/AiAnswerFeedback';
 import { useExamTrack } from '@/components/ExamTrackProvider';
 import { DEFAULT_EXAM, EXAMS, isExamKey, type ExamKey } from '@/lib/examCatalog';
 
@@ -755,6 +756,11 @@ export default function AITutorPage() {
                                     {msg.role === 'ai' && i > 0 && messages[i - 1]?.role === 'user'
                                         && typeof messages[i - 1].content === 'string' && (
                                         <RelatedFigures query={messages[i - 1].content} auto={isLastAiMessage} />
+                                    )}
+                                    {/* Rate or report the answer (Google Play's AI-generated content policy). */}
+                                    {msg.role === 'ai' && i > 0 && messages[i - 1]?.role === 'user'
+                                        && typeof messages[i - 1].content === 'string' && (
+                                        <AiAnswerFeedback query={messages[i - 1].content} response={msg.content} source="ai_tutor" />
                                     )}
                                 </div>
                                 {msg.role === 'user' && (

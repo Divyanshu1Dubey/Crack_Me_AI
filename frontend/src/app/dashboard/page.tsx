@@ -421,7 +421,7 @@ export default function DashboardPage() {
                                             <LockedBadge size="sm" />
                                         </div>
                                         <p className="text-xs text-amber-800/80 dark:text-amber-300/80 leading-relaxed">{f.desc}</p>
-                                        <p className="mt-2 text-[11px] font-semibold text-amber-700 dark:text-amber-300">Unlock from ₹129/month →</p>
+                                        <p data-sale className="mt-2 text-[11px] font-semibold text-amber-700 dark:text-amber-300">Unlock from ₹129/month →</p>
                                     </button>
                                 ))}
                             </div>

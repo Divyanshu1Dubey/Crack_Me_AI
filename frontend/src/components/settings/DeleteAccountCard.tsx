@@ -28,7 +28,7 @@ export default function DeleteAccountCard() {
             navigateAfterAuthChange('/account-deletion?done=1');
         } catch (err: unknown) {
             const data = (err as { response?: { data?: unknown } } | null)?.response?.data;
-            setError(extractApiErrorMessage(data, 'Could not delete the account. Please try again or write to support@cracklabs.app.'));
+            setError(extractApiErrorMessage(data, 'Could not delete the account. Please try again or write to crackwith.ai@gmail.com.'));
             setBusy(false);
         }
     };

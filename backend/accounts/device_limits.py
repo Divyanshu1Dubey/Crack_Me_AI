@@ -95,10 +95,19 @@ def _is_valid_session_id(value):
     return bool(_SESSION_ID_PATTERN.match(value))
 
 
+# The cap of an account in settings.DEVICE_LIMIT_EXEMPT_EMAILS (the Google Play reviewer account): in practice none.
+EXEMPT_DEVICE_LIMIT = 1000
+
+
 def _device_limit_for(user) -> int:
-    """4 devices with an active plan, else 2 (accounts.utils.is_premium: Subscription rows)."""
+    """4 devices with an active plan, else 2 (accounts.utils.is_premium: Subscription rows); exempt accounts: no cap."""
+    from django.conf import settings
+
     from .utils import is_premium
 
+    email = (getattr(user, 'email', '') or '').strip().lower()
+    if email and email in getattr(settings, 'DEVICE_LIMIT_EXEMPT_EMAILS', ()):
+        return EXEMPT_DEVICE_LIMIT
     return SUBSCRIBED_DEVICE_LIMIT if is_premium(user) else FREE_DEVICE_LIMIT
 
 

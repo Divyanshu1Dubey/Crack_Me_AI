@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { LegalLayout, buildLegalMetadata } from '@/components/LegalLayout';
 import type { Metadata } from 'next';
 
@@ -92,6 +93,12 @@ export default function PrivacyPolicyPage() {
                 transcripts are retained for 12 months for quality and safety review, then anonymised for
                 research. You can request immediate deletion of all personal data — see Section 8.
             </p>
+            <p>
+                When you delete your account, your profile, study history, notes, flashcards, discussion posts, AI
+                tutor chats, sign-in links and devices are deleted at once. Payment and subscription records are kept,
+                as tax law requires, linked only to the closed, anonymous account; reports of errors in questions stay
+                without your name.
+            </p>
 
             <h2>7. Your Rights</h2>
             <p>Under GDPR, the India DPDP Act 2023, and analogous frameworks, you have the right to:</p>
@@ -105,9 +112,13 @@ export default function PrivacyPolicyPage() {
 
             <h2>8. How to Exercise Your Rights</h2>
             <p>
-                Email <a href="mailto:crackwith.ai@gmail.com">crackwith.ai@gmail.com</a> from the address
-                registered with your account. We respond within 30 days. For deletion, we will anonymise
-                your account and remove personal identifiers within 7 days.
+                You can delete your account yourself at any time in{' '}
+                <Link href="/settings">Settings → Delete account</Link>, on the website or in the CrackCMS app for
+                Android; <Link href="/account-deletion">Delete your account</Link> explains what is deleted and
+                what is kept. For any other request, or if you cannot sign in, email{' '}
+                <a href="mailto:crackwith.ai@gmail.com">crackwith.ai@gmail.com</a> from the address registered with
+                your account. We respond within 30 days. For deletion by email, we will anonymise your account and
+                remove personal identifiers within 7 days.
             </p>
 
             <h2>9. Children&apos;s Privacy</h2>

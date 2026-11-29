@@ -12,13 +12,14 @@ export const metadata: Metadata = {
     robots: { index: true, follow: true },
 };
 
-const SUPPORT_EMAIL = 'support@cracklabs.app';
+// The address the whole site uses (Footer, contact page, privacy policy); cracklabs.app receives no mail.
+const SUPPORT_EMAIL = 'crackwith.ai@gmail.com';
 
 const DELETED = [
     'Your name, email address, phone number and profile (college, state, study preferences, photo)',
     'Your answers, test attempts, scores, streaks, badges and progress',
     'Your notes, flashcards, bookmarks, mistake notebook and quests',
-    'Your discussion posts and votes, AI tutor chats and feedback messages',
+    'Your discussion posts, votes, reports and blocks, AI tutor chats and feedback messages',
     'Your sign-in links (Google), sessions and registered devices',
 ];
 
@@ -46,7 +47,7 @@ export default async function AccountDeletionPage({ searchParams }: { searchPara
                     </p>
                     <h1 className="mt-2 text-3xl font-black tracking-tight">Delete your {siteName} account</h1>
                     <p className="mt-3 text-muted-foreground">
-                        You can delete your account yourself at any time, on the website or in the app. Deleting it cannot be undone.
+                        You can delete your account yourself at any time, on the website or in the {siteName} app for Android. Deleting it cannot be undone.
                     </p>
                 </header>
 

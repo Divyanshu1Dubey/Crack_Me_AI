@@ -1,28 +1,24 @@
 'use client';
 
 /**
- * Inside the Google Play app (lib/playApp.ts)? The first page of an app session carries `?app=android` (or an
- * android-app:// referrer); the flag then lasts for the session (sessionStorage), so a later visit in the ordinary
- * browser is not treated as the app. `hidePurchases`: plans are not sold in the app (Google Play's payments policy).
+ * Inside the Google Play app (lib/playApp.ts)? The <head> boot script has usually marked <html> on the app's first
+ * page and remembers it for the session (sessionStorage), so a later visit in the ordinary browser is not the app.
+ * `hidePurchases`: nothing is sold in the app (Google Play's payments policy) unless NEXT_PUBLIC_PLAY_APP_PURCHASES=web.
  */
 import { useEffect, useState } from 'react';
-import { PLAY_APP_SESSION_KEY, openedByPlayApp, playAppSellsPlans } from '@/lib/playApp';
+import { isPlayAppDocument, playAppSellsPlans, rememberPlayApp } from '@/lib/playApp';
 
 export function usePlayApp(): { inPlayApp: boolean; hidePurchases: boolean } {
     const [inPlayApp, setInPlayApp] = useState(false);
 
     useEffect(() => {
-        let flagged = false;
+        let store: Storage | null = null;
         try {
-            flagged = sessionStorage.getItem(PLAY_APP_SESSION_KEY) === '1';
-            if (!flagged && openedByPlayApp(window.location.search, document.referrer)) {
-                sessionStorage.setItem(PLAY_APP_SESSION_KEY, '1');
-                flagged = true;
-            }
+            store = window.sessionStorage;
         } catch {
-            flagged = openedByPlayApp(window.location.search, document.referrer);
+            store = null;
         }
-        setInPlayApp(flagged);
+        setInPlayApp(isPlayAppDocument(document) || rememberPlayApp(store, window.location.search, document.referrer));
     }, []);
 
     return { inPlayApp, hidePurchases: inPlayApp && !playAppSellsPlans(process.env.NEXT_PUBLIC_PLAY_APP_PURCHASES) };

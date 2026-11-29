@@ -36,6 +36,7 @@ import {
   useGenerate,
 } from '@/components/QuestionComposer';
 import type { ComposerSubject, Difficulty } from '@/components/QuestionComposer';
+import { AiAnswerFeedback } from '@/components/ai/AiAnswerFeedback';
 import { isUnmeteredAi, useTokenWallet } from '@/hooks/useTokenWallet';
 import { useAuth } from '@/lib/auth';
 
@@ -197,6 +198,15 @@ export default function GeneratePage() {
                                 />
                             ))}
                         </div>
+
+                        {/* Rate or report the generated set (Google Play's AI-generated content policy). */}
+                        {gen.questions.length > 0 && !gen.generating && (
+                            <AiAnswerFeedback
+                                query="Question generator"
+                                response={gen.questions.map((q) => q.question_text).join('\n\n')}
+                                source="question_generator"
+                            />
+                        )}
 
                         {!gen.generating && gen.questions.length === 0 && !gen.errorBanner && (
                             <GenerateEmptyState count={count} trackMeta={trackMeta} />

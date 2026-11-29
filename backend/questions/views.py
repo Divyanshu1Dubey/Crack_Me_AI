@@ -25,12 +25,12 @@ from accounts.utils import is_premium as _is_premium
 from crack_cms.filters import BoundedSearchFilter
 from accounts.models_freemium import FreeShowcaseQuestion, question_bank
 from questions.exam_catalog import EXAMS, exam_for_user, exam_key
-from .models import Subject, Topic, Question, QuestionBookmark, QuestionFeedback, Discussion, DiscussionVote, Note, Flashcard, QuestionImportJob, QuestionExtractionItem, AdminAIPromptVersion, QuestionAIOperationLog, QuestionRevisionSnapshot, Announcement, ExamTrack, QuestionImage, QuestionSource, RecallSource, DuplicateCluster, DuplicateMember, RemovedQuestion, TopicNote, StudyTimeBreakdown, UserQuest, QuestStreak, compute_stem_hash
+from .models import Subject, Topic, Question, QuestionBookmark, QuestionFeedback, Discussion, DiscussionVote, DiscussionReport, UserBlock, Note, Flashcard, QuestionImportJob, QuestionExtractionItem, AdminAIPromptVersion, QuestionAIOperationLog, QuestionRevisionSnapshot, Announcement, ExamTrack, QuestionImage, QuestionSource, RecallSource, DuplicateCluster, DuplicateMember, RemovedQuestion, TopicNote, StudyTimeBreakdown, UserQuest, QuestStreak, compute_stem_hash
 from .serializers import (
     SubjectSerializer, TopicSerializer, AnnouncementSerializer, ExamTrackSerializer,
     QuestionListSerializer, QuestionAdminListSerializer, QuestionDetailSerializer,
     QuestionUploadSerializer, BookmarkSerializer,
-    QuestionFeedbackSerializer, DiscussionSerializer,
+    QuestionFeedbackSerializer, DiscussionSerializer, UserBlockSerializer,
     NoteSerializer, FlashcardSerializer, QuestionImportJobSerializer, QuestionExtractionItemSerializer,
     AdminAIPromptVersionSerializer, QuestionAIOperationLogSerializer, QuestionRevisionSnapshotSerializer,
     TopicNoteSerializer, StudyTimeBreakdownSerializer,
@@ -3756,17 +3756,29 @@ def _discussion_queryset(user):
     is not entitled to a question's answer -- a free account outside the
     free showcase, or any scholarship-challenge question -- sees only their
     own posts on it. Admins / staff and premium subscribers see everything.
+
+    Moderation (Google Play's user-generated content policy): posts by learners the viewer blocked are left out,
+    and hidden posts (reported by DISCUSSION_REPORT_HIDE_AT learners, or hidden by a moderator) are shown only to
+    their author and to staff. Reply counts follow the same rules.
     """
     from django.db.models import Prefetch
     queryset = Discussion.objects.all()
-    if not (_is_staff_user(user) or _is_premium(user)):
+    viewer_id = getattr(user, 'pk', None)
+    staff = _is_staff_user(user)
+    if not (staff or _is_premium(user)):
         queryset = queryset.filter(
             Q(Exists(free_showcase_rows().filter(question_id=OuterRef('question_id'))))
-            | Q(user_id=getattr(user, 'pk', None))
+            | Q(user_id=viewer_id)
         )
+    blocked_ids = UserBlock.objects.filter(blocker_id=viewer_id).values('blocked_id')
+    queryset = queryset.exclude(user_id__in=blocked_ids)
+    reply_filter = ~Q(replies__user_id__in=blocked_ids)
+    if not staff:
+        queryset = queryset.filter(Q(is_hidden=False) | Q(user_id=viewer_id))
+        reply_filter &= Q(replies__is_hidden=False) | Q(replies__user_id=viewer_id)
     return (
         queryset.select_related('user', 'question')
-        .annotate(reply_count_annotated=Count('replies', distinct=True))
+        .annotate(reply_count_annotated=Count('replies', filter=reply_filter, distinct=True))
         .prefetch_related(Prefetch(
             'votes', queryset=DiscussionVote.objects.filter(user=user), to_attr='viewer_votes',
         ))
@@ -3836,6 +3848,82 @@ class DiscussionDetailView(generics.RetrieveUpdateDestroyAPIView):
         if instance.user_id != self.request.user.id and not _is_staff_user(self.request.user):
             raise PermissionDenied('You can only delete your own posts.')
         instance.delete()
+
+
+#: Open reports from this many different learners hide a post until a moderator decides (Django admin).
+DISCUSSION_REPORT_HIDE_AT = 3
+
+
+class DiscussionReportView(generics.GenericAPIView):
+    """``POST /api/questions/discussions/<pk>/report/`` ``{reason, details?}``: report a post the learner can see
+    (Google Play's user-generated content policy). One report per learner and post (a repeat answers 200 with
+    ``already_reported``); DISCUSSION_REPORT_HIDE_AT open reports hide the post from everyone but its author and
+    staff until a moderator hides or keeps it in Django admin (Discussion reports). One's own post: 400."""
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request, pk):
+        reason = request.data.get('reason')
+        if reason not in dict(DiscussionReport.REASON_CHOICES):
+            return Response({'code': 'invalid_reason', 'error': 'Choose a reason for the report.'},
+                            status=status.HTTP_400_BAD_REQUEST)
+        details = str(request.data.get('details') or '').strip()[:1000]
+        discussion = _discussion_queryset(request.user).filter(pk=pk).first()
+        if discussion is None:
+            return Response({'error': 'Not found'}, status=status.HTTP_404_NOT_FOUND)
+        if discussion.user_id == request.user.pk:
+            return Response({'code': 'own_post', 'error': 'You cannot report your own post.'},
+                            status=status.HTTP_400_BAD_REQUEST)
+        with transaction.atomic():
+            _, created = DiscussionReport.objects.get_or_create(
+                discussion_id=discussion.pk, reporter=request.user, defaults={'reason': reason, 'details': details},
+            )
+            hidden = discussion.is_hidden
+            if created and not hidden:
+                open_reports = DiscussionReport.objects.filter(discussion_id=discussion.pk, status='open').count()
+                if open_reports >= DISCUSSION_REPORT_HIDE_AT:
+                    Discussion.objects.filter(pk=discussion.pk).update(is_hidden=True)
+                    hidden = True
+        logger.info('discussion report: discussion=%s reason=%s new=%s hidden=%s', discussion.pk, reason, created, hidden)
+        return Response({'reported': True, 'already_reported': not created, 'hidden': hidden},
+                        status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)
+
+
+class DiscussionBlockAuthorView(generics.GenericAPIView):
+    """``POST /api/questions/discussions/<pk>/block/``: stop seeing every post by this post's author (Google Play's
+    user-generated content policy). Oneself: 400. Settings lists and lifts blocks (``/blocked-users/``)."""
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request, pk):
+        discussion = _discussion_queryset(request.user).filter(pk=pk).first()
+        if discussion is None:
+            return Response({'error': 'Not found'}, status=status.HTTP_404_NOT_FOUND)
+        if discussion.user_id == request.user.pk:
+            return Response({'code': 'own_post', 'error': 'You cannot block yourself.'},
+                            status=status.HTTP_400_BAD_REQUEST)
+        _, created = UserBlock.objects.get_or_create(blocker=request.user, blocked_id=discussion.user_id)
+        return Response({'blocked': True, 'user': discussion.user_id},
+                        status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)
+
+
+class BlockedUsersView(generics.ListAPIView):
+    """``GET /api/questions/blocked-users/``: the learners this learner blocked, newest first (Settings)."""
+    serializer_class = UserBlockSerializer
+    permission_classes = [permissions.IsAuthenticated]
+    pagination_class = None
+
+    def get_queryset(self):
+        return UserBlock.objects.filter(blocker=self.request.user).select_related('blocked')
+
+
+class BlockedUserDetailView(generics.GenericAPIView):
+    """``DELETE /api/questions/blocked-users/<user_id>/``: unblock (204; 404 when that learner is not blocked)."""
+    permission_classes = [permissions.IsAuthenticated]
+
+    def delete(self, request, user_id):
+        deleted, _ = UserBlock.objects.filter(blocker=request.user, blocked_id=user_id).delete()
+        if not deleted:
+            return Response({'error': 'Not found'}, status=status.HTTP_404_NOT_FOUND)
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class DiscussionVoteView(generics.GenericAPIView):

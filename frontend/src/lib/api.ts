@@ -835,6 +835,9 @@ const AI_TIMEOUT = 120000;
 // `exam` (lib/examCatalog.ts key, e.g. 'neet_pg'): the exam the AI answers for; without it the
 // server uses the profile's target exam.
 export const aiAPI = {
+  // Helpful / Report on an AI answer (components/ai/AiAnswerFeedback.tsx; Django admin > AI feedback).
+  feedback: (data: { query: string; response_text: string; is_helpful: boolean; report_reason?: string; comments?: string }) =>
+    api.post('/ai/feedback/', data),
   askTutor: (data: { question: string; context?: string; exam?: string }) => api.post('/ai/tutor/', data, { timeout: AI_TIMEOUT }),
   generateMnemonic: (data: { topic: string; concept?: string; exam?: string }) => api.post('/ai/mnemonic/', data, { timeout: AI_TIMEOUT }),
   explain: (data: { concept: string; level?: string; exam?: string }) => api.post('/ai/explain/', data, { timeout: AI_TIMEOUT }),
@@ -916,6 +919,12 @@ export const discussionsAPI = {
   create: (data: { question: number; text: string; parent?: number }) => api.post('/questions/discussions/', data),
   replies: (id: number) => api.get(`/questions/discussions/${id}/replies/`),
   vote: (id: number, voteType: 'up' | 'down') => api.post(`/questions/discussions/${id}/vote/`, { vote_type: voteType }),
+  // Google Play's user-generated content policy: report a post, block its author, manage blocks (Settings).
+  report: (id: number, reason: string, details?: string) =>
+    api.post(`/questions/discussions/${id}/report/`, { reason, details }),
+  blockAuthor: (id: number) => api.post(`/questions/discussions/${id}/block/`),
+  blockedUsers: () => api.get('/questions/blocked-users/'),
+  unblock: (userId: number) => api.delete(`/questions/blocked-users/${userId}/`),
 };
 
 // Topic Notes API — PYQ explanation → revision notes pipeline

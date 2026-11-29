@@ -47,6 +47,7 @@ await sharp(Buffer.from(svg))
     .png()
     .toFile(path.join(OUT, 'feature-graphic-1024x500.png'));
 
-await sharp(readFileSync(ICON)).resize(512, 512).png().toFile(path.join(OUT, 'icon-512.png'));
+// Google Play: 32-bit PNG with alpha, 512 x 512, at most 1 MB.
+await sharp(readFileSync(ICON)).resize(512, 512).ensureAlpha().png().toFile(path.join(OUT, 'icon-512.png'));
 
 console.log(`Wrote ${path.relative(FRONTEND, OUT)}/feature-graphic-1024x500.png and icon-512.png`);

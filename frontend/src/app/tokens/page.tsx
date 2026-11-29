@@ -601,9 +601,9 @@ export default function TokensPage() {
                     </div>
                 )}
 
-                {/* Purchase Section */}
+                {/* Purchase Section (hidden in the Google Play app: lib/playApp.ts) */}
                 {!unmetered && (
-                    <div className="mb-8">
+                    <div data-sale className="mb-8">
                         <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
                             <ShoppingCart className="w-5 h-5" style={{ color: 'var(--accent-primary)' }} />
                             Buy More Tokens

@@ -5,7 +5,7 @@ from rest_framework import serializers
 from crack_cms.public_names import public_handle
 from .models import (
     Subject, Topic, Question, QuestionBookmark, QuestionFeedback,
-    Discussion, Note, Flashcard, QuestionImportJob,
+    Discussion, UserBlock, Note, Flashcard, QuestionImportJob,
     QuestionExtractionItem, AdminAIPromptVersion,
     QuestionAIOperationLog, QuestionRevisionSnapshot, Announcement, ExamTrack,
     TopicNote,
@@ -1142,11 +1142,13 @@ class DiscussionSerializer(serializers.ModelSerializer):
     username = PublicHandleField(source='user')
     reply_count = serializers.SerializerMethodField()
     user_vote = serializers.SerializerMethodField()
+    # The viewer's own post: the thread offers Report / Block only on other learners' posts.
+    is_own = serializers.SerializerMethodField()
 
     class Meta:
         model = Discussion
         fields = ['id', 'question', 'user', 'username', 'parent', 'text',
-                  'upvotes', 'downvotes', 'is_pinned', 'reply_count', 'user_vote',
+                  'upvotes', 'downvotes', 'is_pinned', 'reply_count', 'user_vote', 'is_own',
                   'created_at', 'updated_at']
         read_only_fields = ['id', 'user', 'username', 'upvotes', 'downvotes',
                             'is_pinned', 'created_at', 'updated_at']
@@ -1158,6 +1160,10 @@ class DiscussionSerializer(serializers.ModelSerializer):
         if parent is not None and question is not None and parent.question_id != question.id:
             raise serializers.ValidationError({'parent': 'A reply must belong to the same question as its parent.'})
         return attrs
+
+    def get_is_own(self, obj):
+        request = self.context.get('request')
+        return bool(request and request.user.is_authenticated and obj.user_id == request.user.pk)
 
     def get_reply_count(self, obj):
         # Annotated by the discussion list views (one query per page
@@ -1402,3 +1408,13 @@ class TopicNoteListSerializer(serializers.ModelSerializer):
 
     def get_created_by_username(self, obj):
         return handle_or_blank(obj.created_by) if obj.created_by_id else ''
+
+
+class UserBlockSerializer(serializers.ModelSerializer):
+    """A blocked learner as Settings lists it: the public handle only (null when it would come from the email)."""
+    handle = PublicHandleField(source='blocked')
+
+    class Meta:
+        model = UserBlock
+        fields = ['blocked', 'handle', 'created_at']
+        read_only_fields = fields

@@ -20,6 +20,7 @@
  */
 import { useEffect, useState } from 'react';
 import { consent } from '@/lib/consent';
+import { isPlayAppDocument } from '@/lib/playApp';
 
 type Kind = 'native' | 'skyscraper';
 
@@ -40,7 +41,8 @@ export default function PartnerAd({ kind, className }: { kind: Kind; className?:
     const [allowed, setAllowed] = useState(false);
 
     useEffect(() => {
-        if (!ENABLED) return;
+        // No ads inside the Google Play app (lib/playApp.ts): its store listing declares none.
+        if (!ENABLED || isPlayAppDocument(document)) return;
         setAllowed(consent.isAllowed('marketing'));
         return consent.onChange((state) => setAllowed(state.marketing === true));
     }, []);

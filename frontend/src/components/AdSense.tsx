@@ -21,6 +21,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { consent } from '@/lib/consent';
+import { isPlayAppDocument } from '@/lib/playApp';
 
 interface AdSenseProps {
     slot: 'in-content' | 'sidebar' | 'leaderboard';
@@ -53,7 +54,8 @@ export default function AdSense({ slot, className }: AdSenseProps) {
     const pushed = useRef(false);
 
     useEffect(() => {
-        if (!configured) return;
+        // No ads inside the Google Play app (lib/playApp.ts): its store listing declares none.
+        if (!configured || isPlayAppDocument(document)) return;
         setAllowed(consent.isAllowed('marketing'));
         return consent.onChange((state) => setAllowed(state.marketing === true));
     }, [configured]);

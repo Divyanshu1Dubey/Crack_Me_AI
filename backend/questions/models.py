@@ -685,6 +685,9 @@ class Discussion(models.Model):
     upvotes = models.IntegerField(default=0)
     downvotes = models.IntegerField(default=0)
     is_pinned = models.BooleanField(default=False)
+    # Hidden from everyone but its author and staff: reported by enough learners (views.DISCUSSION_REPORT_HIDE_AT)
+    # or hidden by a moderator (Django admin > Discussion reports). Google Play's user-generated content policy.
+    is_hidden = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -707,6 +710,52 @@ class DiscussionVote(models.Model):
 
     class Meta:
         unique_together = ['user', 'discussion']
+
+
+class DiscussionReport(models.Model):
+    """A learner's report of a discussion post (Google Play's user-generated content policy). One per learner and
+    post; enough open reports (views.DISCUSSION_REPORT_HIDE_AT) hide the post until a moderator hides or keeps it
+    in Django admin (Discussion reports)."""
+    REASON_CHOICES = [
+        ('spam', 'Spam or advertising'),
+        ('abuse', 'Harassment, hate or abuse'),
+        ('sexual_violent', 'Sexual or violent content'),
+        ('harmful_medical', 'Harmful or dangerous medical advice'),
+        ('other', 'Something else'),
+    ]
+    STATUS_CHOICES = [('open', 'Open'), ('removed', 'Post hidden'), ('kept', 'Post kept')]
+
+    discussion = models.ForeignKey(Discussion, on_delete=models.CASCADE, related_name='reports')
+    reporter = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='discussion_reports')
+    reason = models.CharField(max_length=20, choices=REASON_CHOICES)
+    details = models.TextField(blank=True)
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='open')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        constraints = [
+            models.UniqueConstraint(fields=['discussion', 'reporter'], name='discussion_report_once_per_reporter'),
+        ]
+        indexes = [models.Index(fields=['status', 'created_at'])]
+
+    def __str__(self):
+        return f"Report #{self.pk} ({self.reason}) on discussion {self.discussion_id}"
+
+
+class UserBlock(models.Model):
+    """A learner who no longer sees another learner's discussion posts (Google Play's user-generated content
+    policy). Settings lists and lifts blocks."""
+    blocker = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='blocks_made')
+    blocked = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='blocked_by')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        constraints = [models.UniqueConstraint(fields=['blocker', 'blocked'], name='user_block_once_per_pair')]
+
+    def __str__(self):
+        return f"{self.blocker_id} blocks {self.blocked_id}"
 
 
 class Note(models.Model):

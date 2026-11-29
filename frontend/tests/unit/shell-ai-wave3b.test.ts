@@ -96,8 +96,9 @@ test('UsageBanner: a rounded card like the header card, compact on phones', () =
   assert.doesNotMatch(src, /\bborder-b\b/);
   assert.doesNotMatch(src, /max-w-7xl|mx-auto/);
   assert.match(src, /className="flex items-center gap-2 px-3 py-2 text-sm sm:gap-3 sm:px-4"/);
-  // Phones keep the count and the Subscribe button; the second clause and icon wait for sm.
-  assert.equal(src.match(/<span className="hidden sm:inline"> /g)?.length, 2);
+  // Phones keep the count and the Subscribe button; the second clause and icon wait for sm. (data-sale: the
+  // upsell is hidden inside the Google Play app, lib/playApp.ts.)
+  assert.equal(src.match(/<span data-sale className="hidden sm:inline"> /g)?.length, 2);
   assert.match(src, /className="hidden shrink-0 sm:block"/);
   assert.match(src, /href="\/subscription"/);
   // Readable in both themes.
