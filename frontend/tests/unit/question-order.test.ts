@@ -38,6 +38,8 @@ test('the question bank sends the sort with every page and shows the choice', ()
     assert.equal((bank.match(/Object\.assign\(params, sortParams\(sortOrder\)\);/g) || []).length, 2);
     assert.match(bank, /bookmarkedOnly, sortOrder\]\);/);
     assert.match(bank, /aria-label="Sort questions"/);
+    // Past-year questions come first in the mix; the practice questions (year 0) are one click away.
+    assert.match(bank, /<option value="0">Practice \(not PYQ\)<\/option>/);
     assert.match(bank, /const accent = subjectAccent\(q\.subject_name\);/);
     assert.match(bank, /style=\{\{ borderLeftColor: accent, borderLeftWidth: 3 \}\}/);
     // Exam mode keeps the paper's own order: it never asks for the mix.

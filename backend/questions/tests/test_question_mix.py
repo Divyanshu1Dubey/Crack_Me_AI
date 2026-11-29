@@ -39,6 +39,12 @@ class QuestionMixTests(TestCase):
                     option_a='a', option_b='b', option_c='c', option_d='d', correct_answer='A', year=year,
                     subject=subject, paper=1 if subject.code == 'MIXMED' else 2, display_number=i + 1,
                 ) for i in range(12)])
+        # The bank's practice questions (year 0, "Expert Curated"), imported last.
+        Question.objects.bulk_create([Question(
+            exam_type='cms', exam_source='UPSC CMS', question_text=f'practice {i}', option_a='a', option_b='b',
+            option_c='c', option_d='d', correct_answer='A', year=0, subject=subjects[i % 2],
+        ) for i in range(30)])
+        cls.pyqs = Question.objects.filter(year__gt=0).count()
         cls.total = Question.objects.count()
         cls.member = User.objects.create_user(username='member', email='member@example.com', password='x')
         now = timezone.now()
@@ -73,6 +79,17 @@ class QuestionMixTests(TestCase):
                 break
         self.assertEqual(len(seen), self.total)
         self.assertEqual(len(set(seen)), self.total)
+
+    def test_past_year_questions_come_before_practice_questions(self):
+        years = []
+        for page in range(1, 20):
+            res = self.get(self.member, page_size=50, page=page, order='mixed')
+            years += [r['year'] for r in _rows(res)]
+            if not res.data.get('next'):
+                break
+        self.assertEqual(years.index(0), self.pyqs)          # every PYQ first...
+        self.assertTrue(all(y == 0 for y in years[self.pyqs:]))  # ...then the practice questions
+        self.assertEqual(len({r['year'] for r in _rows(self.get(self.member, page_size=20, year=0))}), 1)
 
     def test_an_explicit_ordering_wins(self):
         rows = _rows(self.get(self.member, page_size=20, order='mixed', ordering='-year,paper,display_number'))

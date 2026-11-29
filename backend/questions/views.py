@@ -855,9 +855,13 @@ class QuestionViewSet(viewsets.ModelViewSet):
                 (self.request.query_params.get('order') or '').strip().lower() == 'mixed'
                 and not self.request.query_params.get('ordering')
             ):
-                queryset = queryset.annotate(mix_rank=daily_mix_key()).order_by(
-                    *(['-is_showcase'] if free_user else []), 'mix_rank', 'id',
-                )
+                # Real past-year questions first (year > 0); the bank's practice questions (year 0, "Expert
+                # Curated") follow, also mixed. Live CMS bank, 2026-11-29: 4,311 PYQs and 3,611 practice questions,
+                # and a plain mix showed about two practice questions in every five cards.
+                queryset = queryset.annotate(
+                    mix_rank=daily_mix_key(),
+                    pyq_rank=Case(When(year__gt=0, then=Value(0)), default=Value(1), output_field=IntegerField()),
+                ).order_by(*(['-is_showcase'] if free_user else []), 'pyq_rank', 'mix_rank', 'id')
             if user and getattr(user, 'is_authenticated', False):
                 from django.db.models import BooleanField
                 from questions.models import QuestionAttempt

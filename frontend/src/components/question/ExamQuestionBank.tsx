@@ -1370,6 +1370,9 @@ function ExamQuestionBankInner({
                                     {years.map(y => (
                                         <option key={y} value={y}>{y}</option>
                                     ))}
+                                    {/* The bank's practice questions (year 0, "Expert Curated"): after every PYQ in
+                                        the mixed list, so one click away here. */}
+                                    <option value="0">Practice (not PYQ)</option>
                                 </select>
                                 <select
                                     aria-label="Sort questions"
@@ -1392,7 +1395,7 @@ function ExamQuestionBankInner({
                             </div>
                             {sortOrder === 'mixed' && !selectedYear && (
                                 <p className="text-[11px] text-muted-foreground">
-                                    A fresh mix of years and subjects every day. Pick a year, or sort by newest or oldest papers, to go through a paper in order.
+                                    Past-year questions first, in a fresh mix of years and subjects every day. Pick a year, or sort by newest or oldest papers, to go through a paper in order.
                                 </p>
                             )}
                             {metaRetryNeeded && (
