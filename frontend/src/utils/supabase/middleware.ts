@@ -6,6 +6,7 @@ import { isTokenAuthBuild, LOCAL_ADMIN_COOKIE, LOCAL_SESSION_COOKIE } from '@/li
 const PROTECTED_ROUTE_PREFIXES = [
   '/admin',
   '/dashboard',
+  '/welcome',
   '/questions',
   '/tests',
   '/analytics',

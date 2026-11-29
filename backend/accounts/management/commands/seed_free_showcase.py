@@ -1,8 +1,9 @@
 """Operational fallback for the freemium auto-seed (post_migrate signal).
 
 Production never needs this — ``accounts.signals`` runs after every
-``manage.py migrate`` and populates FreeShowcaseQuestion. This command
-remains for ops who want to:
+``manage.py migrate`` and populates FreeShowcaseQuestion: 10 questions per
+bank (UPSC CMS, NEET PG, INI-CET) and year. This command remains for ops
+who want to:
 
     * re-run with custom flags (``--per-year``, ``--dry-run``)
     * audit what would happen without touching the DB
@@ -15,10 +16,10 @@ retired). Everything is idempotent.
 """
 from django.core.management.base import BaseCommand
 
-from accounts.signals import ensure_freemium_seed
+from accounts.signals import SHOWCASE_PER_YEAR, ensure_freemium_seed, showcase_targets
 
 
-PER_YEAR_CAP = 10
+PER_YEAR_CAP = SHOWCASE_PER_YEAR
 
 
 class Command(BaseCommand):
@@ -32,7 +33,7 @@ class Command(BaseCommand):
             '--per-year',
             type=int,
             default=PER_YEAR_CAP,
-            help='Target showcase count per year (default: 10).',
+            help='Target showcase count per bank and year (default: 10).',
         )
         parser.add_argument(
             '--dry-run',
@@ -45,20 +46,15 @@ class Command(BaseCommand):
         if options['dry_run']:
             # Count what would be created without doing it.
             from accounts.models_freemium import FreeShowcaseQuestion
-            from questions.models import Question
-            years = list(
-                Question.objects.filter(is_active=True)
-                .values_list('year', flat=True).distinct().order_by('-year')
-            )
-            for year in years:
-                rows = FreeShowcaseQuestion.objects.filter(year=year)
+            for bank, year in showcase_targets():
+                rows = FreeShowcaseQuestion.objects.filter(exam_type=bank, year=year)
                 cur = rows.count()
                 locked = rows.filter(question__is_scholarship_eligible=True).count()
                 note = f' ({locked} scholarship question(s): shown as locked, replace them)' if locked else ''
-                self.stdout.write(f'  year={year}: {cur}/{options["per_year"]}{note}')
+                self.stdout.write(f'  {bank} year={year}: {cur}/{options["per_year"]}{note}')
             return
 
-        summary = ensure_freemium_seed()
+        summary = ensure_freemium_seed(per_year=options['per_year'])
         self.stdout.write(self.style.SUCCESS(
             f'Freemium auto-seed: {summary}'
         ))

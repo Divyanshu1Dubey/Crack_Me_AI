@@ -233,15 +233,28 @@ _MODE_BUILDERS: dict[str, Callable] = {
 }
 
 
-def build_queue(mode: str, user, params: dict | None = None) -> list[int]:
-    """Dispatch by mode. Unknown mode returns 20 random question ids."""
+def build_queue(mode: str, user, params: dict | None = None, *, bank: str | None = None) -> list[int]:
+    """Dispatch by mode. Unknown mode returns 20 random question ids.
+
+    ``bank`` (a Question.exam_type bank of questions/exam_catalog.py: 'cms', 'neet_pg', 'ini_cet') keeps the
+    queue to that bank's questions, by tests_engine's exam_scope_q rule (accounts.models_freemium.bank_q):
+    the pool of every mode is the bank, and the modes built from the student's history (wrong, bookmarked,
+    weak topics) keep only its questions. None = every bank.
+    """
     params = params or {}
+    qs = _qs_for_user(user)
+    if bank:
+        from accounts.models_freemium import bank_q
+        qs = qs.filter(bank_q(bank))
     builder = _MODE_BUILDERS.get(mode)
     if builder is None:
         LOG.warning("build_queue: unknown mode=%r — falling back to random", mode)
-        return _random(_qs_for_user(user), count=20)
-    qs = _qs_for_user(user)
-    return builder(qs, user, params) or []
+        return _random(qs, count=20)
+    ids = builder(qs, user, params) or []
+    if bank and ids:
+        in_bank = set(qs.filter(id__in=ids).values_list('id', flat=True))
+        ids = [qid for qid in ids if qid in in_bank]
+    return ids
 
 
 def list_modes() -> list[dict]:

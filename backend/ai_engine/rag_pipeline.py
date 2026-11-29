@@ -301,8 +301,9 @@ class RAGPipeline:
 
     # ─── RAG ANSWER ────────────────────────────────────────
 
-    def rag_answer(self, question: str, n_context: int = 5) -> dict:
-        """Answer using RAG with textbook context and citations."""
+    def rag_answer(self, question: str, n_context: int = 5, exam: Optional[str] = None) -> dict:
+        """Answer using RAG with textbook context and citations, for ``exam``
+        (a questions.exam_catalog key; None = UPSC CMS)."""
         context_chunks = self.search(question, n_results=n_context)
         if not context_chunks:
             # Friendly fallback surfaced to the student — the previous
@@ -330,7 +331,9 @@ class RAGPipeline:
                 "relevance": chunk.get("norm_score", 0.0),
             })
 
-        prompt = f"""You are a UPSC CMS exam preparation expert. Answer the following question using ONLY the provided textbook context. Be precise, exam-focused, and cite specific textbook references.
+        from ai_engine.services import rag_prompt_lines  # services imports this module lazily too
+        intro, system = rag_prompt_lines(exam)
+        prompt = f"""{intro} Answer the following question using ONLY the provided textbook context. Be precise, exam-focused, and cite specific textbook references.
 
 QUESTION: {question}
 
@@ -346,7 +349,7 @@ Provide:
 Answer in a structured, student-friendly format."""
 
         confidence = _confidence(context_chunks[0].get("norm_score", 0.0))
-        answer = None if ai_offline_mode() else self._generate_answer(prompt)
+        answer = None if ai_offline_mode() else self._generate_answer(prompt, system=system)
         if answer:
             return {
                 "answer": answer,
@@ -389,14 +392,20 @@ Answer in a structured, student-friendly format."""
 
     # ─── HELPERS ────────────────────────────────────────
 
-    def _generate_answer(self, prompt: str) -> Optional[str]:
+    def _generate_answer(self, prompt: str, system: Optional[str] = None) -> Optional[str]:
         """Generate answer using OmniRoute gateway first, then Gemini/Groq fallbacks.
+
+        ``system`` is the system message (default: the UPSC CMS one of
+        ``ai_engine.services.rag_prompt_lines``).
 
         Returns None when no model produced text (the caller falls back to an
         extractive answer instead of showing an operator message).
         """
         if ai_offline_mode():
             return None
+        if system is None:
+            from ai_engine.services import rag_prompt_lines
+            system = rag_prompt_lines()[1]
         self._init_ai_clients()
         # Try OmniRoute first (tries multiple models via gateway)
         if self._omniroute:
@@ -405,7 +414,7 @@ Answer in a structured, student-friendly format."""
                     response = self._omniroute.chat.completions.create(
                         model=model_name,
                         messages=[
-                            {"role": "system", "content": "You are a UPSC CMS medical exam expert."},
+                            {"role": "system", "content": system},
                             {"role": "user", "content": prompt}
                         ],
                         temperature=0.2,
@@ -436,7 +445,7 @@ Answer in a structured, student-friendly format."""
                 response = self._groq.chat.completions.create(
                     model="llama-3.3-70b-versatile",
                     messages=[
-                        {"role": "system", "content": "You are a UPSC CMS medical exam expert."},
+                        {"role": "system", "content": system},
                         {"role": "user", "content": prompt}
                     ],
                     temperature=0.2,

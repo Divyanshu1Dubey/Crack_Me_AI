@@ -23,6 +23,7 @@
 
 import { useCallback, useEffect, useReducer, useRef } from 'react';
 import { aiAPI } from '@/lib/api';
+import { useExamTrack } from '@/components/ExamTrackProvider';
 import { STANDARD_MAX_COUNT, isUpgradeRequired } from './limits';
 import type {
   AIExplanation,
@@ -139,6 +140,8 @@ export interface UseGenerateApi {
 }
 
 export function useGenerate(): UseGenerateApi {
+  // MCQs in the style of the student's exam (the server falls back to the profile's).
+  const { activeTrack } = useExamTrack();
   const [state, dispatch] = useReducer(reducer, INITIAL);
   const progressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -175,7 +178,7 @@ export function useGenerate(): UseGenerateApi {
     const controller = new AbortController();
     abortRef.current = controller;
     try {
-      const res = await aiAPI.generateQuestions(payload);
+      const res = await aiAPI.generateQuestions({ ...payload, exam: activeTrack });
       const rows = (res.data?.questions ?? []) as GeneratedQuestion[];
       const clean = rows.filter((q) => !q.error);
       if (clean.length === 0) {
@@ -217,7 +220,7 @@ export function useGenerate(): UseGenerateApi {
     } finally {
       abortRef.current = null;
     }
-  }, []);
+  }, [activeTrack]);
 
   // We need fresh state in pickAnswer without re-binding the consumer
   // callback every render. Use a ref:

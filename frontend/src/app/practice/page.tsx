@@ -58,6 +58,7 @@ import { Loader2, ChevronDown, ChevronUp, Filter, RefreshCw } from "lucide-react
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
 import { useRequireAuth } from "@/lib/hooks/useRequireAuth";
+import { useExamTrack } from "@/components/ExamTrackProvider";
 import DroppedByUpscBadge from "@/components/question/DroppedByUpscBadge";
 
 interface QRow {
@@ -121,6 +122,8 @@ function PracticeInner() {
     // Current `?id=` (this page keeps it in sync with the open question).
     const initialId = Number(params.get("id")) || null;
     const { user } = useAuth();
+    // The queue draws from the student's exam bank (FMGE and MBBS: NEET PG); the server falls back to the profile's.
+    const { activeTrack } = useExamTrack();
     // Practice endpoints (queue, state, attempts) require an account; send
     // logged-out visitors to /login?next=... instead of loading a queue
     // the API will refuse.
@@ -194,7 +197,7 @@ function PracticeInner() {
     );
 
     const buildParams = useCallback(() => {
-        const p: Record<string, string | number> = { mode, count };
+        const p: Record<string, string | number> = { mode, count, exam: activeTrack };
         if (modeSpec.scopes.includes("year") && year) p.year = year;
         if (modeSpec.scopes.includes("subject") && subjectId) p.subject_id = subjectId;
         if (modeSpec.scopes.includes("topic") && topicId) p.topic_id = topicId;
@@ -207,7 +210,7 @@ function PracticeInner() {
             if (aiOnly) p.has_ai_enrichment = "true";
         }
         return p;
-    }, [mode, count, year, subjectId, topicId, difficulty, imageOnly, aiOnly, modeSpec]);
+    }, [mode, count, year, subjectId, topicId, difficulty, imageOnly, aiOnly, modeSpec, activeTrack]);
 
     // Re-build queue when mode or filter scope changes (or on Retry).
     useEffect(() => {

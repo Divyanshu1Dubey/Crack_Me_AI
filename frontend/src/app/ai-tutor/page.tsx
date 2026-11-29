@@ -1,6 +1,6 @@
 /**
  * ai-tutor/page.tsx — AI Medical Tutor chat interface.
- * Real-time chat with Gemini/Groq AI for CMS exam preparation.
+ * Real-time chat with the AI tutor, answering for the student's exam (UPSC CMS, NEET PG, INI-CET, FMGE, MBBS, USMLE).
  * Features: suggested starter prompts, markdown-rendered responses,
  * chat history sidebar, auto-scroll to AI answer top, token consumption with 429 handling.
  */
@@ -17,6 +17,8 @@ import ReactMarkdown from 'react-markdown';
 import { decodeMojiB } from '@/lib/textCleanup';
 import { normalizeTutorMarkdown, tutorRehypePlugins, tutorRemarkPlugins } from '@/lib/tutorMarkdown';
 import RelatedFigures from '@/components/ai/RelatedFigures';
+import { useExamTrack } from '@/components/ExamTrackProvider';
+import { DEFAULT_EXAM, EXAMS, isExamKey, type ExamKey } from '@/lib/examCatalog';
 
 interface Message {
     role: 'user' | 'ai';
@@ -29,7 +31,8 @@ interface Message {
 
 /** Fields every AI Tutor call sends so the backend saves the turn to history
  *  (strings, so they fit every aiAPI payload type; the backend parses both). */
-type HistoryFields = { save_history: 'true'; chat_session_id?: string };
+// `exam`: the student's exam (lib/examCatalog.ts); the server frames the answer for it (it falls back to the profile's).
+type HistoryFields = { save_history: 'true'; chat_session_id?: string; exam: string };
 
 interface ChatSession {
     id: number;
@@ -168,6 +171,9 @@ function SafeUserText({ content }: { content: unknown }) {
 export default function AITutorPage() {
     const { ready } = useRequireAuth();
     const { user, refreshProfile } = useAuth();
+    const { activeTrack } = useExamTrack();
+    const examType: ExamKey = isExamKey(activeTrack) ? activeTrack : DEFAULT_EXAM;
+    const examName = EXAMS[examType].name;
     const [messages, setMessages] = useState<Message[]>([]);
     const [input, setInput] = useState('');
     const [loading, setLoading] = useState(false);
@@ -344,8 +350,8 @@ export default function AITutorPage() {
         // The backend saves both turns of every answered message to the
         // user's chat history (and returns the session id to continue in).
         const history: HistoryFields = currentSessionId
-            ? { save_history: 'true', chat_session_id: String(currentSessionId) }
-            : { save_history: 'true' };
+            ? { save_history: 'true', chat_session_id: String(currentSessionId), exam: examType }
+            : { save_history: 'true', exam: examType };
         try {
             let response: string;
             let citations: Message['citations'] = undefined;
@@ -486,7 +492,7 @@ export default function AITutorPage() {
         { key: 'mnemonic' as const, label: 'Mnemonic', icon: Sparkles, color: '#d97706', desc: 'Generate memory tricks' },
         { key: 'explain' as const, label: 'Explain', icon: BookOpen, color: '#0284c7', desc: 'Concept from basics' },
         { key: 'textbook' as const, label: 'Textbook Search', icon: Search, color: '#0f766e', desc: 'Search standard textbooks via RAG' },
-        { key: 'analyze' as const, label: 'Analyze Q', icon: FileText, color: '#0369a1', desc: 'Analyze a CMS question' },
+        { key: 'analyze' as const, label: 'Analyze Q', icon: FileText, color: '#0369a1', desc: `Analyze a ${examName} question` },
     ];
 
     const suggestions: Record<string, string[]> = {
@@ -511,7 +517,7 @@ export default function AITutorPage() {
             'Ghai Pediatrics on neonatal jaundice management',
         ],
         analyze: [
-            'Paste a CMS MCQ here to get full concept analysis',
+            `Paste a ${examName} MCQ here to get full concept analysis`,
             'Which drug is used in malignant hyperthermia?',
         ],
     };
@@ -802,7 +808,7 @@ export default function AITutorPage() {
                                 mode === 'mnemonic' ? 'Enter a topic for mnemonic...' :
                                     mode === 'explain' ? 'Enter a concept to explain...' :
                                         mode === 'textbook' ? 'Search textbooks (Harrison, Ghai, Park, Nelson)...' :
-                                            'Paste a CMS question to analyze...'
+                                            `Paste a ${examName} question to analyze...`
                         }
                         value={input}
                         onChange={e => setInput(e.target.value)}

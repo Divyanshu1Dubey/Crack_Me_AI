@@ -85,11 +85,18 @@ class AdminAuditLogAdmin(admin.ModelAdmin):
 
 @admin.register(FreeShowcaseQuestion)
 class FreeShowcaseQuestionAdmin(admin.ModelAdmin):
-    list_display = ('year', 'position', 'question')
-    list_filter = ('year',)
-    ordering = ('year', 'position')
+    """Free questions: 10 per bank (UPSC CMS, NEET PG, INI-CET) and year.
+
+    The bank follows the chosen question (FreeShowcaseQuestion.clean), so it is
+    read-only here. After a migrate the auto-fill (accounts.signals) only tops
+    up banks and years with fewer than 10 rows; it never changes a row.
+    """
+    list_display = ('exam_type', 'year', 'position', 'question')
+    list_filter = ('exam_type', 'year')
+    ordering = ('exam_type', 'year', 'position')
     search_fields = ('question__question_text',)
     raw_id_fields = ('question',)
+    readonly_fields = ('exam_type',)
 
 
 # ── Django-native sign-in (AUTH_PROVIDER=django) ───────────────────────

@@ -28,6 +28,7 @@ import { Separator } from '@/components/ui/separator';
 import BrandMark from '@/components/BrandMark';
 import CustomIcon from '@/components/CustomIcon';
 import { useExamTrack } from '@/components/ExamTrackProvider';
+import { EXAM_LABELS } from '@/lib/appShellRoutes';
 import { decodeMojiB } from '@/lib/textCleanup';
 import { useSidebar } from '@/context/SidebarContext';
 import { usePaywall } from '@/lib/paywall/paywallContext';
@@ -44,13 +45,7 @@ const ThemeToggle = dynamic(() => import('@/components/ThemeToggle'), {
 // Customise, stored per user on the server). Hidden links stay reachable in
 // the "More" group below. The Admin group (ADMIN_LINKS) is not customisable.
 
-const TRACK_LABEL: Record<string, string> = {
-    cms: 'UPSC CMS',
-    neet_pg: 'NEET PG',
-    usmle: 'USMLE',
-    fmge: 'FMGE',
-    ini_cet: 'INI-CET',
-};
+const TRACK_LABEL: Record<string, string> = EXAM_LABELS;
 
 /** Keep the current page's link visible: on a 900px-tall screen the
  *  Account and Admin groups sit below the fold, so on /trends or /admin

@@ -59,7 +59,7 @@ export default function Footer() {
             links: [
                 { label: 'Question Bank', href: '/questions' },
                 { label: 'Mock Tests', href: '/tests' },
-                { label: 'CMS Simulator', href: '/simulator' },
+                { label: 'Exam Simulator', href: '/simulator' },
                 { label: 'AI Tutor', href: '/ai-tutor' },
                 { label: 'AI Question Generator', href: '/generate' },
                 { label: 'AI Study Plan', href: '/roadmap' },

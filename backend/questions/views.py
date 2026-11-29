@@ -23,7 +23,8 @@ from django.db.models.functions import Greatest
 from accounts.permissions import IsControlTowerAdmin
 from accounts.utils import is_premium as _is_premium
 from crack_cms.filters import BoundedSearchFilter
-from accounts.models_freemium import FreeShowcaseQuestion
+from accounts.models_freemium import FreeShowcaseQuestion, question_bank
+from questions.exam_catalog import EXAMS, exam_for_user, exam_key
 from .models import Subject, Topic, Question, QuestionBookmark, QuestionFeedback, Discussion, DiscussionVote, Note, Flashcard, QuestionImportJob, QuestionExtractionItem, AdminAIPromptVersion, QuestionAIOperationLog, QuestionRevisionSnapshot, Announcement, ExamTrack, QuestionImage, QuestionSource, RecallSource, DuplicateCluster, DuplicateMember, RemovedQuestion, TopicNote, StudyTimeBreakdown, UserQuest, QuestStreak, compute_stem_hash
 from .serializers import (
     SubjectSerializer, TopicSerializer, AnnouncementSerializer, ExamTrackSerializer,
@@ -1409,8 +1410,14 @@ class QuestionViewSet(viewsets.ModelViewSet):
             if v:
                 params[k] = v
 
+        # The student's bank: an ``exam`` key or label, else the profile's target exam (FMGE and MBBS
+        # practise from the NEET PG bank; USMLE has none and keeps every bank). This page used to mix
+        # every bank for everyone.
+        requested_exam = exam_key(request.query_params.get("exam"), default=None)
+        bank = (EXAMS[requested_exam] if requested_exam else exam_for_user(request.user)).bank
+
         try:
-            ids = _practice_modes.build_queue(mode, request.user, params)
+            ids = _practice_modes.build_queue(mode, request.user, params, bank=bank)
         except Exception:
             # Never 500 the practice page on a queue-builder bug; the
             # logged exception still reaches error monitoring.
@@ -1427,6 +1434,8 @@ class QuestionViewSet(viewsets.ModelViewSet):
             and not _is_staff_user(user)
             and not _is_premium(user)
         )
+        # The free questions of the student's bank (FreeShowcaseQuestion.exam_type); every bank's without one.
+        bank_showcase = free_showcase_rows().filter(exam_type=bank) if bank else free_showcase_rows()
         if is_free_user and ids:
             showcase_ids = set(
                 free_showcase_rows().filter(
@@ -1436,10 +1445,11 @@ class QuestionViewSet(viewsets.ModelViewSet):
             ids = [qid for qid in ids if qid in showcase_ids]
             if len(ids) == 0:
                 # Graceful fallback: return first 3 showcase questions
-                # so the free user sees SOMETHING even if no showcase
-                # matches the selected mode/filters.
+                # of the student's bank so the free user sees SOMETHING
+                # even if no showcase matches the selected mode/filters
+                # (it used to be any bank's: UPSC CMS for a NEET PG student).
                 ids = list(
-                    free_showcase_rows().filter(question__is_active=True).order_by('year', 'position')
+                    bank_showcase.filter(question__is_active=True).order_by('year', 'position')
                     .values_list('question_id', flat=True)[:3]
                 )
 
@@ -1448,7 +1458,7 @@ class QuestionViewSet(viewsets.ModelViewSet):
             "count": len(ids),
             "question_ids": ids,
             "freemium": is_free_user,
-            "showcase_count": free_showcase_rows().count() if is_free_user else 0,
+            "showcase_count": bank_showcase.count() if is_free_user else 0,
         })
 
     # Per-question AI text (why correct / why the distractors fail / clinical
@@ -3009,7 +3019,8 @@ class QuestionViewSet(viewsets.ModelViewSet):
         # "activated" but never used by any AI call.
         active_prompt = AdminAIPromptVersion.objects.filter(is_active=True).first()
         try:
-            service = AIService()
+            # The question's own exam (older NEET PG rows saved as exam_type 'cms' included).
+            service = AIService(exam=question_bank(question) or question.exam_type or None)
             options = {
                 'A': question.option_a or '',
                 'B': question.option_b or '',
@@ -4139,7 +4150,8 @@ class ChatAssistantView(APIView):
         from ai_engine import services as ai_services
         unavailable_error = getattr(ai_services, 'AIUnavailable', None)
         try:
-            service = ai_services.AIService()
+            # The student's exam (the request's ``exam``, else the profile's), as on the AI Tutor page.
+            service = ai_services.AIService(exam=ai_views._request_exam(request))
             reply = service.ask_tutor(message, context_str)
         except Exception as e:
             refund()

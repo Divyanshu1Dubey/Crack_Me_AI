@@ -1,13 +1,22 @@
 """Freemium post-migrate signal handlers — make deployment zero-touch.
 
-After `manage.py migrate`, this module ensures that every year that has any
-active ``Question`` rows has 10 ``FreeShowcaseQuestion`` rows. Existing rows
-are preserved so admin curation is not overwritten. Missing slots are filled
-by deterministic pick (lowest-id active question not already in the
-showcase). Scholarship-challenge questions (``is_scholarship_eligible``) are
-never picked: they are never free content (questions.views.free_showcase_rows
-skips them), so a showcase row pointing at one only shows as locked. Existing
-rows like that are reported with a warning so an admin can replace them.
+After `manage.py migrate`, this module ensures that every question bank
+(UPSC CMS, NEET PG, INI-CET: ``models_freemium.SHOWCASE_BANKS``) and year
+that has active ``Question`` rows has 10 ``FreeShowcaseQuestion`` rows of
+that bank, so a free NEET PG or INI-CET student finds free questions in
+their own bank. (The fill used to take a year's 10 from any exam, so a
+year's free questions were usually UPSC CMS ones.) A bank's questions
+follow ``models_freemium.bank_q``: older NEET PG / INI-CET imports saved
+with exam_type 'cms' count for their real exam, the rule of
+tests_engine.views.exam_scope_q. Existing rows are preserved so admin
+curation is not overwritten: they are never changed or removed, and new
+rows take the positions the bank and year do not use yet. Missing slots
+are filled by deterministic pick (lowest-id active question of the bank
+and year not already in the showcase). Scholarship-challenge questions
+(``is_scholarship_eligible``) are never picked: they are never free
+content (questions.views.free_showcase_rows skips them), so a showcase row
+pointing at one only shows as locked. Existing rows like that are reported
+with a warning so an admin can replace them.
 
 (Free preview TESTS are no longer seeded: ``Test.is_free_preview`` is retired
 and the test start gate ignores it -- AN-27.)
@@ -26,18 +35,23 @@ place (``renewal_reminders_post_migrate``, ACC-20).
 """
 from __future__ import annotations
 
+import itertools
 import logging
 import sys
+from collections import defaultdict
 
 from django.apps import apps
 from django.db import transaction
+from django.db.models import Count
 from django.db.models.signals import post_migrate
 from django.dispatch import receiver
+
+from .models_freemium import SHOWCASE_BANKS, bank_q
 
 logger = logging.getLogger(__name__)
 
 
-SHOWCASE_PER_YEAR = 10  # Free users see this many PYQ per year.
+SHOWCASE_PER_YEAR = 10  # Free users see this many PYQ per bank and year.
 
 
 def _running_tests() -> bool:
@@ -50,81 +64,127 @@ def _app_label(model) -> str:
     return model._meta.app_label
 
 
-def ensure_showcase_for_year(year: int, per_year: int = SHOWCASE_PER_YEAR) -> int:
-    """Fill missing FreeShowcaseQuestion slots for one year. Returns rows created.
+def _warn_about_scholarship_rows(year: int | None = None) -> None:
+    """Log the showcase rows that point at a scholarship-challenge question (one query)."""
+    FreeShowcaseQuestion = apps.get_model('accounts', 'FreeShowcaseQuestion')
+    rows = FreeShowcaseQuestion.objects.filter(question__is_scholarship_eligible=True)
+    if year is not None:
+        rows = rows.filter(year=year)
+    locked = defaultdict(list)
+    for exam_type, row_year, question_id in rows.values_list('exam_type', 'year', 'question_id'):
+        locked[(exam_type, row_year)].append(question_id)
+    for (exam_type, row_year), question_ids in sorted(locked.items()):
+        logger.warning(
+            'Free showcase %s %s holds scholarship-challenge question(s) %s; they are never shown '
+            'as free. Replace them in Django admin (Free showcase questions).',
+            exam_type or 'no-bank', row_year, sorted(question_ids),
+        )
 
-    Safe to call inside a transaction. Existing rows are preserved.
+
+def showcase_targets() -> list[tuple[str, int]]:
+    """The (bank, year) pairs that have active questions, bank by bank (one query per bank)."""
+    Question = apps.get_model('questions', 'Question')
+    targets = []
+    for bank in SHOWCASE_BANKS:
+        years = (
+            Question.objects.filter(bank_q(bank), is_active=True)
+            .values_list('year', flat=True).distinct().order_by('year')
+        )
+        targets.extend((bank, year) for year in years)
+    return targets
+
+
+def ensure_showcase(exam_type: str, year: int, per_year: int = SHOWCASE_PER_YEAR) -> int:
+    """Fill the missing FreeShowcaseQuestion slots of one bank and year. Returns rows created.
+
+    Safe to call inside a transaction. Existing rows are preserved: new rows
+    take the lowest positions the bank and year do not use yet. Candidates are
+    the bank's active questions of that year (``bank_q``), lowest id first,
+    that are in no showcase row yet (a question is free content once).
     Scholarship-challenge questions are never added (see module docstring).
     """
     FreeShowcaseQuestion = apps.get_model('accounts', 'FreeShowcaseQuestion')
     Question = apps.get_model('questions', 'Question')
 
-    locked_rows = list(
+    taken = set(
         FreeShowcaseQuestion.objects
-        .filter(year=year, question__is_scholarship_eligible=True)
-        .values_list('question_id', flat=True)
+        .filter(exam_type=exam_type, year=year)
+        .values_list('position', flat=True)
     )
-    if locked_rows:
-        logger.warning(
-            'Free showcase %s holds scholarship-challenge question(s) %s; they are never shown '
-            'as free. Replace them in Django admin (Free showcase questions).',
-            year, sorted(locked_rows),
-        )
-
-    existing_count = FreeShowcaseQuestion.objects.filter(year=year).count()
-    if existing_count >= per_year:
+    needed = per_year - len(taken)
+    if needed <= 0:
         return 0
 
-    existing_qids = set(
-        FreeShowcaseQuestion.objects
-        .filter(year=year)
-        .values_list('question_id', flat=True)
-    )
-    needed = per_year - existing_count
     candidate_ids = list(
         Question.objects
-        .filter(year=year, is_active=True, is_scholarship_eligible=False)
-        .exclude(id__in=existing_qids)
+        .filter(bank_q(exam_type), year=year, is_active=True, is_scholarship_eligible=False)
+        .exclude(id__in=FreeShowcaseQuestion.objects.values('question_id'))
         .order_by('id')
         .values_list('id', flat=True)[:needed]
     )
 
+    free_positions = (position for position in itertools.count() if position not in taken)
     created = 0
-    for offset, qid in enumerate(candidate_ids):
+    for qid in candidate_ids:
+        position = next(free_positions)
         try:
             with transaction.atomic():
                 FreeShowcaseQuestion.objects.create(
                     question_id=qid,
+                    exam_type=exam_type,
                     year=year,
-                    position=existing_count + offset,
+                    position=position,
                 )
                 created += 1
         except Exception as exc:  # noqa: BLE001 — one bad row must not abort others
-            logger.warning('ensure_showcase_for_year(%s): row %s skipped (%s)', year, qid, exc)
+            logger.warning('ensure_showcase(%s, %s): row %s skipped (%s)', exam_type, year, qid, exc)
     return created
 
 
-def ensure_freemium_seed():
-    """Run the freemium auto-bootstrap (showcase per year). Idempotent and safe to re-run.
+def ensure_showcase_for_year(year: int, per_year: int = SHOWCASE_PER_YEAR) -> int:
+    """Fill the missing FreeShowcaseQuestion slots of every bank for one year. Returns rows created.
+
+    Safe to call inside a transaction. Existing rows are preserved.
+    Scholarship-challenge questions are never added (see module docstring).
+    """
+    _warn_about_scholarship_rows(year)
+    return sum(ensure_showcase(bank, year, per_year) for bank in SHOWCASE_BANKS)
+
+
+def ensure_freemium_seed(per_year: int = SHOWCASE_PER_YEAR):
+    """Run the freemium auto-bootstrap (showcase per bank and year). Idempotent and safe to re-run.
+
+    Cheap when nothing is missing (every deploy runs it, twice): one query per
+    bank for its years, one count of the existing rows, one for the warning
+    about scholarship rows; only incomplete banks and years are filled.
 
     Returns a summary dict for logging/metrics. Never raises.
     """
     if _running_tests():
         return {'skipped': 'test-run'}
     try:
-        Question = apps.get_model('questions', 'Question')
-        years = list(
-            Question.objects.filter(is_active=True)
-            .values_list('year', flat=True)
-            .distinct()
-        )
-        showcase_created = 0
-        for year in years:
-            showcase_created += ensure_showcase_for_year(year)
+        FreeShowcaseQuestion = apps.get_model('accounts', 'FreeShowcaseQuestion')
+        _warn_about_scholarship_rows()
+        filled = {
+            (row['exam_type'], row['year']): row['rows']
+            for row in FreeShowcaseQuestion.objects.order_by()
+            .values('exam_type', 'year').annotate(rows=Count('id'))
+        }
+        targets = showcase_targets()
+        created_by_bank = {}
+        for bank, year in targets:
+            if filled.get((bank, year), 0) >= per_year:
+                continue
+            created = ensure_showcase(bank, year, per_year)
+            if created:
+                created_by_bank[bank] = created_by_bank.get(bank, 0) + created
 
+        showcase_created = sum(created_by_bank.values())
         summary = {
             'showcase_created': showcase_created,
-            'years_processed': len(years),
+            'created_by_bank': created_by_bank,
+            'years_processed': len({year for _, year in targets}),
+            'bank_years_processed': len(targets),
         }
         if showcase_created:
             logger.info('Freemium auto-seed: %s', summary)

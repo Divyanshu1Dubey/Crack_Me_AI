@@ -259,8 +259,9 @@ class SQLiteRAGPipeline:
 
     # ─── RAG ANSWER ────────────────────────────────────────
 
-    def rag_answer(self, question: str, n_context: int = 5) -> dict:
-        """Answer using RAG with retrieved context."""
+    def rag_answer(self, question: str, n_context: int = 5, exam: Optional[str] = None) -> dict:
+        """Answer using RAG with retrieved context, for ``exam`` (a
+        questions.exam_catalog key; None = UPSC CMS)."""
         context_chunks = self.search(question, n_results=n_context)
 
         if not context_chunks:
@@ -282,7 +283,9 @@ class SQLiteRAGPipeline:
                 "relevance": chunk["score"],
             })
 
-        prompt = f"""You are a UPSC CMS exam preparation expert. Answer the following question using ONLY the provided textbook context.
+        from ai_engine.services import rag_prompt_lines
+        intro, system = rag_prompt_lines(exam)
+        prompt = f"""{intro} Answer the following question using ONLY the provided textbook context.
 
 QUESTION: {question}
 
@@ -297,7 +300,7 @@ Provide:
 
 Be precise and exam-focused."""
 
-        answer = self._generate_answer(prompt)
+        answer = self._generate_answer(prompt, system=system)
 
         return {
             "answer": answer,
@@ -317,8 +320,14 @@ Be precise and exam-focused."""
 
     # ─── HELPERS ────────────────────────────────────────
 
-    def _generate_answer(self, prompt: str) -> str:
-        """Generate answer using OmniRoute gateway first, then Gemini/Groq fallbacks."""
+    def _generate_answer(self, prompt: str, system: Optional[str] = None) -> str:
+        """Generate answer using OmniRoute gateway first, then Gemini/Groq fallbacks.
+
+        ``system`` is the system message (default: the UPSC CMS one of
+        ``ai_engine.services.rag_prompt_lines``)."""
+        if system is None:
+            from ai_engine.services import rag_prompt_lines
+            system = rag_prompt_lines()[1]
         # Try OmniRoute first (tries multiple models via gateway)
         if hasattr(self, '_omniroute') and self._omniroute:
             for model_name in ["auto/fast", "auto/best-chat", "auto/best-reasoning", "openai/gpt-4o-mini"]:
@@ -326,7 +335,7 @@ Be precise and exam-focused."""
                     response = self._omniroute.chat.completions.create(
                         model=model_name,
                         messages=[
-                            {"role": "system", "content": "You are a UPSC CMS medical exam expert."},
+                            {"role": "system", "content": system},
                             {"role": "user", "content": prompt}
                         ],
                         temperature=0.2,
@@ -357,7 +366,7 @@ Be precise and exam-focused."""
                 response = self._groq.chat.completions.create(
                     model="llama-3.3-70b-versatile",
                     messages=[
-                        {"role": "system", "content": "You are a UPSC CMS medical exam expert."},
+                        {"role": "system", "content": system},
                         {"role": "user", "content": prompt}
                     ],
                     temperature=0.2,

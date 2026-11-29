@@ -65,7 +65,8 @@ export default function RegisterPage() {
                 setConfirmationSentTo(form.email.trim());
                 return;
             }
-            navigateAfterAuthChange('/dashboard');
+            // New accounts choose their exam first (app/welcome).
+            navigateAfterAuthChange('/welcome');
         } catch (err: unknown) {
             if (err instanceof AuthApiError) {
                 // Django-native sign-up: {detail, code} (invalid_email,
@@ -103,7 +104,7 @@ export default function RegisterPage() {
         try {
             const signedIn = await googleLogin(credential);
             const isAdmin = signedIn?.is_admin === true || (signedIn?.role || '').toLowerCase() === 'admin';
-            navigateAfterAuthChange(isAdmin ? '/admin' : '/dashboard');
+            navigateAfterAuthChange(isAdmin ? '/admin' : '/welcome');
         } catch (err: unknown) {
             const code = err instanceof AuthApiError ? err.code || '' : '';
             setErrorCode(code);

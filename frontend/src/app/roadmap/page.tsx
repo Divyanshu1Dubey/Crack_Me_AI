@@ -17,6 +17,8 @@ import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { AiMarkdown } from '@/components/ai/AiMarkdown';
 import { plainInline, splitMarkdownSections } from '@/lib/aiMarkdown';
+import { useExamTrack } from '@/components/ExamTrackProvider';
+import { DEFAULT_EXAM, EXAMS, isExamKey, type ExamKey } from '@/lib/examCatalog';
 
 /**
  * Body text of the AI study plan / high-yield cards (rendered as markdown by AiMarkdown). Table cells
@@ -198,6 +200,10 @@ const sectionColors: Record<string, { bg: string; border: string; text: string; 
 
 export default function RoadmapPage() {
     const { ready } = useRequireAuth();
+    // The plan and the high-yield list are for the student's exam (the server falls back to the profile's).
+    const { activeTrack } = useExamTrack();
+    const examType: ExamKey = isExamKey(activeTrack) ? activeTrack : DEFAULT_EXAM;
+    const examName = EXAMS[examType].name;
     const [studyPlan, setStudyPlan] = useState('');
     const [highYield, setHighYield] = useState('');
     const [planError, setPlanError] = useState<string | null>(null);
@@ -227,6 +233,7 @@ export default function RoadmapPage() {
             const res = await aiAPI.getStudyPlan({
                 weak_topics: weakTopics,
                 days_remaining: daysRemaining,
+                exam: examType,
             });
             setStudyPlan(typeof res.data?.study_plan === 'string' ? res.data.study_plan : '');
         } catch (err) {
@@ -240,7 +247,7 @@ export default function RoadmapPage() {
         setLoading(true);
         setHighYieldError(null);
         try {
-            const res = await aiAPI.getHighYieldTopics();
+            const res = await aiAPI.getHighYieldTopics({ exam: examType });
             setHighYield(typeof res.data?.predictions === 'string' ? res.data.predictions : '');
         } catch (err) {
             setHighYieldError(aiErrorMessage(err, 'analyze PYQ trends'));
@@ -344,7 +351,7 @@ export default function RoadmapPage() {
                         <div>
                             <h1 className="text-2xl font-bold text-foreground">Study Roadmap</h1>
                             <p className="text-sm text-muted-foreground">
-                                AI-powered personalized study plan for UPSC CMS
+                                AI-powered personalized study plan for {examName}
                             </p>
                         </div>
                     </div>
@@ -574,7 +581,7 @@ export default function RoadmapPage() {
                                 <div className="space-y-4">
                                     <div className="flex items-center gap-2">
                                         <TrendingUp className="w-5 h-5 text-amber-500" />
-                                        <h2 className="text-lg font-semibold text-foreground">High Yield Topics for UPSC CMS</h2>
+                                        <h2 className="text-lg font-semibold text-foreground">High Yield Topics for {examName}</h2>
                                         <Badge variant="outline" className="ml-auto bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400">
                                             {parsedHighYield.reduce((acc, s) => acc + s.topics.length, 0)} Topics Identified
                                         </Badge>

@@ -13,6 +13,9 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { LockedBadge } from '@/components/paywall/LockedBadge';
 import { usePaywall } from '@/lib/paywall/paywallContext';
 import { useAuth } from '@/lib/auth';
+import { useExamTrack } from '@/components/ExamTrackProvider';
+import { DEFAULT_EXAM, EXAMS, isExamKey, mockCardsFor, type ExamKey } from '@/lib/examCatalog';
+import Link from 'next/link';
 
 interface TestItem {
     id: number;
@@ -56,7 +59,55 @@ const TEST_TYPE_LABELS: Record<string, string> = {
     pyq_year: 'PYQ',
     weak: 'Weak areas',
     adaptive: 'Adaptive',
+    full_mock: 'Full mock',
 };
+
+interface QuickTest {
+    key: string;
+    type: string;
+    part?: number;
+    label: string;
+    desc: string;
+    icon: typeof FileText;
+    color: string;
+    bg: string;
+    // Longer than a free test (20 questions): Premium.
+    mock?: boolean;
+}
+
+const MOCK_STYLES = [
+    { color: 'text-indigo-600 dark:text-indigo-400', bg: 'bg-indigo-50 dark:bg-indigo-500/10' },
+    { color: 'text-pink-600 dark:text-pink-400', bg: 'bg-pink-50 dark:bg-pink-500/10' },
+];
+
+/**
+ * The generate cards for one exam: quick tests from its bank, then its full mocks in the official pattern
+ * (lib/examCatalog.ts mockCardsFor; the server builds them, tests_engine full_mock). UPSC CMS keeps its two paper mocks.
+ */
+function quickTestsFor(examKey: ExamKey): QuickTest[] {
+    const quick: QuickTest[] = [
+        { key: 'daily', type: 'daily', label: 'Daily Quick Test', desc: '20 questions, mixed subjects', icon: Sparkles, color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-50 dark:bg-amber-500/10' },
+        { key: 'mixed', type: 'mixed', label: 'Mixed Practice', desc: 'Questions from all subjects', icon: Target, color: 'text-violet-600 dark:text-violet-400', bg: 'bg-violet-50 dark:bg-violet-500/10' },
+    ];
+    if (examKey === 'cms') {
+        return [
+            ...quick,
+            { key: 'paper1', type: 'paper1', label: 'Paper 1 Mock', desc: 'Medicine + Pediatrics (120 Qs)', icon: FileText, mock: true, ...MOCK_STYLES[0] },
+            { key: 'paper2', type: 'paper2', label: 'Paper 2 Mock', desc: 'Surgery + OBG + PSM (120 Qs)', icon: FileText, mock: true, ...MOCK_STYLES[1] },
+        ];
+    }
+    return [
+        ...quick,
+        ...mockCardsFor(examKey).map((card, i) => ({
+            ...card,
+            key: `full_mock_${i + 1}`,
+            type: 'full_mock',
+            icon: FileText,
+            mock: true,
+            ...MOCK_STYLES[i % MOCK_STYLES.length],
+        })),
+    ];
+}
 
 // Loader fallback buckets ("Expert Curated" / "Imported"): not real subjects,
 // so they get no subject-test chip (two identical "Expert Curated" chips used
@@ -122,8 +173,15 @@ export default function TestsPage() {
     const [reloadKey, setReloadKey] = useState(0);
     const [generating, setGenerating] = useState(false);
     const [generateError, setGenerateError] = useState<string | null>(null);
+    const [generateNotice, setGenerateNotice] = useState<string | null>(null);
 
-    const [examType, setExamType] = useState('cms');
+    // The student's exam (ExamTrackProvider: the profile's target exam). FMGE and MBBS practise from the
+    // NEET PG bank, so their subjects and published tests are the NEET PG ones; their own generated tests
+    // are tagged with their exam.
+    const { activeTrack, hydrated: trackHydrated } = useExamTrack();
+    const examType: ExamKey = isExamKey(activeTrack) ? activeTrack : DEFAULT_EXAM;
+    const exam = EXAMS[examType];
+    const bankExam = exam.bank ?? examType;
 
     // Freemium (Task 11): a user is "premium" if they have an active
     // subscription OR are admin/staff — same source of truth as the
@@ -133,26 +191,18 @@ export default function TestsPage() {
         user?.subscription_info?.is_active === true ||
         user?.is_admin === true;
 
-    useEffect(() => {
-        const syncExam = () => {
-            const saved = localStorage.getItem('crack_target_exam');
-            if (saved && saved !== examType) setExamType(saved);
-        };
-        syncExam();
-        window.addEventListener('exam_changed', syncExam);
-        return () => window.removeEventListener('exam_changed', syncExam);
-    }, [examType]);
-
     const fetchTests = (scope: ListScope, page: number) =>
-        testsAPI.list({ exam_type: examType, scope, page: String(page) });
+        testsAPI.list({ exam_type: scope === 'library' ? bankExam : examType, scope, page: String(page) });
 
     useEffect(() => {
-        if (!ready) return;
+        // Wait for the exam: listing UPSC CMS first and then the student's exam showed the wrong tests.
+        if (!ready || !trackHydrated) return;
         setShowAllMine(false);
+        setGenerateNotice(null);
         // Subject chips are optional: a failed or throttled subjects call must
         // not throw away the test lists (it used to share one Promise.all, so
         // the page showed "No tests yet" over a full library).
-        questionsAPI.getSubjects({ exam_type: examType, page_size: 100 })
+        questionsAPI.getSubjects({ exam_type: bankExam, page_size: 100 })
             .then(sRes => setSubjects(subjectChips(sRes.data?.results || sRes.data || [])))
             .catch(() => setSubjects([]));
         Promise.allSettled([fetchTests('library', 1), fetchTests('mine', 1)])
@@ -167,7 +217,8 @@ export default function TestsPage() {
                 setLoadError(libRes.status === 'rejected');
             })
             .finally(() => setLoading(false));
-    }, [ready, examType, reloadKey]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- bankExam follows examType
+    }, [ready, trackHydrated, examType, reloadKey]);
 
     const loadMore = async (scope: ListScope) => {
         const page = nextPage[scope];
@@ -186,19 +237,36 @@ export default function TestsPage() {
         }
     };
 
-    const generateTest = async (type: string, subjectId?: number) => {
+    const generateTest = async (type: string, subjectId?: number, part?: number) => {
+        // A full mock is longer than a free test (20 questions): the server would build it and then
+        // refuse to start it, leaving a locked test in the list. Offer the upgrade instead.
+        if (type === 'full_mock' && !isPremium) {
+            showPaywall('Mock Tests');
+            return;
+        }
         setGenerating(true);
         setGenerateError(null);
+        setGenerateNotice(null);
         try {
-            const data: Record<string, string | number> = { test_type: type, num_questions: 20 };
-            // Tag the generated test with the active exam track so it shows up
-            // in this track's list (the list is filtered by exam_type).
-            if (['cms', 'neet_pg', 'ini_cet', 'usmle', 'fmge'].includes(examType)) data.exam_type = examType;
+            // Tag the generated test with the student's exam so it shows up in
+            // this exam's list (the list is filtered by exam_type); the server
+            // practises from that exam's bank (FMGE and MBBS: NEET PG).
+            const data: Record<string, string | number> = type === 'full_mock'
+                // The server sets the pattern's question count, time and negative marking.
+                ? { test_type: type, exam: examType, exam_type: examType }
+                : { test_type: type, num_questions: 20, exam_type: examType };
+            if (part) data.part = part;
             if (subjectId) data.subject_id = subjectId;
             if (type === 'paper1' || type === 'paper2') data.num_questions = 120;
             if (type === 'daily') data.num_questions = 20;
             const res = await testsAPI.generate(data);
             setMyTests(prev => uniqueById([res.data, ...prev]));
+            if (res.data?.short_of_pattern) {
+                setGenerateNotice(
+                    `The ${exam.name} bank has fewer questions than the full pattern, so this mock has `
+                    + `${res.data.num_questions} questions and ${res.data.time_limit_minutes} minutes (the time is scaled to match).`,
+                );
+            }
         } catch (err: any) {
             // 402 upgrade_required (free plan, no free questions for this
             // choice): the api.ts interceptor opens the upgrade modal, which
@@ -259,12 +327,16 @@ export default function TestsPage() {
         );
     };
 
-    const testTypes = [
-        { type: 'daily', label: 'Daily Quick Test', desc: '20 questions, mixed subjects', icon: Sparkles, color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-50 dark:bg-amber-500/10' },
-        { type: 'mixed', label: 'Mixed Practice', desc: 'Questions from all subjects', icon: Target, color: 'text-violet-600 dark:text-violet-400', bg: 'bg-violet-50 dark:bg-violet-500/10' },
-        { type: 'paper1', label: 'Paper 1 Mock', desc: 'Medicine + Pediatrics (120 Qs)', icon: FileText, color: 'text-indigo-600 dark:text-indigo-400', bg: 'bg-indigo-50 dark:bg-indigo-500/10' },
-        { type: 'paper2', label: 'Paper 2 Mock', desc: 'Surgery + OBG + PSM (120 Qs)', icon: FileText, color: 'text-pink-600 dark:text-pink-400', bg: 'bg-pink-50 dark:bg-pink-500/10' },
-    ];
+    const testTypes = quickTestsFor(examType);
+    // USMLE has no question bank yet: nothing to generate from.
+    const hasBank = exam.bank !== null;
+    const subtitle = !hasBank
+        ? `${exam.name} practice tests are in development.`
+        : examType === 'cms'
+            ? 'Practice tests and UPSC CMS paper mocks'
+            : exam.mock
+                ? `Practice tests and full ${exam.name}-pattern mocks${exam.bank !== examType ? ', from the NEET PG bank' : ''}`
+                : `Practice tests across the MBBS subjects, from the NEET PG bank`;
 
     return (
         <div className="min-h-screen bg-background">
@@ -276,15 +348,42 @@ export default function TestsPage() {
                     <FileText className="w-6 h-6 text-primary" />
                     Test Center
                 </h1>
-                <p className="text-sm mb-6 text-muted-foreground">Generate & take practice tests</p>
+                <p className="text-sm mb-6 text-muted-foreground">
+                    {trackHydrated ? subtitle : 'Generate & take practice tests'}
+                    {trackHydrated && (
+                        <>
+                            {' · '}
+                            <Link href="/welcome?next=/tests" className="font-medium text-primary hover:underline">Change exam</Link>
+                        </>
+                    )}
+                </p>
 
                 {generateError && (
                     <div role="alert" className="mb-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
                         {generateError}
                     </div>
                 )}
+                {generateNotice && (
+                    <div role="status" className="mb-4 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-foreground">
+                        {generateNotice}
+                    </div>
+                )}
 
-                {/* Quick Generate */}
+                {trackHydrated && !hasBank && (
+                    <Card className="mb-8 p-6 text-sm text-muted-foreground">
+                        <p className="mb-3">
+                            There is no {exam.name} question bank yet, so there are no {exam.name} tests to take. Your subscription covers every bank on the site:
+                            you can switch to another exam at any time.
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                            <Button asChild variant="outline" size="sm"><Link href={exam.landing}>About {exam.name} on CrackLabs</Link></Button>
+                            <Button asChild size="sm"><Link href="/welcome?next=/tests">Choose another exam</Link></Button>
+                        </div>
+                    </Card>
+                )}
+
+                {/* Quick Generate (USMLE has no bank: the card above explains) */}
+                {hasBank && (
                 <div className="mb-8">
                     <h2 className="section-title flex items-center gap-2 mb-4">
                         <Plus className="w-4 h-4 text-emerald-500" />
@@ -305,11 +404,15 @@ export default function TestsPage() {
                     )}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                         {testTypes.map((tt) => (
-                            <button key={tt.type} onClick={() => generateTest(tt.type)}
-                                disabled={generating}>
+                            <button key={tt.key} onClick={() => generateTest(tt.type, undefined, tt.part)}
+                                disabled={generating || !trackHydrated}>
                                 <Card className="p-5 text-left group cursor-pointer hover:shadow-md transition-shadow h-full">
-                                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 ${tt.bg}`}>
-                                        <tt.icon className={`w-5 h-5 ${tt.color}`} />
+                                    <div className="mb-3 flex items-start justify-between gap-2">
+                                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${tt.bg}`}>
+                                            <tt.icon className={`w-5 h-5 ${tt.color}`} />
+                                        </div>
+                                        {/* Full mocks are longer than a free test (20 questions). */}
+                                        {tt.mock && user && !isPremium && <LockedBadge size="sm" />}
                                     </div>
                                     <div className="font-medium text-sm mb-1 text-foreground">{tt.label}</div>
                                     <div className="text-xs text-muted-foreground">{tt.desc}</div>
@@ -330,6 +433,7 @@ export default function TestsPage() {
                         </div>
                     )}
                 </div>
+                )}
 
                 {/* The student's own generated tests */}
                 {!loading && myTests.length > 0 && (

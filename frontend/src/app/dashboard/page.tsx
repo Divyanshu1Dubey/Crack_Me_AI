@@ -1,5 +1,5 @@
 'use client';
-import { Fragment, useMemo, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import useSWR from 'swr';
 import { useAuth } from '@/lib/auth';
 import { useRequireAuth } from '@/lib/hooks/useRequireAuth';
@@ -22,6 +22,8 @@ import CustomIcon from '@/components/CustomIcon';
 import { LockedBadge } from '@/components/paywall/LockedBadge';
 import { usePaywall } from '@/lib/paywall/paywallContext';
 import { upcomingExamDates } from '@/lib/examPatterns';
+import { BANK_SOURCE, DEFAULT_EXAM, EXAMS, isExamKey, practiceHref } from '@/lib/examCatalog';
+import { useExamTrack } from '@/components/ExamTrackProvider';
 import { dashboardBlocks, hiddenDashboardWidgets, type DashboardWidgetId } from '@/lib/preferences';
 import { useUiPreferences } from '@/components/customize/usePreferences';
 import { useLandingRedirect } from '@/components/customize/useLandingRedirect';
@@ -68,7 +70,15 @@ export default function DashboardPage() {
     // sign-in lands here) goes on to the page the learner chose.
     const landing = useLandingRedirect(ready);
 
-    const [selectedExam, setSelectedExam] = useState<'UPSC CMS' | 'NEET PG'>('UPSC CMS');
+    // The student's exam (lib/examCatalog.ts): the hero's practice link and countdown follow it, and the bank
+    // statistics open on its bank (FMGE and MBBS practise from the NEET PG bank).
+    const { activeTrack, hydrated: trackHydrated } = useExamTrack();
+    const exam = EXAMS[isExamKey(activeTrack) ? activeTrack : DEFAULT_EXAM];
+    // Bank statistics: one tab per bank, opening on the student's (INI-CET has its own bank).
+    const [selectedExam, setSelectedExam] = useState<string>(BANK_SOURCE.cms);
+    useEffect(() => {
+        if (trackHydrated && exam.bank) setSelectedExam(BANK_SOURCE[exam.bank]);
+    }, [trackHydrated, exam.bank]);
 
     // Heatmap tooltip state
     const [hoveredDay, setHoveredDay] = useState<{ date: string; questions: number; tests: number; minutes: number } | null>(null);
@@ -110,9 +120,9 @@ export default function DashboardPage() {
 
     const todayDateStr = useMemo(() => toLocalDateKey(new Date()), []);
 
-    // Next UPSC CMS exam day from the shared exam calendar; concluded
+    // Next exam day of the student's exam from the shared exam calendar; concluded
     // cycles drop out (the hero used to keep advertising a past exam).
-    const nextCmsExam = useMemo(() => upcomingExamDates().find(d => d.name.startsWith('UPSC CMS')), []);
+    const nextCmsExam = useMemo(() => upcomingExamDates().find(d => d.name.startsWith(exam.name)), [exam.name]);
 
     const todayActivity = useMemo<HeatmapDay>(() => {
         const found = heatmapByDate.get(todayDateStr);
@@ -304,9 +314,16 @@ export default function DashboardPage() {
                         <CardContent className="p-0 relative z-10">
                             <div className="grid md:grid-cols-3">
                                 <div className="md:col-span-2 p-6 md:p-8">
-                                    <div className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-xs font-medium mb-4 text-white">
-                                        <CustomIcon name="medical-stethoscope" label="Medical" className="w-3.5 h-3.5" variant="active" />
-                                        CrackLabs Medical Companion
+                                    <div className="mb-4 flex flex-wrap items-center gap-2">
+                                        <div className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-xs font-medium text-white">
+                                            <CustomIcon name="medical-stethoscope" label="Medical" className="w-3.5 h-3.5" variant="active" />
+                                            {trackHydrated ? `Preparing for ${exam.name}` : 'CrackLabs Medical Companion'}
+                                        </div>
+                                        {trackHydrated && (
+                                            <Link href="/welcome?next=/dashboard" className="text-xs font-semibold text-white underline-offset-2 hover:underline">
+                                                Change exam
+                                            </Link>
+                                        )}
                                     </div>
                                     <h1 className="text-2xl md:text-3xl font-bold mb-2 text-white wrap-anywhere hyphens-auto">
                                         {user?.role === 'admin' ? 'Welcome back' : 'Welcome back, Dr.'} {user?.role === 'admin' ? (user?.first_name || user?.username || 'Admin') : (user?.first_name || user?.username || 'Doctor')}
@@ -331,7 +348,7 @@ export default function DashboardPage() {
                                             </Link>
                                         </Button>
                                         <Button asChild variant="outline" className="border-white/60 bg-transparent text-white hover:bg-white/10">
-                                            <Link href="/questions">Practice Questions</Link>
+                                            <Link href={practiceHref(exam.key)}>Practice Questions</Link>
                                         </Button>
                                     </div>
                                 </div>
@@ -458,7 +475,9 @@ export default function DashboardPage() {
                                 },
                                 {
                                     title: 'Mock Simulator',
-                                    desc: 'Practice real exam environments with positive/negative marking rules.',
+                                    desc: trackHydrated && exam.mock
+                                        ? `Full ${exam.name}-pattern mocks and year papers, with its marking rules.`
+                                        : 'Practice real exam environments with positive/negative marking rules.',
                                     href: '/simulator',
                                     icon: FileText,
                                     color: 'text-emerald-500 bg-emerald-500/10'
@@ -701,18 +720,16 @@ export default function DashboardPage() {
                                 </div>
                                 {/* Exam Stats Toggle */}
                                 <div className="flex rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-border shrink-0">
-                                    <button
-                                        onClick={() => setSelectedExam('UPSC CMS')}
-                                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${selectedExam === 'UPSC CMS' ? 'bg-white dark:bg-slate-800 text-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}
-                                    >
-                                        UPSC CMS
-                                    </button>
-                                    <button
-                                        onClick={() => setSelectedExam('NEET PG')}
-                                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${selectedExam === 'NEET PG' ? 'bg-white dark:bg-slate-800 text-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}
-                                    >
-                                        NEET PG
-                                    </button>
+                                    {Object.values(BANK_SOURCE).map((source) => (
+                                        <button
+                                            key={source}
+                                            onClick={() => setSelectedExam(source)}
+                                            aria-pressed={selectedExam === source}
+                                            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${selectedExam === source ? 'bg-white dark:bg-slate-800 text-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}
+                                        >
+                                            {source}
+                                        </button>
+                                    ))}
                                 </div>
                             </div>
                         </CardHeader>

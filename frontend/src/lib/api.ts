@@ -830,10 +830,12 @@ export const analyticsAPI = {
 // AI API — 120s timeout for AI calls (backend cold starts + LLM latency)
 const AI_TIMEOUT = 120000;
 
+// `exam` (lib/examCatalog.ts key, e.g. 'neet_pg'): the exam the AI answers for; without it the
+// server uses the profile's target exam.
 export const aiAPI = {
-  askTutor: (data: { question: string; context?: string }) => api.post('/ai/tutor/', data, { timeout: AI_TIMEOUT }),
-  generateMnemonic: (data: { topic: string; concept?: string }) => api.post('/ai/mnemonic/', data, { timeout: AI_TIMEOUT }),
-  explain: (data: { concept: string; level?: string }) => api.post('/ai/explain/', data, { timeout: AI_TIMEOUT }),
+  askTutor: (data: { question: string; context?: string; exam?: string }) => api.post('/ai/tutor/', data, { timeout: AI_TIMEOUT }),
+  generateMnemonic: (data: { topic: string; concept?: string; exam?: string }) => api.post('/ai/mnemonic/', data, { timeout: AI_TIMEOUT }),
+  explain: (data: { concept: string; level?: string; exam?: string }) => api.post('/ai/explain/', data, { timeout: AI_TIMEOUT }),
   analyzeQuestion: (data: Record<string, string>) => api.post('/ai/analyze/', data, { timeout: AI_TIMEOUT }),
   explainAfterAnswer: (data: {
     // Bank question id: lets the backend use (and store) the question's own
@@ -850,12 +852,12 @@ export const aiAPI = {
     api.post(`/ai/explain-question/${questionId}/`, data, { timeout: AI_TIMEOUT, ...config }),
   // RAG endpoints
   ragSearch: (data: { query: string; book?: string; n_results?: number }) => api.post('/ai/rag-search/', data, { timeout: AI_TIMEOUT }),
-  ragAnswer: (data: { question: string }) => api.post('/ai/rag-answer/', data, { timeout: AI_TIMEOUT }),
+  ragAnswer: (data: { question: string; exam?: string }) => api.post('/ai/rag-answer/', data, { timeout: AI_TIMEOUT }),
   textbookReference: (data: { question_text: string }) => api.post('/ai/textbook-reference/', data, { timeout: AI_TIMEOUT }),
   getScreenshot: (questionId: number) => api.get(`/ai/screenshot/${questionId}/`),
   // Study planning
-  getStudyPlan: (data: { weak_topics?: string[]; days_remaining?: number }) => api.post('/ai/study-plan/', data, { timeout: AI_TIMEOUT }),
-  getHighYieldTopics: () => api.get('/ai/high-yield/'),
+  getStudyPlan: (data: { weak_topics?: string[]; days_remaining?: number; exam?: string }) => api.post('/ai/study-plan/', data, { timeout: AI_TIMEOUT }),
+  getHighYieldTopics: (params?: { exam?: string }) => api.get('/ai/high-yield/', { params }),
   // Knowledge base management (auto-ingest)
   uploadKnowledge: (file: File, bookName?: string) => {
     const formData = new FormData();
@@ -865,7 +867,7 @@ export const aiAPI = {
   },
   scanKnowledge: () => api.post('/ai/knowledge/scan/'),
   getKnowledgeStats: () => api.get('/ai/knowledge/stats/'),
-  generateQuestions: (data: { subject: string; topic?: string; difficulty?: string; count?: number }) =>
+  generateQuestions: (data: { subject: string; topic?: string; difficulty?: string; count?: number; exam?: string }) =>
     api.post('/ai/generate-questions/', data, { timeout: AI_TIMEOUT }),
   // Chat history
   getChatSessions: () => api.get('/ai/chat/sessions/'),

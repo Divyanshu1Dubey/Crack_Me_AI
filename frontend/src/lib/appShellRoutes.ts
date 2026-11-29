@@ -5,6 +5,7 @@
  * Kept free of React and Next imports so tests/unit can load it directly
  * with `node --test` (see tests/unit/app-shell-routes.test.ts).
  */
+import { EXAMS, EXAM_KEYS, type ExamKey } from './examCatalog';
 
 /** Header title per route. A key also covers its sub-paths unless a longer key matches. */
 export const PAGE_TITLES: Readonly<Record<string, string>> = {
@@ -14,7 +15,7 @@ export const PAGE_TITLES: Readonly<Record<string, string>> = {
   '/questions/inicet': 'INI-CET Question Bank',
   '/tests': 'Tests',
   '/ai-tutor': 'AI Tutor',
-  '/simulator': 'CMS Simulator',
+  '/simulator': 'Exam Simulator',
   '/generate': 'Question Generator',
   '/roadmap': 'Study Roadmap',
   '/resources': 'CMS Study Hub',
@@ -91,25 +92,18 @@ export function isFloatingDockHiddenRoute(pathname: string | null | undefined): 
   return /^\/tests\/[^/]+/.test(pathname);
 }
 
-export type ExamTrack = 'cms' | 'neet_pg' | 'ini_cet' | 'usmle' | 'fmge';
+/** The exams of lib/examCatalog.ts (UPSC CMS, NEET PG, INI-CET, FMGE, MBBS, USMLE). */
+export type ExamTrack = ExamKey;
 
-/** Full option labels (the dropdown list). */
-export const EXAM_LABELS: Readonly<Record<ExamTrack, string>> = {
-  cms: 'UPSC CMS',
-  neet_pg: 'NEET PG',
-  ini_cet: 'INI-CET',
-  usmle: 'USMLE',
-  fmge: 'FMGE',
-};
+/** Full option labels (the dropdown list), in display order. */
+export const EXAM_LABELS: Readonly<Record<ExamTrack, string>> = Object.fromEntries(
+  EXAM_KEYS.map((key) => [key, EXAMS[key].name]),
+) as Record<ExamTrack, string>;
 
 /** Codes for the narrow (phone) header trigger, where the full label does not fit. */
-export const EXAM_CODES: Readonly<Record<ExamTrack, string>> = {
-  cms: 'CMS',
-  neet_pg: 'NEET',
-  ini_cet: 'INI',
-  usmle: 'USMLE',
-  fmge: 'FMGE',
-};
+export const EXAM_CODES: Readonly<Record<ExamTrack, string>> = Object.fromEntries(
+  EXAM_KEYS.map((key) => [key, EXAMS[key].code]),
+) as Record<ExamTrack, string>;
 
 export function isExamTrack(value: unknown): value is ExamTrack {
   return typeof value === 'string' && Object.prototype.hasOwnProperty.call(EXAM_LABELS, value);

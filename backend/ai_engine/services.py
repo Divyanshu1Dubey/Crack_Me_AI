@@ -23,16 +23,25 @@ deadline passed, or ``AI_OFFLINE_MODE`` is on) ``_call_ai`` raises
 ``AIUnavailable``. It never returns an outage sentence. Callers refund what
 they charged and fall back to ``ai_engine.offline`` (grounded extractive
 answers) or a 503 ``{code: 'ai_unavailable'}``.
+
+Exam: every generation method answers for one exam of
+``questions.exam_catalog`` -- its ``exam`` argument, else the exam the
+service was built for (``AIService(exam=...)``; the views pass the request's
+exam), else UPSC CMS. ``system_prompt_for`` gives each exam its system
+prompt; UPSC CMS keeps the prompts it always had, word for word.
 """
 import hashlib
 import json
 import logging
 import os
+import re
 import threading
 import time
 from typing import Optional
 
 from django.conf import settings
+
+from questions.exam_catalog import DEFAULT_EXAM, EXAMS, Exam, exam_key
 
 from .offline import ai_offline_mode, is_unusable_text, public_subject, with_public_subject
 
@@ -216,6 +225,80 @@ When answering:
 9. Use tables and structured formats for comparisons (e.g., Type 1 vs Type 2 DM)
 """
 
+# ─── EXAM-AWARE PROMPTS ─────────────────────────────────
+
+# The CMS prompt's textbook list and answering rules; every exam's system
+# prompt ends with them, word for word.
+_SHARED_PROMPT_RULES = CMS_SYSTEM_PROMPT[CMS_SYSTEM_PROMPT.index('Standard textbooks you reference:'):]
+
+
+def exam_entry(exam=None) -> Exam:
+    """The ``questions.exam_catalog`` entry for an exam key, label or ``Exam``
+    (UPSC CMS for None or an unknown value)."""
+    if isinstance(exam, Exam):
+        return exam
+    return EXAMS[exam_key(exam)]
+
+
+def _short_name(exam: Exam) -> str:
+    """The exam's name where the CMS prompts say just "CMS"."""
+    return 'CMS' if exam.key == DEFAULT_EXAM else exam.name
+
+
+def student_phrase(exam=None) -> str:
+    """Who the student is, as a noun phrase for prompts ("a NEET PG aspirant"):
+    the exam's ``prompt_context`` up to its first colon or comma. UPSC CMS
+    keeps the CMS prompts' own wording."""
+    entry = exam_entry(exam)
+    if entry.key == DEFAULT_EXAM:
+        return 'a UPSC CMS aspirant'
+    return re.split(r'[:,]', entry.prompt_context, maxsplit=1)[0].strip()
+
+
+def system_prompt_for(exam=DEFAULT_EXAM) -> str:
+    """The system prompt of an exam's AI answers (a key such as ``'neet_pg'``;
+    labels and unknown values go through ``exam_key``).
+
+    UPSC CMS: ``CMS_SYSTEM_PROMPT``, unchanged. Any other exam: the same
+    prompt with its CMS-only part (exam name, paper pattern, syllabus)
+    replaced by the exam's ``name`` and ``prompt_context``; the textbook list
+    and every answering rule (reference format, [High Yield] / [PYQ YYYY]
+    tags, mnemonics, option-by-option reasoning, tables) are the CMS
+    prompt's own. No fact about the exam is added: the model is told not to
+    state any the prompt does not give."""
+    entry = exam_entry(exam)
+    if entry.key == DEFAULT_EXAM:
+        return CMS_SYSTEM_PROMPT
+    return (
+        f"You are an expert {entry.name} exam tutor and medical educator.\n"
+        f"The student is {entry.prompt_context}.\n"
+        "\n"
+        f"Tailor every answer to the {entry.name} exam: its level, its question style and the subjects it covers.\n"
+        "Do not state facts about the exam itself (number of papers or questions, marks, negative marking,\n"
+        "cut-offs, dates, eligibility) unless this prompt gives them; never guess them.\n"
+        "\n"
+        + _SHARED_PROMPT_RULES
+    )
+
+
+def rag_prompt_lines(exam=None) -> tuple[str, str]:
+    """(opening sentence, system prompt) of a textbook-grounded (RAG) answer
+    for an exam; UPSC CMS keeps its wording."""
+    entry = exam_entry(exam)
+    if entry.key == DEFAULT_EXAM:
+        return 'You are a UPSC CMS exam preparation expert.', 'You are a UPSC CMS medical exam expert.'
+    return (f'You are an expert in {entry.name} exam preparation.',
+            f'You are a medical exam expert helping {student_phrase(entry)}.')
+
+
+# The paper pattern only the UPSC CMS study plan states.
+_CMS_STUDY_PLAN_STRUCTURE = """CMS Exam Structure:
+- Paper 1: General Medicine (96 Qs) + Pediatrics (24 Qs) = 120 Qs, 250 marks
+- Paper 2: Surgery (40 Qs) + OBG (40 Qs) + PSM (40 Qs) = 120 Qs, 250 marks
+- Negative marking: -0.33 for wrong answers
+
+"""
+
 
 class AIService:
     """
@@ -223,9 +306,14 @@ class AIService:
     rotation listed in the module docstring, plus RAG pipeline integration.
     Every generation method raises ``AIUnavailable`` instead of returning an
     outage sentence.
+
+    ``exam`` (an ``EXAM_KEYS`` key or label) is the exam the answers are for
+    when a method is not given one; None means UPSC CMS (or, for
+    ``explain_after_answer``, the exam of the bank question it explains).
     """
 
-    def __init__(self):
+    def __init__(self, exam: Optional[str] = None):
+        self.exam: Optional[str] = exam_entry(exam).key if exam is not None else None
         self.gemini_client = None
         self.groq = None
         self.cerebras = None
@@ -997,13 +1085,18 @@ class AIService:
 
     # ─── CORE AI ENDPOINTS ───────────────────────────────
 
-    def ask_tutor(self, question: str, context: str = "") -> str:
+    def _exam_of(self, exam: Optional[str] = None) -> Exam:
+        """The exam of one call: ``exam`` when given, else the service's, else UPSC CMS."""
+        return exam_entry(exam if exam is not None else self.exam)
+
+    def ask_tutor(self, question: str, context: str = "", *, exam: Optional[str] = None) -> str:
         """RAG-enhanced AI tutor — answers grounded in textbook content.
 
         Raises ``AIUnavailable`` (with the retrieved passages attached) when
         no provider answers; the references footer is only added to a real
         answer.
         """
+        entry = self._exam_of(exam)
         # Try RAG first for textbook-grounded answers
         rag_context = ""
         citations = []
@@ -1026,13 +1119,13 @@ class AIService:
 
 Provide a comprehensive, exam-focused answer. Include:
 1. Direct answer with explanation
-2. Key points for CMS exam revision (Tag must-know points with [High Yield])
+2. Key points for {_short_name(entry)} exam revision (Tag must-know points with [High Yield])
 3. Exact textbook reference formatted as: **Textbook Reference: [Book Name] p.[Page] OR [Chapter]**
 4. Any helpful mnemonic
 5. Mention if this is a repeat topic using [PYQ YYYY] if applicable"""
 
         try:
-            answer = self._call_ai(prompt)
+            answer = self._call_ai(prompt, system=system_prompt_for(entry))
         except AIUnavailable as exc:
             if exc.passages is None:
                 exc.passages = results
@@ -1043,8 +1136,9 @@ Provide a comprehensive, exam-focused answer. Include:
 
         return answer
 
-    def generate_mnemonic(self, topic: str, concept: str = "") -> str:
+    def generate_mnemonic(self, topic: str, concept: str = "", *, exam: Optional[str] = None) -> str:
         """Generate exam-focused mnemonics with textbook grounding."""
+        entry = self._exam_of(exam)
         rag_context = ""
         results = []
         if self.rag:
@@ -1055,7 +1149,7 @@ Provide a comprehensive, exam-focused answer. Include:
             except Exception:
                 pass
 
-        prompt = f"""Create a memorable mnemonic for UPSC CMS exam preparation:
+        prompt = f"""Create a memorable mnemonic for {entry.name} exam preparation:
 Topic: {topic}
 {f'Specific concept: {concept}' if concept else ''}
 {rag_context}
@@ -1081,14 +1175,15 @@ One powerful clinical correlation
 Tag important points with **[High Yield]** and past question references with **[PYQ YYYY]**"""
 
         try:
-            return self._call_ai(prompt)
+            return self._call_ai(prompt, system=system_prompt_for(entry))
         except AIUnavailable as exc:
             if exc.passages is None:
                 exc.passages = results
             raise
 
-    def explain_concept(self, concept: str, level: str = "basic") -> str:
+    def explain_concept(self, concept: str, level: str = "basic", *, exam: Optional[str] = None) -> str:
         """Explain a medical concept from basics, grounded in textbooks."""
+        entry = self._exam_of(exam)
         rag_context = ""
         results = []
         if self.rag:
@@ -1101,7 +1196,7 @@ Tag important points with **[High Yield]** and past question references with **[
             except Exception:
                 pass
 
-        prompt = f"""Explain this medical concept for a UPSC CMS aspirant:
+        prompt = f"""Explain this medical concept for {student_phrase(entry)}:
 Concept: {concept}
 Level: {level} (basic = from scratch, intermediate = assume MBBS knowledge, advanced = exam-specific)
 {rag_context}
@@ -1110,21 +1205,22 @@ Structure your explanation as:
 1. **What is it?** (Definition in simple words)
 2. **Why is it important?** (Clinical significance)
 3. **How does it work?** (Mechanism/Pathophysiology)
-4. **CMS Exam Relevance** (How asked, traps. Tag with [High Yield] and [PYQ YYYY] if highly tested)
+4. **{_short_name(entry)} Exam Relevance** (How asked, traps. Tag with [High Yield] and [PYQ YYYY] if highly tested)
 5. **Key Points to Remember** (Bullet points)
 6. **Mnemonic** (If applicable)
 7. **Textbook Reference: [Book Name, Chapter/Page]** (Must use this exact formatting)"""
 
         try:
-            return self._call_ai(prompt, max_tokens=3000)
+            return self._call_ai(prompt, system=system_prompt_for(entry), max_tokens=3000)
         except AIUnavailable as exc:
             if exc.passages is None:
                 exc.passages = results
             raise
 
     def analyze_question(self, question_text: str, options: dict = None,
-                         correct_answer: str = "", user_prompt: str = "") -> str:
-        """Analyze a CMS question — identify concepts, predict topics.
+                         correct_answer: str = "", user_prompt: str = "", *,
+                         exam: Optional[str] = None) -> str:
+        """Analyze an exam question — identify concepts, predict topics.
 
         `user_prompt` (optional) lets the caller override the default
         "Explain why the correct answer is right" framing with a custom
@@ -1133,7 +1229,8 @@ Structure your explanation as:
         model still emits the same headings but leads with the user's
         intent.
         """
-        prompt = f"""Analyze this UPSC CMS question:
+        entry = self._exam_of(exam)
+        prompt = f"""Analyze this {entry.name} question:
 Question: {question_text}
 {f'Options: {json.dumps(options)}' if options else ''}
 {f'Correct Answer: {correct_answer}' if correct_answer else ''}
@@ -1157,7 +1254,7 @@ Provide:
                 f"{prompt}"
             )
 
-        return self._call_ai(prompt, max_tokens=2500)
+        return self._call_ai(prompt, system=system_prompt_for(entry), max_tokens=2500)
 
     # ─── RAG-SPECIFIC ENDPOINTS ──────────────────────────
 
@@ -1184,7 +1281,7 @@ Provide:
         "error": "textbook_search_unavailable",
     }
 
-    def rag_answer(self, question: str, n_context: int = 5) -> dict:
+    def rag_answer(self, question: str, n_context: int = 5, *, exam: Optional[str] = None) -> dict:
         """Get a RAG-grounded answer with citations.
 
         Retrieval uses the RAG store; generation goes through ``_call_ai`` so a
@@ -1228,7 +1325,8 @@ Provide:
                 "relevance": chunk.get("norm_score", chunk.get("score", 0)),
             })
 
-        prompt = f"""You are a UPSC CMS exam preparation expert. Answer the following question using ONLY the provided textbook context. Be precise, exam-focused, and cite specific textbook references.
+        intro, system = rag_prompt_lines(self._exam_of(exam))
+        prompt = f"""{intro} Answer the following question using ONLY the provided textbook context. Be precise, exam-focused, and cite specific textbook references.
 
 QUESTION: {question}
 
@@ -1244,7 +1342,7 @@ Provide:
 Answer in a structured, student-friendly format."""
 
         try:
-            answer = self._call_ai(prompt, system="You are a UPSC CMS medical exam expert.",
+            answer = self._call_ai(prompt, system=system,
                                    temperature=0.2, max_tokens=2048)
         except AIUnavailable as exc:
             exc.passages = context_chunks
@@ -1274,24 +1372,22 @@ Answer in a structured, student-friendly format."""
     # ─── STUDY PLANNER ───────────────────────────────────
 
     def generate_study_plan(self, weak_topics: list, days_remaining: int = 60,
-                            user_analytics: dict = None) -> str:
-        """Generate personalized CMS study plan."""
+                            user_analytics: dict = None, *, exam: Optional[str] = None) -> str:
+        """Generate a personalized study plan. Only the UPSC CMS plan states
+        the paper pattern; other exams get the same plan without one."""
+        entry = self._exam_of(exam)
         analytics_str = ""
         if user_analytics:
             analytics_str = f"\nUser Performance Data: {json.dumps(user_analytics)}"
+        structure = _CMS_STUDY_PLAN_STRUCTURE if entry.key == DEFAULT_EXAM else ''
 
-        prompt = f"""Create a personalized UPSC CMS study plan:
+        prompt = f"""Create a personalized {entry.name} study plan:
 
 Weak Topics: {', '.join(weak_topics) if weak_topics else 'Not identified yet'}
 Days Remaining: {days_remaining}
 {analytics_str}
 
-CMS Exam Structure:
-- Paper 1: General Medicine (96 Qs) + Pediatrics (24 Qs) = 120 Qs, 250 marks
-- Paper 2: Surgery (40 Qs) + OBG (40 Qs) + PSM (40 Qs) = 120 Qs, 250 marks
-- Negative marking: -0.33 for wrong answers
-
-Create a structured study plan with:
+{structure}Create a structured study plan with:
 1. **Phase 1 (Foundation)**: Core subject revision schedule
 2. **Phase 2 (Deep Dive)**: Weak area focused intensive study
 3. **Phase 3 (Practice)**: PYQ solving, mock tests
@@ -1301,11 +1397,15 @@ Create a structured study plan with:
 7. **Revision Strategy**: Spaced repetition schedule
 8. **Tips**: Subject-specific preparation strategies"""
 
-        return self._call_ai(prompt, max_tokens=3000)
+        return self._call_ai(prompt, system=system_prompt_for(entry), max_tokens=3000)
 
     def generate_questions(self, subject: str, topic: str = "",
-                           difficulty: str = "medium", count: int = 5) -> list:
-        """Generate AI practice MCQs on a given subject/topic."""
+                           difficulty: str = "medium", count: int = 5, *,
+                           exam: Optional[str] = None) -> list:
+        """Generate AI practice MCQs on a given subject/topic, in the exam's style."""
+        entry = self._exam_of(exam)
+        style = ('UPSC CMS-style MCQs' if entry.key == DEFAULT_EXAM
+                 else f'{entry.name}-style single-best-answer MCQs')
         rag_context = ""
         if self.rag and topic:
             try:
@@ -1317,7 +1417,7 @@ Create a structured study plan with:
             except Exception:
                 pass
 
-        prompt = f"""Generate {count} original UPSC CMS-style MCQs.
+        prompt = f"""Generate {count} original {style}.
 
 Subject: {subject}
 {f'Topic: {topic}' if topic else ''}
@@ -1346,7 +1446,7 @@ Rules:
 - Explanation must cite textbook reference
 - Return ONLY the JSON array, no markdown fences"""
 
-        raw = self._call_ai(prompt, max_tokens=4000, temperature=0.5)
+        raw = self._call_ai(prompt, system=system_prompt_for(entry), max_tokens=4000, temperature=0.5)
 
         # Parse JSON from response
         questions = None
@@ -1392,20 +1492,25 @@ Rules:
             return False
         return str(q.get('correct_answer') or '').strip().upper()[:1] in ('A', 'B', 'C', 'D')
 
-    def predict_high_yield_topics(self, subject: str = "") -> str:
-        """Predict high-yield topics for next CMS exam based on PYQ trends.
+    def predict_high_yield_topics(self, subject: str = "", *, exam: Optional[str] = None) -> str:
+        """Predict high-yield topics for the exam's next sitting based on PYQ trends.
 
-        The prompt does not depend on the user, so callers cache the result
-        (see ``HighYieldTopicsView``)."""
-        scope = (
-            f"For the subject {subject}:"
-            if subject else
-            "For each subject (Medicine, Pediatrics, Surgery, OBG, PSM):"
-        )
-        prompt = f"""Based on UPSC CMS PYQ trends (2018-2024), predict the most likely topics for the next exam.
+        The prompt depends only on the exam and subject, not the user, so
+        callers cache the result per exam (see ``HighYieldTopicsView``)."""
+        entry = self._exam_of(exam)
+        if entry.key == DEFAULT_EXAM:
+            basis = "Based on UPSC CMS PYQ trends (2018-2024), predict the most likely topics for the next exam."
+            every_year = "Topics that appear almost every year (guaranteed questions)"
+            all_subjects = "For each subject (Medicine, Pediatrics, Surgery, OBG, PSM):"
+        else:
+            basis = f"Based on {entry.name} past-question trends, predict the most likely topics for the next exam."
+            every_year = "Topics that appear almost every year"
+            all_subjects = f"For each major subject of the {entry.name} exam:"
+        scope = f"For the subject {subject}:" if subject else all_subjects
+        prompt = f"""{basis}
 
 Analyze:
-1. Topics that appear almost every year (guaranteed questions)
+1. {every_year}
 2. Topics with increasing frequency
 3. Topics due for a repeat (asked 2-3 years ago but not recently)
 4. New important topics (COVID, updated WHO guidelines, etc.)
@@ -1415,7 +1520,7 @@ Analyze:
 - Assign priority (★★★ = must study, ★★ = important, ★ = good to know)
 - Mention standard textbook chapter to study"""
 
-        return self._call_ai(prompt, max_tokens=3000)
+        return self._call_ai(prompt, system=system_prompt_for(entry), max_tokens=3000)
 
     # ─── POST-ANSWER DEEP EXPLANATION ────────────────────
 
@@ -1455,13 +1560,18 @@ Analyze:
     @staticmethod
     def explanation_cache_key(question_text: str, options: Optional[dict] = None,
                               correct_answer: str = "", question_id=None,
-                              cache_scope: str = "") -> str:
+                              cache_scope: str = "", *, exam: Optional[str] = None) -> str:
         """Cache key for an explanation: the question id (when known), the full
         stem, every option and the answer key. The old key used only the first
         200 characters of the stem plus the key, so duplicates with shuffled
         options shared one explanation. A non-empty ``cache_scope`` (e.g.
         ADHOC_CACHE_SCOPE) gives a separate key space; without one the key
-        is unchanged."""
+        is unchanged.
+
+        ``exam`` (the exam the explanation was written for) is part of the
+        key only for a question that is not in the bank (no ``question_id``)
+        and not UPSC CMS: a bank question's exam is its own, and UPSC CMS
+        keys are unchanged."""
         opts = options if isinstance(options, dict) else {}
         data = {
             'id': question_id,
@@ -1471,35 +1581,55 @@ Analyze:
         }
         if cache_scope:
             data['scope'] = str(cache_scope)
+        if question_id is None:
+            key = exam_entry(exam).key
+            if key != DEFAULT_EXAM:
+                data['exam'] = key
         payload = json.dumps(data, sort_keys=True, ensure_ascii=False)
         return 'ai_explain_v2_' + hashlib.sha256(payload.encode('utf-8')).hexdigest()
 
     @classmethod
     def get_cached_explanation(cls, question_text: str, options: Optional[dict] = None,
                                correct_answer: str = "", question_id=None,
-                               cache_scope: str = "") -> Optional[dict]:
-        """The cached explanation for this exact question, or None. Lets
-        callers serve a cache hit before charging for a generation. Its
-        ``category`` is the label students see (an entry cached before the
-        display rule can still say "Imported")."""
+                               cache_scope: str = "", *, exam: Optional[str] = None) -> Optional[dict]:
+        """The cached explanation for this exact question (and, off the bank,
+        exam), or None. Lets callers serve a cache hit before charging for a
+        generation. Its ``category`` is the label students see (an entry
+        cached before the display rule can still say "Imported")."""
         from django.core.cache import cache
         try:
             cached = cache.get(cls.explanation_cache_key(
-                question_text, options, correct_answer, question_id, cache_scope))
+                question_text, options, correct_answer, question_id, cache_scope, exam=exam))
         except Exception:
             return None
         if cls.is_valid_explanation(cached):
             return with_public_subject(dict(cached))
         return None
 
+    @staticmethod
+    def _bank_question_exam(question_id) -> Optional[str]:
+        """``exam_type`` of the bank question ``question_id`` (None when unknown)."""
+        if question_id is None:
+            return None
+        try:
+            from questions.models import Question
+            return Question.objects.filter(pk=question_id).values_list('exam_type', flat=True).first()
+        except Exception:
+            logger.debug("explain_after_answer: exam lookup failed for Q%s", question_id, exc_info=True)
+            return None
+
     def explain_after_answer(self, question_text: str, options: dict = None,
                              correct_answer: str = "", selected_answer: str = "",
                              subject: str = "", topic: str = "", question_id=None,
-                             cache_scope: str = "") -> dict:
+                             cache_scope: str = "", *, exam: Optional[str] = None) -> dict:
         """Generate a rich AI explanation after the user answers a question.
         Returns textbook location, mnemonic, around-concepts, and deep explanation.
         Results are cached by question (id, stem, options, key; plus
-        ``cache_scope`` when given) for 24 hours.
+        ``cache_scope`` when given, and the exam off the bank) for 24 hours.
+
+        The exam is ``exam``, else the service's, else -- for a bank question
+        (``question_id``) -- the question's own ``exam_type``, else UPSC CMS.
+        Only UPSC CMS questions get the CMS past-paper hints.
 
         Raises ``AIUnavailable`` when no provider answers (with the retrieved
         passages attached) and ``AIOutputUnusable`` when the answer is not the
@@ -1507,11 +1637,13 @@ Analyze:
         (callers used to persist ``raw[:500]`` as ``why_correct``)."""
         from django.core.cache import cache
 
+        if exam is None:
+            exam = self.exam
         # Cache key based on question content + correct answer (not user-specific)
         cache_key = self.explanation_cache_key(question_text, options, correct_answer,
-                                               question_id, cache_scope)
+                                               question_id, cache_scope, exam=exam)
         cached = self.get_cached_explanation(question_text, options, correct_answer,
-                                             question_id, cache_scope)
+                                             question_id, cache_scope, exam=exam)
         if cached:
             # Update is_correct for this specific user's answer
             cached['is_correct'] = (selected_answer == correct_answer)
@@ -1542,7 +1674,29 @@ Analyze:
         # stored name). Batch callers pass the raw Subject.name.
         subject_label = public_subject(subject or '')
 
-        prompt = f"""A UPSC CMS aspirant just answered a question. Your job is to provide an ACCURATE, POWERFUL explanation.
+        entry = exam_entry(exam if exam is not None else self._bank_question_exam(question_id))
+        student = student_phrase(entry)
+        if entry.key == DEFAULT_EXAM:
+            around_hint = "5-8 closely related concepts that are frequently tested alongside this topic in CMS exams"
+            high_yield_hint = ("5-8 bullet points that are the MOST frequently tested facts from this topic in CMS. "
+                               "Each point should be a standalone fact a student can memorize.")
+            pyq_frequency_hint = ("How often this topic appears in CMS PYQs (e.g., 'Asked every year since 2018', "
+                                  "'Asked 4 times in 2018-2024', etc.)")
+            similar_pyq_hint = ("Describe 1-2 similar questions from UPSC CMS PYQs with year and brief description "
+                                "(e.g., 'CMS 2022 Paper 1: Asked about the initial investigation for Cushing "
+                                "syndrome'). If none known, say 'Similar concepts tested in CMS 2020-2024'.")
+        else:
+            # No CMS past-paper examples: the model must not invent past
+            # questions, years or counts for an exam it is less sure of.
+            around_hint = f"5-8 closely related concepts that are frequently tested alongside this topic in {entry.name}"
+            high_yield_hint = (f"5-8 bullet points that are the MOST frequently tested facts from this topic in "
+                               f"{entry.name}. Each point should be a standalone fact a student can memorize.")
+            pyq_frequency_hint = (f"How often this topic is asked in {entry.name}, only if you know it. Never invent "
+                                  "years or counts; if unsure, an empty string.")
+            similar_pyq_hint = (f"Describe 1-2 similar {entry.name} questions you are sure of, with year and brief "
+                                "description. Never invent a question or a year; if none known, an empty string.")
+
+        prompt = f"""{student[:1].upper()}{student[1:]} just answered a question. Your job is to provide an ACCURATE, POWERFUL explanation.
 
 **CRITICAL: You MUST independently determine the correct answer based on medical knowledge and textbooks. Do NOT blindly accept any answer key — verify it yourself.**
 
@@ -1583,20 +1737,20 @@ You MUST respond in this EXACT JSON format (no markdown fences, just raw JSON):
   "sub_category": "{topic or 'General'}",
   "question_type": "One of: Factual Recall / Clinical Scenario / Calculation / Image-based / Conceptual / Pharmacology / Differential Diagnosis",
   "around_concepts": [
-    "5-8 closely related concepts that are frequently tested alongside this topic in CMS exams"
+    "{around_hint}"
   ],
   "high_yield_points": [
-    "5-8 bullet points that are the MOST frequently tested facts from this topic in CMS. Each point should be a standalone fact a student can memorize."
+    "{high_yield_hint}"
   ],
   "clinical_pearl": "One powerful real-world clinical correlation that makes this concept click — something a doctor would know from practice",
   "exam_tip": "A strategic tip for approaching this type of question in the exam — how to eliminate options, time-saving tricks",
   "quick_revision": "3-4 line ultra-concise summary with the most important facts. A student should be able to read JUST THIS and recall the entire concept before the exam.",
-  "pyq_frequency": "How often this topic appears in CMS PYQs (e.g., 'Asked every year since 2018', 'Asked 4 times in 2018-2024', etc.)",
-  "similar_pyq": "Describe 1-2 similar questions from UPSC CMS PYQs with year and brief description (e.g., 'CMS 2022 Paper 1: Asked about the initial investigation for Cushing syndrome'). If none known, say 'Similar concepts tested in CMS 2020-2024'."
+  "pyq_frequency": "{pyq_frequency_hint}",
+  "similar_pyq": "{similar_pyq_hint}"
 }}"""
 
         try:
-            raw = self._call_ai(prompt, max_tokens=3000, temperature=0.3)
+            raw = self._call_ai(prompt, system=system_prompt_for(entry), max_tokens=3000, temperature=0.3)
         except AIUnavailable as exc:
             if exc.passages is None:
                 exc.passages = results
@@ -1681,7 +1835,10 @@ You MUST respond in this EXACT JSON format (no markdown fences, just raw JSON):
 
         Returns a dict mapping field names → values that can be applied directly
         to the Question model instance.
+
+        The prompts are written for ``exam_type`` (the question's exam).
         """
+        entry = exam_entry(exam_type)
         options_str = "\n".join([f"  {k}: {v}" for k, v in (options or {}).items()])
         img_ctx = ""
         if image_descriptions:
@@ -1689,7 +1846,7 @@ You MUST respond in this EXACT JSON format (no markdown fences, just raw JSON):
             for desc in image_descriptions:
                 img_ctx += f"- {desc}\n"
 
-        prompt = f"""You are a medical educator specializing in UPSC CMS exam preparation. A content editor has verified the correct answer for the following question. Your task is to generate a COMPLETE, MEDICALLY ACCURATE explanation based on the selected correct answer.
+        prompt = f"""You are a medical educator specializing in {entry.name} exam preparation. A content editor has verified the correct answer for the following question. Your task is to generate a COMPLETE, MEDICALLY ACCURATE explanation based on the selected correct answer.
 
 **CRITICAL: The correct answer has been verified by the content editor as: {correct_answer}**
 Do NOT change or question this answer. Build your explanation around it being correct.
@@ -1743,7 +1900,7 @@ RULES:
 
         raw = ''
         try:
-            raw = self._call_ai(prompt, max_tokens=4000, temperature=0.2)
+            raw = self._call_ai(prompt, system=system_prompt_for(entry), max_tokens=4000, temperature=0.2)
             text = raw.strip()
             # Strip markdown fences
             if text.startswith('```'):

@@ -15,6 +15,7 @@ import { isDjangoAuthBuild } from '@/lib/localSession';
 import { USERNAME_HINT, USERNAME_MAX_LENGTH, profileUpdatePayload, usernameProblem } from './username';
 import SignInMethods from './SignInMethods';
 import CustomizeSection from '@/components/customize/CustomizeSection';
+import { EXAMS, EXAM_KEYS } from '@/lib/examCatalog';
 
 const PROFILE_SAVE_FAILED = 'Failed to update profile. Please try again.';
 
@@ -293,9 +294,9 @@ export default function SettingsPage() {
                                 <div>
                                     <label htmlFor="settings-target-exam" className="block text-xs font-medium mb-1" style={{ color: 'var(--text-secondary)' }}>Target Exam</label>
                                     <select id="settings-target-exam" className="input-field" value={form.target_exam} onChange={e => setForm({ ...form, target_exam: e.target.value })}>
-                                        <option value="UPSC CMS">UPSC CMS</option>
-                                        <option value="NEET PG">NEET PG</option>
-                                        <option value="FMGE">FMGE</option>
+                                        {EXAM_KEYS.map((key) => (
+                                            <option key={key} value={EXAMS[key].profileLabel}>{EXAMS[key].name}</option>
+                                        ))}
                                     </select>
                                 </div>
                             </div>

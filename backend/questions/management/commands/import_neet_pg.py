@@ -304,7 +304,8 @@ class Command(BaseCommand):
         self.ai_service = None
         if options["enrich"] and not self.dry_run:
             from ai_engine.services import AIService
-            self.ai_service = AIService()
+            # NEET PG answers and explanations (ai_engine system_prompt_for('neet_pg')).
+            self.ai_service = AIService(exam='neet_pg')
         self.would_enrich = bool(options["enrich"] and self.dry_run)
 
         papers = []

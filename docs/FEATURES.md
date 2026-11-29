@@ -346,7 +346,10 @@ SM-2 updates `ease_factor`, `interval`, `next_review` based on user-graded recal
 ### Dependencies
 - 11-provider AI pool + Ollama fallback
 - TF-IDF RAG store
-- CMS-specific system prompt (`CMS_SYSTEM_PROMPT`)
+- Exam-aware system prompt (2026-11-29): `system_prompt_for(exam)` in `ai_engine/services.py` gives UPSC CMS its
+  unchanged `CMS_SYSTEM_PROMPT` and every other exam of `questions/exam_catalog.py` the same rules framed for
+  that exam (no exam facts the prompt does not give). The exam is the request's `exam`, else the student's profile
+  `target_exam`; an explanation of a bank question uses the question's own exam.
 
 ---
 

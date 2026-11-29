@@ -94,6 +94,12 @@ The full field list is `accounts.serializers.UserSerializer` (it also carries `i
 Study profile fields (2026-11-14, private): `education_status`, `graduation_year`, `state`, `exam_attempt`,
 `daily_study_hours`, `preferred_subjects` (list), `bio` (≤ 280 characters). Allowed values are in
 `accounts/profile_options.py`; anything else answers `400` with the field's error.
+
+`target_exam` (2026-11-29) is the exam the student prepares for, one of `questions/exam_catalog.py`: any key, slug
+or label (`neet_pg`, `neet-pg`, `NEET PG`) is stored as the exam's profile label (`UPSC CMS`, `NEET PG`, `INI-CET`,
+`FMGE`, `MBBS`, `USMLE`); anything else is `400 {"target_exam": ["Choose one of: …"]}`. The web app saves it from
+the onboarding page (`/welcome`, after sign-up), the header exam switcher and Settings; the AI endpoints and the
+tests engine read it when a request names no exam.
 **Auth**: required.
 
 Partial update (PATCH) example:
@@ -307,6 +313,16 @@ List rows never carry the answer or explanation for students (`effective_answer`
 
 ### `GET /api/questions/<id>/`
 Single question detail. The answer and explanation fields (`correct_answer`, `explanation`, `mnemonic`, the AI and `effective_*` fields, ...) are redacted unless the caller may see the answer; the stem and options are then cut as on list rows.
+
+### `GET /api/questions/practice_queue/?mode=random&count=30&exam=neet_pg`
+The `/practice` page's question ids (`questions/practice_modes.py`: `random`, `year_wise`, `subject_wise`,
+`weak_topics`, `bookmarked`, `wrong`, `timed`, `custom`, …; `count` 1–100; `year`, `subject_id`, `topic_id` and the
+`custom` filters). **Auth**: required. Since 2026-11-29 the queue is one exam's bank: the `exam` key or label, else
+the student's `target_exam` (FMGE and MBBS practise from the NEET PG bank, older NEET PG rows saved as
+`exam_type='cms'` included; USMLE has no bank and keeps every bank). A free plan gets only the bank's free showcase
+questions, and when its filters match none, the first three of the bank's free questions (any bank's before).
+Response `200`: `{ "mode", "count", "question_ids", "freemium", "showcase_count" }` (`showcase_count`: the bank's
+free questions).
 
 ### `GET /api/questions/recall_search/`
 **Auth**: public. Signed-in free accounts get free-showcase rows only; anonymous callers get the stem and options of the whole active bank. Filters: `q`; the recall fields `exam_type`, `year`, `session`, `recall_status`, `clinical_category`, `question_type`, `difficulty`, `is_image_based`, `concept_id`, `subject`, `topic`; the keyword filters `diagnosis`, `drug`, `disease`, `investigation`, `clinical_system`, `subtopic`; the image filters `modality`, `image_ocr`, `has_image`, `has_diagram`, `has_table`; `min_confidence`. `?page=&page_size=` (default 25, at most 100).
@@ -565,14 +581,30 @@ Test detail with its questions. For non-admins the questions omit `textbook_refe
 
 ### `POST /api/tests/generate/`
 Request: `{ "test_type": "mixed", "num_questions": 20, "exam_type": "cms", "subject_id": null, "topic_id": null, "year": null }`.
-`test_type` ∈ `subject`, `topic`, `mixed`, `paper1`, `paper2`, `daily`, `pyq_year`, `weak`, `adaptive` (default `mixed`); `num_questions` 1–500; `daily` is always 20 questions, `paper1` / `paper2` are always a full 120-question paper with the 120-minute CMS limit. Questions come from one exam (`exam_type`, default `cms`). Response `201`: the new test (`TestSerializer`), private to its creator (`is_published=false`).
+`test_type` ∈ `subject`, `topic`, `mixed`, `paper1`, `paper2`, `daily`, `pyq_year`, `weak`, `adaptive`, `full_mock` (default `mixed`); `num_questions` 1–500; `daily` is always 20 questions, `paper1` / `paper2` are always a full 120-question paper with the 120-minute CMS limit. Questions come from one exam (`exam`, a key or label, or `exam_type`; default `cms`): FMGE and MBBS practise from the NEET PG bank, and USMLE has none (`400`). Response `201`: the new test (`TestSerializer`), private to its creator (`is_published=false`).
+
+**Full mock** (2026-11-29): `{ "test_type": "full_mock", "exam": "neet_pg", "part": 1 }` builds a mock in the exam's
+official pattern (`questions/exam_catalog.py` `EXAMS[exam].mock`): NEET PG 180 questions in 210 minutes, −0.25
+(PIB, 1 Aug 2026); INI-CET 200 in 180, −⅓; FMGE 150 in 150 per part, no negative marking, from the NEET PG bank;
+UPSC CMS 120 in 120 per paper, −⅓ (`part` 1 or 2 uses the paper's subjects; no part means both papers). Only
+scorable questions are drawn (active, a valid A–D key, not dropped). `part` is optional, from 1 to the pattern's
+parts (`400` otherwise). The response adds `short_of_pattern` (the bank had fewer questions than the pattern: every
+available question, minutes in proportion, `num_questions` is the count), `part` and `pattern` (as
+`mock-patterns/`). MBBS and USMLE have no mock: `400 {"error": …, "code": "no_mock"}`. A mock is more than 20
+questions, so a free plan gets `402` at `/start/` (the web app offers the upgrade before generating one).
 For a free plan the questions are drawn from the free showcase; a selection with questions but no free ones is `402 upgrade_required`. Paper mocks keep the real paper (minus scholarship questions) and stay premium: `/start/` answers `402`.
 
 ### `POST /api/tests/generate-adaptive/`
 Request: `{ "num_questions": 30, "exam_type": "cms" }` (1–200). Targets the ten lowest-accuracy topic / subject rows with at least three answers, then fills up from the exam. Free plans get free questions only (`402` when the exam has questions but no free ones, `400` when it has none). Response `201`: the new test.
 
 ### `POST /api/tests/pyq-simulation/`
-Request: `{ "exam_type": "cms", "year": 2024, "paper": 1 }` (`paper` optional, 1 or 2). Builds the real paper of that exam and year with its time limit (CMS: 120 minutes per paper) and negative marking; `404` when the year has no questions. A simulation is the real paper, so it is premium: a free plan gets `402` at `/start/`. Response `201`: the new test.
+Request: `{ "exam_type": "cms", "year": 2024, "paper": 1 }` (`paper` optional, 1 or 2; `exam` also works). Builds the real paper of that exam and year with its time limit and negative marking; `404` when the year has no questions. The time follows the exam: CMS 120 minutes per paper; NEET PG 210 minutes for 200 questions up to 2025 and for 180 from 2026; INI-CET 180 for 200 (rounded up, at least 10 minutes). Only the exam's own questions are used: FMGE and MBBS have no papers of their own (`404`; the web app runs NEET PG papers for them, titled NEET PG). A simulation is the real paper, so it is premium: a free plan gets `402` at `/start/`. Response `201`: the new test.
+
+### `GET /api/tests/mock-patterns/?exam=neet_pg`
+The full-mock patterns (2026-11-29), for one exam (a key or label) or, without `exam`, all four that have one:
+`[{"exam": "fmge", "name": "FMGE", "label": "FMGE-pattern part (150 questions, 150 minutes)", "questions": 150,
+"minutes": 150, "negative_fraction": 0.0, "negative_mark_value": 0.0, "parts": 2, "bank": "neet_pg"}]`. `[]` for MBBS
+and USMLE; `400` for an unknown exam. **Auth**: required.
 
 ### `POST /api/tests/<id>/start/`
 Starts the test, or resumes the user's in-progress attempt of it (same `attempt_id`, start time and question order; two racing starts resume the attempt that won the insert).
@@ -687,6 +719,8 @@ On a row with `answer_locked: true` (list, `due/`, `?due=true`, PATCH, `review/`
 Token costs (`consume_ai_token`): **1 token** for tutor chat, `rag-answer` and a fresh `high-yield` prediction; **10 tokens** for `mnemonic`, `explain`, `analyze`, `explain-answer`, `explain-question/<id>/`, `study-plan` and `generate-questions`. Admins, staff and plans with unlimited AI are never charged. A short balance is `429 { "error": "insufficient_tokens", "message", "available", "required" }`. Free plans also have a daily AI Tutor cap: `402 { "code": "upgrade_required", "feature": "AI Tutor", "remaining": 0, "cap": N }`.
 
 Failure contract: when no provider answers, the view gives back what it charged (tokens and the free slot), stores nothing, and answers with an extractive offline answer or `503 { "code": "ai_unavailable", "error", "message", "offline", "charged": false }`. With `AI_OFFLINE_MODE=1` no provider is called. An AI explanation of a question-bank question reveals its answer, so those endpoints answer `402 upgrade_required` (`charged: false`) when the caller may not see the answer.
+
+**The exam** (2026-11-29): `tutor/`, `mnemonic/`, `explain/`, `analyze/`, `rag-answer/`, `study-plan/` and `generate-questions/` take an optional `exam` in the body, `high-yield/` in the query string (`?exam=`): a key of `questions/exam_catalog.py` or a label (`neet_pg`, `"NEET PG"`, `neet-pg`). Missing or unknown, it is the signed-in student's `target_exam`, else UPSC CMS. The answer is framed for that exam (`system_prompt_for`); UPSC CMS prompts are unchanged. `explain-answer/` uses it only for a question that is not in the bank: a bank question (and `explain-question/<id>/`) is explained for its own exam, since the explanation is stored and shared. The Ask-AI dock (`POST /api/questions/chat/`) and the per-question AI texts follow the same rule. High-yield caches are per exam (the UPSC CMS keys are unchanged); its offline fallback ranks the exam's bank (USMLE has none: `503`).
 
 ### Core AI
 

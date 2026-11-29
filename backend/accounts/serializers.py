@@ -106,6 +106,15 @@ class UserSerializer(serializers.ModelSerializer):
                   'showcase_questions_remaining', 'is_premium', 'auth_methods', 'email_verified']
         read_only_fields = ['id', 'email', 'role', 'created_at', 'token_info', 'profile_bonus_rewarded', 'is_subscribed', 'scholarship_test_passed', 'scholarship_test_attempts', 'scholarship_granted_price', 'subscription_info', 'last_seen', 'is_online', 'ai_tutor_used_today', 'ai_tutor_daily_cap', 'showcase_questions_remaining', 'is_premium', 'auth_methods', 'email_verified']
 
+    def validate_target_exam(self, value):
+        """One of the exams the app serves (questions/exam_catalog.py), stored as its profile label ("NEET PG")."""
+        from questions.exam_catalog import EXAMS, exam_key
+        key = exam_key(value, default='')
+        if key not in EXAMS:
+            raise serializers.ValidationError(
+                'Choose one of: ' + ', '.join(exam.profile_label for exam in EXAMS.values()) + '.')
+        return EXAMS[key].profile_label
+
     # ── study profile (accounts/profile_options.py) ─────────────────────────
     def validate_graduation_year(self, value):
         from django.utils import timezone

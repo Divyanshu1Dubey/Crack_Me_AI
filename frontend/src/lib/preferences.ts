@@ -9,11 +9,12 @@
  * answer and its explanation, navigation) is not a tool, "Flag Issue" is never hidden, and hiding a
  * tool unlocks nothing: premium gating stays on the server and in the pages.
  *
- * Pure (no React, no network, no DOM) so tests/unit can import it. The server keeps the choice per
+ * Pure (no React, no network, no DOM; it imports only the pure exam table) so tests/unit can import it. The server keeps the choice per
  * user (GET / PATCH /api/auth/preferences/, backend/accounts/preferences.py) and accepts only the
  * ids below; tests/unit/preferences.test.ts checks that both sides list the same ids in the same
  * order. components/customize/preferencesStore.ts loads, caches and saves them.
  */
+import { EXAM_KEYS, practiceHref } from './examCatalog';
 
 // ── Sidebar catalog ────────────────────────────────────────────────────────
 
@@ -53,7 +54,7 @@ export const SIDEBAR_SECTIONS: readonly NavSectionDef[] = [
             { id: 'questions', href: '/questions', iconName: 'question-bank-book', label: 'Question Bank', premium: true, premiumFeature: 'Full PYQ practice' },
             { id: 'tests', href: '/tests', iconName: 'tests-check', label: 'Tests', premium: true, premiumFeature: 'Mock Tests' },
             { id: 'flashcards', href: '/flashcards', iconName: 'flashcards-cards', label: 'Flashcards', premium: true, premiumFeature: 'Flashcards' },
-            { id: 'simulator', href: '/simulator', iconName: 'simulator-target', label: 'CMS Simulator', premium: true, premiumFeature: 'Mock Tests' },
+            { id: 'simulator', href: '/simulator', iconName: 'simulator-target', label: 'Exam Simulator', premium: true, premiumFeature: 'Mock Tests' },
             { id: 'mistake-notebook', href: '/mistake-notebook', iconName: 'book-open', label: 'Mistake Notebook' },
             { id: 'study-time', href: '/study-time', iconName: 'clock', label: 'Study Time' },
         ],
@@ -74,7 +75,8 @@ export const SIDEBAR_SECTIONS: readonly NavSectionDef[] = [
         items: [
             { id: 'resources', href: '/resources', iconName: 'resources-folder', label: 'Resources' },
             { id: 'textbooks', href: '/textbooks', iconName: 'textbooks-open-book', label: 'Textbooks' },
-            { id: 'jobs', href: '/jobs', iconName: 'briefcase', label: 'Jobs Portal', requireTrack: ['cms'] },
+            // Government doctor jobs concern every MBBS graduate, whatever the exam (not USMLE candidates).
+            { id: 'jobs', href: '/jobs', iconName: 'briefcase', label: 'Jobs Portal', requireTrack: ['cms', 'neet_pg', 'ini_cet', 'fmge', 'mbbs'] },
             { id: 'trends', href: '/trends', iconName: 'trends-graph', label: 'Exam Trends' },
             { id: 'upload', href: '/upload', iconName: 'upload-train', label: 'Upload & Train', adminOnly: true },
         ],
@@ -108,12 +110,11 @@ export function sidebarItem(id: string): NavItemDef | undefined {
     return ITEM_BY_ID.get(id);
 }
 
-/** Map generic /questions href → exam-specific dedicated player URL.
- *  Phase 9: each exam with image-rich recalls gets its own player route. */
-export const EXAM_TRACK_PLAYER_HREF: Readonly<Record<string, string>> = {
-    neet_pg: '/questions/neet-pg/practice',
-    ini_cet: '/questions/inicet/practice',
-};
+/** Map generic /questions href → the exam's own bank (lib/examCatalog.ts): NEET PG and INI-CET have dedicated
+ *  players, FMGE and MBBS practise from the NEET PG bank, and USMLE (no bank yet) opens its page. */
+export const EXAM_TRACK_PLAYER_HREF: Readonly<Record<string, string>> = Object.fromEntries(
+    EXAM_KEYS.filter((key) => key !== 'cms').map((key) => [key, practiceHref(key)]),
+);
 
 /** The link's target for the exam track: /questions opens the track's own player (NEET PG, INI-CET). */
 export function resolveNavHref(href: string, track: string): string {

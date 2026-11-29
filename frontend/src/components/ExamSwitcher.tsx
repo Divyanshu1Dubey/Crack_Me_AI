@@ -12,19 +12,18 @@ import {
   isExamTrack,
   type ExamTrack,
 } from '@/lib/appShellRoutes';
+import { EXAM_KEYS, practiceHref } from '@/lib/examCatalog';
 
 const EXAM_OPTIONS = (Object.keys(EXAM_LABELS) as ExamTrack[]).map((value) => ({
   value,
   label: EXAM_LABELS[value],
 }));
 
-const ROUTE_BY_EXAM: Record<ExamTrack, string> = {
-  cms: '/questions?exam=cms',
-  neet_pg: '/questions/neet-pg/practice',
-  ini_cet: '/questions/inicet/practice',
-  usmle: '/questions?exam=usmle',
-  fmge: '/questions?exam=fmge',
-};
+// Each exam's own bank (FMGE and MBBS practise from the NEET PG bank; USMLE, with no bank yet, opens its page).
+// FMGE used to open the generic bank filtered to FMGE, which has no questions.
+const ROUTE_BY_EXAM: Record<ExamTrack, string> = Object.fromEntries(
+  EXAM_KEYS.map((key) => [key, key === 'cms' ? '/questions?exam=cms' : practiceHref(key)]),
+) as Record<ExamTrack, string>;
 
 export default function ExamSwitcher({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
@@ -43,15 +42,8 @@ export default function ExamSwitcher({ compact = false }: { compact?: boolean })
 
   const handleExamChange = (val: string) => {
     if (!isExamTrack(val)) return;
+    // Saves the choice to the profile; every page reading useExamTrack() follows it.
     setActiveTrack(val);
-    try {
-      // tests/page.tsx still reads crack_target_exam on 'exam_changed'.
-      localStorage.setItem('crack_target_exam', val);
-      localStorage.setItem('active_exam_track', val);
-    } catch {
-      // Storage can be unavailable (private mode); the provider state still updates.
-    }
-    window.dispatchEvent(new Event('exam_changed'));
     router.push(ROUTE_BY_EXAM[val]);
   };
 

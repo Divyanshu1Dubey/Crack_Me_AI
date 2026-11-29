@@ -141,16 +141,22 @@ test('sidebarLayout: section and link order applied, hidden links listed under M
     assert.deepEqual(everywhere, [...SIDEBAR_ITEM_IDS].sort());
 });
 
-test('admin-only and exam-track links follow the same rules as before', () => {
+test('admin-only and exam-track links: every exam reaches its own bank; jobs for every MBBS graduate', () => {
     const upload = sidebarItem('upload')!;
     const jobs = sidebarItem('jobs')!;
     assert.equal(navItemAvailable(upload, { isAdmin: false, track: 'cms' }), false);
     assert.equal(navItemAvailable(upload, { isAdmin: true, track: 'cms' }), true);
-    assert.equal(navItemAvailable(jobs, { isAdmin: false, track: 'cms' }), true);
-    assert.equal(navItemAvailable(jobs, { isAdmin: false, track: 'neet_pg' }), false);
+    // Government doctor jobs concern every MBBS graduate (2026-11-29), not USMLE candidates.
+    for (const track of ['cms', 'neet_pg', 'ini_cet', 'fmge', 'mbbs']) assert.equal(navItemAvailable(jobs, { isAdmin: false, track }), true, track);
+    assert.equal(navItemAvailable(jobs, { isAdmin: false, track: 'usmle' }), false);
     assert.equal(resolveNavHref('/questions', 'neet_pg'), '/questions/neet-pg/practice');
     assert.equal(resolveNavHref('/questions', 'ini_cet'), '/questions/inicet/practice');
     assert.equal(resolveNavHref('/questions', 'cms'), '/questions');
+    // FMGE and MBBS practise from the NEET PG bank (it used to open the CMS bank); USMLE has no bank yet.
+    assert.equal(resolveNavHref('/questions', 'fmge'), '/questions/neet-pg/practice');
+    assert.equal(resolveNavHref('/questions', 'mbbs'), '/questions/neet-pg/practice');
+    assert.equal(resolveNavHref('/questions', 'usmle'), '/usmle');
+    assert.equal(sidebarItem('simulator')?.label, 'Exam Simulator');
     assert.equal(resolveNavHref('/tests', 'neet_pg'), '/tests');
     // The paywall flags stay on the catalog.
     assert.equal(sidebarItem('questions')?.premium, true);

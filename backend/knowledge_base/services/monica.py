@@ -61,8 +61,7 @@ class MonicaResponse:
 class Monica:
     """Citation-aware RAG orchestrator."""
 
-    SYSTEM_PROMPT = (
-        "You are Monica, an AI tutor for UPSC CMS / NEET PG medical aspirants. "
+    _SYSTEM_PROMPT_RULES = (
         "Your answers are grounded in retrieved reference material. "
         "For every clinical claim, you MUST cite the source(s) using the "
         "inline format [1], [2], etc. matching the numbered citations below. "
@@ -70,6 +69,20 @@ class Monica:
         "the answer, say so plainly. Keep answers exam-focused: define, "
         "classify, list high-yield facts, and offer a memory aid when useful."
     )
+    # Exam-neutral: ``answer(exam=...)`` names the student's exam instead.
+    SYSTEM_PROMPT = (
+        "You are Monica, an AI tutor for medical students and doctors preparing for their exams. "
+        + _SYSTEM_PROMPT_RULES
+    )
+
+    @classmethod
+    def system_prompt(cls, exam: Optional[str] = None) -> str:
+        """``SYSTEM_PROMPT``; with ``exam`` (a questions.exam_catalog key or
+        label) the same prompt for that exam's student."""
+        if exam is None:
+            return cls.SYSTEM_PROMPT
+        from ai_engine.services import student_phrase
+        return f"You are Monica, an AI tutor for {student_phrase(exam)}. " + cls._SYSTEM_PROMPT_RULES
 
     def __init__(self, retrieval: Optional[RetrievalPipeline] = None):
         self.retrieval = retrieval or RetrievalPipeline(cache=_kb_cache())
@@ -142,7 +155,8 @@ class Monica:
     def answer(self, question: str, mode: str = "tutor",
                subject: Optional[str] = None,
                top_k: Optional[int] = None,
-               max_context_chars: int = 4000) -> MonicaResponse:
+               max_context_chars: int = 4000,
+               exam: Optional[str] = None) -> MonicaResponse:
         # Lazy import so ai_engine/services.py stays authoritative
         from ai_engine.services import AIService, AIUnavailable
 
@@ -173,7 +187,7 @@ class Monica:
             )
 
         try:
-            answer = AIService()._call_ai(user_prompt, system=self.SYSTEM_PROMPT,
+            answer = AIService()._call_ai(user_prompt, system=self.system_prompt(exam),
                                           temperature=0.2, max_tokens=2048)
         except AIUnavailable as exc:
             exc.passages = self.offline_passages(chunks, legacy)

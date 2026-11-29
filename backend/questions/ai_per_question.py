@@ -201,15 +201,36 @@ def _q_id(q):
     return getattr(q, "id", None) or (q.get("id") if isinstance(q, dict) else None)
 
 
-def _ai_call(prompt: str, max_tokens: int = 220) -> str:
+def _exam_of(q) -> str:
+    """The exam key a question's AI texts are written for (questions/exam_catalog.py): its bank, older
+    NEET PG rows saved as exam_type 'cms' included (accounts.models_freemium.question_bank), else its
+    exam_type, else UPSC CMS."""
+    from accounts.models_freemium import question_bank
+    from questions.exam_catalog import exam_key
+    return exam_key(question_bank(q) or getattr(q, "exam_type", None))
+
+
+def _exam_name(q) -> str:
+    """The question's exam as the prompts name it ("UPSC CMS", "NEET PG"); every prompt said
+    "NEET-PG" before, UPSC CMS questions included."""
+    from questions.exam_catalog import EXAMS
+    return EXAMS[_exam_of(q)].name
+
+
+def _ai_call(prompt: str, max_tokens: int = 220, *, q=None) -> str:
     """Call the shared `AIService` provider rotation.
+
+    ``q``: the question, whose exam picks the system prompt (UPSC CMS keeps
+    the default one, so its calls are unchanged).
 
     Returns ``""`` when every provider failed (or returned a provider-error
     payload) so callers fall back *without* persisting anything.
     """
     try:
-        from ai_engine.services import AIService
-        out = (AIService()._call_ai(prompt, temperature=0.4, max_tokens=max_tokens) or "").strip()
+        from ai_engine.services import AIService, system_prompt_for
+        exam = _exam_of(q) if q is not None else "cms"
+        extra = {} if exam == "cms" else {"system": system_prompt_for(exam)}
+        out = (AIService(exam=exam)._call_ai(prompt, temperature=0.4, max_tokens=max_tokens, **extra) or "").strip()
     except Exception as e:  # pragma: no cover - defensive (AIUnavailable etc.)
         LOG.warning("AI call failed, no content generated: %s", e)
         return ""
@@ -285,8 +306,8 @@ def concept(q, allow_ai=False, *, fallback: bool = True):
     if _recently_failed(cid, "concept") or not _may_generate(allow_ai):
         return _fallback("concept", fallback)
     prompt = (f"In one short clause, name the underlying concept for this "
-              f"NEET-PG question:\n\nQ: {_stem_text(q)}\n\nConcept:")
-    out = _ai_call(prompt, max_tokens=64)
+              f"{_exam_name(q)} question:\n\nQ: {_stem_text(q)}\n\nConcept:")
+    out = _ai_call(prompt, max_tokens=64, q=q)
     if not out:
         _remember_failure(cid, "concept")
         return _fallback("concept", fallback)
@@ -316,10 +337,10 @@ def why_correct(q, options: list[str] | None = None, allow_ai=False, *, fallback
     if opts:
         idx = "ABCD".index(correct.upper()) if correct.upper() in "ABCD" else 0
         correct_text = opts[idx] if 0 <= idx < len(opts) else ""
-    prompt = (f"Why is option {correct} correct for this NEET-PG question?\n\n"
+    prompt = (f"Why is option {correct} correct for this {_exam_name(q)} question?\n\n"
               f"Q: {_stem_text(q)}\nOption {correct}: {correct_text}\n"
               f"Reason (2-3 lines):")
-    out = _ai_call(prompt, max_tokens=220)
+    out = _ai_call(prompt, max_tokens=220, q=q)
     if not out:
         _remember_failure(cid, "why_correct")
         return _fallback("why_correct", fallback)
@@ -397,9 +418,9 @@ def clinical_significance(q, allow_ai=False, *, fallback: bool = True):
         return cached
     if _recently_failed(cid, "clinical_significance") or not _may_generate(allow_ai):
         return _fallback("clinical_significance", fallback)
-    prompt = (f"Explain the clinical significance of this NEET-PG concept in 2 sentences:\n\n"
+    prompt = (f"Explain the clinical significance of this {_exam_name(q)} concept in 2 sentences:\n\n"
               f"Q: {_stem_text(q)}\nSignificance:")
-    out = _ai_call(prompt, max_tokens=140)
+    out = _ai_call(prompt, max_tokens=140, q=q)
     if not out:
         _remember_failure(cid, "clinical_significance")
         return _fallback("clinical_significance", fallback)
@@ -426,7 +447,7 @@ def memory_trick(q, allow_ai=False, *, fallback: bool = True):
         return _fallback("memory_trick", fallback)
     prompt = (f"Give a 1-line mnemonic or memory trick to recall the answer "
               f"to:\n\nQ: {_stem_text(q)}\nMnemonic:")
-    out = _ai_call(prompt, max_tokens=80)
+    out = _ai_call(prompt, max_tokens=80, q=q)
     if not out:
         _remember_failure(cid, "memory_trick")
         return _fallback("memory_trick", fallback)
@@ -570,11 +591,11 @@ def _generate_sections(q, features) -> dict:
     )
     keys = "\n".join(f'- "{feature}": {_SECTION_ASKS[feature]}' for feature in features)
     prompt = (
-        f"NEET-PG question:\n\nQ: {_stem_text(q)}\n{option_lines}\n"
+        f"{_exam_name(q)} question:\n\nQ: {_stem_text(q)}\n{option_lines}\n"
         f"Correct answer: {correct}\n\n"
         f"Reply with only a JSON object (no markdown) with these keys:\n{keys}"
     )
-    raw = _ai_call(prompt, max_tokens=120 + 160 * len(features))
+    raw = _ai_call(prompt, max_tokens=120 + 160 * len(features), q=q)
     if not raw:
         return {}
     try:

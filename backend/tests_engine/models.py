@@ -20,13 +20,18 @@ class Test(models.Model):
         ('pyq_year', 'Previous Year Paper'),
         ('weak', 'Weak Topic Test'),
         ('adaptive', 'AI Adaptive Test'),
+        # A full-length mock in an exam's official pattern (questions.exam_catalog: EXAMS[exam].mock).
+        ('full_mock', 'Full-length Mock'),
     ]
+    # The exams of questions.exam_catalog (Test.exam_type is the exam the test
+    # is for; FMGE and MBBS tests draw their questions from the NEET PG bank).
     EXAM_CHOICES = [
         ('cms', 'UPSC CMS'),
         ('neet_pg', 'NEET PG'),
         ('ini_cet', 'INI-CET'),
         ('usmle', 'USMLE'),
         ('fmge', 'FMGE'),
+        ('mbbs', 'MBBS'),
     ]
 
     title = models.CharField(max_length=300)

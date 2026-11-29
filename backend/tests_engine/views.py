@@ -6,6 +6,7 @@ import random
 from rest_framework import viewsets, permissions, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from rest_framework.views import APIView
 from django.utils import timezone
 from django.db import IntegrityError, transaction
 from django.db.models import Count, F, FloatField, IntegerField, OuterRef, Prefetch, Q, Subquery, Value
@@ -23,6 +24,8 @@ from .serializers import (
     TestAttemptSerializer, TestAttemptDetailSerializer,
     SubmitAnswerSerializer,
 )
+from questions.content_hashes import VALID_KEY_VALUES
+from questions.exam_catalog import EXAMS, bank_for, exam_key
 from questions.models import Question, Subject, Topic
 from questions.serializers import (
     STALE_EXPLANATION_NOTICE, QuestionListSerializer, explanation_for_another_key, public_subject_name,
@@ -33,29 +36,42 @@ from accounts.utils import is_premium as _is_premium
 logger = logging.getLogger(__name__)
 
 VALID_TEST_TYPES = frozenset(code for code, _ in Test.TEST_TYPES)
-VALID_EXAM_TYPES = frozenset(code for code, _ in Test.EXAM_CHOICES)
 EXAM_LABELS = dict(Test.EXAM_CHOICES)
 # Generators that are not told which exam to use build UPSC CMS tests: the
 # Test row defaults to exam_type='cms', so its questions must be CMS too.
 DEFAULT_EXAM_TYPE = 'cms'
 
 DAILY_TEST_QUESTIONS = 20      # "Daily Quick Test" is always 20 questions
-FULL_PAPER_QUESTIONS = 120     # one UPSC CMS paper
-CMS_PAPER_MINUTES = 120        # ... answered in 120 minutes
-# Full paper mocks keep the real paper for every student; for a free student
-# they stay premium (402 at /start/), as before. Every other generated test
-# draws a free student's questions from the free showcase (entitlement.py).
-FULL_PAPER_TYPES = ('paper1', 'paper2')
+FULL_PAPER_QUESTIONS = EXAMS['cms'].mock.questions   # one UPSC CMS paper: 120 questions
+CMS_PAPER_MINUTES = EXAMS['cms'].mock.minutes        # ... answered in 120 minutes
+# Full paper mocks (CMS Paper 1 / 2) and full-length mocks in an exam's
+# pattern (test_type 'full_mock') keep the real bank for every student; for a
+# free student they stay premium (402 at /start/: more than 20 questions), as
+# before. Every other generated test draws a free student's questions from
+# the free showcase (entitlement.py).
+FULL_PAPER_TYPES = ('paper1', 'paper2', 'full_mock')
 
-# (negative_marking, negative_mark_value) of each exam's real marking scheme,
-# expressed per question (score = correct - incorrect * value).
-EXAM_MARKING = {
-    'cms': (True, 0.33),       # UPSC CMS: one third of a mark per wrong answer
-    'neet_pg': (True, 0.25),   # NEET PG: +4 / -1
-    'ini_cet': (True, 0.33),   # INI-CET: +1 / -1/3
-    'fmge': (False, 0.0),      # no negative marking
-    'usmle': (False, 0.0),     # no negative marking
-}
+# The questions a full-length mock draws: the ones a score counts
+# (tests_engine.scoring.not_scored_reason), i.e. with a valid A-D key and not
+# dropped by UPSC (with is_active=True).
+SCORABLE_Q = Q(correct_answer__in=VALID_KEY_VALUES) & Q(is_dropped=False)
+
+
+def _exam_marking(exam):
+    """(negative_marking, negative_mark_value) of an exam's real marking
+    scheme, per question (score = correct - incorrect * value): the fraction
+    of questions.exam_catalog (EXAMS[exam].mock.negative_fraction) as tests
+    store it, to two places (1/3 -> 0.33); none for an exam without a mock
+    pattern (MBBS, USMLE)."""
+    mock = EXAMS[exam].mock
+    if mock is None or mock.negative_fraction <= 0:
+        return (False, 0.0)
+    return (True, round(mock.negative_fraction, 2))
+
+
+# UPSC CMS (True, 0.33): one third of a mark per wrong answer; NEET PG (True,
+# 0.25): +4 / -1; INI-CET (True, 0.33); FMGE, MBBS, USMLE (False, 0.0).
+EXAM_MARKING = {exam: _exam_marking(exam) for exam in EXAMS}
 
 # Test XP (see _xp_for_submission).
 XP_PER_NEW_CORRECT = 10
@@ -124,6 +140,73 @@ def exam_scope_q(exam_type):
     return scope
 
 
+def practice_scope_q(exam):
+    """Q() selecting the questions an exam practises from: the bank
+    questions.exam_catalog.bank_for names (FMGE and MBBS practise from the
+    NEET PG bank). An exam without a bank (USMLE) keeps its own scope, which
+    is empty until questions of it are imported."""
+    return exam_scope_q(bank_for(exam) or exam)
+
+
+def _paper_q(bank, paper_no):
+    """Q() selecting one paper of a bank. UPSC CMS: a question's own paper
+    wins; the subject's paper is only the fallback for rows without one
+    (Subject.paper defaults to 1, so "subject paper OR question paper" put
+    paper-2 PYQs into the Paper 1 mock). Other exams have no real papers
+    (import_neet_pg sets paper=1 on every row): the subject's paper."""
+    if bank == 'cms':
+        return Q(paper=paper_no) | (~Q(paper__in=(1, 2)) & Q(subject__paper=paper_no))
+    return Q(subject__paper=paper_no)
+
+
+def has_full_mock(exam):
+    """The exam has a full-length mock: a pattern and a bank to draw it from."""
+    return EXAMS[exam].mock is not None and EXAMS[exam].bank is not None
+
+
+def mock_pattern_row(exam):
+    """An exam's full-length mock (questions.exam_catalog), as GET
+    /api/tests/mock-patterns/ lists it and a generated full mock's
+    ``pattern`` carries it. ``negative_mark_value`` is what the test stores
+    (EXAM_MARKING, 0.0 = no negative marking); ``bank`` is the
+    Question.exam_type the questions come from."""
+    exam_row = EXAMS[exam]
+    mock = exam_row.mock
+    return {
+        'exam': exam,
+        'name': exam_row.name,
+        'label': mock.label,
+        'questions': mock.questions,
+        'minutes': mock.minutes,
+        'negative_fraction': mock.negative_fraction,
+        'negative_mark_value': EXAM_MARKING[exam][1],
+        'parts': mock.parts,
+        'bank': exam_row.bank,
+    }
+
+
+# NEET PG papers before 2026 had 200 questions in 210 minutes; the 2026 paper was "rationalised to 180
+# questions to be answered in 210 minutes" (PIB release 2293072, 1 Aug 2026), the pattern of
+# exam_catalog.EXAMS['neet_pg'].mock.
+NEET_PG_PATTERN_CHANGE_YEAR = 2026
+NEET_PG_EARLIER_PACE = (210, 200)  # (minutes, questions)
+
+
+def _exam_pace_minutes(exam, question_count, year=None):
+    """Minutes for ``question_count`` questions at the exam's own pace, its
+    mock pattern's minutes for its questions (NEET PG 210 for 180, INI-CET 180
+    for 200, FMGE 150 for 150), rounded up and never under 10 minutes; None
+    for an exam without a mock pattern. A NEET PG paper of a ``year`` before
+    2026 keeps the pace it had (210 minutes for 200 questions)."""
+    mock = EXAMS[exam].mock
+    if mock is None:
+        return None
+    minutes, questions = mock.minutes, mock.questions
+    if exam == 'neet_pg' and year is not None and year < NEET_PG_PATTERN_CHANGE_YEAR:
+        minutes, questions = NEET_PG_EARLIER_PACE
+    return max(10, -(-question_count * minutes // questions))
+
+
 def official_tests_q():
     """The published library: tests created by an admin / importer.
 
@@ -157,13 +240,24 @@ def _optional_int(value, name, *, lo=None, hi=None, message=None):
     return parsed
 
 
-def _exam_type_param(value):
-    """Validated exam_type from a request body, DEFAULT_EXAM_TYPE if omitted."""
-    if value is None or (isinstance(value, str) and not value.strip()):
+def _blank(value):
+    return value is None or (isinstance(value, str) and not value.strip())
+
+
+def _exam_param(data):
+    """The exam a request body (or query) names, as a questions.exam_catalog
+    key: ``exam`` (a key or a label: "neet_pg", "NEET PG", "neet-pg") or the
+    older ``exam_type`` field, DEFAULT_EXAM_TYPE when neither is given. An
+    unknown exam is a 400."""
+    value = data.get('exam')
+    if _blank(value):
+        value = data.get('exam_type')
+    if _blank(value):
         return DEFAULT_EXAM_TYPE
-    if not isinstance(value, str) or value.strip() not in VALID_EXAM_TYPES:
-        raise _BadRequest('Invalid exam_type')
-    return value.strip()
+    exam = exam_key(value, default=None) if isinstance(value, str) else None
+    if exam is None:
+        raise _BadRequest(f"Invalid exam: use one of {', '.join(EXAMS)}")
+    return exam
 
 
 def _time_limit_seconds(test):
@@ -748,7 +842,13 @@ class TestViewSet(viewsets.ModelViewSet):
             past the free-test limit);
           * 'daily' is always 20 questions; paper1 / paper2 are always a full
             120-question paper with the real 120-minute CMS limit;
-          * questions come from one exam (exam_type, default 'cms');
+            'full_mock' is a full-length mock in the exam's official pattern
+            (_generate_full_mock);
+          * questions come from one exam: ``exam`` (a questions.exam_catalog
+            key or label) or ``exam_type``, default 'cms'. The test is for
+            that exam (Test.exam_type) and draws from the bank it practises
+            from (practice_scope_q: FMGE and MBBS from the NEET PG bank); a
+            previous-year test ('pyq_year') stays on the exam's own papers;
           * a UPSC CMS paper mock goes by each question's own paper (subject
             paper only for rows without one); other exams have no real
             papers (import_neet_pg sets paper=1 on every row), so their
@@ -759,8 +859,9 @@ class TestViewSet(viewsets.ModelViewSet):
             only ever scored on free questions: their tests draw from the
             free showcase (never a scholarship question), and a selection
             with questions but no free ones is a 402 upgrade_required. Full
-            paper mocks keep the real paper (minus scholarship questions)
-            and stay premium: /start/ answers 402, as before.
+            paper mocks and full-length mocks keep the real bank (minus
+            scholarship questions) and stay premium: /start/ answers 402, as
+            before.
         """
         data = request.data
         if not isinstance(data, dict):
@@ -777,14 +878,17 @@ class TestViewSet(viewsets.ModelViewSet):
         if num_questions > 500:
             return Response({'error': 'num_questions must be less than or equal to 500'}, status=status.HTTP_400_BAD_REQUEST)
         try:
-            exam_type = _exam_type_param(data.get('exam_type'))
+            exam = _exam_param(data)
             subject_id = _optional_int(data.get('subject_id'), 'subject_id', lo=1)
             topic_id = _optional_int(data.get('topic_id'), 'topic_id', lo=1)
             year = _optional_int(data.get('year'), 'year', lo=1900, hi=2100)
         except _BadRequest as exc:
             return Response({'error': str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+        if test_type == 'full_mock':
+            return self._generate_full_mock(request, data, exam)
 
-        q_filter = Q(is_active=True) & exam_scope_q(exam_type)
+        bank = bank_for(exam) or exam
+        q_filter = Q(is_active=True) & (exam_scope_q(exam) if test_type == 'pyq_year' else exam_scope_q(bank))
         title_parts = []
         subject = topic = None
 
@@ -812,14 +916,7 @@ class TestViewSet(viewsets.ModelViewSet):
             title_parts.append(f"PYQ {year}")
         elif test_type in ('paper1', 'paper2'):
             paper_no = 1 if test_type == 'paper1' else 2
-            if exam_type == 'cms':
-                # A question's own paper wins; the subject's paper is only
-                # the fallback for rows without one (Subject.paper defaults
-                # to 1, so "subject paper OR question paper" put paper-2
-                # PYQs into the Paper 1 mock).
-                q_filter &= (Q(paper=paper_no) | (~Q(paper__in=(1, 2)) & Q(subject__paper=paper_no)))
-            else:
-                q_filter &= Q(subject__paper=paper_no)
+            q_filter &= _paper_q(bank, paper_no)
             title_parts.append(f"Paper {paper_no} Mock")
             num_questions = FULL_PAPER_QUESTIONS
         elif test_type == 'daily':
@@ -853,12 +950,12 @@ class TestViewSet(viewsets.ModelViewSet):
             time_limit = _cms_paper_minutes(len(questions))
         else:
             time_limit = max(len(questions) * 1.5, 10)  # 1.5 min per question
-        negative_marking, negative_mark_value = EXAM_MARKING.get(exam_type, EXAM_MARKING['cms'])
+        negative_marking, negative_mark_value = EXAM_MARKING[exam]
 
         test = Test.objects.create(
             title=title,
             test_type=test_type,
-            exam_type=exam_type,
+            exam_type=exam,
             subject=subject,
             topic=topic,
             num_questions=len(questions),
@@ -872,6 +969,101 @@ class TestViewSet(viewsets.ModelViewSet):
 
         return Response(TestSerializer(test, context={'request': request}).data,
                         status=status.HTTP_201_CREATED)
+
+    def _generate_full_mock(self, request, data, exam):
+        """/generate/ with test_type 'full_mock': a full-length mock in the
+        exam's official pattern (questions.exam_catalog EXAMS[exam].mock).
+
+        Body: ``{"test_type": "full_mock", "exam": <key or label>, "part": 1|2}``
+        (``exam_type`` works as well; ``part`` is optional, at most the
+        pattern's ``parts``; num_questions is ignored).
+
+        * ``mock.questions`` questions drawn at random from the exam's bank
+          (FMGE: the NEET PG bank) across all subjects, as Mixed Practice
+          does, but only questions a score counts (active, a valid A-D key,
+          not dropped by UPSC: SCORABLE_Q). A UPSC CMS part is that paper
+          (part 2 = the Paper 2 mock's rule, _paper_q); FMGE's two parts are
+          alike, so its part only names the mock;
+        * ``mock.minutes``, and the negative marking of the pattern
+          (EXAM_MARKING: 1/3 -> 0.33 per wrong answer, none for FMGE);
+        * the title is the pattern's label, plus " — part N" for an exam of
+          several papers or parts;
+        * a bank smaller than the pattern gives every question it has, the
+          minutes scaled in proportion (_exam_pace_minutes), " — N of M
+          questions" in the title and ``short_of_pattern: true``;
+        * an exam without a mock pattern or a bank (MBBS, USMLE) is a 400
+          ``code: 'no_mock'``.
+
+        Response 201: TestSerializer plus ``short_of_pattern``, ``part`` and
+        ``pattern`` (mock_pattern_row). Like the CMS paper mocks it keeps the
+        real bank (minus scholarship questions) for every student and stays
+        premium: /start/ answers 402 to a free student (more than 20
+        questions).
+        """
+        exam_row = EXAMS[exam]
+        mock = exam_row.mock
+        if not has_full_mock(exam):
+            return Response(
+                {'error': f'There is no full-length {exam_row.name} mock yet.', 'code': 'no_mock'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        try:
+            part = _optional_int(
+                data.get('part'), 'part', lo=1, hi=mock.parts,
+                message=f'part must be 1 to {mock.parts}' if mock.parts > 1 else 'part must be 1',
+            )
+        except _BadRequest as exc:
+            return Response({'error': str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+
+        q_filter = Q(is_active=True) & exam_scope_q(exam_row.bank) & SCORABLE_Q
+        if part and exam == 'cms':
+            q_filter &= _paper_q('cms', part)
+        if not has_full_access(request.user):
+            q_filter &= ~Q(is_scholarship_eligible=True)
+        questions = list(Question.objects.filter(q_filter).values_list('id', flat=True))
+        if not questions:
+            return Response(
+                {'error': f'The question bank has no questions for the {exam_row.name} mock yet.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        if len(questions) > mock.questions:
+            questions = random.sample(questions, mock.questions)
+        count = len(questions)
+        short = count < mock.questions
+        minutes = _exam_pace_minutes(exam, count) if short else mock.minutes
+        negative_marking, negative_mark_value = EXAM_MARKING[exam]
+
+        title = mock.label
+        if part and mock.parts > 1:
+            title += f' — part {part}'
+        if short:
+            title += f' — {count} of {mock.questions} questions'
+        marking = f'-{negative_mark_value:g} for a wrong answer' if negative_marking else 'no negative marking'
+        description = (f'Full-length {exam_row.name} mock in the exam pattern: {mock.questions} questions in '
+                       f'{mock.minutes} minutes, {marking}.')
+        if exam_row.bank != exam:
+            description += f' Questions from the {EXAM_LABELS.get(exam_row.bank, exam_row.bank)} bank.'
+        if short:
+            description += (f' The bank has {count} questions for it, so the time is {minutes} minutes '
+                            f'(in proportion).')
+
+        test = Test.objects.create(
+            title=title,
+            test_type='full_mock',
+            exam_type=exam,
+            description=description,
+            num_questions=count,
+            time_limit_minutes=minutes,
+            negative_marking=negative_marking,
+            negative_mark_value=negative_mark_value,
+            is_published=False,
+            created_by=request.user,
+        )
+        test.questions.set(questions)
+
+        payload = TestSerializer(test, context={'request': request}).data
+        payload.update({'short_of_pattern': short, 'part': part, 'pattern': mock_pattern_row(exam)})
+        return Response(payload, status=status.HTTP_201_CREATED)
 
     @action(detail=True, methods=['post'], url_path='start')
     def start_attempt(self, request, pk=None):
@@ -1308,8 +1500,9 @@ class TestViewSet(viewsets.ModelViewSet):
     def generate_adaptive(self, request):
         """Generate an AI adaptive test that focuses on weak areas.
 
-        Scoped to one exam (exam_type, default 'cms') and private to its
-        creator, like the other generators.
+        Scoped to one exam (``exam`` or ``exam_type``, default 'cms': the
+        bank it practises from, practice_scope_q, so FMGE and MBBS use the
+        NEET PG bank) and private to its creator, like the other generators.
 
         Weak areas are the ADAPTIVE_WEAK_AREAS lowest-accuracy
         UserTopicPerformance rows with at least ADAPTIVE_MIN_ATTEMPTS
@@ -1328,10 +1521,10 @@ class TestViewSet(viewsets.ModelViewSet):
             return Response({'error': 'num_questions must be an integer'}, status=status.HTTP_400_BAD_REQUEST)
         num_questions = max(1, min(num_questions, 200))
         try:
-            exam_type = _exam_type_param(request.data.get('exam_type'))
+            exam = _exam_param(request.data)
         except _BadRequest as exc:
             return Response({'error': str(exc)}, status=status.HTTP_400_BAD_REQUEST)
-        exam_scope = Q(is_active=True) & exam_scope_q(exam_type)
+        exam_scope = Q(is_active=True) & practice_scope_q(exam)
         full_access = has_full_access(request.user)
         exam_q = exam_scope if full_access else exam_scope & free_question_q()
 
@@ -1366,12 +1559,12 @@ class TestViewSet(viewsets.ModelViewSet):
                 return _no_free_questions_response()
             return Response({'error': 'No active questions found for this exam.'},
                             status=status.HTTP_400_BAD_REQUEST)
-        negative_marking, negative_mark_value = EXAM_MARKING.get(exam_type, EXAM_MARKING['cms'])
+        negative_marking, negative_mark_value = EXAM_MARKING[exam]
 
         test = Test.objects.create(
             title=f"AI Adaptive Test — {len(questions)} Questions",
             test_type='adaptive',
-            exam_type=exam_type,
+            exam_type=exam,
             num_questions=len(questions),
             time_limit_minutes=int(len(questions) * 1.5),
             negative_marking=negative_marking,
@@ -1388,11 +1581,14 @@ class TestViewSet(viewsets.ModelViewSet):
     def pyq_simulation(self, request):
         """Generate a previous-year paper simulation for one exam and year.
 
-        ``exam_type`` (default 'cms') scopes the questions: the year filter
-        alone used to mix UPSC CMS, NEET PG and INI-CET questions under a
-        "UPSC CMS {year}" title. The time limit follows the exam (CMS: 120
-        minutes per paper, so a combined two-paper set gets 240) and so does
-        the negative marking. The test is private to its creator.
+        ``exam`` or ``exam_type`` (default 'cms') scopes the questions to that
+        exam's own papers (exam_scope_q, never another exam's bank): the year
+        filter alone used to mix UPSC CMS, NEET PG and INI-CET questions under
+        a "UPSC CMS {year}" title. The time limit follows the exam (CMS: 120
+        minutes per paper, so a combined two-paper set gets 240; another exam:
+        its mock pattern's pace, _exam_pace_minutes, NEET PG 210 minutes for
+        180 questions, INI-CET 180 for 200) and so does the negative marking.
+        The test is private to its creator.
 
         A simulation is the real paper for every student, so for a student
         without full access it stays premium: /start/ answers 402 (as for
@@ -1402,7 +1598,7 @@ class TestViewSet(viewsets.ModelViewSet):
         if not isinstance(request.data, dict):
             return Response({'error': 'Year is required'}, status=400)
         try:
-            exam_type = _exam_type_param(request.data.get('exam_type'))
+            exam_type = _exam_param(request.data)
             year = _optional_int(request.data.get('year'), 'year', lo=1900, hi=2100,
                                  message='year must be a valid year')
             paper = _optional_int(request.data.get('paper'), 'paper', lo=1, hi=2,
@@ -1432,9 +1628,13 @@ class TestViewSet(viewsets.ModelViewSet):
             papers = 1 if paper else (len(known_papers) or max(1, round(len(rows) / FULL_PAPER_QUESTIONS)))
             time_limit = _cms_paper_minutes(len(rows), papers)
         else:
-            # NEET PG pace: 200 questions in 210 minutes.
-            time_limit = max(10, math.ceil(len(rows) * 1.05))
-        negative_marking, negative_mark_value = EXAM_MARKING.get(exam_type, EXAM_MARKING['cms'])
+            # The exam's own pace in that year (NEET PG: 210 minutes for 200
+            # questions up to 2025, for 180 from 2026); 1.05 minutes a question
+            # for an exam without a pattern.
+            time_limit = _exam_pace_minutes(exam_type, len(rows), year=year)
+            if time_limit is None:
+                time_limit = max(10, math.ceil(len(rows) * 1.05))
+        negative_marking, negative_mark_value = EXAM_MARKING[exam_type]
 
         paper_label = f"Paper {paper}" if paper else "Combined"
         short_label = 'CMS' if exam_type == 'cms' else exam_label
@@ -1487,3 +1687,27 @@ class TestAttemptViewSet(viewsets.ReadOnlyModelViewSet):
             request.user, [resp.question_id for resp in attempt.responses.all()],
         )
         return Response(TestAttemptDetailSerializer(attempt, context=context).data)
+
+
+class MockPatternsView(APIView):
+    """GET /api/tests/mock-patterns/?exam=<key or label>: the full-length
+    mocks of an exam (questions.exam_catalog), as a list of mock_pattern_row
+    rows, ``[]`` for an exam without one (MBBS, USMLE). Without ``exam``
+    (or ``exam_type``) every exam's mock; an unknown exam is a 400.
+
+    Generate one with POST /api/tests/generate/ ``{"test_type": "full_mock",
+    "exam": row.exam, "part": 1..row.parts}`` (``part`` optional). Read-only
+    and static; signed-in users, like every /api/tests/ endpoint."""
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        params = request.query_params
+        if _blank(params.get('exam')) and _blank(params.get('exam_type')):
+            exams = [exam for exam in EXAMS if has_full_mock(exam)]
+        else:
+            try:
+                exam = _exam_param(params)
+            except _BadRequest as exc:
+                return Response({'error': str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+            exams = [exam] if has_full_mock(exam) else []
+        return Response([mock_pattern_row(exam) for exam in exams])

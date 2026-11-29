@@ -16,6 +16,13 @@ persists and caches nothing, and answers either with a grounded extractive
 offline answer (ai_engine.offline) or a 503 {code: 'ai_unavailable'}.
 With AI_OFFLINE_MODE on, the same offline answers are served free of charge
 and no provider is called.
+
+Exam: every AI generation endpoint takes an optional ``exam``
+(questions.exam_catalog key, e.g. ``neet_pg``; JSON/form body on POST, query
+string on GET). A missing or unknown value means the signed-in student's
+target exam (profile ``target_exam``), else UPSC CMS (``_request_exam``). An
+explanation of a bank question is always written for the question's own
+``exam_type`` (it is shared by every student who opens the question).
 """
 import hashlib
 import json
@@ -47,6 +54,7 @@ from .offline import (
 )
 from .services import AIService, AIUnavailable
 from accounts.models import TokenBalance
+from questions.exam_catalog import DEFAULT_EXAM, EXAMS, bank_for, exam_for_user, exam_key
 
 logger = logging.getLogger(__name__)
 
@@ -114,6 +122,25 @@ def _options_param(value) -> dict:
         if raw is not None:
             out[key] = _as_text(raw)[:MAX_OPTION_CHARS]
     return out
+
+
+def _request_exam(request) -> str:
+    """The exam (an EXAM_KEYS key) an AI answer is for: the request's ``exam``
+    -- JSON/form body on POST, query string on GET; a key or a label such as
+    "NEET PG" -- when it names a known exam, else the signed-in user's
+    target exam, else UPSC CMS."""
+    if request.method in ('GET', 'HEAD'):
+        raw = request.query_params.get('exam')
+    else:
+        data = getattr(request, 'data', None)
+        raw = data.get('exam') if hasattr(data, 'get') else None
+    key = exam_key(raw, default='')
+    if key:
+        return key
+    user = getattr(request, 'user', None)
+    if user is not None and getattr(user, 'is_authenticated', False):
+        return exam_for_user(user).key
+    return DEFAULT_EXAM
 
 
 def _ai_unavailable_response(*, offline: bool = False, message: str = None) -> Response:
@@ -566,11 +593,12 @@ def _offline_text_response(request, question: str, *, key: str, reason: str,
 
 def _run_text_endpoint(request, *, question: str, mode: str, key: str, amount: int,
                        freemium: bool, generate, offline_fallback: bool = True,
-                       unavailable_message: str = None) -> Response:
+                       unavailable_message: str = None, exam: str = DEFAULT_EXAM) -> Response:
     """Shared flow of the text-answer AI endpoints (tutor, mnemonic, explain,
     analyze): offline mode → free extractive answer; otherwise charge, call
-    ``generate(service)``, and on AIUnavailable refund everything and fall
-    back to the extractive answer (or a 503).
+    ``generate(service)`` with a service built for ``exam``, and on
+    AIUnavailable refund everything and fall back to the extractive answer
+    (or a 503).
 
     ``offline_fallback=False`` (mnemonic): an extract of textbook sentences
     is not what was asked for, so when no model answers the caller gets the
@@ -595,7 +623,7 @@ def _run_text_endpoint(request, *, question: str, mode: str, key: str, amount: i
         return charge_err
 
     try:
-        service = AIService()
+        service = AIService(exam=exam)
         text = generate(service)
     except AIUnavailable as exc:
         _refund_ai_call(request, amount=amount)
@@ -632,6 +660,7 @@ class AskTutorView(AITutorThrottleMixin, APIView):
         return _run_text_endpoint(
             request, question=question, mode='tutor', key='response', amount=1, freemium=True,
             generate=lambda service: service.ask_tutor(question, context),
+            exam=_request_exam(request),
         )
 
 
@@ -658,6 +687,7 @@ class GenerateMnemonicView(AITutorThrottleMixin, APIView):
             amount=10, freemium=True,
             generate=lambda service: service.generate_mnemonic(topic, concept),
             offline_fallback=False, unavailable_message=self.UNAVAILABLE_MESSAGE,
+            exam=_request_exam(request),
         )
 
 
@@ -677,11 +707,12 @@ class ExplainConceptView(AITutorThrottleMixin, APIView):
         return _run_text_endpoint(
             request, question=concept, mode='explain', key='explanation', amount=10, freemium=True,
             generate=lambda service: service.explain_concept(concept, level),
+            exam=_request_exam(request),
         )
 
 
 class AnalyzeQuestionView(AITutorThrottleMixin, APIView):
-    """Analyze a CMS question — concepts, reasoning, strategy."""
+    """Analyze an exam question — concepts, reasoning, strategy."""
 
     def get_permissions(self):
         return _get_permission()
@@ -695,6 +726,7 @@ class AnalyzeQuestionView(AITutorThrottleMixin, APIView):
         return _run_text_endpoint(
             request, question=question_text, mode='analyze', key='analysis', amount=10, freemium=True,
             generate=lambda service: service.analyze_question(question_text, options, correct_answer),
+            exam=_request_exam(request),
         )
 
 
@@ -849,6 +881,9 @@ class ExplainAfterAnswerView(AITutorThrottleMixin, APIView):
     (``_can_view_answer``); anyone else gets the 402 ``upgrade_required``
     envelope before any stored, cached, offline or AI path runs.
 
+    Exam: a DB question is explained for its own ``exam_type`` (the
+    explanation is shared); an ad-hoc question for ``_request_exam``.
+
     Cost: 10 tokens, charged only when a new explanation is generated (stored
     and cached explanations are free) and refunded when the AI fails.
     """
@@ -894,11 +929,13 @@ class ExplainAfterAnswerView(AITutorThrottleMixin, APIView):
             subject = getattr(db_question.subject, 'name', '') if db_question.subject_id else ''
             topic = getattr(db_question.topic, 'name', '') if db_question.topic_id else ''
             qid = db_question.id
+            exam = exam_key(db_question.exam_type)
         else:
             correct_answer = _answer_letter(request.data.get('correct_answer'))
             subject = _optional_text(request, 'subject', MAX_LABEL_CHARS)
             topic = _optional_text(request, 'topic', MAX_LABEL_CHARS)
             qid = None
+            exam = _request_exam(request)
         # Ad-hoc questions are cached in their own namespace. Batch jobs
         # cache bank questions under question_id=None too, so a shared key
         # space let a free user who re-typed a bank question (one the exact
@@ -918,7 +955,7 @@ class ExplainAfterAnswerView(AITutorThrottleMixin, APIView):
 
         # 2. Shared 24 h cache (free) — checked before charging.
         cached = AIService.get_cached_explanation(question_text, options, correct_answer,
-                                                  question_id=qid, cache_scope=cache_scope)
+                                                  question_id=qid, cache_scope=cache_scope, exam=exam)
         if cached:
             cached['is_correct'] = is_correct
             return Response(cached)
@@ -932,7 +969,7 @@ class ExplainAfterAnswerView(AITutorThrottleMixin, APIView):
             return err
 
         try:
-            service = AIService()
+            service = AIService(exam=exam)
             result = service.explain_after_answer(
                 question_text, options, correct_answer, selected_answer, subject, topic,
                 question_id=qid, cache_scope=cache_scope,
@@ -1120,7 +1157,8 @@ class ExplainQuestionView(AITutorThrottleMixin, APIView):
             return err
 
         try:
-            service = AIService()
+            # The question's own exam: the analysis may become its shared explanation.
+            service = AIService(exam=exam_key(q.exam_type))
             analysis = service.analyze_question(
                 q.question_text,
                 {
@@ -1419,7 +1457,7 @@ class RAGAnswerView(AITutorThrottleMixin, APIView):
             return charge_err
 
         try:
-            service = AIService()
+            service = AIService(exam=_request_exam(request))
             result = service.rag_answer(question)
         except AIUnavailable as exc:
             _refund_ai_call(request, amount=1)
@@ -1574,7 +1612,7 @@ class StudyPlanView(AITutorThrottleMixin, APIView):
             return err
 
         try:
-            service = AIService()
+            service = AIService(exam=_request_exam(request))
             plan = service.generate_study_plan(weak_topics, days_remaining, user_analytics)
         except AIUnavailable as exc:
             refund_ai_token(request, amount=10)
@@ -1590,14 +1628,25 @@ HIGH_YIELD_CACHE_SECONDS = 24 * 3600
 HIGH_YIELD_FALLBACK_CACHE_SECONDS = 3600
 
 
-def _question_bank_high_yield(subject: str, reason: str):
+def _high_yield_cache_key(subject: str, exam: str) -> str:
+    """Cache key of one exam's high-yield list (per subject); UPSC CMS keeps
+    the key it always had."""
+    suffix = hashlib.sha256(subject.lower().encode('utf-8')).hexdigest()[:16] if subject else 'all'
+    return f'ai_high_yield_v1:{suffix}' if exam == DEFAULT_EXAM else f'ai_high_yield_v1:{exam}:{suffix}'
+
+
+def _question_bank_high_yield(subject: str, reason: str, exam: str = DEFAULT_EXAM):
     """High-yield list from the question bank itself (PYQ frequency per topic),
-    in the markdown shape the roadmap page parses. None when the bank has no
-    topic-tagged CMS questions."""
+    in the markdown shape the roadmap page parses. It ranks the exam's bank
+    (``bank_for``: FMGE and MBBS practise from the NEET PG bank). None when
+    the exam has no bank or the bank has no topic-tagged questions."""
     from django.db.models import Count
     from questions.models import Question
 
-    qs = Question.objects.filter(is_active=True, exam_type='cms', topic__isnull=False)
+    bank = bank_for(exam)
+    if not bank:
+        return None
+    qs = Question.objects.filter(is_active=True, exam_type=bank, topic__isnull=False)
     if subject:
         qs = qs.filter(subject__name__icontains=subject)
     rows = list(
@@ -1612,7 +1661,11 @@ def _question_bank_high_yield(subject: str, reason: str):
         # Grouped by the label students see, so the loader's "Imported" and
         # an "Expert Curated" subject form one section.
         by_subject.setdefault(public_subject(row['subject__name']) or 'General', []).append(row)
-    lines = [f'> {offline_notice(reason)} Ranked by how often each topic appeared in past CMS papers.', '']
+    if bank == DEFAULT_EXAM:
+        source = 'Ranked by how often each topic appeared in past CMS papers.'
+    else:
+        source = f'Ranked by how often each topic appears in the {EXAMS[bank].name} question bank.'
+    lines = [f'> {offline_notice(reason)} {source}', '']
     for name, topics in by_subject.items():
         lines.append(f'## {name}')
         # Re-ranked across the subjects of a merged section (stable: a single
@@ -1641,13 +1694,15 @@ def _public_subject_headings(markdown):
 
 
 class HighYieldTopicsView(AITutorThrottleMixin, APIView):
-    """Get AI-predicted high-yield topics for CMS exam.
+    """Get AI-predicted high-yield topics for an exam (``_request_exam``:
+    ``?exam=``, else the student's target exam).
 
-    The prediction prompt is the same for every user, so the result is cached
-    for 24 h per subject (``?subject=`` optional) and served free. Only a cache
-    miss calls the AI, for 1 token (refunded on failure). When the AI is
-    unavailable or offline mode is on, the topics are ranked from the question
-    bank's own PYQ frequencies instead (free, cached for an hour).
+    The prediction prompt depends only on the exam and subject, so the result
+    is cached for 24 h per exam and subject (``?subject=`` optional) and
+    served free. Only a cache miss calls the AI, for 1 token (refunded on
+    failure). When the AI is unavailable or offline mode is on, the topics
+    are ranked from the exam's question bank by PYQ frequency instead (free,
+    cached for an hour).
     """
 
     def get_permissions(self):
@@ -1655,9 +1710,8 @@ class HighYieldTopicsView(AITutorThrottleMixin, APIView):
 
     def get(self, request):
         subject = _as_text(request.query_params.get('subject'))[:60]
-        cache_key = 'ai_high_yield_v1:' + (
-            hashlib.sha256(subject.lower().encode('utf-8')).hexdigest()[:16] if subject else 'all'
-        )
+        exam = _request_exam(request)
+        cache_key = _high_yield_cache_key(subject, exam)
         try:
             cached = cache.get(cache_key)
         except Exception:
@@ -1667,18 +1721,18 @@ class HighYieldTopicsView(AITutorThrottleMixin, APIView):
                              'cached': True})
 
         if ai_offline_mode():
-            return self._from_question_bank(subject, cache_key, REASON_OFFLINE_MODE)
+            return self._from_question_bank(subject, cache_key, REASON_OFFLINE_MODE, exam)
 
         ok, err = consume_ai_token(request, amount=1)
         if not ok:
             return err
         try:
-            service = AIService()
+            service = AIService(exam=exam)
             predictions = service.predict_high_yield_topics(subject)
         except AIUnavailable as exc:
             refund_ai_token(request, amount=1)
             return self._from_question_bank(
-                subject, cache_key, REASON_OFFLINE_MODE if exc.offline else REASON_PROVIDERS_DOWN,
+                subject, cache_key, REASON_OFFLINE_MODE if exc.offline else REASON_PROVIDERS_DOWN, exam,
             )
         except Exception as e:
             logger.error(f"HighYield failed: {e}")
@@ -1697,9 +1751,9 @@ class HighYieldTopicsView(AITutorThrottleMixin, APIView):
         return Response({**payload, 'cached': False})
 
     @staticmethod
-    def _from_question_bank(subject: str, cache_key: str, reason: str):
+    def _from_question_bank(subject: str, cache_key: str, reason: str, exam: str = DEFAULT_EXAM):
         try:
-            markdown = _question_bank_high_yield(subject, reason)
+            markdown = _question_bank_high_yield(subject, reason, exam)
         except Exception:
             logger.exception('HighYield question-bank fallback failed')
             markdown = None
@@ -1853,7 +1907,7 @@ class GenerateQuestionsView(AITutorThrottleMixin, APIView):
             return err
 
         try:
-            service = AIService()
+            service = AIService(exam=_request_exam(request))
             questions = service.generate_questions(subject, topic, difficulty, count)
         except AIUnavailable as exc:
             refund_ai_token(request, amount=self.GENERATION_COST)

@@ -251,7 +251,8 @@ PLAYWRIGHT_SKIP_WEBSERVER=1 npx playwright test --workers=1   # E2E
 | **`upgrade_required`** | 402 paywall code (`feature`: `PYQ answers`, `Mock Tests`, `AI Tutor`, ...) |
 | **`insufficient_tokens`** | 429: AI token balance below the action's cost |
 | **`ai_unavailable`** | 503: no AI provider answered; nothing charged |
-| **CMS_SYSTEM_PROMPT** | The system prompt that grounds AI responses in CMS exam context |
+| **CMS_SYSTEM_PROMPT** | The system prompt that grounds AI responses in CMS exam context; other exams get `system_prompt_for(exam)` (`ai_engine/services.py`) |
+| **Exam catalogue** | `backend/questions/exam_catalog.py` (mirrored by `frontend/src/lib/examCatalog.ts`, kept in step by `tests/unit/exam-catalog.test.ts`): the exams (cms, neet_pg, ini_cet, fmge, mbbs, usmle), their banks (FMGE and MBBS practise from neet_pg; USMLE has none) and official mock patterns |
 
 ---
 
