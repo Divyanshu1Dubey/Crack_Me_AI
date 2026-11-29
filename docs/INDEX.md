@@ -63,6 +63,9 @@ For hands-on work:
 | [strategy/CRACK_CMS_6_EXPANSION.md](./strategy/CRACK_CMS_6_EXPANSION.md) | Crack CMS 6.0 (2026-11-14): 20 more calculators (66), embeddable tools, subject practice links, "Practise this calculation", question of the day; revenue steps that need the owner |
 | [strategy/CRACK_CMS_7_EXPANSION.md](./strategy/CRACK_CMS_7_EXPANSION.md) | Crack CMS 7.0 (2026-11-16): 41 new researched articles as unpublished drafts (`import_blog_drafts`), `/search`, PHQ-9 and GAD-7 (68 calculators), 31 practice tools, embeddable daily question, honest llms.txt, 23 verified official job sources; owner steps |
 | [strategy/crack-cms-7/new_articles_review.md](./strategy/crack-cms-7/new_articles_review.md) | Review sheet for the 41 new articles: category, size, sources, who reviews, independent fact-check status |
+| [strategy/CRACK_CMS_8_WIDER_PLATFORM.md](./strategy/CRACK_CMS_8_WIDER_PLATFORM.md) | Crack CMS 8.0 (2026-11-29): `/mbbs`, `/interns`, `/institutions`; 13 more clinical scores (81 calculators), source-checked; 9 career and exam drafts; corrected medical officer guide and guarantee claims; the money plan, risks (NEET PG recall NDA, CCPA, NMC advertising) and owner decisions |
+| [strategy/crack-cms-8/market_research.md](./strategy/crack-cms-8/market_research.md) | Audience sizes (MBBS, NEET PG, FMGE, NORCET, doctors, nurses), the MBBS curriculum by phase, competitor offers and prices, how medical education earns, top five products, regulatory risks; every figure with its source and confidence |
+| [strategy/crack-cms-8/new_articles_review.md](./strategy/crack-cms-8/new_articles_review.md) | Review sheet for the 9 new career and exam articles: size, sources, what was left out, independent fact-check status |
 | [strategy/crack-cms-5/](./strategy/crack-cms-5/) | 5.0 research: competitor matrix, 148 keyword topics (autocomplete evidence, volume unknown), 100 ranked opportunities, reference link check |
 
 ### Meta
