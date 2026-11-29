@@ -962,13 +962,17 @@ class SupabaseJWTAuthentication(DeviceLimitMixin, authentication.BaseAuthenticat
             subject=f"Welcome to CrackLabs, Dr. {name}! 🩺",
             message=(
                 f"Dear Dr. {name},\n\n"
-                f"Welcome to CrackLabs — the premier preparation hub for MBBS, UPSC CMS, and State CMS exams.\n\n"
+                f"Welcome to CrackLabs: one place to prepare for UPSC CMS, NEET PG, INI-CET, FMGE and your MBBS subjects.\n\n"
                 f"We are excited to support you on your journey to becoming a certified medical officer or specialist. "
                 f"Here is what you get access to:\n"
-                f"- 2,100+ Year-wise & Subject-wise CMS PYQ Bank (2018-2026)\n"
+                # One account and one subscription for every exam (questions/exam_catalog.py); no counts or
+                # year ranges here, which went stale as the banks grew.
+                f"- Question banks for your exam: UPSC CMS previous-year papers, NEET PG and INI-CET recall questions, year-wise and subject-wise\n"
+                f"- Full mocks in your exam's pattern, with its negative marking\n"
                 f"- Spaced Repetition flashcards based on SM-2\n"
-                f"- An AI Tutor to break down complex medical guidelines\n"
+                f"- An AI Tutor that answers for the exam you are preparing for\n"
                 f"- Dynamic leaderboard to compete with medical peers across the country\n\n"
+                f"Choose your exam when you first sign in; you can change it at any time in Settings.\n\n"
                 f"Let's start your prep today! Head over to your dashboard and complete your first clinical drill.\n\n"
                 f"Best regards,\n"
                 f"The CrackLabs Team\n"

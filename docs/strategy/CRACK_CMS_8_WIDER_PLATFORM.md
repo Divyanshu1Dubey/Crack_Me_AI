@@ -222,3 +222,60 @@ Revenue is that count times the price the owner sets.
 | Independent fact-check of the 9 drafts | 9 of 9; no fee, date or number wrong; wording and attribution corrected |
 
 **Not run on this machine:** `next build` (CI runs it on the PR) and a browser check of the three new pages.
+
+## 10. One product for every exam (second session, 2026-11-29)
+
+**The ask.** "Not just articles or calculators": the whole product, subscription included, should work for any
+medical student and not only for UPSC CMS, so many more students can sign up, practise for their own exam and buy
+the one subscription.
+
+**What changed, end to end.**
+
+| Area | Before | Now |
+|---|---|---|
+| Exams | UPSC CMS, with NEET PG and INI-CET banks reachable from a header switcher | One catalogue, `backend/questions/exam_catalog.py`, mirrored by `frontend/src/lib/examCatalog.ts` and kept equal by `tests/unit/exam-catalog.test.ts`: UPSC CMS, NEET PG, INI-CET, FMGE, MBBS, USMLE. FMGE and MBBS practise from the NEET PG bank (the same 19 subjects); USMLE has no bank yet and every page says so |
+| The student's exam | The switcher saved only in the browser, and that copy overrode the profile; FMGE opened an empty bank | Saved on the profile (`target_exam`, validated against the catalogue); `/welcome` asks for it after sign-up; Settings and the switcher change it; old browser choices are carried over once |
+| Sidebar, dashboard | FMGE and MBBS opened the CMS bank; the dashboard showed CMS's countdown and CMS / NEET PG stats only | Each exam opens its own bank; the dashboard names the exam ("Change exam"), links to its bank, counts down to its exam and opens the stats on its bank (UPSC CMS, NEET PG and INI-CET tabs) |
+| Mock tests | Paper 1 / Paper 2 CMS mocks only; the simulator was CMS-only | Full mocks in each official pattern (`full_mock`): NEET PG 180 questions in 210 minutes, −¼ (PIB, 1 Aug 2026); INI-CET 200 in 180, −⅓; FMGE two parts of 150 in 150, no negative marking; UPSC CMS papers unchanged. A short bank gives what it has with the time in proportion and says so. `GET /api/tests/mock-patterns/`. Year papers keep their year's pace (NEET PG before 2026: 200 in 210) |
+| Practice | `/practice` mixed every bank for everyone | The student's bank; a free student's fallback is their own bank's free questions |
+| Free questions | 10 per year from any bank, usually UPSC CMS, so free NEET PG and INI-CET students had nothing free in their own bank | 10 per bank and year (`accounts.0033`; the deploy's `migrate` fills them; admin-chosen rows are kept) |
+| AI | Every prompt said UPSC CMS; per-question texts called every question "NEET-PG" | The tutor, mnemonics, explanations, analysis, textbook answers, study plan, high-yield list, MCQ generator, the Ask-AI dock and the per-question texts answer for the student's or the question's exam (`system_prompt_for`; UPSC CMS prompts byte-for-byte unchanged) |
+| Selling | Plans, upgrade dialog, emails and homepage sold a CMS product (the welcome email cited "2,100+ CMS PYQs (2018-2026)", now stale) | One plan for every exam on the plans page (new FAQ), the upgrade dialog, the welcome and purchase emails and the homepage (hero, plans banner, INI-CET and FMGE cards). Prices unchanged |
+| Facts | NEET PG shown as 200 questions / 800 marks | 180 / 720 from 2026 (and "200 before") in the pattern constants, exam page, guide, NEET PG landing and the blog post |
+
+**Deploy.** Two migrations, both applied by `release.sh`'s `migrate`: `tests_engine.0011` (choices only) and
+`accounts.0033` (adds `FreeShowcaseQuestion.exam_type`, labels the existing rows; the post-migrate fill then adds
+each bank's free questions and logs `Freemium auto-seed: {... 'created_by_bank': ...}`). No new settings.
+
+**Owner decisions.**
+
+1. **The name.** The site calls itself "CrackCMS" (`frontend/src/lib/seo.ts` `siteName`, page titles, receipts,
+   reminders) while the domain and the emails say "CrackLabs". For a product sold to every medical exam, pick one.
+2. **INI-CET has about 100 questions**, so its 200-question mock comes back short (flagged on the page). Either
+   grow the bank or allow an INI-CET-pattern mock topped up with NEET PG questions, labelled as such.
+3. **Blueprints.** Mocks are random across subjects: there is no subject weightage per exam and no FMGE
+   Part A / Part B subject split in the catalogue.
+4. **USMLE** stays "in development" until there is a bank.
+
+**Found, not fixed.**
+
+- `material_importer/enrichment.py` calls `explain_after_answer(user_answer=...)`, an argument that does not exist,
+  so the enricher always takes its fallback. Fixing it starts real AI explanation calls; left for the owner.
+- Admin-only AI tools (topic notes, the notes builder, video scripts) and the CMS PDF extractor still use the
+  UPSC CMS prompt.
+- `showcase_questions_remaining` in `accounts/serializers.py` is not per bank (no page shows it).
+- `/practice`'s subject and topic lists are not filtered by exam: older NEET PG rows sit under CMS subjects, so a
+  filter could hide real questions.
+
+**Checks (second session).**
+
+| Check | Result |
+|---|---|
+| Frontend unit tests (all) | 664 of 664 pass (658 before) |
+| `tsc --noEmit` | clean |
+| ESLint on every changed file | clean |
+| Backend `accounts questions tests_engine ai_engine knowledge_base blog_engine` | 1,829 tests OK (new: 5 profile exam, 20 full mock, 15 free questions per bank, 28 exam-aware AI, 3 practice bank, 4 AI callers) |
+| `makemigrations --check` (in-memory SQLite) | no changes |
+
+**Not run on this machine:** `next build` (CI runs it on the PR) and a browser pass of `/welcome`, the Test
+Center and the simulator for each exam.

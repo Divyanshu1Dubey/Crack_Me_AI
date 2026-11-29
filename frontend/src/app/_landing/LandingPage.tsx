@@ -32,7 +32,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import ExamCountdown from '@/components/ExamCountdown';
 import { CMS_MARKING_LABEL, UPSC_CMS_PATTERN, scoreCmsAttempt } from '@/lib/examPatterns';
-import { CMS_PYQ_COUNT, CMS_PYQ_PHRASE, CMS_PYQ_YEARS, NEET_PG_QUESTION_COUNT } from '@/lib/bankStats';
+import { CMS_PYQ_COUNT, CMS_PYQ_PHRASE, CMS_PYQ_YEARS, INI_CET_QUESTION_COUNT, NEET_PG_QUESTION_COUNT } from '@/lib/bankStats';
 import { questionBankHref } from '@/lib/seo';
 import { PREMIUM_PLANS, LOWEST_PLAN_PRICE_INR } from '@/app/subscription/plans';
 
@@ -287,12 +287,17 @@ export default function LandingPage() {
                       <span className="absolute -inset-1 bg-linear-to-r from-amber-500/20 via-pink-500/20 to-violet-600/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     </span>
                     <br />
-                    <span className="text-foreground">UPSC CMS Platform</span>
+                    <span className="text-foreground">Medical Exam Platform</span>
                   </h1>
+
+                  {/* One account and one subscription for every exam (lib/examCatalog.ts). */}
+                  <p className="text-sm font-semibold uppercase tracking-wider text-primary">
+                    UPSC CMS · NEET PG · INI-CET · FMGE · MBBS
+                  </p>
 
                   <p className="max-w-3xl text-base leading-relaxed text-foreground/80 sm:text-lg md:text-left">
                     Build daily clinical consistency with an integrated medical prep operating system.
-                    Equipped with a smart question bank, AI tutoring, hyper-realistic simulated mock tests, and smart weak-area analytics.
+                    Equipped with a smart question bank, AI tutoring, full mock tests in your exam&apos;s pattern, and smart weak-area analytics.
                   </p>
 
                   <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center pt-2 md:items-start">
@@ -399,7 +404,7 @@ export default function LandingPage() {
                 // No adaptive-difficulty test UI exists yet (testsAPI.generateAdaptive
                 // is unused), so this card sells only the timed mocks that do.
                 title: 'Timed Mock Tests',
-                description: 'Timed exam engine that follows the UPSC CMS and NEET PG paper pattern and marking.',
+                description: "Timed exam engine that follows each exam's pattern and marking: UPSC CMS papers, NEET PG, INI-CET and FMGE.",
                 label: 'Mock Tests',
                 icon: Clock3,
                 color: 'from-cyan-500/10 to-blue-500/10',
@@ -1249,7 +1254,7 @@ export default function LandingPage() {
                     <Crown className="w-3.5 h-3.5 mr-1 inline" /> Premium Plans
                   </Badge>
                   <h2 className="font-display text-3xl font-black md:text-5xl text-white tracking-tight leading-tight">
-                    One Place for Complete UPSC CMS & NEET PG
+                    One Plan for UPSC CMS, NEET PG, INI-CET & FMGE
                   </h2>
                   <p className="text-slate-400 text-sm md:text-base leading-relaxed">
                     Unlock answers and explanations across the full question bank and the mock-test simulator. Every plan adds AI tutor
@@ -1259,7 +1264,7 @@ export default function LandingPage() {
                   <div className="grid gap-4 sm:grid-cols-2 pt-2">
                     {[
                       { title: "AI Tutor", desc: "AI credits on every plan; unlimited AI explanations on the 1-year plan." },
-                      { title: "Full QBank & Simulations", desc: `${CMS_PYQ_PHRASE} by year, the NEET PG bank (${NEET_PG_QUESTION_COUNT} questions) and full-length mock tests.` },
+                      { title: "Full QBank & Simulations", desc: `${CMS_PYQ_PHRASE} by year, the NEET PG bank (${NEET_PG_QUESTION_COUNT} questions, also for FMGE and MBBS), INI-CET recalls and full mocks in each exam's pattern.` },
                       { title: "Answers & Explanations", desc: "The answer to every question, with its explanation and mnemonic where one is written, not just the free showcase." },
                       { title: "Spaced-Repetition Flashcards", desc: "SM-2 flashcards for high-yield facts and mnemonics." }
                     ].map((item, i) => (
@@ -1503,16 +1508,17 @@ export default function LandingPage() {
       <section id="exam-microsites" className="px-4 sm:px-6 py-16 md:py-20 border-t-2 border-border/60 bg-muted/10">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-10">
-            <Badge variant="outline" className="mb-4 border-primary/30 text-primary">Three Exams. One Workflow.</Badge>
+            <Badge variant="outline" className="mb-4 border-primary/30 text-primary">Every Exam. One Subscription.</Badge>
             <h2 className="font-display text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
               Pick your exam microsite
             </h2>
             <p className="mt-3 text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">
               Each exam gets its own dedicated experience — different subjects,
               different PYQs, different mocks — but the same AI tutor and analytics you trust.
+              One plan covers all of them, and you can switch exams at any time.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
               // Canonical exam URLs: /exams/<slug> declares these as its canonical.
               {
@@ -1530,6 +1536,22 @@ export default function LandingPage() {
                 desc: `Postgraduate entrance. ${NEET_PG_QUESTION_COUNT} questions across 19 PG subjects. All-India 50% quota + State quota prep.`,
                 gradient: 'from-emerald-600 to-teal-700',
                 icon: '🎓',
+              },
+              {
+                href: '/ini-cet',
+                badge: 'INI-CET',
+                name: 'INI-CET',
+                desc: `PG entrance for AIIMS, PGIMER, JIPMER and NIMHANS. ${INI_CET_QUESTION_COUNT} INI-CET recall questions, the NEET PG bank for every subject, and timed tests.`,
+                gradient: 'from-rose-600 to-pink-700',
+                icon: '🏥',
+              },
+              {
+                href: '/fmge',
+                badge: 'FMGE',
+                name: 'FMGE',
+                desc: 'Screening test for foreign medical graduates. Practise every subject from the NEET PG bank, with FMGE-pattern mocks: 2 parts of 150 questions, no negative marking.',
+                gradient: 'from-amber-600 to-orange-700',
+                icon: '🌏',
               },
               {
                 href: '/usmle',

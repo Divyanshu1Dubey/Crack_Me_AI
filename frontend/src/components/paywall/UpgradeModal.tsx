@@ -82,8 +82,8 @@ export function UpgradeModal() {
           {/* What every paid plan really unlocks (accounts.utils.is_premium, /subscription). */}
           <ul className="space-y-1.5 text-sm text-slate-200 mb-6">
             <li className="flex items-start gap-2"><span className="text-amber-400" aria-hidden="true">✓</span> AI Tutor credits on every plan, unlimited on the 1-year plan</li>
-            <li className="flex items-start gap-2"><span className="text-amber-400" aria-hidden="true">✓</span> All mock tests and year-wise simulations with negative marking</li>
-            <li className="flex items-start gap-2"><span className="text-amber-400" aria-hidden="true">✓</span> Every answer and explanation in the CMS, NEET PG and INI-CET banks</li>
+            <li className="flex items-start gap-2"><span className="text-amber-400" aria-hidden="true">✓</span> Full mocks in your exam&apos;s pattern and year-wise simulations</li>
+            <li className="flex items-start gap-2"><span className="text-amber-400" aria-hidden="true">✓</span> Every answer and explanation in the UPSC CMS, NEET PG and INI-CET banks: one plan for every exam, FMGE and MBBS included</li>
             <li className="flex items-start gap-2"><span className="text-amber-400" aria-hidden="true">✓</span> Every discussion thread and the answers in your Mistake Notebook</li>
           </ul>
 

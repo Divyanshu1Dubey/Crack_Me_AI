@@ -919,7 +919,8 @@ def _send_purchase_emails(user, sub, price_paid, order_id, payment_id):
             f"- Valid Until: {expires_str}\n"
             f"- Razorpay Order ID: {order_id}\n"
             f"- Razorpay Payment ID: {payment_id}\n\n"
-            f"You now have full access to all CrackLabs Premium features, including our full 2018-2026 UPSC CMS bank, spaced repetition tools, and {ai_line}.\n\n"
+            # One subscription for every exam (questions/exam_catalog.py).
+            f"You now have full access to all CrackLabs Premium features for every exam, including every answer and explanation in the UPSC CMS, NEET PG and INI-CET banks (NEET PG also serves FMGE and MBBS practice), full mocks in each exam's pattern, spaced repetition tools, and {ai_line}.\n\n"
             f"Best of luck with your preparation!\n\n"
             f"Best regards,\n"
             f"The CrackLabs Team\n"

@@ -7,7 +7,7 @@ import Header from '@/components/Header';
 import { authAPI, getApiErrorCode, type ScholarshipChallengeQuestion } from '@/lib/api';
 import { PREMIUM_PLANS, SCHOLARSHIP_PRICE_INR, type PurchasablePlanId } from './plans';
 import { CMS_MARKS_PER_QUESTION, CMS_PENALTY_PER_WRONG, round2 } from '@/lib/examPatterns';
-import { CMS_PYQ_YEARS } from '@/lib/bankStats';
+import { CMS_PYQ_YEARS, NEET_PG_QUESTION_COUNT } from '@/lib/bankStats';
 import {
     Crown, BookOpen, FileText, Clock,
     Sparkles, MessageSquare, ShieldCheck,
@@ -698,9 +698,10 @@ export default function SubscriptionPage() {
     // plans differ only in duration and AI allowance (PLAN_FEATURES). List only what the
     // site gives today: no topic notes (none are published), no personal notes, no
     // textbook page screenshots on the question bank (2026-11-07).
+    // One subscription for every exam (lib/examCatalog.ts): FMGE and MBBS practise from the NEET PG bank.
     const sharedPremiumFeatures = [
-        'Every answer and explanation in the CMS, NEET PG and INI-CET question banks',
-        'All mock tests and year-wise PYQ simulations, with negative marking',
+        'Every answer and explanation in the UPSC CMS, NEET PG and INI-CET banks (NEET PG also serves FMGE and MBBS)',
+        'Full mocks in each exam\'s pattern and year-wise PYQ simulations, with that exam\'s negative marking',
         'Every discussion thread, and the answers in your Mistake Notebook',
     ];
     const planCopy: Record<PurchasablePlanId, {
@@ -775,8 +776,8 @@ export default function SubscriptionPage() {
         },
         {
             icon: <Clock className="w-6 h-6 text-purple-400" />,
-            title: `Full ${CMS_PYQ_YEARS} PYQ QBank`,
-            desc: "Complete year-wise and subject-wise previous year question papers. Review corrected solutions with performance analysis."
+            title: 'Question banks for every exam',
+            desc: `UPSC CMS papers (${CMS_PYQ_YEARS}), ${NEET_PG_QUESTION_COUNT} NEET PG questions (also for FMGE and MBBS practice) and INI-CET recalls, year-wise and subject-wise.`
         },
         {
             icon: <ShieldCheck className="w-6 h-6 text-rose-400" />,
@@ -797,7 +798,7 @@ export default function SubscriptionPage() {
                                 <Crown className="w-7 h-7 text-amber-500 animate-pulse" />
                                 Premium Membership Hub
                             </h1>
-                            <p className="text-muted-foreground text-sm mt-1">Unlock every answer and explanation, all mock tests and more AI.</p>
+                            <p className="text-muted-foreground text-sm mt-1">One plan for every exam: UPSC CMS, NEET PG, INI-CET, FMGE and MBBS. Unlock every answer and explanation, all mock tests and more AI.</p>
                         </div>
                         {isSubscribed && (
                             <Badge className="bg-amber-500/10 text-amber-700 dark:text-amber-400 hover:bg-amber-500/15 border border-amber-500/30 px-3 py-1 font-bold">
@@ -1687,6 +1688,10 @@ export default function SubscriptionPage() {
  * ------------------------------------------------------------------ */
 function FAQ() {
     const items = [
+        {
+            q: 'Does one plan cover NEET PG, INI-CET, FMGE and MBBS as well as UPSC CMS?',
+            a: 'Yes. Every plan unlocks every question bank and mock test on the site, whichever exam you prepare for, and you can switch exams at any time. FMGE and MBBS practice uses the NEET PG bank, which covers the same 19 subjects.',
+        },
         {
             q: 'How long does each CrackCMS plan last?',
             a: 'The 1 Month Pass is valid for 30 days from purchase, the 3 Months Pass for 90 days, and the 1 Year Unlimited for 365 days. The Scholarship 1 Month also lasts 30 days. Lifetime (admin-granted) plans never expire.',
