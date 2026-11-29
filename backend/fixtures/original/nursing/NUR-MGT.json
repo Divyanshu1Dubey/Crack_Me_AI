@@ -1,0 +1,690 @@
+{
+  "bank": "nursing",
+  "subject": {
+    "code": "NUR-MGT",
+    "name": "Nursing Management, Education and Ethics"
+  },
+  "questions": [
+    {
+      "id": "NUR-MGT-001",
+      "topic": "Principles of management",
+      "difficulty": "easy",
+      "question": "A staff nurse on a surgical ward receives conflicting instructions about the same task from the ward sister and from the nursing superintendent's office. Which of Fayol's principles of management is being broken?",
+      "options": {
+        "A": "Division of work",
+        "B": "Esprit de corps",
+        "C": "Unity of command",
+        "D": "Stability of tenure"
+      },
+      "answer": "C",
+      "explanation": "Unity of command means that each employee should receive orders from only one superior; conflicting orders from two managers confuse staff and weaken accountability. Division of work (A) concerns specialisation, esprit de corps (B) concerns team spirit and harmony, and stability of tenure (D) concerns keeping staff long enough to become effective. None of these describes receiving orders from two bosses.",
+      "reference": "Fayol H. General and Industrial Management (Administration industrielle et generale, 1916), the 14 principles of management; Marquis BL, Huston CJ. Leadership Roles and Management Functions in Nursing: Theory and Application, chapter on classical views of leadership and management",
+      "verified": true,
+      "verification_note": "Key and explanation checked: unity of command (orders from one superior only) is one of Fayol's 14 principles; division of work, esprit de corps and stability of tenure are also Fayol principles but do not fit. Marquis & Huston has a chapter on classical views of leadership and management. No sign of copying."
+    },
+    {
+      "id": "NUR-MGT-002",
+      "topic": "Change management",
+      "difficulty": "easy",
+      "question": "A nurse manager is introducing an electronic medication record. Before any training starts, she explains to staff why the paper system is unsafe and listens to their concerns. According to Kurt Lewin's change theory, which stage is she working in?",
+      "options": {
+        "A": "Unfreezing",
+        "B": "Moving (changing)",
+        "C": "Refreezing",
+        "D": "Evaluation"
+      },
+      "answer": "A",
+      "explanation": "Lewin described three stages: unfreezing, when people are made aware of the need for change and resistance is reduced; moving, when the new practice is introduced and learned; and refreezing, when the change is stabilised as routine. Explaining the problem and addressing concerns before training is unfreezing. Training and go-live belong to moving (B), embedding the new system in policy and habit is refreezing (C), and 'evaluation' (D) is not one of Lewin's three stages.",
+      "reference": "Lewin K. Field Theory in Social Science (1951); Marquis BL, Huston CJ. Leadership Roles and Management Functions in Nursing: Theory and Application, chapter on planned change",
+      "verified": true,
+      "verification_note": "Key checked against Lewin's three-stage model (unfreezing, moving, refreezing): making staff aware of the need for change and reducing resistance before training is unfreezing; 'evaluation' is not a Lewin stage. References exist (Lewin 1951; Marquis & Huston planned change chapter)."
+    },
+    {
+      "id": "NUR-MGT-003",
+      "topic": "Leadership styles",
+      "difficulty": "medium",
+      "question": "A fire breaks out near the medical ward at night, and the patients must be evacuated at once. Which leadership style is most appropriate for the nurse in charge at that moment?",
+      "options": {
+        "A": "Laissez-faire, letting each staff member decide what to do",
+        "B": "Autocratic (directive), giving clear and immediate instructions",
+        "C": "Democratic, holding a quick vote on the evacuation route",
+        "D": "Handing the decision to the most junior nurse to build her confidence"
+      },
+      "answer": "B",
+      "explanation": "In a crisis where time is short and mistakes are dangerous, a directive (autocratic) style gives clear, rapid instructions and coordinated action; the same leader may use a participative style at other times. Laissez-faire leadership (A) gives little direction and would cause confusion during an evacuation. Seeking agreement by vote (C) wastes critical minutes, and leaving the decision to an inexperienced nurse (D) is unsafe in an emergency.",
+      "reference": "Open RN Nursing Management and Professional Concepts (CC BY 4.0), chapter 'Leadership and Management' (leadership styles)",
+      "verified": true,
+      "verification_note": "Key checked against Open RN Nursing Management and Professional Concepts, chapter 'Leadership and Management' (Basic Concepts): authoritarian leadership suits fast decisions in emergencies, laissez-faire gives team members total freedom. Chapter title confirmed exactly."
+    },
+    {
+      "id": "NUR-MGT-004",
+      "topic": "Motivation theories",
+      "difficulty": "medium",
+      "question": "In Herzberg's two-factor theory, which of the following is a hygiene (maintenance) factor rather than a motivator?",
+      "options": {
+        "A": "Recognition for a successful quality-improvement project",
+        "B": "The chance of promotion to a charge-nurse post",
+        "C": "A sense of achievement after mastering a new skill",
+        "D": "Salary and working conditions"
+      },
+      "answer": "D",
+      "explanation": "Herzberg separated hygiene factors (salary, working conditions, supervision, policies, job security and relationships), whose absence causes dissatisfaction but whose presence does not by itself motivate, from motivators (achievement, recognition, responsibility, advancement, growth and the work itself), which build job satisfaction. Recognition (A), promotion (B) and achievement (C) are all motivators.",
+      "reference": "Herzberg F, Mausner B, Snyderman BB. The Motivation to Work (1959); Marquis BL, Huston CJ. Leadership Roles and Management Functions in Nursing: Theory and Application, chapter on creating a motivating climate",
+      "verified": true,
+      "verification_note": "Key checked against Herzberg's two-factor theory: salary and working conditions are hygiene factors; recognition, advancement and achievement are motivators. References exist."
+    },
+    {
+      "id": "NUR-MGT-005",
+      "topic": "Conflict management",
+      "difficulty": "medium",
+      "question": "Two senior nurses disagree about the night-duty rota. The ward manager meets them both, explores the needs behind each position, and helps them design a rota that meets both sets of needs. Which conflict-management strategy is this?",
+      "options": {
+        "A": "Collaborating",
+        "B": "Avoiding",
+        "C": "Accommodating",
+        "D": "Competing"
+      },
+      "answer": "A",
+      "explanation": "Collaborating is both highly assertive and highly cooperative: the parties look at their underlying interests and work out a solution that satisfies both (win-win). Avoiding (B) ignores or postpones the conflict, accommodating (C) means one party gives way to the other, and competing (D) means one side wins at the other's expense. Compromising, in which each side gives up something, is a further mode.",
+      "reference": "Thomas KW, Kilmann RH. Thomas-Kilmann Conflict Mode Instrument (1974); Marquis BL, Huston CJ. Leadership Roles and Management Functions in Nursing: Theory and Application, chapter on conflict and negotiation",
+      "verified": true,
+      "verification_note": "Key checked against the Thomas-Kilmann conflict modes: collaborating (assertive and cooperative, win-win) fits the scenario; avoiding, accommodating and competing are described correctly. References exist."
+    },
+    {
+      "id": "NUR-MGT-006",
+      "topic": "Staffing",
+      "difficulty": "medium",
+      "question": "A hospital gives more nursing hours to wards whose patients are more dependent and acutely ill, using a tool that groups patients into categories according to the care they need. What is this tool called?",
+      "options": {
+        "A": "A monthly duty roster",
+        "B": "A job description for each post",
+        "C": "A patient classification (acuity) system",
+        "D": "An organisational chart of the hospital"
+      },
+      "answer": "C",
+      "explanation": "A patient classification system rates each patient's dependency or acuity, converts it into the hours of nursing care required, and so supports staffing decisions shift by shift. A duty roster (A) shows who works which shift but does not measure need. A job description (B) lists the duties of a post, and an organisational chart (D) shows lines of authority.",
+      "reference": "Marquis BL, Huston CJ. Leadership Roles and Management Functions in Nursing: Theory and Application, chapter on staffing needs and scheduling policies (patient classification systems)",
+      "verified": true,
+      "verification_note": "Key checked: a patient classification (acuity) system converts patient dependency into required nursing hours for staffing; roster, job description and organisational chart are clearly different tools. Marquis & Huston's staffing needs and scheduling chapter covers patient classification systems."
+    },
+    {
+      "id": "NUR-MGT-007",
+      "topic": "Delegation",
+      "difficulty": "medium",
+      "question": "A registered nurse is caring for five patients with the help of a trained nursing assistant who is not a licensed nurse. Which task is appropriate to delegate to the assistant?",
+      "options": {
+        "A": "Assessing a newly admitted patient with chest pain",
+        "B": "Teaching a patient how to use an insulin pen before discharge",
+        "C": "Judging whether a patient's pain has improved after an analgesic",
+        "D": "Measuring and recording the vital signs of a stable post-operative patient"
+      },
+      "answer": "D",
+      "explanation": "Routine, predictable tasks for stable patients, such as measuring vital signs, can be delegated with clear instructions about what to report, while the nurse remains responsible for interpreting the results. Initial assessment (A), patient teaching that needs nursing judgement (B) and evaluation of the response to treatment (C) are parts of the nursing process that cannot be delegated to an assistant.",
+      "reference": "National Council of State Boards of Nursing and American Nurses Association, National Guidelines for Nursing Delegation (2019); Open RN Nursing Management and Professional Concepts (CC BY 4.0), chapter 'Delegation and Supervision'",
+      "verified": true,
+      "verification_note": "Key checked against Open RN 'Delegation and Supervision' (Delegation section): routine vital signs on stable clients may be delegated to assistive personnel; admission assessment, client teaching and evaluation need RN clinical judgment. Consistent with the NCSBN/ANA National Guidelines for Nursing Delegation (2019). Chapter title confirmed exactly."
+    },
+    {
+      "id": "NUR-MGT-008",
+      "topic": "Delegation",
+      "difficulty": "easy",
+      "question": "After a registered nurse delegates a task to a nursing assistant, who remains accountable for the decision to delegate and for supervising the outcome?",
+      "options": {
+        "A": "Only the nursing assistant who performs the task",
+        "B": "The registered nurse who delegated the task",
+        "C": "The hospital administrator",
+        "D": "The patient's attending doctor"
+      },
+      "answer": "B",
+      "explanation": "Delegation transfers the performance of a task, not accountability: the delegating nurse remains accountable for choosing a suitable task and person, giving clear directions, and supervising and evaluating the result, while the assistant is responsible for carrying out the task correctly. Saying that only the assistant is accountable (A) ignores the nurse's duty of supervision. The administrator (C) is responsible for policies and adequate staffing, and the doctor (D) does not supervise nursing delegation.",
+      "reference": "National Council of State Boards of Nursing and American Nurses Association, National Guidelines for Nursing Delegation (2019); Open RN Nursing Management and Professional Concepts (CC BY 4.0), chapter 'Delegation and Supervision'",
+      "verified": true,
+      "verification_note": "Key checked against Open RN 'Delegation and Supervision': the licensed nurse keeps accountability for overall client care while the delegatee is responsible for completing the delegated task; matches the NCSBN/ANA 2019 guidelines. Chapter title confirmed exactly."
+    },
+    {
+      "id": "NUR-MGT-009",
+      "topic": "Prioritisation of care",
+      "difficulty": "medium",
+      "question": "At the start of a shift, which patient should the nurse assess first?",
+      "options": {
+        "A": "A patient 6 hours after thyroidectomy who has new noisy breathing (stridor) and swelling of the neck",
+        "B": "A patient with type 2 diabetes whose pre-breakfast glucose is 180 mg/dL",
+        "C": "A patient on the second post-operative day who rates wound pain at 5 out of 10",
+        "D": "A patient awaiting discharge this afternoon who wants information about follow-up appointments"
+      },
+      "answer": "A",
+      "explanation": "Using the airway-breathing-circulation framework, new stridor and neck swelling after thyroidectomy suggest airway obstruction from a haematoma or oedema, an immediate threat to life. A raised but non-critical glucose (B) and moderate pain (C) need attention soon but are not immediately life-threatening. Discharge information (D) can wait until urgent needs have been met.",
+      "reference": "Open RN Nursing Management and Professional Concepts (CC BY 4.0), chapter 'Prioritization'",
+      "verified": true,
+      "verification_note": "Key checked: new stridor and neck swelling after thyroidectomy is an airway emergency. Open RN chapter 'Prioritization' (Tools for Prioritizing) uses the ABCs and lists airway compromise among critical needs; the other patients are not immediately life-threatened. Chapter title confirmed exactly."
+    },
+    {
+      "id": "NUR-MGT-010",
+      "topic": "Communication and handover",
+      "difficulty": "easy",
+      "question": "In the SBAR technique for communicating about a patient, what does the 'A' stand for?",
+      "options": {
+        "A": "Action",
+        "B": "Allergies",
+        "C": "Assessment",
+        "D": "Admission"
+      },
+      "answer": "C",
+      "explanation": "SBAR stands for Situation, Background, Assessment and Recommendation; in the assessment step the nurse states what she thinks the problem is, based on her findings. Action (A), allergies (B) and admission details (D) may come up in the conversation, but none of them is the 'A' of SBAR. Structured tools such as SBAR reduce communication errors at handover and when calling a doctor.",
+      "reference": "WHO Collaborating Centre for Patient Safety Solutions, Patient Safety Solutions: Communication During Patient Hand-Overs (2007); Open RN Nursing Management and Professional Concepts (CC BY 4.0), chapter 'Collaboration Within the Interprofessional Team' (ISBARR communication tool)",
+      "verified": true,
+      "verification_note": "Key checked: SBAR = Situation, Background, Assessment, Recommendation (WHO Collaborating Centre, Communication During Patient Hand-Overs, 2007). Fixed the reference: the Open RN chapter 'Collaboration Within the Interprofessional Team' (title confirmed) teaches ISBARR, in which A is also Assessment, so '(SBAR)' became '(ISBARR communication tool)'.",
+      "duplicate_of": "NUR-FON-040"
+    },
+    {
+      "id": "NUR-MGT-011",
+      "topic": "Nursing audit",
+      "difficulty": "medium",
+      "question": "A nursing quality committee reviews the records of patients discharged last month to check whether a fall-risk assessment was documented on admission. What type of nursing audit is this?",
+      "options": {
+        "A": "Concurrent audit",
+        "B": "Retrospective audit",
+        "C": "Peer review of one nurse's competence",
+        "D": "Financial audit"
+      },
+      "answer": "B",
+      "explanation": "A retrospective audit examines records after patients have been discharged (closed records) to judge the quality of the care given; Phaneuf's nursing audit is a well-known retrospective method. A concurrent audit (A) is carried out while the patient is still receiving care, through record review, observation and interviews. Peer review (C) assesses an individual practitioner's practice, and a financial audit (D) checks accounts rather than care.",
+      "reference": "Phaneuf MC. The Nursing Audit: Profile for Excellence (1972); Basavanthappa BT. Nursing Administration (Jaypee Brothers Medical Publishers)",
+      "verified": true,
+      "verification_note": "Key checked: a retrospective audit reviews closed records after discharge and Phaneuf's nursing audit (The Nursing Audit: Profile for Excellence, 1972) is the classic retrospective method; a concurrent audit is done while care is ongoing. Fixed the reference: Basavanthappa's chapter could not be confirmed, so it is now cited by book title only."
+    },
+    {
+      "id": "NUR-MGT-012",
+      "topic": "Quality of care: Donabedian model",
+      "difficulty": "hard",
+      "question": "A quality team on a surgical ward measures the percentage of patients whose pain is reassessed within one hour of receiving an analgesic. In Donabedian's framework, what type of indicator is this?",
+      "options": {
+        "A": "Structure indicator",
+        "B": "Outcome indicator",
+        "C": "Balancing measure",
+        "D": "Process indicator"
+      },
+      "answer": "D",
+      "explanation": "Donabedian judged quality through structure (resources and settings, such as staffing ratios and equipment), process (what is done in giving care, such as timely reassessment after an analgesic) and outcome (the effect on the patient, such as pain scores, pressure injuries or mortality). Reassessing pain within an hour is an action of care, so it is a process indicator, not a structure indicator (A). It records what staff did rather than the patient's result (B), and balancing measures (C) come from the IHI Model for Improvement, where they track unintended effects of a change; they are not a Donabedian category.",
+      "reference": "Donabedian A. Evaluating the quality of medical care (Milbank Memorial Fund Quarterly, 1966); Donabedian A. The quality of care: how can it be assessed? (JAMA, 1988)",
+      "verified": true,
+      "verification_note": "Key checked against Donabedian's structure-process-outcome model (Milbank Memorial Fund Quarterly 1966; JAMA 1988): reassessing pain within an hour is a process measure; balancing measures belong to the IHI Model for Improvement, not Donabedian. References exist."
+    },
+    {
+      "id": "NUR-MGT-013",
+      "topic": "Quality improvement",
+      "difficulty": "easy",
+      "question": "A ward tries a new hand-hygiene reminder on one shift, measures compliance for two weeks, and then decides whether to adopt it across the hospital. Which quality-improvement cycle does this follow?",
+      "options": {
+        "A": "SWOT analysis",
+        "B": "Critical path method (CPM)",
+        "C": "Plan-Do-Check (Study)-Act cycle",
+        "D": "Management by objectives (MBO)"
+      },
+      "answer": "C",
+      "explanation": "The PDCA (or PDSA) cycle, associated with Shewhart and Deming, plans a change, tries it on a small scale, checks or studies the results, and then acts by adopting, adapting or abandoning it. SWOT analysis (A) assesses strengths, weaknesses, opportunities and threats for planning, and the critical path method (B) schedules the activities of a project. Management by objectives (D) sets agreed goals for staff performance.",
+      "reference": "Open RN Nursing Management and Professional Concepts (CC BY 4.0), chapter 'Quality and Evidence-Based Practice' (quality improvement); Institute for Healthcare Improvement, Model for Improvement (PDSA cycles)",
+      "verified": true,
+      "verification_note": "Key checked: small-scale test, study of results, then adopt/adapt/abandon is the PDSA/PDCA cycle; Open RN chapter 'Quality and Evidence-Based Practice' (Measuring and Improving Quality) describes Plan, Do, Study, Act. Distractors described correctly. Chapter title confirmed exactly."
+    },
+    {
+      "id": "NUR-MGT-014",
+      "topic": "Hospital accreditation (NABH)",
+      "difficulty": "easy",
+      "question": "In India, the National Accreditation Board for Hospitals & Healthcare Providers (NABH) is a constituent board of which organisation?",
+      "options": {
+        "A": "Quality Council of India",
+        "B": "Indian Nursing Council",
+        "C": "Indian Council of Medical Research",
+        "D": "Central Drugs Standard Control Organisation"
+      },
+      "answer": "A",
+      "explanation": "NABH is a constituent board of the Quality Council of India and runs voluntary accreditation and certification programmes for hospitals and other healthcare providers, based on standards for patient safety and quality of care. The Indian Nursing Council (B) regulates nursing education, and ICMR (C) funds and coordinates biomedical research. CDSCO (D) regulates drugs and medical devices.",
+      "reference": "National Accreditation Board for Hospitals & Healthcare Providers, About NABH (nabh.co); Quality Council of India, constituent boards (qcin.org)",
+      "verified": true,
+      "verification_note": "Key checked: NABH is a constituent board of the Quality Council of India (NABH/QCI descriptions; set up in 2005). INC, ICMR and CDSCO roles described correctly."
+    },
+    {
+      "id": "NUR-MGT-015",
+      "topic": "Patient safety and incident reporting",
+      "difficulty": "medium",
+      "question": "A nurse gives a medicine at the wrong time because two similar-looking drug charts were filed together, and she reports the error at once. In a 'just culture', how should the manager respond?",
+      "options": {
+        "A": "Suspend the nurse to set an example to other staff.",
+        "B": "Support the nurse, treat the event as a system problem and redesign how the charts are filed.",
+        "C": "Note the error in the nurse's personal file only and take no further action.",
+        "D": "Discourage reporting of near misses so that the incident rate looks low."
+      },
+      "answer": "B",
+      "explanation": "A just culture distinguishes human error (managed by supporting the person and fixing the system), at-risk behaviour (managed by coaching) and reckless behaviour (which may need disciplinary action); here a weakness in the system led to an honest error that was promptly reported. Punishing the nurse (A) discourages future reporting, and recording the error without any system change (C) leaves the hazard in place. Discouraging near-miss reports (D) hides the information needed to prevent harm.",
+      "reference": "WHO Patient Safety Curriculum Guide: Multi-professional Edition (2011), topic 'Learning from errors to prevent harm'; Marx D. Patient Safety and the 'Just Culture': A Primer for Health Care Executives (2001)",
+      "verified": true,
+      "verification_note": "Key checked against Marx's just-culture model (console human error, coach at-risk behaviour, sanction reckless behaviour) and the WHO Patient Safety Curriculum Guide 2011 topic 'Learning from errors to prevent harm'. References exist."
+    },
+    {
+      "id": "NUR-MGT-016",
+      "topic": "Budgeting",
+      "difficulty": "medium",
+      "question": "A nurse manager prepares a budget request for two new ventilators and the renovation of the ICU, items expected to last many years. What type of budget is this?",
+      "options": {
+        "A": "Personnel budget",
+        "B": "Operating budget",
+        "C": "Cash budget",
+        "D": "Capital budget"
+      },
+      "answer": "D",
+      "explanation": "A capital budget plans the purchase of major, long-lasting items such as equipment, buildings and renovations that cost more than a set amount. The personnel budget (A) covers salaries and staffing, and the operating budget (B) covers day-to-day running costs such as supplies and utilities. A cash budget (C) forecasts the money coming in and going out over a period.",
+      "reference": "Marquis BL, Huston CJ. Leadership Roles and Management Functions in Nursing: Theory and Application, chapter on fiscal planning",
+      "verified": true,
+      "verification_note": "Key checked: a capital budget covers major long-lived items such as equipment and renovation; personnel, operating and cash budgets are described correctly (Marquis & Huston, fiscal planning chapter)."
+    },
+    {
+      "id": "NUR-MGT-017",
+      "topic": "Budgeting",
+      "difficulty": "hard",
+      "question": "A hospital tells each ward manager not to add a percentage to last year's figures but to justify every activity and expense for the coming year from the beginning, as if the ward were new. Which budgeting method is this?",
+      "options": {
+        "A": "Zero-based budgeting",
+        "B": "Incremental budgeting",
+        "C": "Flexible budgeting",
+        "D": "Fixed (static) budgeting"
+      },
+      "answer": "A",
+      "explanation": "Zero-based budgeting starts each cycle from zero, so every programme and expense must be justified and ranked; it helps remove outdated spending but takes a lot of time. Incremental budgeting (B) adds or subtracts a percentage from the previous year's budget, which is exactly what the hospital has ruled out. A flexible budget (C) adjusts expenses to the actual volume of activity, such as patient days, and a fixed budget (D) sets amounts that do not change with activity.",
+      "reference": "Marquis BL, Huston CJ. Leadership Roles and Management Functions in Nursing: Theory and Application, chapter on fiscal planning (budgeting methods)",
+      "verified": true,
+      "verification_note": "Key checked: justifying every activity and expense from zero each cycle is zero-based budgeting; incremental, flexible and fixed budgets are described correctly (Marquis & Huston, fiscal planning chapter)."
+    },
+    {
+      "id": "NUR-MGT-018",
+      "topic": "Records and documentation",
+      "difficulty": "easy",
+      "question": "A nurse realises she has written a wrong pulse rate in a patient's paper record. What is the correct way to correct it?",
+      "options": {
+        "A": "Cover the entry with correction fluid and write the right value neatly on top.",
+        "B": "Tear out the page and rewrite the whole record so that it looks clean.",
+        "C": "Draw a single line through the error, write the correct entry, and sign, date and time it.",
+        "D": "Write over the wrong numbers so that only the correct value can be seen."
+      },
+      "answer": "C",
+      "explanation": "A legal record must show what was originally written, so a single line through the error keeps it readable and the correction is signed, dated and timed (with a reason if local policy requires). Correction fluid (A), removing pages (B) or overwriting (D) hide the original entry and can be treated as tampering with a medico-legal document. In electronic records, corrections follow the system's amendment process, which keeps an audit trail.",
+      "reference": "Potter PA, Perry AG, Stockert PA, Hall AM. Fundamentals of Nursing, chapter on documentation and informatics",
+      "verified": true,
+      "verification_note": "Key checked against standard documentation guidance (Potter & Perry, Fundamentals of Nursing, Documentation and Informatics chapter): single line through the error, correct entry, signed, dated and timed; correction fluid, removing pages and overwriting hide the original entry."
+    },
+    {
+      "id": "NUR-MGT-019",
+      "topic": "Teaching methods",
+      "difficulty": "easy",
+      "question": "A clinical instructor wants first-year students to learn to measure blood pressure manually. Which teaching method is most suitable?",
+      "options": {
+        "A": "A lecture with slides explaining the steps and principles",
+        "B": "Demonstration followed by supervised return demonstration",
+        "C": "Reading the relevant textbook chapter at home before class",
+        "D": "A panel discussion by senior nurses on blood pressure care"
+      },
+      "answer": "B",
+      "explanation": "Psychomotor skills are learned best by watching the skill performed step by step and then practising it with feedback, so demonstration with return demonstration suits this objective. A lecture (A) and reading (C) can teach the underlying knowledge but do not build the hand skills. A panel discussion (D) suits sharing views on an issue rather than learning a procedure.",
+      "reference": "Bastable SB. Nurse as Educator: Principles of Teaching and Learning for Nursing Practice, chapter on instructional methods",
+      "verified": true,
+      "verification_note": "Key checked: demonstration followed by supervised return demonstration is the standard method for teaching psychomotor skills (Bastable, Nurse as Educator, instructional methods chapter); lecture, reading and panel discussion do not build the skill."
+    },
+    {
+      "id": "NUR-MGT-020",
+      "topic": "Lesson planning: objectives",
+      "difficulty": "medium",
+      "question": "Which of the following is a correctly written specific (behavioural) objective for a lesson on hypoglycaemia?",
+      "options": {
+        "A": "The students will understand hypoglycaemia.",
+        "B": "The teacher will explain hypoglycaemia clearly.",
+        "C": "The students will appreciate the importance of glucose monitoring.",
+        "D": "At the end of the session, each student will list four signs of hypoglycaemia."
+      },
+      "answer": "D",
+      "explanation": "A specific objective states what the learner (not the teacher) will be able to do, using an observable, measurable action verb, with a condition or time and ideally a criterion; 'list four signs' can be assessed directly. 'Understand' (A) and 'appreciate' (C) are not observable, so they suit general aims rather than specific objectives. Option B describes the teacher's activity instead of the learner's outcome.",
+      "reference": "Mager RF. Preparing Instructional Objectives; Bastable SB. Nurse as Educator: Principles of Teaching and Learning for Nursing Practice, chapter on behavioral objectives",
+      "verified": true,
+      "verification_note": "Key checked against Mager-style behavioural objectives (learner-centred, observable action verb, condition, criterion) and Bastable's behavioral objectives chapter; only D is observable and measurable."
+    },
+    {
+      "id": "NUR-MGT-021",
+      "topic": "Bloom's taxonomy",
+      "difficulty": "medium",
+      "question": "In the revised Bloom's taxonomy of the cognitive domain (Anderson and Krathwohl, 2001), which level is the highest?",
+      "options": {
+        "A": "Create",
+        "B": "Evaluate",
+        "C": "Apply",
+        "D": "Understand"
+      },
+      "answer": "A",
+      "explanation": "The revised taxonomy orders cognitive processes as remember, understand, apply, analyse, evaluate and create, with create (putting elements together into something new, such as designing a care plan or a health-education programme) at the top. In Bloom's original 1956 version, evaluation was the highest level, which is why 'evaluate' (B) is a common wrong answer. Apply (C) and understand (D) are lower levels.",
+      "reference": "Anderson LW, Krathwohl DR (eds). A Taxonomy for Learning, Teaching, and Assessing: A Revision of Bloom's Taxonomy of Educational Objectives (2001)",
+      "verified": true,
+      "verification_note": "Key checked against Anderson & Krathwohl (2001): remember, understand, apply, analyse, evaluate, create, with create highest; evaluation was highest in Bloom's 1956 original. Reference exists."
+    },
+    {
+      "id": "NUR-MGT-022",
+      "topic": "Teaching methods: microteaching",
+      "difficulty": "medium",
+      "question": "Which description best fits microteaching in the training of nurse teachers?",
+      "options": {
+        "A": "A full one-hour lecture to the whole class, graded by the principal at the end of the year",
+        "B": "Teaching through a recorded video lecture only, with no learners present at any stage",
+        "C": "A 5-10 minute lesson to a small group on one teaching skill, followed by feedback and re-teaching",
+        "D": "Self-study of teaching skills using programmed-learning booklets and workbooks"
+      },
+      "answer": "C",
+      "explanation": "Microteaching, developed at Stanford University in the 1960s, scales teaching down in time, class size and scope so that the trainee practises a single skill, such as questioning or using the board, and improves through a teach-feedback-re-plan-re-teach cycle. A full-length graded lecture (A) is ordinary teaching, not microteaching. Recordings may be used to give feedback, but the method involves teaching live learners (B), and programmed booklets (D) are a self-instruction method.",
+      "reference": "Allen DW, Ryan K. Microteaching (Addison-Wesley, 1969)",
+      "verified": true,
+      "verification_note": "Key checked: microteaching (Stanford, 1960s; Allen & Ryan, Microteaching, Addison-Wesley 1969) is a short, scaled-down lesson to a small group on one skill with a teach-feedback-reteach cycle. Distractors clearly wrong."
+    },
+    {
+      "id": "NUR-MGT-023",
+      "topic": "Evaluation",
+      "difficulty": "easy",
+      "question": "Halfway through a unit, a tutor gives a short ungraded quiz to find out which concepts the students have not yet understood, so that she can teach them again. What type of evaluation is this?",
+      "options": {
+        "A": "Summative evaluation",
+        "B": "Formative evaluation",
+        "C": "A norm-referenced final examination",
+        "D": "Programme accreditation"
+      },
+      "answer": "B",
+      "explanation": "Formative evaluation takes place during learning to give feedback and guide further teaching, which is the purpose of this mid-unit quiz. Summative evaluation (A) comes at the end of a course to grade or certify, and a norm-referenced final examination (C) ranks students against each other at the end. Programme accreditation (D) evaluates an institution or course, not individual learners' progress.",
+      "reference": "Bastable SB. Nurse as Educator: Principles of Teaching and Learning for Nursing Practice, chapter on evaluation in healthcare education; Scriven M. The methodology of evaluation (1967)",
+      "verified": true,
+      "verification_note": "Key checked: formative evaluation takes place during learning to guide further teaching (Scriven 1967; Bastable's evaluation chapter); summative evaluation and norm-referenced final examinations come at the end."
+    },
+    {
+      "id": "NUR-MGT-024",
+      "topic": "Test construction: reliability and validity",
+      "difficulty": "medium",
+      "question": "When two trained examiners rate the same student's performance in a practical-skills test at the same time, they give very different scores. Which quality of the test is weak?",
+      "options": {
+        "A": "Validity",
+        "B": "Difficulty level",
+        "C": "Usability",
+        "D": "Reliability"
+      },
+      "answer": "D",
+      "explanation": "Reliability is the consistency of scores, and large differences between examiners rating the same performance show poor inter-rater reliability, which structured checklists and examiner training can improve. Validity (A) is whether the test measures what it is meant to measure; a test must be reliable to be valid, but the problem described is one of consistency. Difficulty level (B) describes how many students succeed on an item, and usability (C) concerns practicality such as time and cost.",
+      "reference": "Oermann MH, Gaberson KB. Evaluation and Testing in Nursing Education (Springer Publishing), chapter on qualities of effective assessment procedures",
+      "verified": true,
+      "verification_note": "Key checked: large disagreement between examiners rating the same performance is poor inter-rater reliability (Oermann & Gaberson, qualities of effective assessment procedures); validity, difficulty and usability are described correctly."
+    },
+    {
+      "id": "NUR-MGT-025",
+      "topic": "Item analysis",
+      "difficulty": "hard",
+      "question": "In an item analysis of a multiple-choice test, 16 of the 20 highest scorers (upper group) and 8 of the 20 lowest scorers (lower group) answered a particular item correctly. What is the discrimination index of the item?",
+      "options": {
+        "A": "0.40",
+        "B": "0.60",
+        "C": "0.80",
+        "D": "0.20"
+      },
+      "answer": "A",
+      "explanation": "The discrimination index is D = (number correct in the upper group - number correct in the lower group) / number in one group = (16 - 8) / 20 = 0.40, which is usually rated as a very good discriminating item. 0.60 (B) is the difficulty index, the proportion of all 40 students who answered correctly (24 / 40). 0.80 (C) is the proportion correct in the upper group alone, and 0.20 (D) comes from wrongly dividing by all 40 students.",
+      "reference": "Ebel RL, Frisbie DA. Essentials of Educational Measurement (Prentice Hall), chapter on item analysis; Oermann MH, Gaberson KB. Evaluation and Testing in Nursing Education (Springer Publishing), chapter on test and item analysis",
+      "verified": true,
+      "verification_note": "Calculation checked: D = (16 - 8) / 20 = 0.40, very good on Ebel's guide; 24/40 = 0.60 (difficulty index), 16/20 = 0.80 and 8/40 = 0.20 match the distractor explanations. References exist."
+    },
+    {
+      "id": "NUR-MGT-026",
+      "topic": "Clinical evaluation: OSCE",
+      "difficulty": "medium",
+      "question": "Which description best fits an Objective Structured Clinical Examination (OSCE)?",
+      "options": {
+        "A": "One long case examined by a single examiner, without a checklist or fixed criteria",
+        "B": "Timed stations, each testing a defined clinical skill against a structured checklist",
+        "C": "A written essay examination on clinical topics, marked against a model answer",
+        "D": "A viva voce on any topic the examiner chooses on the day of the examination"
+      },
+      "answer": "B",
+      "explanation": "The OSCE, introduced by Harden and colleagues in 1975, assesses clinical competence through a circuit of timed stations, such as taking a history, performing a procedure or interpreting data, each scored against a predetermined checklist, so that all candidates face the same tasks and criteria. A single unstructured long case (A) and an unplanned viva (D) are less standardised and less reliable. An essay (C) tests written knowledge rather than observed skills.",
+      "reference": "Harden RM, Stevenson M, Downie WW, Wilson GM. Assessment of clinical competence using objective structured examination (British Medical Journal, 1975)",
+      "verified": true,
+      "verification_note": "Key checked against Harden et al., BMJ 1975: the OSCE uses timed stations, each scored against a predetermined checklist; the distractors describe a long case, an essay and an unstructured viva."
+    },
+    {
+      "id": "NUR-MGT-027",
+      "topic": "Indian Nursing Council",
+      "difficulty": "easy",
+      "question": "Under which law was the Indian Nursing Council constituted as a statutory body?",
+      "options": {
+        "A": "Indian Medical Council Act, 1956",
+        "B": "Consumer Protection Act, 1986",
+        "C": "Indian Nursing Council Act, 1947",
+        "D": "Clinical Establishments (Registration and Regulation) Act, 2010"
+      },
+      "answer": "C",
+      "explanation": "The Indian Nursing Council was constituted under the Indian Nursing Council Act, 1947, to establish uniform standards of training for nurses, midwives and health visitors across India. The Indian Medical Council Act, 1956 (A) concerned the medical profession and was replaced by the National Medical Commission Act, 2019; the Consumer Protection Act (B) concerns consumer rights; and the Clinical Establishments Act (D) regulates the registration of health facilities. Parliament has since passed the National Nursing and Midwifery Commission Act, 2023, under which the 1947 Act is to be repealed and the Council dissolved only from a date the Central Government notifies; until then the Indian Nursing Council continues to function, as it still did in November 2026, when the new commission had not yet been constituted.",
+      "reference": "The Indian Nursing Council Act, 1947; Indian Nursing Council, About INC (indiannursingcouncil.org); The National Nursing and Midwifery Commission Act, 2023",
+      "verified": true,
+      "verification_note": "Key checked: the Indian Nursing Council's website states it was constituted under section 3(1) of the Indian Nursing Council Act, 1947. Fixed the explanation's last sentence: the NNMC Act 2023 repeals the 1947 Act and dissolves the Council only from a notified date; Delhi High Court reports (August 2026, citing an RTI reply of 7 July 2026) say the commission had not been constituted, and the INC was still issuing notifications in November 2026."
+    },
+    {
+      "id": "NUR-MGT-028",
+      "topic": "State Nursing Councils",
+      "difficulty": "medium",
+      "question": "A nurse who has completed a recognised B.Sc. Nursing course wants to practise in her state. Which body registers her and keeps the register of nurses for that state?",
+      "options": {
+        "A": "The Indian Nursing Council",
+        "B": "The Trained Nurses' Association of India",
+        "C": "The university that awarded her degree",
+        "D": "The State Nursing Council of that state"
+      },
+      "answer": "D",
+      "explanation": "Registration for practice is done by the State Nursing Council (or State Nursing and Midwifery Council) under the state's nurses act, and nurses on the state registers are included in the Indian Nursing Register maintained by the Indian Nursing Council. The INC (A) sets national standards for nursing education and recognises qualifications, but it does not register nurses to practise in a state. The TNAI (B) is a professional association rather than a regulator, and a university (C) awards degrees but does not license practice.",
+      "reference": "The Indian Nursing Council Act, 1947 (functions of the Council and the Indian Nursing Register); Indian Nursing Council, State Nursing Councils (indiannursingcouncil.org)",
+      "verified": true,
+      "verification_note": "Key checked: State Nursing Councils register nurses under state acts, the INC Act 1947 provides for the Indian Nursing Register drawn from the state registers, and TNAI is a professional association. Still current, since the NNMC Act 2023 had not replaced this system by November 2026."
+    },
+    {
+      "id": "NUR-MGT-029",
+      "topic": "Code of ethics for nurses",
+      "difficulty": "hard",
+      "question": "The ICN Code of Ethics for Nurses (revised 2021) is organised around four principal elements. Which of the following is one of them?",
+      "options": {
+        "A": "Nurses and global health",
+        "B": "Nurses and hospital finance",
+        "C": "Nurses and the pharmaceutical industry",
+        "D": "Nurses and the courts"
+      },
+      "answer": "A",
+      "explanation": "The 2021 ICN Code sets out four elements: nurses and patients or other people requiring care or services; nurses and practice; nurses and the profession; and nurses and global health. The last element, which covers health as a human right, equitable access to care and sustainable development, replaced 'nurses and co-workers' from the earlier version. Hospital finance (B), the pharmaceutical industry (C) and the courts (D) are not elements of the Code.",
+      "reference": "International Council of Nurses, The ICN Code of Ethics for Nurses (revised 2021)",
+      "verified": true,
+      "verification_note": "Key checked against ICN's launch release of the revised Code (20 October 2021): the four elements are nurses and patients or other people requiring care or services, nurses and practice, nurses and the profession, and nurses and global health; the 2012 Code's fourth element was nurses and co-workers."
+    },
+    {
+      "id": "NUR-MGT-030",
+      "topic": "Ethical principles",
+      "difficulty": "easy",
+      "question": "A mentally competent adult, fully informed of the risks, refuses a recommended blood transfusion for personal reasons. The nurse makes sure his refusal is documented and that the team respects it. Which ethical principle is the nurse upholding?",
+      "options": {
+        "A": "Beneficence",
+        "B": "Justice",
+        "C": "Autonomy",
+        "D": "Fidelity"
+      },
+      "answer": "C",
+      "explanation": "Autonomy is respect for a competent person's right to make informed decisions about his or her own body, including refusing treatment. Beneficence (A), acting for the patient's good, here gives way to his informed choice. Justice (B) concerns the fair distribution of care and resources, and fidelity (D) means keeping promises and commitments.",
+      "reference": "Open RN Nursing Management and Professional Concepts (CC BY 4.0), chapter 'Ethical Practice'; Beauchamp TL, Childress JF. Principles of Biomedical Ethics (Oxford University Press)",
+      "verified": true,
+      "verification_note": "Key checked: respecting a competent, informed refusal is autonomy; Open RN chapter 'Ethical Practice' (Basic Ethical Concepts) defines autonomy, beneficence, justice and fidelity as the explanation does. Chapter title confirmed exactly."
+    },
+    {
+      "id": "NUR-MGT-031",
+      "topic": "Ethical principles",
+      "difficulty": "medium",
+      "question": "During a dengue outbreak, a hospital allocates its few ICU beds strictly by clinical need, using an agreed scoring tool, regardless of patients' wealth or influence. Which ethical principle does this policy mainly express?",
+      "options": {
+        "A": "Veracity",
+        "B": "Justice",
+        "C": "Non-maleficence",
+        "D": "Paternalism"
+      },
+      "answer": "B",
+      "explanation": "Distributive justice requires scarce resources to be shared fairly according to agreed criteria, such as clinical need, rather than social status. Veracity (A) is truthfulness, and non-maleficence (C) is avoiding harm, which matters in all care but is not the main point of an allocation rule. Paternalism (D) is overriding a person's choices for his or her supposed good, which this policy does not do.",
+      "reference": "Open RN Nursing Management and Professional Concepts (CC BY 4.0), chapter 'Ethical Practice'; Beauchamp TL, Childress JF. Principles of Biomedical Ethics (Oxford University Press)",
+      "verified": true,
+      "verification_note": "Key checked: allocating scarce ICU beds by agreed clinical criteria is distributive justice; Open RN chapter 'Ethical Practice' defines justice, veracity, nonmaleficence and paternalism consistently with the explanation. Chapter title confirmed exactly."
+    },
+    {
+      "id": "NUR-MGT-032",
+      "topic": "Confidentiality",
+      "difficulty": "easy",
+      "question": "A patient's employer telephones the ward and asks the nurse to confirm the patient's diagnosis. The patient has not agreed to any information being shared. What should the nurse do?",
+      "options": {
+        "A": "Give the diagnosis, because the employer is paying for the treatment.",
+        "B": "Give the test results but not the diagnosis.",
+        "C": "Invite the caller to come to the ward and read the case file.",
+        "D": "Politely decline to give any information without the patient's consent."
+      },
+      "answer": "D",
+      "explanation": "Patient information is confidential and may be shared only with the patient's consent or where the law requires it; even confirming that someone is a patient can be a breach. Paying for treatment (A) does not give an employer a right to medical information. Test results (B) are just as confidential, and letting the caller read the file (C) is an even more serious breach.",
+      "reference": "National Human Rights Commission, Charter of Patients' Rights (2018), right to confidentiality, human dignity and privacy; International Council of Nurses, The ICN Code of Ethics for Nurses (revised 2021)",
+      "verified": true,
+      "verification_note": "Key checked: disclosure needs the patient's consent or a legal requirement; the NHRC Charter of Patients' Rights includes the right to confidentiality, human dignity and privacy, and the ICN Code 2021 requires confidentiality."
+    },
+    {
+      "id": "NUR-MGT-033",
+      "topic": "Informed consent",
+      "difficulty": "medium",
+      "question": "Before an elective operation, a nurse is asked to witness the patient's signature on the consent form. While signing, the patient says he does not really know what operation is planned. What should the nurse do?",
+      "options": {
+        "A": "Stop the signing, inform the surgeon that he needs more explanation, and document this.",
+        "B": "Explain the risks and alternatives of the operation herself and complete the form.",
+        "C": "Let him sign, because the form only records that a signature was given.",
+        "D": "Ask a relative to sign the form on his behalf."
+      },
+      "answer": "A",
+      "explanation": "Explaining the procedure, its risks, benefits and alternatives and obtaining informed consent is the responsibility of the surgeon or practitioner who will perform it; the nurse who witnesses is confirming that the patient signed voluntarily and appears to understand. If he does not understand, the nurse stops the process and informs the surgeon. Taking over the surgeon's duty (B) or letting an uninformed patient sign (C) does not produce valid informed consent, and a relative cannot consent on behalf of a competent adult (D).",
+      "reference": "Open RN Nursing Management and Professional Concepts (CC BY 4.0), chapter 'Legal Implications' (informed consent); Samira Kohli v. Dr. Prabha Manchanda, Supreme Court of India (2008)",
+      "verified": true,
+      "verification_note": "Key checked: Open RN 'Legal Implications' (Other Legal Issues) says the physician gives the information and obtains informed consent while the nurse verifies it; Samira Kohli v. Dr. Prabha Manchanda (16 Jan 2008, (2008) 2 SCC 1) requires disclosure of nature, purpose, alternatives and substantial risks and holds that a relative cannot consent for a competent adult. Chapter title confirmed exactly."
+    },
+    {
+      "id": "NUR-MGT-034",
+      "topic": "Legal issues: negligence",
+      "difficulty": "medium",
+      "question": "To succeed in a claim of nursing negligence, a patient must show that the nurse owed a duty of care, that the duty was breached, and that harm was suffered. Which further element must be shown?",
+      "options": {
+        "A": "That the nurse intended to cause the harm",
+        "B": "That the hospital made a profit from the treatment",
+        "C": "That the breach of duty caused the harm (causation)",
+        "D": "That the patient paid for the care in advance"
+      },
+      "answer": "C",
+      "explanation": "Negligence requires duty, breach, causation and damage: the harm must result from the breach rather than from the disease or another cause. Intent (A) belongs to intentional wrongs such as assault and battery, not to negligence. Profit (B) and advance payment (D) are not elements of negligence. In India, criminal liability for negligence additionally requires gross negligence or recklessness (Jacob Mathew v. State of Punjab, 2005).",
+      "reference": "Open RN Nursing Management and Professional Concepts (CC BY 4.0), chapter 'Legal Implications' (negligence and malpractice); Jacob Mathew v. State of Punjab, Supreme Court of India (2005)",
+      "verified": true,
+      "verification_note": "Key checked: Open RN 'Legal Implications' (Understanding the Legal System) lists duty, breach, causation and harm as the elements of malpractice and treats intentional torts separately; Jacob Mathew v. State of Punjab (5 Aug 2005, (2005) 6 SCC 1) requires gross negligence for criminal liability. Chapter title confirmed exactly."
+    },
+    {
+      "id": "NUR-MGT-035",
+      "topic": "Legal issues: negligence",
+      "difficulty": "hard",
+      "question": "After an abdominal operation, an X-ray shows a surgical swab left inside the patient's abdomen. Which legal doctrine allows negligence to be inferred from these facts without detailed expert proof of how the error happened?",
+      "options": {
+        "A": "Respondeat superior",
+        "B": "Res ipsa loquitur",
+        "C": "Novus actus interveniens",
+        "D": "Volenti non fit injuria"
+      },
+      "answer": "B",
+      "explanation": "Res ipsa loquitur ('the thing speaks for itself') applies when the harm would not normally occur without negligence and the cause was under the defendant's control, as with a swab left in the abdomen; the burden then shifts to the defendants to explain. Respondeat superior (A) makes an employer liable for an employee's negligence, novus actus interveniens (C) is a new intervening act that breaks the chain of causation, and volenti non fit injuria (D) is the defence that the person voluntarily accepted a known risk. Accurate swab, instrument and needle counts are the theatre nurse's safeguard against this event.",
+      "reference": "Achutrao Haribhau Khodwa v. State of Maharashtra, Supreme Court of India (1996) 2 SCC 634; Reddy KSN, Murty OP. The Essentials of Forensic Medicine and Toxicology, chapter on medical law and ethics (professional negligence)",
+      "verified": true,
+      "verification_note": "Key checked: res ipsa loquitur applies to a swab left in the abdomen; Achutrao Haribhau Khodwa v. State of Maharashtra (1996) applied it to a mop left after a sterilisation operation. Fixed the reference: the Open RN 'Legal Implications' chapter does not discuss res ipsa loquitur, so it was replaced by Reddy & Murty's forensic medicine text, and the SCC citation was added."
+    },
+    {
+      "id": "NUR-MGT-036",
+      "topic": "Legal issues: liability",
+      "difficulty": "medium",
+      "question": "A staff nurse employed by a private hospital gives a wrong drug in the course of her duties, harming a patient. Under the principle of vicarious liability, who can also be held liable for her negligence?",
+      "options": {
+        "A": "No one else; only the nurse who gave the drug",
+        "B": "The nursing college where she trained",
+        "C": "The company that manufactured the drug",
+        "D": "The hospital that employs her"
+      },
+      "answer": "D",
+      "explanation": "Under vicarious liability (respondeat superior), an employer is liable for the negligent acts of employees done in the course of their employment, so the hospital can be held liable along with the nurse. The nurse remains personally accountable, but saying that no one else is liable (A) ignores the employer's liability. The college that trained her (B) and the manufacturer (C) are not responsible for her error in practice, unless the drug itself was defective.",
+      "reference": "Open RN Nursing Management and Professional Concepts (CC BY 4.0), chapter 'Legal Implications'; Achutrao Haribhau Khodwa v. State of Maharashtra, Supreme Court of India (1996)",
+      "verified": true,
+      "verification_note": "Key checked: an employer is vicariously liable for an employee's negligence in the course of employment; Open RN 'Legal Implications' states that employers can be held liable for their employees' actions, and Achutrao Khodwa (1996) held the State vicariously liable for its doctors. Chapter title confirmed exactly."
+    },
+    {
+      "id": "NUR-MGT-037",
+      "topic": "Legal issues: consumer protection",
+      "difficulty": "hard",
+      "question": "What did the Supreme Court of India decide in Indian Medical Association v. V.P. Shantha (1995)?",
+      "options": {
+        "A": "Paid medical services are a 'service' under the Consumer Protection Act.",
+        "B": "Doctors and nurses cannot be sued for negligence in any court or forum.",
+        "C": "All treatment in government hospitals must be provided free of charge.",
+        "D": "Nurses must register with the Medical Council of India to practise."
+      },
+      "answer": "A",
+      "explanation": "The judgment held that medical services rendered for payment, including where the cost is met by an insurer or employer, fall within 'service' under the Consumer Protection Act, 1986, while services given free of charge to everyone are excluded; the Consumer Protection Act, 2019 has since replaced the 1986 Act. The judgment did not grant immunity from negligence claims (B) and did not order that all government treatment be free (C). It did not concern the registration of nurses (D).",
+      "reference": "Indian Medical Association v. V.P. Shantha, Supreme Court of India (1995) 6 SCC 651; The Consumer Protection Act, 2019",
+      "verified": true,
+      "verification_note": "Key checked against the judgment text (13 Nov 1995, (1995) 6 SCC 651): medical services for payment, including those paid by an insurer or employer, are 'service' under s. 2(1)(o) of the Consumer Protection Act 1986, while services free to everyone are excluded; the 2019 Act replaced the 1986 Act."
+    },
+    {
+      "id": "NUR-MGT-038",
+      "topic": "Legal issues: emergency care",
+      "difficulty": "hard",
+      "question": "A road-accident victim is brought to the emergency department by a passer-by, and no police officer is present. According to the Supreme Court's judgment in Pt. Parmanand Katara v. Union of India (1989), what should happen?",
+      "options": {
+        "A": "Treatment should wait until the police have registered the case.",
+        "B": "Immediate medical aid must be given to preserve life, and the legal formalities can follow.",
+        "C": "The patient should be sent to a government hospital before any treatment is given.",
+        "D": "The passer-by must deposit money before treatment begins."
+      },
+      "answer": "B",
+      "explanation": "The Supreme Court held that every doctor, in a government or private hospital, has a professional obligation to give immediate medical aid to preserve life, and that legal formalities must not delay treatment; the case is then registered as a medico-legal case and the police informed. Waiting for the police (A), or referring the patient without first stabilising him (C), goes against this ruling. Nor can the person who brought the victim be made to pay or be detained (D): guidelines given the force of law by the Supreme Court in SaveLIFE Foundation v. Union of India (2016) bar hospitals from detaining a Good Samaritan or asking him to pay for the victim's registration and admission, and Section 134A of the Motor Vehicles Act, inserted by the 2019 amendment, protects Good Samaritans from civil and criminal liability.",
+      "reference": "Pt. Parmanand Katara v. Union of India, Supreme Court of India (1989) 4 SCC 286; SaveLIFE Foundation v. Union of India, Supreme Court of India (2016); Motor Vehicles Act, 1988, Section 134A (inserted by the Motor Vehicles (Amendment) Act, 2019)",
+      "verified": true,
+      "verification_note": "Key checked against the judgment (28 Aug 1989, (1989) 4 SCC 286): every doctor, government or private, must give immediate aid to preserve life, and procedure cannot delay it. Fixed the explanation: Section 134A of the Motor Vehicles Act (inserted 2019) protects Good Samaritans from civil and criminal liability, while the no-detention/no-payment rule comes from the guidelines given legal force in SaveLIFE Foundation (2016)."
+    },
+    {
+      "id": "NUR-MGT-039",
+      "topic": "Medico-legal cases",
+      "difficulty": "hard",
+      "question": "A patient is admitted with suspected deliberate pesticide poisoning, and a medico-legal case has been registered. What should the nurse do with the first gastric lavage (stomach wash) sample and the patient's vomitus?",
+      "options": {
+        "A": "Discard them in the sluice room, because only blood samples are needed for testing.",
+        "B": "Give them to the relatives so that they can take them to a private laboratory.",
+        "C": "Seal and label them in clean containers and hand them over with a documented chain of custody.",
+        "D": "Mix them with disinfectant before storing them in the ward fridge, to prevent infection."
+      },
+      "answer": "C",
+      "explanation": "In medico-legal cases, samples such as the first stomach wash, vomitus, blood and urine are evidence: they are collected in clean containers, sealed, labelled with the patient's details, date and time, stored as directed, and handed over to the police or the laboratory with a documented chain of custody. Discarding them (A) destroys evidence needed for diagnosis and for the legal process. Handing them to relatives (B) breaks the chain of custody, and adding disinfectant (D) can interfere with toxicological analysis.",
+      "reference": "Reddy KSN, Murty OP. The Essentials of Forensic Medicine and Toxicology, section on general toxicology (duties of the doctor in cases of poisoning and preservation of samples)",
+      "verified": true,
+      "verification_note": "Key checked against standard forensic toxicology practice (Reddy & Murty, duties in poisoning cases): the first stomach wash and vomitus are preserved in clean sealed, labelled containers and handed over with a documented chain of custody; discarding them, giving them to relatives or adding disinfectant is wrong."
+    },
+    {
+      "id": "NUR-MGT-040",
+      "topic": "Patients' rights",
+      "difficulty": "medium",
+      "question": "A patient dies in a private hospital, and the hospital refuses to hand over the body to the family until a disputed bill is paid. Which right in the Charter of Patients' Rights (prepared by the National Human Rights Commission and circulated by MoHFW to the states) does this violate?",
+      "options": {
+        "A": "The right to seek a second opinion from a doctor of the family's choice",
+        "B": "The right to choose where to buy medicines or have tests done",
+        "C": "The right to protection of patients taking part in clinical trials",
+        "D": "The right to receive the body of a deceased patient without detention over payment"
+      },
+      "answer": "D",
+      "explanation": "The Charter states that patients have the right to take discharge, and caretakers the right to receive the body of a deceased patient, and that the hospital may not detain either on procedural grounds such as a dispute over charges. A second opinion (A), the choice of pharmacy or laboratory (B) and protection in clinical trials (C) are other rights in the Charter, but none of them covers the detention of a body.",
+      "reference": "National Human Rights Commission, Charter of Patients' Rights (2018), circulated by the Ministry of Health and Family Welfare to States and Union Territories (2019)",
+      "verified": true,
+      "verification_note": "Key checked: the NHRC Charter of Patients' Rights includes the right to take discharge or receive the body of a deceased patient without detention over payment disputes; second opinion, choice of pharmacy or laboratory and clinical-trial protection are separate rights. Fixed the stem: 'adopted by MoHFW for the states' became 'circulated by MoHFW to the states', matching the reference."
+    }
+  ]
+}

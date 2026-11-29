@@ -1,0 +1,346 @@
+{
+  "bank": "bcbr",
+  "subject": {"code": "BCB-ETH", "name": "Research Ethics (BCBR)"},
+  "questions": [
+    {
+      "id": "BCB-ETH-001",
+      "topic": "Basic ethical principles: justice",
+      "difficulty": "easy",
+      "question": "An investigator plans to recruit participants for a trial of an expensive new drug only from the general ward of a public hospital, because such patients are easy to recruit. If the drug works, it will be sold mainly to private patients who can afford it. Which basic ethical principle does this plan chiefly violate?",
+      "options": {
+        "A": "Respect for persons (autonomy)",
+        "B": "Beneficence",
+        "C": "Justice",
+        "D": "Non-maleficence"
+      },
+      "answer": "C",
+      "explanation": "Justice requires a fair distribution of the burdens and benefits of research; choosing participants because they are easy to recruit, while the benefits go mainly to others, is exploitative (the ICMR guidelines also name non-exploitation and distributive justice). Respect for persons concerns voluntary informed consent, beneficence the maximising of benefits, and non-maleficence the avoidance of harm. These matter in every study, but the central flaw of this plan is the unfair selection of participants and sharing of benefits.",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 1 (Statement of General Principles) and Section 2 (General Ethical Issues: distributive justice)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the ICMR 2017 National Ethical Guidelines: justice is one of the four basic principles, non-exploitation is a general principle and distributive justice is a general ethical issue (Section 2). One best answer. Verified as written."
+    },
+    {
+      "id": "BCB-ETH-002",
+      "topic": "Voluntariness and the right to withdraw",
+      "difficulty": "easy",
+      "question": "Four months into a 12-month cohort study, a participant tells the investigator, who is also her treating doctor, that she wants to leave the study. She does not want to give a reason. What should the investigator do?",
+      "options": {
+        "A": "Accept her withdrawal without requiring a reason, and assure her that her routine care will not be affected",
+        "B": "Remind her that she signed the consent form and ask her to stay until the end",
+        "C": "Allow her to withdraw only if she gives a medical reason",
+        "D": "Tell her that she must repay the travel allowance she has received"
+      },
+      "answer": "A",
+      "explanation": "Voluntariness includes the right to withdraw at any time, without giving a reason and without penalty or loss of benefits to which the participant is otherwise entitled, so her clinical care must continue unchanged. A signed consent form is not a contract that binds her to stay (B), and demanding a reason (C) undermines voluntariness. Reimbursement already paid for visits she made should not be taken back (D).",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 5 (Informed Consent Process)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against ICMR 2017 Section 5: the consent elements include the right to withdraw at any time without giving a reason and without penalty or loss of benefits. Verified as written."
+    },
+    {
+      "id": "BCB-ETH-003",
+      "topic": "Elements of informed consent",
+      "difficulty": "easy",
+      "question": "Which of the following statements must be included in the participant information sheet of a clinical trial?",
+      "options": {
+        "A": "A guarantee that the study drug will cure the participant's illness",
+        "B": "A statement that participation is voluntary and that the participant may withdraw at any time without penalty or loss of benefits",
+        "C": "A statement that the participant gives up any right to compensation for research-related injury",
+        "D": "The names of the other participants in the trial"
+      },
+      "answer": "B",
+      "explanation": "The information sheet must state that participation is voluntary and that refusal or withdrawal carries no penalty or loss of benefits, along with the purpose, procedures, duration, foreseeable risks and benefits, alternatives, confidentiality, compensation for research-related injury and contact persons. A promise of cure (A) is misleading, because the effect of an investigational drug is not yet known, and it feeds the therapeutic misconception. Wording that waives the right to compensation (C) is not permitted, and naming other participants (D) would breach confidentiality.",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 5 (Informed Consent Process)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against ICMR 2017 Section 5 (essential elements of the participant information sheet: voluntary participation, withdrawal without penalty or loss of benefits, compensation for research-related injury, confidentiality); waiving rights is not permitted. Verified as written."
+    },
+    {
+      "id": "BCB-ETH-004",
+      "topic": "Informed consent: illiterate participants",
+      "difficulty": "medium",
+      "question": "An adult woman who cannot read or write, but who fully understands the study when it is explained in her own language, wants to join a community-based trial. How should her consent be obtained and documented?",
+      "options": {
+        "A": "Her husband signs the consent form on her behalf",
+        "B": "Consent is not needed, because she cannot read the form",
+        "C": "The investigator signs the form on her behalf after explaining the study",
+        "D": "The information is explained in a language she understands in the presence of an impartial witness; she gives her thumb impression and the witness signs the consent form"
+      },
+      "answer": "D",
+      "explanation": "She is a competent adult, so the consent must be her own; for illiterate participants the ICMR guidelines require an impartial witness, who is not part of the research team, to be present throughout the consent process and to sign the form, while the participant gives her thumb impression. A legally acceptable representative such as her husband (A) is used only when a participant lacks the capacity to consent. Illiteracy is no reason to skip consent (B), and the investigator cannot sign for her or act as her witness (C).",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 5 (Informed Consent Process)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against ICMR 2017 Section 5 and the NDCT Rules 2019 consent provisions: for an illiterate participant an impartial witness is present throughout the consent process and signs, the participant gives a thumb impression, and an LAR is used only when capacity is lacking. Verified as written."
+    },
+    {
+      "id": "BCB-ETH-005",
+      "topic": "Vulnerable participants: children",
+      "difficulty": "medium",
+      "question": "A study will collect blood samples from schoolchildren aged 13 to 15 years to measure haemoglobin. Whose agreement is required before a child is enrolled?",
+      "options": {
+        "A": "The written permission of the school principal alone",
+        "B": "The written consent of a parent or legally acceptable representative, together with the child's own assent",
+        "C": "The child's assent alone, because adolescents are mature enough to decide",
+        "D": "The parent's consent alone, because a child's views carry no weight"
+      },
+      "answer": "B",
+      "explanation": "Children cannot give legally valid consent, so a parent or legally acceptable representative must consent, and children old enough to understand, as these adolescents are, must also give their own assent. The school's permission (A) is an administrative courtesy that cannot replace parental consent, and assent alone (C) has no legal force for minors. Ignoring the child's wishes (D) disregards respect for persons; a child's refusal to join research that offers no direct benefit should be respected.",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 6 (Vulnerability: children)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against ICMR 2017 Section 6 and the ICMR 2017 guidelines for research involving children: parent/LAR consent plus the child's assent (written assent from about 12 years); a child's dissent is respected. Verified as written."
+    },
+    {
+      "id": "BCB-ETH-006",
+      "topic": "Vulnerable participants: students and subordinates",
+      "difficulty": "medium",
+      "question": "A professor of physiology wants to recruit the MBBS students he teaches and examines for a study that involves repeated blood sampling. What is the main ethical concern, and how should it be addressed?",
+      "options": {
+        "A": "There is no special concern, because students are educated adults",
+        "B": "Students may be recruited if they are offered extra internal-assessment marks for taking part",
+        "C": "Students are in a dependent relationship and may feel unable to refuse; consent should be sought by someone outside their chain of assessment, with an assurance that refusal will not affect their marks",
+        "D": "Students can never take part in research"
+      },
+      "answer": "C",
+      "explanation": "The ICMR guidelines treat students, employees and others in hierarchical relationships as potentially vulnerable, because the wish to please, or the fear of displeasing, the person who assesses them can undermine voluntary consent. Recruitment through a neutral person, confidential decisions about participation and an explicit assurance that refusal has no academic consequences protect voluntariness. Education does not remove this pressure (A), academic rewards (B) are an undue inducement, and a total ban (D) is unnecessary when such safeguards are in place.",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 6 (Vulnerability)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against ICMR 2017 Section 6: people with reduced autonomy because of a hierarchical relationship, such as students and employees, are listed as vulnerable; academic rewards are an undue inducement. Verified as written."
+    },
+    {
+      "id": "BCB-ETH-007",
+      "topic": "Types of ethics review: exemption",
+      "difficulty": "medium",
+      "question": "A researcher plans to analyse an anonymised national survey dataset that is freely available in the public domain and contains no identifiers. Under the ICMR guidelines, what type of ethics review is appropriate?",
+      "options": {
+        "A": "The researcher submits the proposal, and the ethics committee may grant exemption from review because the research carries less than minimal risk",
+        "B": "Full committee review at a convened meeting, because every study needs one",
+        "C": "Expedited review, because the dataset is large",
+        "D": "No contact with the ethics committee at all, because the researcher can decide that the study is exempt"
+      },
+      "answer": "A",
+      "explanation": "Research on anonymised data in the public domain carries less than minimal risk and falls in a category that the ICMR guidelines list as eligible for exemption from review; the decision to exempt is made by the ethics committee, not by the researcher, which is why D is wrong. Full committee review (B) is meant for research with more than minimal risk. The size of a dataset (C) is not a criterion for expedited review.",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 4 (Ethical Review Procedures: types of review)",
+      "verified": true,
+      "verification_note": "Key checked against the ICMR 2017 types-of-review table as reproduced in institutional EC forms and the ICMR handbook: proposals with less than minimal risk and no linked identifiers (e.g. public-domain data) may be exempted, and the EC, not the researcher, decides the type of review; the ICMR risk table classes anonymous and public-domain data as less than minimal risk. Verified as written."
+    },
+    {
+      "id": "BCB-ETH-008",
+      "topic": "Types of ethics review: expedited review",
+      "difficulty": "medium",
+      "question": "An ethics committee approved a study protocol after full review. The investigator now submits an amendment that only corrects typographical errors in the protocol and adds a new co-investigator. Under the ICMR guidelines, which type of review is appropriate for this amendment?",
+      "options": {
+        "A": "A fresh full committee review, as for a new protocol",
+        "B": "No review, because amendments never need ethics committee approval",
+        "C": "Review by the sponsor only",
+        "D": "Expedited review"
+      },
+      "answer": "D",
+      "explanation": "The ICMR guidelines list administrative amendments to an approved protocol, such as correcting typographical errors or a change of researchers, among the proposals suitable for expedited review, because they add no risk for participants. A fresh full review (A) is unnecessary for changes of this kind. Every amendment must still be submitted to the ethics committee (B), and review by a sponsor cannot replace ethics review (C).",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 4 (Ethical Review Procedures: types of review)",
+      "verified": true,
+      "verification_note": "Key checked against the ICMR 2017 types-of-review table as reproduced in institutional expedited-review forms: 'modification or amendment to approved protocol (administrative changes/correction of typographical errors and change in researcher(s))' is an expedited-review category. Verified as written."
+    },
+    {
+      "id": "BCB-ETH-009",
+      "topic": "Waiver of consent",
+      "difficulty": "medium",
+      "question": "A researcher wants to review the de-identified hospital records of all dengue admissions over the past five years to describe their clinical features. Many of these patients can no longer be traced. What is the appropriate approach to consent?",
+      "options": {
+        "A": "Every patient must be traced and must consent, or the study cannot proceed",
+        "B": "The researcher can decide for himself that consent is unnecessary",
+        "C": "Ask the ethics committee for a waiver of consent, which it may grant because the research carries less than minimal risk, consent is impracticable and confidentiality is protected",
+        "D": "Obtain consent from the hospital's medical superintendent on behalf of the patients"
+      },
+      "answer": "C",
+      "explanation": "The ICMR guidelines allow the ethics committee to waive consent when the research carries less than minimal risk, as a review of de-identified records does, and the waiver will not adversely affect the participants' rights and welfare; retrospective studies in which the participants are de-identified or cannot be contacted, and research that could not practically be done without a waiver, are among the situations listed. Insisting on tracing every patient (A) would make the study impossible without protecting anyone. The waiver must be granted by the ethics committee rather than assumed by the researcher (B), and an administrator cannot consent on behalf of patients (D).",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 5 (Informed Consent Process: waiver of consent)",
+      "verified": true,
+      "verification_note": "Key (C) checked against ICMR 2017 Section 5 (waiver of consent is granted by the EC; the listed situations include retrospective studies in which participants are de-identified or cannot be contacted). Changed 'minimal risk' to 'less than minimal risk' in option C and rewrote the first sentence of the explanation to match the ICMR waiver criterion and its risk categories."
+    },
+    {
+      "id": "BCB-ETH-010",
+      "topic": "Ethics committee composition",
+      "difficulty": "medium",
+      "question": "A hospital forms an ethics committee of five members: four senior doctors from the hospital, with the hospital's medical superintendent as chairperson. Which change would bring it into line with the ICMR guidelines?",
+      "options": {
+        "A": "Expand it to at least seven members, including a legal expert, a social scientist or ethicist and a lay person from the community, with a chairperson from outside the institution",
+        "B": "Add two more doctors from the hospital to make seven members",
+        "C": "Make the head of a clinical department the chairperson instead",
+        "D": "Replace one doctor with a representative of a pharmaceutical company"
+      },
+      "answer": "A",
+      "explanation": "The ICMR guidelines call for a multidisciplinary committee of preferably seven to 15 members with medical and non-medical backgrounds, including basic medical scientists, clinicians, a legal expert, a social scientist, philosopher, ethicist or theologian and a lay person from the community, with adequate gender representation and a chairperson who is not affiliated with the institution; the New Drugs and Clinical Trials Rules, 2019 likewise require at least seven members for committees that review clinical trials. Adding more in-house doctors (B) or changing which insider chairs the committee (C) provides neither independence nor non-medical perspectives. A company representative (D) would bring a conflict of interest into the committee.",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 4 (Ethical Review Procedures: composition of the ethics committee)",
+      "verified": true,
+      "verification_note": "Key (A) checked against ICMR 2017 Section 4 (multidisciplinary EC of preferably 7 to 15 members; non-affiliated chairperson; legal expert, social scientist/philosopher/ethicist/theologian, lay person) and the NDCT Rules 2019 (at least seven members; chairperson not affiliated), as summarised in a PMC review of the Rules. Explanation changed: ICMR says 'preferably' 7 to 15 members rather than 'requires at least seven'; the NDCT minimum of seven added."
+    },
+    {
+      "id": "BCB-ETH-011",
+      "topic": "Conflict of interest: ethics committee members",
+      "difficulty": "medium",
+      "question": "An ethics committee member is a co-investigator on a protocol that comes up for review at the committee's meeting. What should she do?",
+      "options": {
+        "A": "Take part in the vote, because she knows the protocol best",
+        "B": "Act as the primary reviewer of the protocol",
+        "C": "Resign from the ethics committee permanently",
+        "D": "Declare the conflict of interest and withdraw from the decision on that protocol, answering the committee's questions only if asked"
+      },
+      "answer": "D",
+      "explanation": "Ethics committee members must declare any conflict of interest and must not take part in decision-making on a protocol in which they have a conflict, although they may provide information if the committee asks. Voting on (A) or reviewing (B) her own protocol would compromise the independence of the review. Permanent resignation (C) is unnecessary, because the conflict concerns only this protocol.",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 4 (Ethical Review Procedures) and Section 2 (General Ethical Issues: conflict of interest)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against ICMR 2017 Section 4 and standard EC procedures: a member with a conflict of interest declares it and takes no part in decision-making on that protocol, though she may give information if asked. Verified as written."
+    },
+    {
+      "id": "BCB-ETH-012",
+      "topic": "Conflict of interest: researchers",
+      "difficulty": "medium",
+      "question": "A physician-researcher receives regular consultancy fees from the company whose drug she is evaluating in an investigator-initiated trial. How should this be handled?",
+      "options": {
+        "A": "She need not mention it if she believes her judgement is unaffected",
+        "B": "She should disclose it to the ethics committee and in publications (and to participants where relevant), and the committee decides how the conflict should be managed",
+        "C": "She must stop the trial immediately",
+        "D": "She should keep the fees confidential so that participants are not worried"
+      },
+      "answer": "B",
+      "explanation": "A financial relationship with the maker of the product under study is a conflict of interest that must be disclosed to the ethics committee, which may require safeguards such as independent data monitoring or a change of roles, and to journals (for example, on the ICMJE disclosure form) when the results are published. Her own belief that her judgement is unaffected (A) is not enough, because conflicts can bias judgement unconsciously and must be visible to others. A conflict does not automatically require stopping the trial (C), and concealment (D) breaches transparency.",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 2 (General Ethical Issues: conflict of interest); ICMJE Recommendations, section on disclosure of financial and non-financial relationships and activities, and conflicts of interest",
+      "verified": true,
+      "verification_note": "Key and explanation checked against ICMR 2017 (conflict of interest disclosed to the EC, which decides how to manage it) and the ICMJE section 'Disclosure of Financial and Non-Financial Relationships and Activities, and Conflicts of Interest' (consultancies must be disclosed; ICMJE Disclosure Form; perceived conflicts matter as much as actual ones). Verified as written."
+    },
+    {
+      "id": "BCB-ETH-013",
+      "topic": "Trial registration: CTRI",
+      "difficulty": "easy",
+      "question": "An investigator-initiated randomised trial comparing two physiotherapy regimens is to be conducted in an Indian medical college. When should it be registered with the Clinical Trials Registry - India (CTRI)?",
+      "options": {
+        "A": "Before the first participant is enrolled",
+        "B": "After the last participant completes follow-up",
+        "C": "Only if the results turn out to be positive",
+        "D": "Never, because only trials sponsored by pharmaceutical companies need registration"
+      },
+      "answer": "A",
+      "explanation": "CTRI expects every trial involving human participants, including academic trials of non-drug interventions such as physiotherapy and postgraduate thesis studies, to be registered prospectively, that is, before the first participant is enrolled, and since 1 April 2018 it accepts only prospective registrations. Registration is mandatory for regulatory trials under the drug regulator's rules, many ethics committees, medical colleges and journals make it mandatory for other trials, and ICMJE journals and the Declaration of Helsinki require registration at or before the enrolment of the first participant. Registering after completion (B) or only when the results are favourable (C) defeats the purpose of registration, which is to make every trial and its planned outcomes public in advance. Registration is not limited to industry-sponsored drug trials (D).",
+      "reference": "Clinical Trials Registry - India (ctri.nic.in), home page and FAQs; ICMJE Recommendations, section on clinical trial registration; World Medical Association Declaration of Helsinki (2024 revision), paragraph 35; ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017",
+      "verified": true,
+      "verification_note": "Key (A) confirmed by CTRI (ctri.nic.in home page and FAQs): a study 'should be registered prospectively i.e. before the enrolment of the first patient'; CTRI has registered trials only prospectively since 1 April 2018; registration is mandatory for regulatory trials, and other trials, including PG thesis studies, are expected to register. Explanation rewritten so that it no longer says ICMR requires registration of all trials; it now states what CTRI, ICMJE and the Declaration of Helsinki (2024, paragraph 35) say. Reference replaced to match (ICMR guidelines kept by title only)."
+    },
+    {
+      "id": "BCB-ETH-014",
+      "topic": "Purpose of trial registration",
+      "difficulty": "easy",
+      "question": "Why do the Declaration of Helsinki and medical journals that follow the ICMJE recommendations require clinical trials to be registered prospectively in a public registry?",
+      "options": {
+        "A": "Registration replaces the need for ethics committee approval",
+        "B": "Registration guarantees that the trial's results are valid",
+        "C": "Registration gives the sponsor exclusive rights over the intervention",
+        "D": "A public record of every trial and its pre-specified outcomes helps to detect unpublished trials and selective reporting of outcomes"
+      },
+      "answer": "D",
+      "explanation": "Prospective registration creates a public record of each trial's existence, design and primary and secondary outcomes before the results are known, so that trials that remain unpublished (publication bias) or that switch outcomes after seeing the data (selective outcome reporting) can be identified. Registration is in addition to ethics committee approval, not a substitute for it (A). It does not ensure that a trial is well conducted (B), and it confers no commercial rights (C).",
+      "reference": "ICMJE Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals, section on clinical trial registration; World Medical Association Declaration of Helsinki (2024 revision), paragraph 35",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the ICMJE clinical trial registration section (purpose: to prevent selective publication and selective reporting of research outcomes; ethics approval does not replace registration) and the Declaration of Helsinki 2024, paragraph 35. Stem changed from 'the ICMR guidelines and medical journals require' to the Declaration of Helsinki and ICMJE journals, whose requirements were confirmed; reference extended."
+    },
+    {
+      "id": "BCB-ETH-015",
+      "topic": "Serious adverse event reporting",
+      "difficulty": "hard",
+      "question": "During a clinical trial of a new drug conducted under the New Drugs and Clinical Trials Rules, 2019, a participant is admitted to hospital with a serious adverse event. Within what time must the investigator report the event to the Central Licencing Authority, the sponsor and the ethics committee?",
+      "options": {
+        "A": "Within 7 days",
+        "B": "Within 24 hours of its occurrence",
+        "C": "Within 30 days",
+        "D": "Only in the final clinical study report"
+      },
+      "answer": "B",
+      "explanation": "The New Drugs and Clinical Trials Rules, 2019 require the investigator to report every serious adverse event to the Central Licencing Authority, the sponsor or its representative and the ethics committee within 24 hours of its occurrence, and any delay must be explained; a report after due analysis follows within 14 days. Seven or 30 days (A, C) are too late for the initial report. Waiting for the final study report (D) would deny regulators and the ethics committee the chance to protect other participants.",
+      "reference": "New Drugs and Clinical Trials Rules, 2019 (Government of India), provisions on reporting of serious adverse events in clinical trials",
+      "verified": true,
+      "verification_note": "Key checked against the NDCT Rules 2019 as given in CDSCO SAE guidance, the THSTI CDSA toolkit and a PMC review of the Rules: the investigator reports every SAE to the Central Licencing Authority, the sponsor or its representative and the EC within 24 hours of occurrence, giving reasons for any delay, and sends the report after due analysis within 14 days; the 2024 amendment did not change this. Verified as written."
+    },
+    {
+      "id": "BCB-ETH-016",
+      "topic": "Use of placebo",
+      "difficulty": "hard",
+      "question": "A sponsor proposes a 6-month placebo-controlled trial of a new antihypertensive drug in patients with severe hypertension, although several effective antihypertensive drugs are available. How should the ethics committee respond?",
+      "options": {
+        "A": "Approve it, because a placebo comparison gives the clearest scientific answer",
+        "B": "Approve it if the participants are paid generously",
+        "C": "Not approve it in this form, because withholding proven treatment for 6 months risks serious harm; an active-controlled or add-on design should be used instead",
+        "D": "Approve it if the trial is registered in CTRI"
+      },
+      "answer": "C",
+      "explanation": "International and ICMR guidance permit a placebo control only when no proven intervention exists, or when there are compelling scientific reasons and participants will not be exposed to a risk of serious or irreversible harm; leaving severe hypertension untreated for 6 months carries exactly such a risk. Scientific convenience (A) does not outweigh participants' safety, and generous payment (B) would add undue inducement to the harm. Registration (D) is required for every trial but cannot make an unethical design acceptable.",
+      "reference": "World Medical Association Declaration of Helsinki (2024 revision), paragraph 33 (use of placebo); ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 7 (Clinical Trials of Drugs and Other Interventions)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the WMA Declaration of Helsinki, 2024 revision, paragraph 33 (placebo only when no proven intervention exists, or for compelling methodological reasons without risk of serious or irreversible harm). Reference made specific: '2024 revision, paragraph 33'."
+    },
+    {
+      "id": "BCB-ETH-017",
+      "topic": "Payment to participants",
+      "difficulty": "easy",
+      "question": "A study requires participants to attend six clinic visits over one year. Which payment arrangement is ethically appropriate?",
+      "options": {
+        "A": "Reimbursement of travel costs and lost wages for each visit, at amounts approved by the ethics committee",
+        "B": "A payment so large that poor participants would accept risks they would otherwise refuse",
+        "C": "No reimbursement at all, because any payment is coercive",
+        "D": "No payment for any visit if the participant withdraws before the end"
+      },
+      "answer": "A",
+      "explanation": "Participants may be reimbursed for expenses such as travel and lost wages, and modestly compensated for their time, provided the ethics committee approves the amounts and they do not become an undue inducement. A payment large enough to override a person's judgement about risk (B) is an undue inducement. Refusing all reimbursement (C) shifts the cost of research onto participants, and withholding payment for visits already made (D) penalises the right to withdraw; payment should be in proportion to participation.",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 2 (General Ethical Issues: payment for participation)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against ICMR 2017 Section 2 (payment for participation: reimbursement of travel and lost wages, amounts approved by the EC, no undue inducement) and standard guidance that payment accrues as the study progresses rather than depending on completion. Verified as written."
+    },
+    {
+      "id": "BCB-ETH-018",
+      "topic": "Re-consent after new information",
+      "difficulty": "hard",
+      "question": "Two years into a three-year drug trial, new data from another study suggest that the study drug may occasionally cause serious liver injury. What should the investigators do?",
+      "options": {
+        "A": "Continue without telling participants, to avoid withdrawals",
+        "B": "Tell only the participants who develop abnormal liver tests",
+        "C": "Revise the participant information sheet, obtain ethics committee approval, inform all participants and seek their re-consent, adding liver monitoring if needed",
+        "D": "Stop the trial at once and close it without informing the ethics committee"
+      },
+      "answer": "C",
+      "explanation": "New information that could affect participants' willingness to continue requires re-consent: the ethics committee approves the revised information, and every participant is told and asked again whether to continue. Hiding the information (A) or sharing it selectively (B) violates respect for persons and the investigators' duty to inform. Whether the trial should stop is a decision taken with the sponsor, any data safety monitoring board, the regulator and the ethics committee, and the ethics committee must be informed in every case, so D is wrong.",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 5 (Informed Consent Process: re-consent)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against ICMR 2017 Section 5 (re-consent when new information becomes available that may affect participants' willingness to continue, with EC approval of the revised documents). Verified as written."
+    },
+    {
+      "id": "BCB-ETH-019",
+      "topic": "Privacy, confidentiality and data protection",
+      "difficulty": "hard",
+      "question": "A researcher keeps a single spreadsheet containing participants' names, phone numbers, Aadhaar numbers and HIV test results on a shared departmental laptop. What is the best way to protect confidentiality?",
+      "options": {
+        "A": "Keep everything in one file for convenience, protected by a simple password",
+        "B": "Email the file to all collaborators so that backups exist",
+        "C": "Release the dataset with names removed but exact dates of birth and village names retained, since this makes it anonymous",
+        "D": "Replace identifiers in the analysis file with study codes, keep the code-to-identity key separately with restricted access and encryption, and collect only the identifiers the study actually needs"
+      },
+      "answer": "D",
+      "explanation": "Separating identifiers from research data by coding, keeping the linking key encrypted and accessible only to authorised staff, and collecting only the personal data the study needs are the standard safeguards for privacy and confidentiality, especially for sensitive data such as HIV status. A single password-protected file on a shared computer (A) and emailing identifiable data (B) multiply the chances of disclosure. Removing names alone (C) does not anonymise data, because indirect identifiers such as exact date of birth and village can re-identify people in small communities.",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 2 (General Ethical Issues: privacy and confidentiality) and Section 11 (Biological Materials, Biobanking and Datasets)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against ICMR 2017 (privacy and confidentiality: coding of identifiers, restricted and secured access to the linking key, collecting only necessary personal data) and Section 11 on datasets; indirect identifiers can re-identify people. Verified as written."
+    },
+    {
+      "id": "BCB-ETH-020",
+      "topic": "Good Clinical Practice: correcting case record forms",
+      "difficulty": "medium",
+      "question": "During monitoring of a trial, a study coordinator finds that the haemoglobin value written on a paper case record form differs from the laboratory report, which is the source document. How should the case record form be corrected under Good Clinical Practice?",
+      "options": {
+        "A": "Cover the wrong value with correction fluid and write the new value, so that the form looks clean",
+        "B": "Draw a single line through the wrong value so that it stays legible, write the correct value from the source document, and initial and date the change, with a reason if needed",
+        "C": "Alter the laboratory report to match the case record form",
+        "D": "Leave the discrepancy, because monitors check only a sample of forms"
+      },
+      "answer": "B",
+      "explanation": "Good Clinical Practice requires every correction to a case record form to be dated, initialled and explained if necessary, without obscuring the original entry, so that an audit trail shows what was changed, when and by whom. Obliterating the original entry (A) destroys the audit trail, and changing the source document to match the form (C) is falsification. Leaving a known error uncorrected (D) compromises the integrity of the trial data.",
+      "reference": "ICH E6 Guideline for Good Clinical Practice, sections on investigator records and data handling (corrections to case report forms)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against ICH E6 GCP (R2 section 4.9.3; same principle in E6(R3), 2025): a correction is dated, initialled and explained if necessary and must not obscure the original entry, so that an audit trail is kept. Verified as written."
+    }
+  ]
+}

@@ -1,0 +1,690 @@
+{
+  "bank": "nursing",
+  "subject": {
+    "code": "NUR-FON",
+    "name": "Fundamentals of Nursing (Nursing)"
+  },
+  "questions": [
+    {
+      "id": "NUR-FON-001",
+      "topic": "Nursing process",
+      "difficulty": "easy",
+      "question": "During an admission assessment, which of the following findings is objective data?",
+      "options": {
+        "A": "The patient says he has felt dizzy since the morning.",
+        "B": "The patient rates his headache as 6 on a 0-10 scale.",
+        "C": "A radial pulse of 112 beats per minute, counted by the nurse.",
+        "D": "The patient's wife reports that he has been eating poorly for a week."
+      },
+      "answer": "C",
+      "explanation": "Objective data are findings the nurse observes or measures, so a pulse rate counted by the nurse is objective. Dizziness described by the patient and a pain score given by the patient are subjective data, because they come from the patient's own report. Information supplied by a family member is also subjective data, obtained from a secondary source rather than observed by the nurse.",
+      "reference": "Open RN, Nursing Fundamentals (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Nursing Process', section 'Assessment'.",
+      "verified": true,
+      "verification_note": "Key and explanation checked against Open RN Nursing Fundamentals 4.3 'Assessment' (subjective data come from the patient and/or family; family information is secondary data; objective data are observed or measured). One best answer."
+    },
+    {
+      "id": "NUR-FON-002",
+      "topic": "Nursing process",
+      "difficulty": "medium",
+      "question": "A nurse is writing an expected outcome for a patient who has just started insulin. Which outcome statement meets the SMART criteria?",
+      "options": {
+        "A": "The nurse will teach the patient about insulin injection technique before the day of discharge.",
+        "B": "The patient will understand the importance of insulin therapy for controlling diabetes.",
+        "C": "The patient will feel confident about managing diabetes at home in the near future.",
+        "D": "The patient will self-inject the prescribed insulin dose correctly before discharge on day 3."
+      },
+      "answer": "D",
+      "explanation": "A well-written outcome starts with the patient, names one specific, measurable and realistic action, and sets a time frame for evaluation, as the self-injection outcome does. Teaching the patient about insulin is a nursing intervention, not a patient outcome. Understanding the importance of insulin and feeling confident 'in the near future' cannot be observed or measured, and neither gives a definite time for evaluation.",
+      "reference": "Open RN, Nursing Fundamentals (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Nursing Process', section 'Outcome Identification'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Fundamentals 4.5 'Outcome Identification' (SMART; outcomes are patient-centred, measurable and include a time frame). Option A is an intervention; B and C are not measurable."
+    },
+    {
+      "id": "NUR-FON-003",
+      "topic": "Vital signs",
+      "difficulty": "easy",
+      "question": "Which resting finding in an adult is outside the normal range and should be reported?",
+      "options": {
+        "A": "Pulse 88 per minute, regular",
+        "B": "Oral temperature 36.9 °C",
+        "C": "Respirations 28 per minute",
+        "D": "SpO2 97% breathing room air"
+      },
+      "answer": "C",
+      "explanation": "A resting adult respiratory rate above 20 breaths per minute is tachypnoea and can signal respiratory distress, so a rate of 28 per minute should be reported. A pulse of 88 per minute is within the normal adult range of 60-100 per minute, and an oral temperature of 36.9 °C is normal. An SpO2 of 97% lies within the 94-98% target range for adults without chronic lung disease.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'General Survey', section 'Vital Signs'; chapter 'Oxygen Therapy', section 'Basic Concepts of Oxygenation'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 1.3 'Vital Signs' (adult resting RR 10-20/min, pulse 60-100/min, oral temperature 35.8-37.3 °C, SpO2 target 94-98%) and 11.2. RR 28 is the only abnormal finding."
+    },
+    {
+      "id": "NUR-FON-004",
+      "topic": "Vital signs",
+      "difficulty": "medium",
+      "question": "A nurse measures the blood pressure of a patient with a large upper arm using a standard adult cuff whose bladder is too small for the arm. What effect is this most likely to have on the reading?",
+      "options": {
+        "A": "The reading will be falsely low.",
+        "B": "The reading will be falsely high.",
+        "C": "Only the pulse pressure will change; the systolic and diastolic values will be accurate.",
+        "D": "There will be no effect as long as the cuff is deflated slowly."
+      },
+      "answer": "B",
+      "explanation": "An undersized cuff needs extra pressure to compress the artery, so it gives an artificially high reading; the bladder width should be about 40% and its length 80-100% of the arm circumference. An oversized cuff tends to give a falsely low reading, the opposite error. The error affects the systolic and diastolic values themselves, and slow deflation at 2-3 mmHg per second prevents other errors but cannot correct a wrong cuff size.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Blood Pressure', section 'Blood Pressure Basics'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 3.2 'Blood Pressure Basics' (cuff width 40% and bladder length 80-100% of arm circumference; undersized cuff reads falsely high, oversized falsely low; deflate at 2-3 mmHg/s).",
+      "duplicate_of": "NUR-MSN-004"
+    },
+    {
+      "id": "NUR-FON-005",
+      "topic": "Vital signs",
+      "difficulty": "hard",
+      "question": "Before helping an older adult walk for the first time after surgery, the nurse measures the blood pressure lying down and again after 3 minutes of standing: 132/80 mmHg lying and 108/74 mmHg standing, and the patient feels light-headed. How should the nurse interpret these readings?",
+      "options": {
+        "A": "A normal postural change, because the diastolic pressure fell by less than 10 mmHg",
+        "B": "Orthostatic hypotension, as the systolic fell by 20 mmHg or more within 3 minutes",
+        "C": "Orthostatic hypotension only if the standing systolic pressure is below 90 mmHg",
+        "D": "Not interpretable until the readings are repeated after 10 minutes of standing"
+      },
+      "answer": "B",
+      "explanation": "Orthostatic hypotension is a fall of at least 20 mmHg systolic or at least 10 mmHg diastolic within 3 minutes of standing, and here the systolic fell by 24 mmHg with symptoms, so the patient is at risk of falling. Either criterion alone is enough, so a diastolic fall of only 6 mmHg does not make the change normal. No absolute threshold such as a systolic pressure below 90 mmHg is required, and the standard check is made within 3 minutes of standing, so there is no need to wait 10 minutes before acting.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Blood Pressure', section 'Blood Pressure Basics'; Freeman R, et al. Consensus statement on the definition of orthostatic hypotension, neurally mediated syncope and the postural tachycardia syndrome. Clin Auton Res. 2011;21(2):69-72.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 3.2 and the Freeman 2011 consensus statement (fall of at least 20 mmHg systolic or 10 mmHg diastolic within 3 minutes of standing); 24 mmHg systolic fall = orthostatic hypotension. Citation details correct."
+    },
+    {
+      "id": "NUR-FON-006",
+      "topic": "Hygiene and comfort",
+      "difficulty": "easy",
+      "question": "During a bed bath, how should the nurse clean the patient's eyes?",
+      "options": {
+        "A": "Wipe from the inner to the outer canthus with plain water, using a separate part of the cloth for each eye",
+        "B": "Wipe from the outer canthus to the inner canthus with soap and water, using a fresh cloth for each eye",
+        "C": "Rub in small circles over each closed eyelid with the same part of the cloth, using a mild soap",
+        "D": "Clean both eyes together with a single stroke across the bridge of the nose, using plain water"
+      },
+      "answer": "A",
+      "explanation": "Wiping from the inner to the outer canthus moves debris away from the nasolacrimal duct, a clean part of the cloth for each eye avoids carrying infection from one eye to the other, and soap is avoided because it irritates the eyes. Wiping from outer to inner pushes debris towards the tear duct, and soap adds irritation. Circular rubbing with the same part of the cloth, or a single stroke across both eyes, spreads secretions and organisms between the eyes.",
+      "reference": "OpenStax, Fundamentals of Nursing (Bowen C, Draper L, Moore H; 2024), chapter 25 'Hygiene', section 25.3 'The Nurse's Role in Hygiene'.",
+      "verified": true,
+      "verification_note": "Checked against OpenStax Fundamentals of Nursing (2024) section 25.3 'The Nurse's Role in Hygiene' (clean from inner to outer canthus, avoid soap around the eyes, use a separate section of the cloth each time)."
+    },
+    {
+      "id": "NUR-FON-007",
+      "topic": "Positioning",
+      "difficulty": "easy",
+      "question": "A patient with heart failure becomes breathless when lying flat. Which position will best ease the work of breathing?",
+      "options": {
+        "A": "Supine with the bed flat, so the lungs are level with the heart",
+        "B": "Trendelenburg, with the head lower than the feet to improve blood flow",
+        "C": "Prone with the head turned to one side and a pillow under the chest",
+        "D": "High Fowler's, sitting upright with the arms supported on pillows"
+      },
+      "answer": "D",
+      "explanation": "Raising the head of the bed to high Fowler's position lets the diaphragm descend and the chest expand fully, reducing the work of breathing, and supporting the arms or leaning forward on a table helps further. Lying supine or prone lets the abdominal organs press against the diaphragm, and in heart failure lying flat also increases venous return to an overloaded heart. The Trendelenburg position worsens breathlessness for the same reasons and is not used for dyspnoea.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Oxygen Therapy', section 'Basic Concepts of Oxygenation'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 11.2 'Basic Concepts of Oxygenation' (high Fowler's promotes chest expansion and eases breathing; hypoxic patients may not be able to lie flat) and standard heart-failure physiology."
+    },
+    {
+      "id": "NUR-FON-008",
+      "topic": "Pressure-injury prevention",
+      "difficulty": "medium",
+      "question": "A bed-bound patient is at high risk of pressure injury and has no contraindications to turning. Which repositioning plan is most appropriate?",
+      "options": {
+        "A": "Alternate 30-degree tilted side-lying with supine positions, and keep the head of the bed at or below 30 degrees",
+        "B": "Turn the patient fully onto the side at 90 degrees, so that the weight rests directly over the greater trochanter",
+        "C": "Keep the head of the bed raised to 60 degrees at all times, so that the patient sits up and off the sacrum",
+        "D": "Massage the reddened bony prominences firmly after each turn, to restore blood flow to the skin"
+      },
+      "answer": "A",
+      "explanation": "The 30-degree tilted side-lying position moves load away from the sacrum and trochanter, and both the 2019 international guideline and its current fourth edition favour it over steeper side-lying; limiting head-of-bed elevation to about 30 degrees reduces the shear that occurs as the patient slides down the bed. A 90-degree side-lying position concentrates pressure on the greater trochanter. Keeping the head of the bed at 60 degrees increases sacral pressure and shear, and massaging or vigorously rubbing reddened skin can damage fragile tissue and is not recommended.",
+      "reference": "European Pressure Ulcer Advisory Panel, National Pressure Injury Advisory Panel and Pan Pacific Pressure Injury Alliance. Prevention and Treatment of Pressure Ulcers/Injuries: Clinical Practice Guideline. The International Guideline, 2019 (repositioning and preventive skin care recommendations), and its fourth edition (internationalguideline.com), chapter 'Repositioning and Mobilization' (30-degree lateral positioning); Open RN, Nursing Fundamentals (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Integumentary', section 'Applying the Nursing Process'.",
+      "verified": true,
+      "verification_note": "Checked against the 2019 International Guideline and its fourth edition (internationalguideline.com, labelled the current 2026 guideline; recommendation R10 suggests 30-degree lateral positioning over steeper side-lying) and Open RN Nursing Fundamentals 10.6 (head of bed at 30 degrees or less to prevent shear); vigorous rubbing or massage of at-risk skin is not recommended. The update does not change the key. Changed: explanation now says both editions favour the 30-degree tilt; reference adds the fourth edition chapter 'Repositioning and Mobilization' and Open RN."
+    },
+    {
+      "id": "NUR-FON-009",
+      "topic": "Pressure-injury prevention",
+      "difficulty": "hard",
+      "question": "Over a bed-bound patient's heel the nurse finds intact skin with a persistent, non-blanchable, deep maroon discoloration, and the tissue feels boggy compared with the surrounding skin. How is this classified under the NPIAP staging system?",
+      "options": {
+        "A": "Stage 1 pressure injury",
+        "B": "Stage 2 pressure injury",
+        "C": "Unstageable pressure injury",
+        "D": "Deep tissue pressure injury"
+      },
+      "answer": "D",
+      "explanation": "A deep tissue pressure injury is intact or non-intact skin with persistent non-blanchable deep red, maroon or purple discoloration, or a blood-filled blister, reflecting damage in the deeper tissues. Stage 1 is non-blanchable erythema of intact skin, and purple or maroon discoloration is excluded from Stage 1 because it signals deeper damage. Stage 2 requires partial-thickness skin loss with exposed dermis, and an unstageable injury is full-thickness tissue loss whose base is hidden by slough or eschar, so neither fits intact skin.",
+      "reference": "Open RN, Nursing Fundamentals (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Integumentary', section 'Pressure Injuries' (NPIAP staging definitions); National Pressure Injury Advisory Panel (formerly NPUAP). Pressure injury stages, revised staging definitions (2016).",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Fundamentals 10.4 'Pressure Injuries' and the NPIAP 2016 staging definitions (deep tissue pressure injury = persistent non-blanchable deep red, maroon or purple discoloration; purple or maroon is excluded from Stage 1). Changed: added the NPIAP staging definitions to the reference, since Open RN does not state the Stage 1 exclusion."
+    },
+    {
+      "id": "NUR-FON-010",
+      "topic": "Body mechanics",
+      "difficulty": "easy",
+      "question": "When helping a patient move from the bed to a chair, which posture best protects the nurse's back?",
+      "options": {
+        "A": "Feet apart, knees bent, back straight, and the patient held close to the body",
+        "B": "Feet together, bending forward from the waist with the knees kept straight and locked",
+        "C": "Twisting the trunk to swing the patient round while the feet stay in place",
+        "D": "Holding the patient at arm's length so that the nurse keeps her balance"
+      },
+      "answer": "A",
+      "explanation": "A wide base of support, bent knees, a neutral back and keeping the load close to the body's centre of gravity reduce strain on the spine. Bending from the waist with straight knees, twisting the trunk and holding a load at arm's length all greatly increase the force on the lower back. Good body mechanics alone do not prevent lifting injuries, so a patient who cannot bear weight is moved with a gait belt or a mechanical lift according to safe patient-handling policy.",
+      "reference": "Open RN, Nursing Fundamentals (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Mobility', section 'Basic Concepts' (body mechanics and safe patient handling).",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Fundamentals 13.2 'Basic Concepts' (bend the knees, keep the back straight and neutral, keep the patient's weight close; body mechanics alone do not prevent lifting injuries; gait belts and mechanical lifts)."
+    },
+    {
+      "id": "NUR-FON-011",
+      "topic": "Oxygen therapy",
+      "difficulty": "easy",
+      "question": "A patient is prescribed oxygen by simple face mask. Which of the following flow rates should the nurse set?",
+      "options": {
+        "A": "1 L/min",
+        "B": "2 L/min",
+        "C": "4 L/min",
+        "D": "6 L/min"
+      },
+      "answer": "D",
+      "explanation": "A simple face mask is run at about 6-10 L/min (roughly 35-50% oxygen); Open RN advises never setting it below 6 L/min, and the BTS guideline gives 5-10 L/min, because a higher flow is needed to flush exhaled carbon dioxide out of the mask. At 1, 2 or 4 L/min exhaled air collects in the mask and the patient rebreathes carbon dioxide. Low flows such as 1-2 L/min suit a nasal cannula, not a mask.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Oxygen Therapy', section 'Oxygenation Equipment'; O'Driscoll BR, et al. BTS guideline for oxygen use in adults in healthcare and emergency settings. Thorax. 2017;72(Suppl 1):ii1-ii90.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 11.3 'Oxygenation Equipment' (simple mask 6-10 L/min, FiO2 35-50%, never below 6 L/min to avoid CO2 rebreathing) and BTS 2017 (5-10 L/min). Changed: the stem asked for the 'minimum' flow, which BTS puts at 5 L/min, so it now asks which listed flow rate to set; explanation names both sources; BTS added to the reference."
+    },
+    {
+      "id": "NUR-FON-012",
+      "topic": "Oxygen therapy",
+      "difficulty": "medium",
+      "question": "A patient with COPD who is known to retain carbon dioxide is prescribed oxygen with a target SpO2 of 88-92%. Which device delivers the most precise, fixed oxygen concentration?",
+      "options": {
+        "A": "Non-rebreather mask with reservoir bag at 15 L/min",
+        "B": "Venturi mask with the prescribed adaptor",
+        "C": "Simple face mask set at 8 L/min",
+        "D": "Nasal cannula at 4 L/min with humidification"
+      },
+      "answer": "B",
+      "explanation": "A Venturi mask mixes oxygen with a fixed proportion of room air through a calibrated, colour-coded adaptor, so it delivers a set concentration (from about 24% to 60%) whatever the patient's breathing pattern, which suits patients at risk of hypercapnia. A non-rebreather mask gives a high concentration that is poorly controlled and can worsen carbon dioxide retention. With a simple mask or a nasal cannula the inspired oxygen concentration varies with the patient's rate and depth of breathing, so they are less precise.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Oxygen Therapy', sections 'Basic Concepts of Oxygenation' and 'Oxygenation Equipment'; O'Driscoll BR, et al. BTS guideline for oxygen use in adults in healthcare and emergency settings. Thorax. 2017;72(Suppl 1):ii1-ii90.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 11.3 (Venturi adaptors give a set FiO2 of 24-60% for patients whose breathing may be affected by high oxygen) and the BTS 2017 guideline (controlled oxygen, target 88-92% for patients at risk of hypercapnia). Citation correct."
+    },
+    {
+      "id": "NUR-FON-013",
+      "topic": "Suctioning",
+      "difficulty": "medium",
+      "question": "Which technique is correct when suctioning a patient's tracheostomy?",
+      "options": {
+        "A": "Apply suction while inserting the catheter so that secretions are cleared on the way down, then withdraw quickly",
+        "B": "Apply continuous suction for about 30 seconds on each pass, so that all secretions are cleared in one go",
+        "C": "Pre-oxygenate, insert without suction, then suction only while withdrawing, for at most 15 seconds a pass",
+        "D": "Make four or more passes in quick succession, without waiting for the oxygen saturation to recover"
+      },
+      "answer": "C",
+      "explanation": "Pre-oxygenation reduces suction-induced hypoxaemia, inserting the catheter without suction protects the mucosa, and suctioning only during withdrawal for 15 seconds or less limits both hypoxia and trauma. Suction applied during insertion damages the tracheal lining and removes oxygen needlessly. Thirty-second passes and repeated passes without recovery cause hypoxaemia, so the nurse lets the SpO2 return to baseline between passes and keeps the number of passes to a minimum (Open RN advises no more than two).",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Tracheostomy Care and Suctioning', section 'Checklist for Tracheostomy Suctioning and Sample Documentation'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 22.5 'Checklist for Tracheostomy Suctioning' (preoxygenate; insert without suction; suction while withdrawing; no more than 15 seconds per pass; let SpO2 return to baseline; no more than two insertions)."
+    },
+    {
+      "id": "NUR-FON-014",
+      "topic": "Suctioning",
+      "difficulty": "hard",
+      "question": "A nurse is choosing a suction catheter for an adult whose tracheostomy tube has an inner diameter of 8 mm. Which rule should guide the catheter size?",
+      "options": {
+        "A": "Use the largest catheter that will pass, so that thick secretions are removed faster",
+        "B": "Use a catheter whose outer diameter is no more than half the inner diameter of the tube",
+        "C": "Use a catheter of the same diameter as the tube, so that it forms a tight seal",
+        "D": "Use the smallest neonatal catheter available, whatever the patient's size"
+      },
+      "answer": "B",
+      "explanation": "A catheter no wider than half the inner diameter of the tube (for an 8 mm tube, about 12 Fr or smaller, since 3 Fr equals 1 mm) leaves room for air to flow in around it, which limits the fall in lung volume and oxygenation during suctioning. A catheter that fills or nearly fills the tube generates excessive negative pressure in the airways, causing atelectasis and hypoxaemia. A tiny neonatal catheter cannot clear an adult's secretions effectively, so the size is matched to the tube rather than chosen at either extreme.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Tracheostomy Care and Suctioning', section 'Checklist for Tracheostomy Suctioning and Sample Documentation'; AARC Clinical Practice Guideline: Endotracheal suctioning of mechanically ventilated patients with artificial airways 2010. Respir Care. 2010;55(6):758-764.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 22.5 (catheter size not greater than half the inner diameter of the tracheostomy tube) and AARC 2010 (catheter should occlude less than 50% of the lumen); 8 mm tube gives 12 Fr or smaller (Fr = 3 x mm). Citations correct."
+    },
+    {
+      "id": "NUR-FON-015",
+      "topic": "Catheterisation",
+      "difficulty": "medium",
+      "question": "Which practice for a patient with an indwelling urinary catheter best reduces the risk of catheter-associated urinary tract infection?",
+      "options": {
+        "A": "Keeping the drainage bag below bladder level and off the floor, with the tubing free of kinks",
+        "B": "Disconnecting the catheter from the drainage tubing every morning so that the bag empties faster",
+        "C": "Irrigating the bladder daily with an antibiotic solution as a routine preventive measure",
+        "D": "Replacing the catheter every three days, even when it is draining well"
+      },
+      "answer": "A",
+      "explanation": "Keeping the bag below bladder level and off the floor maintains unobstructed downward flow and prevents backflow and contamination, which are core CDC recommendations. Opening the junction between the catheter and the tubing breaks the closed drainage system and lets organisms in. Routine bladder irrigation and changing catheters at fixed intervals are not recommended because they do not prevent infection, and the most effective measure is removing the catheter as soon as it is no longer needed.",
+      "reference": "CDC/HICPAC. Guideline for Prevention of Catheter-Associated Urinary Tract Infections, 2009 (Gould CV, et al.); Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Facilitation of Elimination', section 'Preventing CAUTI'.",
+      "verified": true,
+      "verification_note": "Checked against the CDC/HICPAC CAUTI guideline 2009 recommendations (bag below bladder level and off the floor, unobstructed flow free of kinks, closed drainage; no routine antimicrobial irrigation; no fixed-interval catheter changes; remove promptly) and Open RN Nursing Skills 21.3."
+    },
+    {
+      "id": "NUR-FON-016",
+      "topic": "Catheterisation",
+      "difficulty": "medium",
+      "question": "While inserting an indwelling catheter in a female patient, the nurse sees urine begin to flow into the tubing. What should the nurse do next?",
+      "options": {
+        "A": "Inflate the balloon immediately at the point where urine first appears, so the catheter cannot slip out",
+        "B": "Advance the catheter a further 2.5-5 cm, then inflate the balloon with the volume printed on the port",
+        "C": "Withdraw the catheter 2-3 cm, then inflate the balloon so that it sits snugly at the bladder neck",
+        "D": "Inflate the balloon with air instead of sterile water, so that it can be deflated easily later"
+      },
+      "answer": "B",
+      "explanation": "Advancing a further 2.5-5 cm (1-2 inches) after urine appears ensures the balloon lies within the bladder rather than the urethra; it is then inflated with the volume printed on the port and the catheter gently pulled back until resistance is felt. Inflating at the first sign of urine, or after withdrawing the catheter, risks inflating the balloon inside the urethra and causing trauma. The balloon is filled with sterile water as the manufacturer directs, not with air.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Facilitation of Elimination', section 'Checklist for Foley Catheter Insertion (Female)'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 21.11 'Checklist for Foley Catheter Insertion (Female)' (once urine is noted advance a further 1-2 inches; inflate with sterile water to the volume on the balloon port; pull back until resistance is met)."
+    },
+    {
+      "id": "NUR-FON-017",
+      "topic": "Enemas",
+      "difficulty": "easy",
+      "question": "In which position should an adult be placed to receive a cleansing enema?",
+      "options": {
+        "A": "Left lateral (Sims') position, upper leg flexed",
+        "B": "Right lateral position with both legs kept straight",
+        "C": "Prone, with a pillow placed under the abdomen",
+        "D": "Sitting upright on a commode or toilet"
+      },
+      "answer": "A",
+      "explanation": "In the left lateral (Sims') position the solution flows by gravity along the natural curve of the rectum and sigmoid colon into the descending colon, which lies on the left side, so it reaches further and is retained more easily. Lying on the right side works against this anatomy, and the prone position makes insertion and observation of the patient difficult. Sitting on a commode or toilet lets the solution run straight back out before it reaches the colon.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Administration of Enteral Medications', section 'Checklist for Rectal Medication Administration'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 15.5 'Checklist for Rectal Medication Administration', which includes enemas (left side with the upper leg flexed, Sims' position)."
+    },
+    {
+      "id": "NUR-FON-018",
+      "topic": "Enemas",
+      "difficulty": "medium",
+      "question": "Midway through a cleansing enema, an older patient becomes pale and light-headed, and his pulse falls from 84 to 48 beats per minute. What is the most likely cause and the best immediate action?",
+      "options": {
+        "A": "Hypoglycaemia; give oral glucose and continue the enema once he feels better",
+        "B": "Abdominal cramping; raise the container so the solution runs in faster and finishes sooner",
+        "C": "Vagal stimulation; stop the enema, keep him lying flat and monitored, and call the doctor",
+        "D": "Anxiety; reassure him, ask him to breathe slowly, and continue at the same rate"
+      },
+      "answer": "C",
+      "explanation": "Distension and stimulation of the rectum can trigger a vagal response that causes bradycardia, pallor and faintness, so the enema is stopped, the patient kept lying down and monitored, and the doctor informed. Hypoglycaemia does not explain a sudden fall in pulse during rectal distension, and anxiety would usually raise rather than lower the heart rate. Cramping does not cause bradycardia, and raising the container increases the flow and pressure, which worsens both discomfort and vagal stimulation.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Administration of Enteral Medications', section 'Checklist for Rectal Medication Administration'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 15.5 (unintended vagal stimulation can cause bradycardia; monitor for dizziness; report unexpected findings) and standard enema care (stop, keep the patient lying down, monitor, inform the doctor)."
+    },
+    {
+      "id": "NUR-FON-019",
+      "topic": "Wound care and dressings",
+      "difficulty": "medium",
+      "question": "A nurse is cleaning a clean, closed abdominal incision during a dressing change. Which technique is correct?",
+      "options": {
+        "A": "Clean the surrounding skin first and finish on the incision line, using one swab for the whole wound",
+        "B": "Scrub back and forth along the incision with the same gauze until the wound looks completely clean",
+        "C": "Clean the incision line first, then the skin beside it, top to bottom, with a new gauze for each stroke",
+        "D": "Clean in circles from the outer skin inwards towards the incision line, using a single swab"
+      },
+      "answer": "C",
+      "explanation": "The suture line is the least contaminated area, so it is cleaned first, and each stroke moves from clean to less clean, from top to bottom and away from the wound, with a fresh piece of gauze. Starting on the surrounding skin and finishing on the incision, or working inwards from the outer skin, carries organisms from the skin onto the wound. Reusing one swab or scrubbing back and forth spreads contamination and can disturb the healing edges.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Wound Care', section 'Checklist for Simple Dressing Change'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 20.8 'Checklist for Simple Dressing Change' (suture line first as the least contaminated area; clean to dirty and top to bottom, moving away from the wound; one gauze per stroke)."
+    },
+    {
+      "id": "NUR-FON-020",
+      "topic": "Wound care and dressings",
+      "difficulty": "hard",
+      "question": "A full-thickness cavity wound is producing heavy exudate and shows no signs of infection. Which dressing is most suitable for packing the cavity?",
+      "options": {
+        "A": "Transparent film dressing",
+        "B": "Hydrogel sheet dressing",
+        "C": "Hydrocolloid wafer dressing",
+        "D": "Calcium alginate dressing"
+      },
+      "answer": "D",
+      "explanation": "Alginate (and hydrofibre) dressings are highly absorptive, form a gel as they take up fluid, and can be used to pack full-thickness wounds, so they suit a heavily exuding cavity. A transparent film is non-absorbent and suits superficial wounds with little or no exudate. A hydrogel donates moisture to dry or sloughy wounds and would add fluid to an already wet wound, and a hydrocolloid wafer handles only light to moderate exudate and does not fill a deep cavity.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Wound Care', section 'Wound Dressings'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 20.5 'Wound Dressings' (alginate/hydrofibre are highly absorptive and used to pack full-thickness exudative wounds) and standard properties of film, hydrogel and hydrocolloid dressings."
+    },
+    {
+      "id": "NUR-FON-021",
+      "topic": "Injections",
+      "difficulty": "easy",
+      "question": "At what angle is the needle inserted for an intradermal injection, such as a tuberculin skin test?",
+      "options": {
+        "A": "5-15 degrees, with the bevel up",
+        "B": "45 degrees, with the bevel down",
+        "C": "90 degrees, with the bevel up",
+        "D": "60 degrees, with the bevel to the side"
+      },
+      "answer": "A",
+      "explanation": "An intradermal injection is given almost parallel to the skin at 5-15 degrees with the bevel up, so the drug enters the dermis and raises a small bleb; the site is not massaged. A 45-degree angle is used for some subcutaneous injections and 90 degrees for intramuscular and many subcutaneous injections, so both would place the drug too deep. There is no standard 60-degree technique for intradermal injection.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Administration of Parenteral Medications', section 'Administering Intradermal Medications'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 18.4 'Administering Intradermal Medications' (5-15 degrees, bevel up, bleb forms, do not massage)."
+    },
+    {
+      "id": "NUR-FON-022",
+      "topic": "Injections",
+      "difficulty": "medium",
+      "question": "Why is the ventrogluteal site preferred to the dorsogluteal site for intramuscular injections in adults?",
+      "options": {
+        "A": "It allows a 45-degree needle angle, which is less painful than the 90 degrees used at other sites",
+        "B": "It can be located quickly by sight alone, without needing any bony landmarks",
+        "C": "Its thick muscle is away from major nerves and vessels; the dorsogluteal site risks sciatic injury",
+        "D": "Drugs injected there are absorbed more slowly, so their effect lasts longer than at other sites"
+      },
+      "answer": "C",
+      "explanation": "The ventrogluteal site provides the greatest thickness of gluteal muscle and is free of penetrating nerves and blood vessels, while the dorsogluteal site is avoided because a misplaced needle can strike the sciatic nerve and cause partial or permanent paralysis of the leg. All intramuscular injections, including ventrogluteal ones, are given at 90 degrees, so a 45-degree angle is not an advantage of this site. The site must still be found by landmarks (the greater trochanter, anterior superior iliac spine and iliac crest), and slower absorption is not the reason it is preferred.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Administration of Parenteral Medications', section 'Administering Intramuscular Medications'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 18.6 'Administering Intramuscular Medications' (ventrogluteal has the greatest gluteal thickness and is free of penetrating nerves and vessels; dorsogluteal risks sciatic injury; IM at 90 degrees; landmarks)."
+    },
+    {
+      "id": "NUR-FON-023",
+      "topic": "Injections",
+      "difficulty": "hard",
+      "question": "A nurse is giving an irritating intramuscular medicine by the Z-track method. Which sequence is correct?",
+      "options": {
+        "A": "Pull the skin 2.5 cm aside and hold it, inject at 90 degrees, wait 10 seconds, withdraw, then release",
+        "B": "Pull the skin to one side, inject at 90 degrees, release the skin, then wait 10 seconds before withdrawing",
+        "C": "Pinch up a fold of skin, inject at 45 degrees, then massage the site to spread the drug through the muscle",
+        "D": "Stretch the skin flat, inject at 90 degrees, withdraw the needle, then massage the site firmly for one minute"
+      },
+      "answer": "A",
+      "explanation": "In the Z-track method the skin is displaced about 2.5 cm (1 inch) and held while the drug is injected, the needle stays in place for about 10 seconds, and the skin is released only after the needle is withdrawn, so the zigzag track seals the drug in the muscle. Releasing the skin before withdrawing the needle undoes the seal and lets the drug leak back along the track. Injecting at 45 degrees into a pinched skin fold places the drug subcutaneously, and massaging the site after a Z-track injection forces the irritating drug into the tissues and is avoided.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Administration of Parenteral Medications', section 'Administering Intramuscular Medications'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 18.6 Z-track method (displace the skin about 1 inch and hold, leave the needle in for 10 seconds, withdraw, then release); avoiding massage after a Z-track injection is standard."
+    },
+    {
+      "id": "NUR-FON-024",
+      "topic": "IV therapy",
+      "difficulty": "medium",
+      "question": "A doctor prescribes 1,200 mL of normal saline to run over 10 hours by gravity. The infusion set delivers 15 drops per mL. What is the correct flow rate?",
+      "options": {
+        "A": "20 drops per minute",
+        "B": "40 drops per minute",
+        "C": "120 drops per minute",
+        "D": "30 drops per minute"
+      },
+      "answer": "D",
+      "explanation": "Drops per minute = volume (mL) × drop factor (drops/mL) ÷ time (minutes) = 1,200 × 15 ÷ 600 = 30 drops per minute. Using a drop factor of 10 or 20 drops/mL instead of the set's 15 gives 20 or 40 drops per minute, which would under- or over-infuse. The figure of 120 is the hourly volume in millilitres (120 mL/h), not the drop rate.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Math Calculations', section 'IV Infusion by Gravity'.",
+      "verified": true,
+      "verification_note": "Calculation checked: 1,200 mL x 15 drops/mL / 600 min = 30 drops/min; distractors (drop factors 10 and 20; 120 mL/h) are correct. Open RN Nursing Skills 5.14 'IV Infusion by Gravity' exists."
+    },
+    {
+      "id": "NUR-FON-025",
+      "topic": "IV therapy",
+      "difficulty": "medium",
+      "question": "On the third day of a peripheral intravenous cannula, the vein above the site is red, warm and tender, and a firm cord can be felt along it. The infusion is still running. Which complication is most likely?",
+      "options": {
+        "A": "Phlebitis",
+        "B": "Infiltration",
+        "C": "Circulatory overload",
+        "D": "Haematoma"
+      },
+      "answer": "A",
+      "explanation": "Redness, warmth and tenderness tracking along the vein, often with a palpable cord, are the signs of phlebitis, inflammation of the vein wall, and the cannula should be removed and resited. Infiltration causes swelling with skin that is cool and pale at the site, because fluid is leaking into the tissues. Circulatory overload produces systemic signs such as breathlessness, crackles and raised blood pressure, and a haematoma is a bruise-like collection of blood at the puncture site rather than a red, warm cord along the vein.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'IV Therapy Management', section 'IV Therapy Basics'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 23.2 'IV Therapy Basics' (phlebitis: redness and tenderness along the vein; infiltration: swelling and cool skin) and standard infusion-nursing signs (palpable venous cord; overload and haematoma features)."
+    },
+    {
+      "id": "NUR-FON-026",
+      "topic": "IV therapy",
+      "difficulty": "hard",
+      "question": "A peripheral infusion of normal saline in the forearm has slowed. The area around the cannula is swollen, cool and pale, and the patient reports tightness. When the bag is lowered below the site, a small flashback of blood appears in the tubing. What should the nurse do?",
+      "options": {
+        "A": "Continue the infusion, because the blood return proves that the cannula is still in the vein",
+        "B": "Flush the cannula forcefully with saline to dislodge a possible clot, then continue",
+        "C": "Apply a tourniquet above the site to make the vein fill, then resume the infusion",
+        "D": "Stop the infusion, remove the cannula, elevate the arm, and resite in the other arm"
+      },
+      "answer": "D",
+      "explanation": "Swelling, coolness, pallor and tightness around the site indicate infiltration, so the infusion is stopped, the cannula removed and the limb elevated, and a new cannula is placed in another site, preferably the other arm. A blood return does not rule out infiltration, because the cannula tip can still lie partly in the vein while fluid leaks through the vessel wall. Forceful flushing, or resuming the flow after applying a tourniquet, would push more fluid into the tissues and enlarge the injury.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'IV Therapy Management', section 'IV Therapy Basics'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 23.2 (infiltration: pain, swelling, cool skin; discontinue and relocate the IV; elevate the limb) and standard infusion practice that a blood return does not rule out infiltration."
+    },
+    {
+      "id": "NUR-FON-027",
+      "topic": "Specimen collection",
+      "difficulty": "easy",
+      "question": "A patient is asked to give a sputum sample for culture. Which instruction is correct?",
+      "options": {
+        "A": "Collect the sample in the evening after meals, when secretions are thinnest and easiest to cough up",
+        "B": "Rinse the mouth with water, take deep breaths, then cough deeply and spit into a sterile container",
+        "C": "Brush the teeth and use an antiseptic mouthwash just before coughing, to keep the sample clean",
+        "D": "Spit saliva into the container if no sputum comes up, since saliva contains the same organisms"
+      },
+      "answer": "B",
+      "explanation": "Rinsing with plain water reduces mouth contaminants without harming the organisms to be cultured, and deep breaths followed by a deep cough bring sputum up from the lower airways into a sterile container. The best time is early morning, when secretions have collected overnight, not the evening, and the sample should ideally be taken before antibiotics are started. Toothpaste and antiseptic mouthwash can kill or alter the organisms in the sample, and saliva is not sputum and gives a misleading result.",
+      "reference": "Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Specimen Collection', section 'Sputum Specimen Collection'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Skills 19.5 'Sputum Specimen Collection' (early morning; rinse with water; avoid toothpaste and mouthwash; deep breaths then cough deeply; sterile container; saliva is not sputum; collect before antibiotics)."
+    },
+    {
+      "id": "NUR-FON-028",
+      "topic": "Specimen collection",
+      "difficulty": "medium",
+      "question": "A 24-hour urine collection is to start at 07:00. How should the collection be started and finished?",
+      "options": {
+        "A": "Keep the 07:00 urine as the first sample, and finish with the last urine passed before 07:00 the next day",
+        "B": "Collect only the first morning urine on each of the two days, as this is the most concentrated",
+        "C": "Discard the 07:00 urine, save all urine after it, and add the urine passed at 07:00 the next day",
+        "D": "Collect urine only during the daytime, and estimate the night-time volume from the daytime total"
+      },
+      "answer": "C",
+      "explanation": "The collection begins with an empty bladder, so the 07:00 urine is discarded and the time noted, all urine passed over the next 24 hours is saved, and the final void at 07:00 the next day is added; the container is kept refrigerated or in a cool place. Keeping the first 07:00 sample adds urine made before the collection period began, and stopping before 07:00 the next day leaves out urine made within it. Saving only first-morning samples or only daytime urine does not represent a full 24 hours.",
+      "reference": "MedlinePlus Medical Encyclopedia (US National Library of Medicine), 'Urine 24-hour volume' (collection instructions).",
+      "verified": true,
+      "verification_note": "Checked against MedlinePlus 'Urine 24-hour volume' (pass the first morning urine into the toilet, collect all urine for 24 hours including the next morning's first urine, keep the container refrigerated or cool)."
+    },
+    {
+      "id": "NUR-FON-029",
+      "topic": "Infection control in procedures",
+      "difficulty": "medium",
+      "question": "According to the CDC sequence for removing personal protective equipment (PPE), which item is removed last?",
+      "options": {
+        "A": "Gloves",
+        "B": "Gown",
+        "C": "Goggles or face shield",
+        "D": "Mask or respirator"
+      },
+      "answer": "D",
+      "explanation": "In both CDC example sequences the mask or respirator comes off last, after the gloves, eye protection and gown, and a respirator is removed only after leaving the patient's room and closing the door. Gloves are the most contaminated item and come off first, either alone or together with the gown. Eye protection and the gown are removed before the mask, and hand hygiene is performed immediately after all PPE is removed and whenever hands become contaminated.",
+      "reference": "Centers for Disease Control and Prevention. Sequence for Putting On Personal Protective Equipment (PPE) and How to Safely Remove Personal Protective Equipment (PPE) (poster); Open RN, Nursing Skills (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Aseptic Technique', section 'Checklist for Personal Protective Equipment (PPE)'.",
+      "verified": true,
+      "verification_note": "Checked against the CDC PPE sequence poster (both removal examples end with the mask or respirator; remove a respirator after leaving the room and closing the door; hand hygiene after removing all PPE) and Open RN Nursing Skills 4.7. Changed: removed the poster document code, which could not be confirmed, and added the Open RN PPE checklist to the reference."
+    },
+    {
+      "id": "NUR-FON-030",
+      "topic": "Infection control in procedures",
+      "difficulty": "medium",
+      "question": "In which situation should a nurse wash hands with soap and water rather than use an alcohol-based hand rub?",
+      "options": {
+        "A": "Before taking the blood pressure of a patient with no known infection",
+        "B": "After caring for a patient with Clostridioides difficile diarrhoea",
+        "C": "After touching a patient's bed rail when the hands are not visibly soiled",
+        "D": "Before putting on clean gloves to give an injection"
+      },
+      "answer": "B",
+      "explanation": "Alcohol does not kill the spores of Clostridioides difficile, so soap and water with friction is used to remove them after caring for an infected patient, and also whenever hands are visibly soiled. Before touching a patient, after touching the patient's surroundings and before putting on gloves for a clean procedure, an alcohol-based hand rub is the preferred method when hands are not visibly dirty. WHO advises 20-30 seconds for a hand rub and 40-60 seconds for a full handwash.",
+      "reference": "Open RN, Nursing Fundamentals (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Infection', section 'Preventing Infection'; WHO Guidelines on Hand Hygiene in Health Care (2009).",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Fundamentals 9.6 'Preventing Infection' (soap and water only for C. difficile; hand sanitizer is not effective against it) and the WHO 2009 hand hygiene guidelines (rub 20-30 s, wash 40-60 s)."
+    },
+    {
+      "id": "NUR-FON-031",
+      "topic": "First aid and BLS",
+      "difficulty": "easy",
+      "question": "For an adult in cardiac arrest, which describes high-quality chest compressions in current American Heart Association guidance?",
+      "options": {
+        "A": "100-120 per minute, at least 5 cm but not more than 6 cm deep, with full chest recoil",
+        "B": "60-80 compressions per minute, about 3 cm deep, pausing every 15 compressions to check for a pulse",
+        "C": "130-150 compressions per minute, as deep as possible, without stopping for breaths",
+        "D": "100-120 compressions per minute, about 2 cm deep, leaning on the chest between compressions"
+      },
+      "answer": "A",
+      "explanation": "The 2025 AHA guidelines keep the adult targets of 100-120 compressions per minute and a depth of at least 5 cm (2 inches) without exceeding about 6 cm, with full recoil after each compression and pauses of no more than 10 seconds. Compressions at 60-80 per minute or only 2-3 cm deep are too slow or too shallow to produce adequate blood flow, frequent pulse checks interrupt circulation, and leaning on the chest prevents recoil and refilling of the heart. Rates above 120 per minute and excessive depth reduce compression quality and increase the risk of injury.",
+      "reference": "American Heart Association. 2025 AHA Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care, Part 7: Adult Basic Life Support; AHA Heartsaver CPR AED Summary of High-Quality CPR Components (2025 Guidelines).",
+      "verified": true,
+      "verification_note": "Checked against the 2025 AHA Guidelines, Part 7: Adult Basic Life Support (depth at least 5 cm, avoid more than 6 cm; 100-120/min; full recoil without leaning; pulse checks no longer than 10 s; minimal pauses). The 2025 Heartsaver CPR AED summary of high-quality CPR components exists."
+    },
+    {
+      "id": "NUR-FON-032",
+      "topic": "First aid and BLS",
+      "difficulty": "medium",
+      "question": "A nurse finds an adult visitor collapsed in a corridor. He does not respond to tapping and shouting. She calls for help and an AED, then checks his breathing and pulse together: he is making only occasional gasping breaths, and she cannot feel a definite carotid pulse within 10 seconds. What should the nurse do now?",
+      "options": {
+        "A": "Place him in the recovery position, because he is still breathing",
+        "B": "Start chest compressions at once, because gasping is not normal breathing",
+        "C": "Give two rescue breaths, then wait to see whether normal breathing returns",
+        "D": "Keep feeling for the carotid pulse for a further 30 seconds before deciding what to do"
+      },
+      "answer": "B",
+      "explanation": "Occasional gasps (agonal breathing) are a sign of cardiac arrest, not normal breathing, and current AHA guidance is that a health care professional checks for a pulse for no more than 10 seconds and, if no definite pulse is felt, starts CPR with chest compressions at once. Treating gasps as breathing and using the recovery position would delay life-saving compressions. Prolonging the pulse check also delays compressions, and adult CPR begins with compressions rather than rescue breaths; rescue breathing alone is for a person who has a definite pulse but is not breathing normally.",
+      "reference": "American Heart Association. 2025 AHA Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care, Part 7: Adult Basic Life Support; AHA Heartsaver CPR AED Summary of High-Quality CPR Components (2025 Guidelines).",
+      "verified": true,
+      "verification_note": "Checked against the 2025 AHA Part 7: Adult Basic Life Support (agonal gasping is ineffective breathing; health care professionals check for a pulse for no more than 10 s and start compressions if no definite pulse is felt; compressions before breaths; ventilations alone only when a pulse is present). Changed: as written a nurse would first check the pulse, so the stem now gives the 10-second breathing-and-pulse check (gasps only, no definite pulse); option D and the explanation adjusted to match."
+    },
+    {
+      "id": "NUR-FON-033",
+      "topic": "First aid and BLS",
+      "difficulty": "hard",
+      "question": "A conscious adult is choking on food: he cannot speak, cough or breathe and is clutching his throat. According to the 2025 American Heart Association guidelines, what should the rescuer do?",
+      "options": {
+        "A": "Give abdominal thrusts only, repeating them until the food comes out or he collapses",
+        "B": "Perform a blind finger sweep of the mouth to hook out the food, then give rescue breaths",
+        "C": "Alternate 5 back blows with 5 abdominal thrusts until the object comes out or he collapses",
+        "D": "Give him sips of water to wash the food down, then encourage him to cough"
+      },
+      "answer": "C",
+      "explanation": "For severe airway obstruction in a conscious adult, the 2025 AHA guidelines recommend repeated cycles of 5 back blows followed by 5 abdominal thrusts until the object comes out or the person becomes unresponsive, when CPR is started with chest compressions; chest thrusts replace abdominal thrusts if the rescuer cannot reach around the abdomen, as in obesity or late pregnancy. Abdominal thrusts alone leave out the back blows that now begin each cycle. Blind finger sweeps should not be performed because they can push the object deeper, and giving water to someone with a completely blocked airway is dangerous.",
+      "reference": "American Heart Association. 2025 AHA Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care, Part 7: Adult Basic Life Support (foreign-body airway obstruction).",
+      "verified": true,
+      "verification_note": "Checked against the 2025 AHA Part 7: Adult Basic Life Support, FBAO section (repeated cycles of 5 back blows then 5 abdominal thrusts until the object is expelled or the person is unresponsive; then CPR starting with compressions; chest thrusts if the abdomen cannot be encircled; blind finger sweeps should not be performed) and the AHA 2025 press release. Key correct. Changed: removed the statement that abdominal thrusts alone were the earlier AHA adult advice (AHA says its previous guidelines had no adult choking guidance); explanation now covers chest thrusts and finger sweeps; reference names Part 7."
+    },
+    {
+      "id": "NUR-FON-034",
+      "topic": "First aid and BLS",
+      "difficulty": "easy",
+      "question": "A ward attendant spills boiling water on her forearm. What is the most appropriate immediate first aid?",
+      "options": {
+        "A": "Hold ice directly on the burn for several minutes to numb the pain and limit swelling",
+        "B": "Spread toothpaste, oil or a traditional paste over the burn to soothe it and seal the skin",
+        "C": "Cool the burn under cool running water, ideally for about 20 minutes, and remove nearby rings",
+        "D": "Break any blisters to release the fluid, then cover the whole area with cotton wool"
+      },
+      "answer": "C",
+      "explanation": "WHO advises cooling a burn with running water (about 20 minutes is commonly advised), removing rings, watches and other tight items early before swelling starts, and then covering it with a clean, non-adherent dressing. Ice can deepen the tissue damage and chill the patient, and oils, toothpaste and traditional pastes do not cool the burn and increase the risk of infection. Blisters should not be broken, and loose cotton wool sticks to the wound.",
+      "reference": "World Health Organization. Burns (fact sheet): first aid do's and don'ts.",
+      "verified": true,
+      "verification_note": "Checked against the WHO 'Burns' fact sheet (cool with cool running water, about 20 minutes commonly advised; remove rings and tight items early; cover with a clean non-adherent dressing; no ice, oils, toothpaste or traditional pastes; do not break blisters)."
+    },
+    {
+      "id": "NUR-FON-035",
+      "topic": "Documentation",
+      "difficulty": "easy",
+      "question": "Which nursing note is written in the most objective, factual way?",
+      "options": {
+        "A": "09:00 Patient was rude and uncooperative this morning and did not want to listen to the nurses.",
+        "B": "10:00 Patient seems depressed and lazy today and needs to try harder with his treatment.",
+        "C": "10:15 Patient behaved badly as usual, so the doctor was informed about his attitude.",
+        "D": "10:15 Refused morning medicines, saying 'They make me sleepy'; doctor informed."
+      },
+      "answer": "D",
+      "explanation": "Documentation should be objective, factual and professional, recording what was seen, heard or done, quoting the patient where useful, with the time and the action taken. Words such as 'rude', 'uncooperative', 'depressed', 'lazy' or 'behaved badly' are the nurse's judgements rather than observations, and they give no information another clinician can act on. Because the record is a legal document, such labels can also suggest bias if it is reviewed later.",
+      "reference": "Open RN, Nursing Fundamentals (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Communication', section 'Documentation'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Fundamentals 2.5 'Documentation' (objective, factual, professional charting). Changed: option D recorded 'doctor informed at 10:30' in a 10:15 entry, a time conflict; it now reads 'doctor informed'."
+    },
+    {
+      "id": "NUR-FON-036",
+      "topic": "Admission and discharge",
+      "difficulty": "medium",
+      "question": "A patient arrives on the ward with a bag of medicines he takes at home. Which process compares his list of current medicines with the medicines prescribed at admission, transfer and discharge, so that omissions, duplications and dose errors are found and corrected?",
+      "options": {
+        "A": "Medication reconciliation",
+        "B": "Incident reporting",
+        "C": "Pharmacovigilance",
+        "D": "Therapeutic drug monitoring"
+      },
+      "answer": "A",
+      "explanation": "Medication reconciliation is the formal process of obtaining a complete, accurate list of a patient's current medicines and comparing it with the orders at every transition of care, so that discrepancies are resolved; WHO promotes it as a core medication-safety practice. Incident reporting records errors or near misses after they happen rather than preventing them by comparing lists. Pharmacovigilance is the detection and reporting of adverse drug reactions, and therapeutic drug monitoring measures blood levels of certain drugs to adjust their doses.",
+      "reference": "World Health Organization. Medication Safety in Transitions of Care (technical report, 2019); WHO High 5s Project, Standard Operating Protocol: Assuring Medication Accuracy at Transitions in Care (Medication Reconciliation).",
+      "verified": true,
+      "verification_note": "Checked: medication reconciliation definition and distractors (incident reporting, pharmacovigilance, therapeutic drug monitoring) are correct; WHO 'Medication Safety in Transitions of Care' (2019) and the High 5s medication reconciliation SOP are real."
+    },
+    {
+      "id": "NUR-FON-037",
+      "topic": "Pain assessment",
+      "difficulty": "medium",
+      "question": "Two days after surgery, a patient is chatting and laughing with visitors, but when the nurse asks, she rates her pain as 8 on a 0-10 scale. What should the nurse do?",
+      "options": {
+        "A": "Record the pain as mild, because her cheerful behaviour shows that the pain cannot be severe",
+        "B": "Accept her rating, assess the pain further, and treat it, including any prescribed analgesia",
+        "C": "Withhold analgesia until she looks uncomfortable, to avoid encouraging drug-seeking behaviour",
+        "D": "Ask her visitors to estimate how much pain she seems to be in, and record their rating"
+      },
+      "answer": "B",
+      "explanation": "Pain is a personal experience, and a patient's own report is the most reliable indicator of its intensity, so the nurse accepts the rating, assesses the pain further and treats it. People cope with and show pain differently, so laughing or chatting does not mean the pain is mild, and recording a lower score than the patient gives is inaccurate. Withholding analgesia until she looks uncomfortable leaves pain untreated, and other people's estimates are used only when a patient cannot report her own pain.",
+      "reference": "Raja SN, et al. The revised International Association for the Study of Pain definition of pain: concepts, challenges, and compromises. Pain. 2020;161(9):1976-1982; Open RN, Nursing Fundamentals (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Comfort', sections 'Comfort Basic Concepts' and 'Pain Assessment Methods'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Fundamentals 11.2 (pain is whatever the patient says it is; IASP: a person's report of pain should be respected) and Raja et al. 2020 (citation correct). Changed: reference now cites section 'Comfort Basic Concepts', where the self-report principle is stated, as well as 'Pain Assessment Methods'."
+    },
+    {
+      "id": "NUR-FON-038",
+      "topic": "Pain assessment",
+      "difficulty": "medium",
+      "question": "An 84-year-old woman with advanced dementia has a hip fracture and cannot describe her pain. Which pain assessment tool was developed specifically for people in her situation?",
+      "options": {
+        "A": "Numeric Rating Scale (0-10)",
+        "B": "Wong-Baker FACES scale",
+        "C": "FLACC scale",
+        "D": "PAINAD scale"
+      },
+      "answer": "D",
+      "explanation": "PAINAD (Pain Assessment in Advanced Dementia) is a validated observational tool for non-communicative people with advanced dementia, scoring breathing, negative vocalisation, facial expression, body language and consolability from 0 to 2 each, for a total of 0-10. The Numeric Rating Scale and the Wong-Baker FACES scale both rely on the person being able to understand the scale and report their own pain. FLACC is an observational scale developed for young children (about 2 months to 7 years), not for older adults with dementia.",
+      "reference": "Open RN, Nursing Fundamentals (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Comfort', section 'Pain Assessment Methods'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Fundamentals 11.3 'Pain Assessment Methods' (PAINAD for non-communicative people with advanced dementia, 5 items scored 0-2, total 0-10; FLACC developed for children aged 2 months to 7 years)."
+    },
+    {
+      "id": "NUR-FON-039",
+      "topic": "Care of the dying",
+      "difficulty": "hard",
+      "question": "An unconscious patient who is expected to die within hours has loud, rattling breathing caused by secretions pooling in the throat. The family is distressed by the noise. Which nursing action is most appropriate?",
+      "options": {
+        "A": "Perform frequent deep oropharyngeal and tracheal suctioning to keep the airway clear of secretions",
+        "B": "Turn the patient on the side, explain the noise to the family and give a prescribed anticholinergic",
+        "C": "Increase the intravenous fluids so that the secretions become thinner and easier to clear",
+        "D": "Sit the patient fully upright and ask the family to encourage the patient to cough up the secretions"
+      },
+      "answer": "B",
+      "explanation": "Noisy terminal secretions are common in the last hours of life; turning the patient onto the side helps them drain, an anticholinergic such as hyoscine or glycopyrrolate (if prescribed) can reduce further secretions, and explaining that the noise is unlikely to cause the patient discomfort eases the family's distress. Deep suctioning is usually ineffective for these secretions and can increase the patient's agitation and distress. Extra intravenous fluid tends to increase secretions, and an unconscious dying patient cannot cough on request or be kept fully upright comfortably.",
+      "reference": "Open RN, Nursing Fundamentals (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Grief and Loss', section 'Nursing Care During the Final Hours of Life'; NICE guideline NG31, Care of dying adults in the last days of life (2015).",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Fundamentals 17.5 'Nursing Care During the Final Hours of Life' (reposition on the side; anticholinergics such as atropine or scopolamine (hyoscine); suctioning not recommended as ineffective; warn and inform the family) and NICE NG31 (2015, real)."
+    },
+    {
+      "id": "NUR-FON-040",
+      "topic": "Communication",
+      "difficulty": "medium",
+      "question": "While phoning the doctor in the ISBARR format, the nurse says: 'There are new crackles over his right lower lung, and I think he may be developing pneumonia.' Which part of ISBARR is this?",
+      "options": {
+        "A": "Situation",
+        "B": "Background",
+        "C": "Assessment",
+        "D": "Request or recommendation"
+      },
+      "answer": "C",
+      "explanation": "In ISBARR the Assessment step shares abnormal findings together with the nurse's own evaluation of what they mean, here new crackles and a suspected pneumonia. The Situation is a brief statement of who and where the patient is and why the nurse is calling, and the Background gives relevant history, diagnoses, allergies and recent results. The Request or recommendation states what the nurse wants the doctor to do, such as reviewing the patient or ordering a chest X-ray, and is followed by repeating back any orders.",
+      "reference": "Open RN, Nursing Fundamentals (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Communication', section 'Communicating with Health Care Team Members'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Fundamentals 2.4 'Communicating with Health Care Team Members' (ISBARR: Assessment = abnormal findings and the nurse's evaluation of the situation; Request = what the provider should do)."
+    }
+  ]
+}

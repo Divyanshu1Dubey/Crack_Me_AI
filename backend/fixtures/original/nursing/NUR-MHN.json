@@ -1,0 +1,686 @@
+{
+  "bank": "nursing",
+  "subject": {"code": "NUR-MHN", "name": "Mental Health Nursing"},
+  "questions": [
+    {
+      "id": "NUR-MHN-001",
+      "topic": "Therapeutic communication",
+      "difficulty": "easy",
+      "question": "A tearful patient is sitting alone in the day room. Which statement by the nurse is an example of the therapeutic technique of offering self?",
+      "options": {
+        "A": "'Everything will be fine, so try not to worry.'",
+        "B": "'Why are you crying?'",
+        "C": "'I will sit with you for a while.'",
+        "D": "'You should talk to your family about this.'"
+      },
+      "answer": "C",
+      "explanation": "Offering self means making yourself available and present for the patient without demanding a response, such as sitting with them for a while. Saying that everything will be fine is false reassurance, which dismisses the patient's feelings and discourages further sharing. A 'why' question can sound accusing and put the patient on the defensive, and telling the patient what they should do is giving advice, which takes problem-solving away from the patient.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Therapeutic Communication and the Nurse-Client Relationship', section 'Therapeutic Communication'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 2.3 'Therapeutic Communication' (offering self = being present, e.g. sitting with the client; false reassurance, 'why' questions and giving advice are nontherapeutic)."
+    },
+    {
+      "id": "NUR-MHN-002",
+      "topic": "Therapeutic communication",
+      "difficulty": "medium",
+      "question": "A patient says, 'I'm scared I will never get better.' Which response by the nurse best encourages the patient to explore these feelings?",
+      "options": {
+        "A": "'Don't worry, everyone who comes here gets better in the end.'",
+        "B": "'You're afraid you won't recover. Tell me more about that.'",
+        "C": "'Why do you think that? Has someone told you so?'",
+        "D": "'Let's talk about your plans for the weekend instead.'"
+      },
+      "answer": "B",
+      "explanation": "Reflecting the feeling back and inviting the patient to say more shows that the nurse has heard the fear and encourages the patient to keep talking about it. Telling the patient not to worry is false reassurance that dismisses the feeling and closes the conversation. A 'why' question can sound like a demand for justification, and switching to weekend plans is changing the subject, which signals that the nurse does not want to hear about the fear.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Therapeutic Communication and the Nurse-Client Relationship', section 'Therapeutic Communication'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 2.3 (false reassurance, 'why' questions and changing the subject block communication; acknowledging the feeling and inviting more is therapeutic)."
+    },
+    {
+      "id": "NUR-MHN-003",
+      "topic": "Therapeutic communication",
+      "difficulty": "medium",
+      "question": "Before meeting a newly admitted patient for the first time, a nurse reads the case notes, takes a report from the admitting nurse and plans the first assessment. Which phase of the nurse-patient relationship is this?",
+      "options": {
+        "A": "Pre-orientation phase",
+        "B": "Orientation (introductory) phase",
+        "C": "Working phase",
+        "D": "Termination (resolution) phase"
+      },
+      "answer": "A",
+      "explanation": "In the pre-orientation (pre-interaction) phase the nurse prepares before meeting the patient by reviewing the record, getting a report and planning the initial assessment, and also considers their own feelings about the work ahead. The orientation phase starts at the first meeting, when nurse and patient begin to build trust and rapport and agree on the purpose of their work. Most care and goal-directed work happens in the working phase, and the termination phase comes at discharge or the end of the relationship, when progress is reviewed and referrals are made.",
+      "reference": "OpenStax, Psychiatric-Mental Health Nursing (Puchkors R, Saunders J, Sharp D; 2024), section 6.1 'Nurse-Client Relationship'.",
+      "verified": true,
+      "verification_note": "Checked against OpenStax Psychiatric-Mental Health Nursing (Puchkors, Saunders, Sharp; 2024) section 6.1 'Nurse-Client Relationship' (pre-orientation phase: reviewing the chart, getting reports, planning the initial assessment)."
+    },
+    {
+      "id": "NUR-MHN-004",
+      "topic": "Mental status examination",
+      "difficulty": "hard",
+      "question": "During a mental status examination a patient speaks rapidly: 'My brother flies planes, planes go over the Himalayas, the mountains are full of snow, snow makes me think of ice cream, I should open a shop.' Each link between ideas can be followed, but the topic keeps changing. How should this thought process be recorded?",
+      "options": {
+        "A": "Loosening of associations",
+        "B": "Circumstantiality",
+        "C": "Clang association",
+        "D": "Flight of ideas"
+      },
+      "answer": "D",
+      "explanation": "Flight of ideas is rapid, often pressured speech that jumps from topic to topic, with each idea linked to the last by an understandable association, as here; it is typical of mania. In loosening of associations the ideas shift between unrelated topics with no understandable connection. Circumstantiality adds many unnecessary details but eventually reaches the point, and clang association links words by their sound or rhyme rather than their meaning.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Application of the Nursing Process to Mental Health Care', section 'Assessment' (mental status examination).",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 4.5 'Assessment' and standard MSE definitions (flight of ideas: rapid topic shifts with understandable links; loose associations: unrelated ideas; circumstantiality eventually reaches the point; clang: sound or rhyme)."
+    },
+    {
+      "id": "NUR-MHN-005",
+      "topic": "Mental status examination",
+      "difficulty": "easy",
+      "question": "In a dimly lit ward, a patient points at a coiled oxygen tube on the floor and says it is a snake; when he looks again in better light, he agrees it is a tube. Which perceptual disturbance is this?",
+      "options": {
+        "A": "Illusion",
+        "B": "Hallucination",
+        "C": "Delusion",
+        "D": "Depersonalisation"
+      },
+      "answer": "A",
+      "explanation": "An illusion is a misinterpretation of a real external stimulus, here a tube seen as a snake in poor light, and it is often corrected when the person looks again. A hallucination is a perception with no external stimulus at all, and a delusion is a fixed false belief rather than an error of perception. Depersonalisation is a feeling of being detached from oneself or one's body, not a misperception of an object.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Application of the Nursing Process to Mental Health Care', section 'Assessment' (mental status examination).",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 4.5 (illusions are misperceptions of real stimuli; hallucinations have no external stimulus; delusion is a fixed false belief)."
+    },
+    {
+      "id": "NUR-MHN-006",
+      "topic": "Mental status examination",
+      "difficulty": "medium",
+      "question": "In a mental status examination, which observation is recorded under 'affect' rather than 'mood'?",
+      "options": {
+        "A": "The patient says she has felt 'empty' and flat for most of the past month.",
+        "B": "The patient describes herself as feeling worried and on edge nearly all of the time.",
+        "C": "The patient reports that she has cried alone in her room every night this week.",
+        "D": "The nurse observes that her face stays expressionless, even as she talks about her children."
+      },
+      "answer": "D",
+      "explanation": "Affect is the outward expression of emotion that the examiner observes during the interview, so a face that stays expressionless (a flat or restricted affect) is recorded under affect. Mood is the person's sustained, predominant emotional state, usually described in their own words, such as feeling empty or worried most of the time. Crying every night is the patient's report of what happens between interviews, which belongs with mood and the history rather than with the affect observed by the nurse.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Application of the Nursing Process to Mental Health Care', section 'Assessment' (mental status examination).",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 4.5 (affect = the client's observed expression of emotion, e.g. flat; mood = predominant emotion, usually self-described)."
+    },
+    {
+      "id": "NUR-MHN-007",
+      "topic": "Schizophrenia",
+      "difficulty": "easy",
+      "question": "Which of the following is a negative symptom of schizophrenia?",
+      "options": {
+        "A": "Hearing voices that comment on everything one does during the day",
+        "B": "Believing that the neighbours are secretly plotting against one",
+        "C": "Avolition, a marked lack of drive to start or sustain activities",
+        "D": "Disorganised, incoherent speech that is hard to follow"
+      },
+      "answer": "C",
+      "explanation": "Negative symptoms are a loss or reduction of normal functions, such as avolition, anhedonia, flat affect, reduced speech and social withdrawal. Hallucinations and persecutory delusions are positive symptoms, which add experiences that are not normally present. Disorganised speech reflects disordered thinking and is grouped with the positive symptoms rather than the negative ones.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Psychosis and Schizophrenia', section 'Schizophrenia'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 11.3 'Schizophrenia' (avolition is a negative symptom; hallucinations, delusions and disorganised speech are listed as positive) and DSM-5-TR."
+    },
+    {
+      "id": "NUR-MHN-008",
+      "topic": "Schizophrenia",
+      "difficulty": "medium",
+      "question": "A patient with schizophrenia refuses lunch, saying, 'The staff are putting poison in my food.' Which response by the nurse is most appropriate?",
+      "options": {
+        "A": "'That is complete nonsense; nobody here would ever poison you, so please eat your lunch.'",
+        "B": "'All right, I will ask the kitchen to change the cook for you, starting from today's dinner.'",
+        "C": "'Tell me exactly who is poisoning you, which poison they use and how they add it.'",
+        "D": "'That must feel frightening. I haven't seen anyone tamper with it; would a sealed packet help?'"
+      },
+      "answer": "D",
+      "explanation": "The nurse acknowledges the fear behind the delusion, states reality simply without arguing, and offers a practical way for the patient to eat, which protects both trust and nutrition. Calling the belief nonsense is arguing and belittling, which makes the patient defensive and tends to strengthen the belief. Agreeing to change the cook reinforces the delusion, and probing for its details keeps the patient focused on the false belief instead of on reality.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapters 'Therapeutic Communication and the Nurse-Client Relationship' (section 'Therapeutic Communication') and 'Psychosis and Schizophrenia'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 2.3 (do not argue with the client's perceptions; present reality simply) and standard care of suspicious patients (acknowledge the feeling, do not reinforce the belief, offer sealed or packaged food)."
+    },
+    {
+      "id": "NUR-MHN-009",
+      "topic": "Schizophrenia",
+      "difficulty": "medium",
+      "question": "A patient is seen tilting his head, muttering and glancing at an empty corner as if listening to someone. What should the nurse do first?",
+      "options": {
+        "A": "Tell him firmly that the voices are not real and that he must simply ignore them",
+        "B": "Ask what he is hearing and whether the voices are telling him to do anything",
+        "C": "Leave him alone until the voices stop, to avoid upsetting him",
+        "D": "Move him into seclusion as a precaution until the voices settle"
+      },
+      "answer": "B",
+      "explanation": "Asking without judgement what he is hearing shows interest in his experience and lets the nurse find out whether the voices are commanding him to harm himself or others, which is the main safety concern. Insisting that the voices are not real dismisses an experience that feels real to him and blocks communication, although the nurse can later say calmly that she does not hear them. Leaving him alone ignores a possible risk, and seclusion is a restrictive measure that is not justified when there is no imminent danger.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Therapeutic Communication and the Nurse-Client Relationship', section 'Therapeutic Communication'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 2.3 (ask in a nonjudgemental way what the client hears; make sure the voices are not urging harm to self or others)."
+    },
+    {
+      "id": "NUR-MHN-010",
+      "topic": "Mood disorders",
+      "difficulty": "easy",
+      "question": "A patient in an acute manic episode is too busy to sit down for meals and is losing weight. Which intervention is most appropriate?",
+      "options": {
+        "A": "Offer frequent high-calorie finger foods and drinks that he can take while on the move",
+        "B": "Insist that he sits at the table until he has finished each meal, however long it takes",
+        "C": "Serve three large meals in the busy dining hall so that he eats together with others",
+        "D": "Wait until he asks for food himself, so that his independence is respected"
+      },
+      "answer": "A",
+      "explanation": "Frequent high-calorie, high-protein snacks, drinks and finger foods let a hyperactive patient eat on the move, and regular reminders help because he may not notice hunger. Insisting that he sits until he finishes sets up a power struggle that he cannot meet. A busy dining hall is overstimulating and distracting, and waiting for him to ask for food risks further weight loss and dehydration.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Bipolar Disorders', section 'Applying the Nursing Process to Bipolar Disorders'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 8.4 'Applying the Nursing Process to Bipolar Disorders' (frequent high-calorie, high-protein snacks, drinks and finger foods for eating on the run; remind the client to eat)."
+    },
+    {
+      "id": "NUR-MHN-011",
+      "topic": "Mood disorders",
+      "difficulty": "easy",
+      "question": "Which activity is most suitable for a patient in an acute manic phase?",
+      "options": {
+        "A": "A competitive team game of volleyball against another ward",
+        "B": "A lively group quiz with prizes for the fastest answers",
+        "C": "A structured one-to-one walk with a nurse in a quiet area",
+        "D": "Leading a group discussion for the other patients"
+      },
+      "answer": "C",
+      "explanation": "Structured one-to-one activity in a low-stimulation setting lets the patient use energy safely without the excitement that escalates manic behaviour. Competitive games and lively group quizzes overstimulate the patient and can provoke agitation, irritability or conflict. Leading a group puts the patient at the centre of attention, feeds grandiosity and demands sustained attention that a manic patient cannot give.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Bipolar Disorders', section 'Applying the Nursing Process to Bipolar Disorders'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 8.4 (structured 1:1 activities with staff; avoid group and competitive activities as too stimulating; keep stimulation low)."
+    },
+    {
+      "id": "NUR-MHN-012",
+      "topic": "Mood disorders",
+      "difficulty": "medium",
+      "question": "A patient with severe depression sits silently and, when spoken to, answers in one or two words after long pauses. Which approach should the nurse use?",
+      "options": {
+        "A": "Encourage him to join a lively group discussion, so that the company lifts his mood",
+        "B": "Tell him to try harder to think positive thoughts about his family and his future",
+        "C": "Leave him alone until he feels ready to talk, so that he does not feel pressured",
+        "D": "Sit with him briefly and often, use simple, concrete words, and allow time to answer"
+      },
+      "answer": "D",
+      "explanation": "Severe depression slows thinking and concentration, so short, regular contacts with simple, concrete language and time to respond convey acceptance without overwhelming him. A lively group discussion demands more energy and concentration than he has and can deepen his sense of failure. Telling him to think positively implies he could simply choose to feel better, and leaving him alone reinforces isolation and prevents the nurse from monitoring his mood and suicide risk.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Depressive Disorders', section 'Applying the Nursing Process to Depressive Disorders'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 7.5 (use simple, concrete words and allow the client time to respond; monitor closely for suicide risk)."
+    },
+    {
+      "id": "NUR-MHN-013",
+      "topic": "Anxiety disorders",
+      "difficulty": "easy",
+      "question": "A patient is having a panic attack: she is trembling, breathing rapidly and says she thinks she is going to die. What should the nurse do?",
+      "options": {
+        "A": "Teach her the cognitive model of panic while the symptoms are at their peak, to help her cope",
+        "B": "Stay with her, speak calmly in short, simple sentences, and move to a quieter place",
+        "C": "Leave her alone in her room so that she can calm down in private",
+        "D": "Ask her to describe in detail what caused the attack and how it began"
+      },
+      "answer": "B",
+      "explanation": "During panic the person's perceptual field is very narrow and she cannot process complex information, so the nurse stays with her, uses a calm, low voice and short, simple statements, and reduces stimulation. Teaching and detailed discussion of causes are not possible until the anxiety has fallen to a mild or moderate level. Leaving a patient alone during panic increases her fear and is unsafe.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Anxiety Disorders', section 'Applying the Nursing Process to Anxiety Disorders'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health chapter 9 'Anxiety Disorders' and standard panic-level anxiety care (stay with the person, calm short statements, reduce stimuli; teaching and exploration only once anxiety is lower)."
+    },
+    {
+      "id": "NUR-MHN-014",
+      "topic": "Anxiety disorders",
+      "difficulty": "medium",
+      "question": "A patient with obsessive-compulsive disorder who spends hours washing his hands is starting exposure and response prevention (ERP). Which description of this therapy should the nurse reinforce?",
+      "options": {
+        "A": "He completes each washing ritual fully whenever the urge comes, so that the anxiety is relieved",
+        "B": "He avoids touching anything he fears is dirty until the obsessions fade away on their own",
+        "C": "He is gradually exposed to triggers while refraining from washing, so the anxiety falls over time",
+        "D": "He takes a sedative before every exposure session so that he feels no anxiety at all"
+      },
+      "answer": "C",
+      "explanation": "ERP, a form of cognitive behavioural therapy, gradually exposes the person to anxiety-provoking triggers while preventing the usual compulsion, so the anxiety subsides without the ritual and the cycle is weakened. Completing the ritual each time relieves anxiety only briefly and reinforces the compulsion. Avoiding all triggers keeps the fear alive, and blocking all anxiety with a sedative stops the person from learning that the anxiety subsides on its own.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Anxiety Disorders', section 'Obsessive-Compulsive Disorder'; OpenStax, Psychiatric-Mental Health Nursing (Puchkors R, Saunders J, Sharp D; 2024), section 17.3 'Obsessive-Compulsive and Related Disorders'.",
+      "verified": true,
+      "verification_note": "Checked against OpenStax Psychiatric-Mental Health Nursing 17.3 (ERP: gradual exposure to anxiety-provoking stimuli while refraining from compulsions, so anxiety falls over time); Open RN 9.5 'Obsessive-Compulsive Disorder' exists."
+    },
+    {
+      "id": "NUR-MHN-015",
+      "topic": "Substance use: alcohol",
+      "difficulty": "medium",
+      "question": "Which tool is used to rate the severity of alcohol withdrawal and guide symptom-triggered benzodiazepine treatment?",
+      "options": {
+        "A": "AUDIT questionnaire",
+        "B": "CAGE questionnaire",
+        "C": "Mini-Mental State Examination",
+        "D": "CIWA-Ar scale"
+      },
+      "answer": "D",
+      "explanation": "The CIWA-Ar (Clinical Institute Withdrawal Assessment for Alcohol, revised) scores features such as nausea, tremor, sweating, anxiety, agitation, perceptual disturbances and orientation to grade withdrawal severity, and the score is used with a protocol to decide when benzodiazepines are needed. The AUDIT (Alcohol Use Disorders Identification Test) and the CAGE questionnaire screen for hazardous or dependent drinking and do not measure current withdrawal. The Mini-Mental State Examination screens cognitive function and does not rate withdrawal symptoms.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Substance Use Disorders', section 'Withdrawal Management/Detoxification'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 14.5 'Withdrawal Management/Detoxification' (CIWA-Ar items scored 0-7, orientation 0-4, used with a symptom-triggered medication protocol); AUDIT and CAGE screen drinking; MMSE screens cognition."
+    },
+    {
+      "id": "NUR-MHN-016",
+      "topic": "Substance use: alcohol",
+      "difficulty": "hard",
+      "question": "A patient admitted with a fracture last drank alcohol 72 hours ago. He is now disoriented, his alertness fluctuates, he sees insects on the walls, and he has a temperature of 38.6 °C, a pulse of 128 per minute and profuse sweating. What is the most likely diagnosis?",
+      "options": {
+        "A": "Alcoholic hallucinosis",
+        "B": "Delirium tremens",
+        "C": "Wernicke's encephalopathy",
+        "D": "Uncomplicated (minor) alcohol withdrawal"
+      },
+      "answer": "B",
+      "explanation": "Delirium tremens usually begins 48-96 hours after the last drink and combines a fluctuating disturbance of attention and orientation, often with visual hallucinations, with marked autonomic overactivity such as fever, severe tachycardia and drenching sweats; it is a medical emergency. Alcoholic hallucinosis typically appears 12-48 hours after the last drink, with hallucinations but a clear sensorium. Wernicke's encephalopathy presents with confusion, ataxia and eye signs such as nystagmus without this autonomic storm, and minor withdrawal (tremor, anxiety, sweating) begins within 6-36 hours without delirium.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Substance Use Disorders', section 'Withdrawal Management/Detoxification'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 14.5 (mild withdrawal 6-36 h; hallucinations 12-48 h; DTs 48-96 h with fluctuating attention, fever, severe tachycardia, drenching sweats; Wernicke's = nystagmus, ataxia, confusion)."
+    },
+    {
+      "id": "NUR-MHN-017",
+      "topic": "Substance use: alcohol",
+      "difficulty": "medium",
+      "question": "A patient is starting disulfiram for alcohol dependence. Which teaching point is correct?",
+      "options": {
+        "A": "A small amount of alcohol is safe with disulfiram, as long as it is taken with a meal",
+        "B": "Disulfiram reduces craving, so alcohol can be cut down gradually over several weeks",
+        "C": "Take the first dose while still drinking, so that alcohol withdrawal symptoms are prevented",
+        "D": "Avoid all alcohol, even in cough syrups, sauces and vinegars, and for 2 weeks after stopping"
+      },
+      "answer": "D",
+      "explanation": "Disulfiram causes an unpleasant and potentially dangerous reaction (flushing, headache, nausea, vomiting, chest pain, breathing difficulty) with any alcohol, so hidden sources such as cough syrups, sauces and vinegars are avoided, alcohol-containing skin products such as aftershaves are used with caution, and the risk lasts for up to 2 weeks after the last dose. No amount of alcohol is safe with disulfiram, even with food. It works as a deterrent rather than by reducing craving, and the person must not have drunk alcohol for at least 12 hours before the first dose.",
+      "reference": "MedlinePlus Drug Information (US National Library of Medicine), 'Disulfiram'; Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Substance Use Disorders', section 'Treatment of Substance Use Disorders'.",
+      "verified": true,
+      "verification_note": "Checked against MedlinePlus 'Disulfiram' (no dose within 12 h of drinking; reaction possible up to 2 weeks after stopping; avoid sauces, vinegars and cough syrups, and skin products such as aftershave; it is a deterrent, not a cure)."
+    },
+    {
+      "id": "NUR-MHN-018",
+      "topic": "Suicide risk and prevention",
+      "difficulty": "medium",
+      "question": "A patient with depression tells the nurse, 'There is no point carrying on any more.' What is the most appropriate response?",
+      "options": {
+        "A": "'Are you having thoughts of killing yourself?'",
+        "B": "'You have a lovely family and so much to live for.'",
+        "C": "'Let's not talk about sad things; let's go for a walk.'",
+        "D": "'Why would you say something like that?'"
+      },
+      "answer": "A",
+      "explanation": "A statement of hopelessness may be a hidden message about suicide, so the nurse asks directly and clearly about suicidal thoughts; asking does not put the idea into the person's mind, and many people feel relief when they can talk about it. Reminding the patient of reasons to live minimises the feeling and closes the conversation before the risk has been assessed. Changing the subject avoids the issue, and a 'why' question sounds critical and makes the patient defensive.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Depressive Disorders', section 'Applying the Nursing Process to Depressive Disorders'; World Health Organization. Preventing suicide: a global imperative (2014).",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 7.5 (listen for covert messages and ask about suicide; people often feel relief when they share these thoughts) and WHO 'Preventing suicide: a global imperative' (2014, real)."
+    },
+    {
+      "id": "NUR-MHN-019",
+      "topic": "Suicide risk and prevention",
+      "difficulty": "medium",
+      "question": "A patient admitted with severe depression started an antidepressant two weeks ago. Her energy is improving, although she still says she feels hopeless. Why should the nurse increase monitoring for suicide risk at this point?",
+      "options": {
+        "A": "Antidepressants cause suicidal thoughts in everyone who takes them, at any age",
+        "B": "Suicide risk is high only on the first day of admission, and that has passed",
+        "C": "Rising energy means the antidepressant dose is too high and must be reduced",
+        "D": "Returning energy may let a patient who is still hopeless act on suicidal thoughts"
+      },
+      "answer": "D",
+      "explanation": "Energy and activity often improve before mood does, so a patient who still feels hopeless may now have the energy to carry out a plan, and a sudden lift in mood can also signal that a decision to die has been made. Antidepressants do not cause suicidal thoughts in everyone who takes them, although every patient is monitored closely when a medicine is started or its dose changed, and children, adolescents and young adults especially so. Suicide risk does not end after the first day of admission, and improving energy is an expected early effect of treatment, not a sign that the dose is too high.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Depressive Disorders', sections 'Treatments for Depression' and 'Applying the Nursing Process to Depressive Disorders'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 7.4 and 7.5 (a client may have increased energy to attempt suicide when a medication is first started; sudden euphoric recovery is a risk; monitor at the start and after dose changes). Changed: the boxed-warning clause was reworded as the monitoring point (every patient monitored closely at the start and after dose changes, young people especially), as Open RN states it."
+    },
+    {
+      "id": "NUR-MHN-020",
+      "topic": "Suicide risk and prevention",
+      "difficulty": "medium",
+      "question": "A patient admitted after an overdose says she still intends to end her life and has thought about hanging herself with a phone charger cable. Which nursing action takes priority?",
+      "options": {
+        "A": "Ask her to sign a no-suicide contract and check on her every hour through the night",
+        "B": "Give her a single room at the end of the corridor, so that she can rest quietly alone",
+        "C": "Keep her under constant observation and remove cords, belts and other possible ligatures",
+        "D": "Wait for the psychiatrist's morning round before making any change to her care plan"
+      },
+      "answer": "C",
+      "explanation": "A patient with current intent and a specific plan is at high risk, so she needs continuous observation, with a staff member always able to see her, and an environment cleared of ligature materials and other means of self-harm. A no-suicide contract does not protect the patient and must never replace observation, and hourly checks leave long unobserved periods. A distant single room makes self-harm easier to carry out unseen, and the risk needs action now rather than at the next round.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Foundational Mental Health Concepts', section 'Establishing Safety', and chapter 'Depressive Disorders', section 'Applying the Nursing Process to Depressive Disorders'; World Health Organization. Preventing suicide: a global imperative (2014).",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 1.6 'Establishing Safety' (continuous monitoring for high-risk people; remove objects usable for self-harm and ligature anchor points) and 7.5 (do not leave the client alone); no-suicide contracts are not protective (standard teaching). Changed: reference adds the 'Establishing Safety' section, which covers these points."
+    },
+    {
+      "id": "NUR-MHN-021",
+      "topic": "Psychotropic drugs",
+      "difficulty": "medium",
+      "question": "A patient with bipolar disorder is being discharged on lithium. Which instruction is correct?",
+      "options": {
+        "A": "Cut down on salt in the diet, because salt makes lithium harder on the kidneys",
+        "B": "Use ibuprofen rather than paracetamol for headaches or other pains while taking lithium",
+        "C": "Have the level checked about 12 hours after a dose, and drink 1.5-3 litres of fluid daily",
+        "D": "Stop taking lithium as soon as the mood feels normal again, to avoid side effects"
+      },
+      "answer": "C",
+      "explanation": "Lithium levels are checked as a trough level 10-12 hours after the last dose, and a steady fluid intake with a normal salt intake prevents the dehydration and sodium depletion that push lithium towards toxic levels, so the patient seeks advice if vomiting, diarrhoea or heavy sweating occurs. Cutting down on salt makes the kidneys retain more lithium and raises the risk of toxicity. NSAIDs such as ibuprofen raise lithium levels, so paracetamol is usually the safer painkiller, and stopping lithium abruptly when the mood settles risks relapse, so any change is made only with the prescriber.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Bipolar Disorders', section 'Treatments for Bipolar Disorders'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 8.3 'Treatments for Bipolar Disorders' (levels drawn 10-12 h after the last dose; water intake 1.5-3 L/day; NSAIDs raise lithium levels; dehydration and sodium depletion raise toxicity risk)."
+    },
+    {
+      "id": "NUR-MHN-022",
+      "topic": "Psychotropic drugs",
+      "difficulty": "hard",
+      "question": "A patient on lithium has had vomiting and diarrhoea for two days. She now has a coarse hand tremor, slurred speech and mild confusion, and her serum lithium level is 1.8 mmol/L. What should the nurse do first?",
+      "options": {
+        "A": "Give the next dose as scheduled, because a coarse tremor is an expected, harmless side effect",
+        "B": "Withhold the next dose and inform the prescriber urgently, as this suggests toxicity",
+        "C": "Give an extra dose of lithium to replace what was lost through vomiting",
+        "D": "Advise salt restriction and recheck the lithium level in one week"
+      },
+      "answer": "B",
+      "explanation": "A level above the therapeutic range (about 0.6-1.2 mmol/L, numerically the same as mEq/L for lithium) with coarse tremor, persistent gastrointestinal upset and confusion indicates moderate lithium toxicity, made worse by fluid and sodium loss, so lithium is withheld and the prescriber informed at once. A fine tremor can occur at therapeutic levels, but a coarse tremor with confusion is a warning sign, not an expected side effect. An extra dose would raise the level further, and salt restriction or waiting a week to recheck would let the toxicity progress.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Bipolar Disorders', section 'Treatments for Bipolar Disorders'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 8.3 (therapeutic 0.6-1.2 mEq/L; 1.6-1.9 mEq/L = moderate toxicity with coarse tremor, confusion and persistent GI upset; hold lithium); mEq/L equals mmol/L for lithium."
+    },
+    {
+      "id": "NUR-MHN-023",
+      "topic": "Psychotropic drugs",
+      "difficulty": "medium",
+      "question": "Two days after starting haloperidol, a young man suddenly develops a painful, sustained upward rolling of the eyes, and his neck twists to one side. What is the most likely cause?",
+      "options": {
+        "A": "Tardive dyskinesia",
+        "B": "Akathisia",
+        "C": "Acute dystonia",
+        "D": "Neuroleptic malignant syndrome"
+      },
+      "answer": "C",
+      "explanation": "Acute dystonia is an extrapyramidal reaction that usually appears within hours to days of starting or increasing a high-potency antipsychotic, causing sustained muscle spasms such as an oculogyric crisis and torticollis; it usually settles within minutes of a parenteral anticholinergic drug, and laryngeal dystonia is an emergency. Tardive dyskinesia develops after months or years of treatment, with involuntary lip smacking, puckering and grimacing. Akathisia is an inner and visible restlessness, and neuroleptic malignant syndrome causes fever, severe rigidity, altered consciousness and autonomic instability.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Psychosis and Schizophrenia', section 'Schizophrenia' (extrapyramidal side effects and neuroleptic malignant syndrome).",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 11.3 (EPS; laryngeal dystonia is an emergency; symptoms resolve within 10-30 min of a parenteral anticholinergic; akathisia = restlessness; TD persists long term; NMS develops over days) and standard onset of acute dystonia within hours to days."
+    },
+    {
+      "id": "NUR-MHN-024",
+      "topic": "Psychotropic drugs",
+      "difficulty": "hard",
+      "question": "A patient taking an SSRI for depression is given tramadol for back pain. Within hours she becomes agitated and sweaty, with diarrhoea, tremor, brisk reflexes and inducible ankle clonus, and a temperature of 38.4 °C. She has never taken an antipsychotic. Which condition is most likely?",
+      "options": {
+        "A": "Serotonin syndrome",
+        "B": "Neuroleptic malignant syndrome",
+        "C": "Anticholinergic toxicity",
+        "D": "Tardive dyskinesia"
+      },
+      "answer": "A",
+      "explanation": "Combining serotonergic drugs, here an SSRI with tramadol, can cause serotonin syndrome, which develops within hours and combines mental status change, autonomic overactivity (sweating, diarrhoea, fever) and neuromuscular hyperactivity, with clonus and hyperreflexia being the most characteristic signs. Neuroleptic malignant syndrome follows exposure to a dopamine-blocking drug, usually develops over days, and features severe 'lead-pipe' rigidity rather than clonus. Anticholinergic toxicity causes hot, dry skin, reduced bowel sounds and urinary retention rather than sweating and diarrhoea, and tardive dyskinesia is a late, chronic movement disorder.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Depressive Disorders', section 'Treatments for Depression' (serotonin syndrome); Boyer EW, Shannon M. The serotonin syndrome. N Engl J Med. 2005;352(11):1112-1120.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 7.4 (serotonin syndrome from combined serotonergic drugs: clonus, hyperreflexia, autonomic hyperactivity, onset within 24 h) and Boyer & Shannon, NEJM 2005 (citation correct); tramadol is serotonergic."
+    },
+    {
+      "id": "NUR-MHN-025",
+      "topic": "Psychotropic drugs",
+      "difficulty": "medium",
+      "question": "A patient taking clozapine for treatment-resistant schizophrenia reports a sore throat and fever. What should the nurse do?",
+      "options": {
+        "A": "Give paracetamol and review the symptoms at the next routine clinic visit in a month",
+        "B": "Report it at once and arrange an urgent blood count, as it may signal agranulocytosis",
+        "C": "Advise salt-water gargles and continue the clozapine at the same dose as usual",
+        "D": "Explain that this is the excess salivation that clozapine commonly causes at night"
+      },
+      "answer": "B",
+      "explanation": "Clozapine can cause severe neutropenia (agranulocytosis), so fever, sore throat or any other sign of infection is reported to the prescriber immediately and a full blood count with a neutrophil count is checked urgently; regular blood monitoring is part of clozapine treatment. Treating the symptoms with paracetamol or gargles alone and waiting for the next visit could miss a life-threatening infection. Hypersalivation is a common clozapine side effect, but it does not explain fever and a sore throat.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Psychosis and Schizophrenia', section 'Schizophrenia'; MedlinePlus Drug Information (US National Library of Medicine), 'Clozapine'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 11.3 (clozapine requires routine blood testing; agranulocytosis) and MedlinePlus 'Clozapine' (severe fall in white cells; report fever, sore throat or other signs of infection at once; increased salivation is common). Changed: the Open RN 'Antipsychotics' section, which does not cover clozapine neutropenia, was replaced in the reference by MedlinePlus."
+    },
+    {
+      "id": "NUR-MHN-026",
+      "topic": "ECT nursing care",
+      "difficulty": "medium",
+      "question": "A patient has just had modified electroconvulsive therapy (ECT) under general anaesthesia with a muscle relaxant. He is drowsy and slightly confused. What is the nursing priority in the recovery area?",
+      "options": {
+        "A": "Give him breakfast straight away, because he has been fasting since midnight and is hungry",
+        "B": "Let him walk to the toilet on his own, to check how well he has recovered",
+        "C": "Test his memory by asking him to recall the previous day's events in as much detail as possible",
+        "D": "Protect his airway and monitor breathing, SpO2 and vital signs until he is fully awake"
+      },
+      "answer": "D",
+      "explanation": "After ECT the patient is recovering from an anaesthetic and a muscle relaxant, so airway, breathing and circulation are monitored, a side-lying position protects the airway until he is fully awake, and gentle reorientation helps the brief confusion that is common afterwards. Food and drink are given only when he is fully awake and can swallow safely, because of the risk of aspiration. Walking alone while drowsy risks a fall, and quizzing him about recent events causes distress, since short-term memory loss after ECT is expected.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Depressive Disorders', section 'Treatments for Depression' (electroconvulsive therapy).",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 7.4 (general anaesthesia and a muscle relaxant; post-ECT monitoring of vital signs, airway, breathing and circulation; short-term memory loss; NPO beforehand)."
+    },
+    {
+      "id": "NUR-MHN-027",
+      "topic": "Defence mechanisms",
+      "difficulty": "easy",
+      "question": "After being reprimanded by the ward in-charge, a staff nurse goes to the store room, slams the cupboard doors and snaps at a junior colleague. Which defence mechanism is she using?",
+      "options": {
+        "A": "Displacement",
+        "B": "Projection",
+        "C": "Sublimation",
+        "D": "Rationalisation"
+      },
+      "answer": "A",
+      "explanation": "Displacement is the unconscious transfer of feelings from their real source, here the in-charge, to a less threatening target such as cupboard doors or a junior colleague. Projection attributes one's own unacceptable feelings to someone else, as when an angry person says 'she hates me'. Sublimation channels unacceptable drives into socially valued activities, and rationalisation offers plausible reasons to justify behaviour.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Stress, Coping, and Crisis Intervention', section 'Defense Mechanisms'.",
+      "verified": true,
+      "verification_note": "Checked against standard definitions of defence mechanisms (Open RN Mental Health 3.4 'Defense Mechanisms'): displacement, projection, sublimation and rationalisation as described."
+    },
+    {
+      "id": "NUR-MHN-028",
+      "topic": "Defence mechanisms",
+      "difficulty": "medium",
+      "question": "A man who deeply resents his new manager is noticeably over-polite to him and praises him lavishly in front of colleagues. Which defence mechanism does this illustrate?",
+      "options": {
+        "A": "Denial",
+        "B": "Identification",
+        "C": "Regression",
+        "D": "Reaction formation"
+      },
+      "answer": "D",
+      "explanation": "In reaction formation an unacceptable feeling is kept out of awareness by expressing its exaggerated opposite, so hidden resentment appears as excessive politeness and praise. Denial refuses to acknowledge a painful reality at all, and identification means taking on the attitudes or behaviour of an admired person. Regression is a return to behaviour typical of an earlier stage of development under stress, such as a toilet-trained child who starts wetting again.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Stress, Coping, and Crisis Intervention', section 'Defense Mechanisms'.",
+      "verified": true,
+      "verification_note": "Checked against standard definitions of defence mechanisms (Open RN Mental Health 3.4): reaction formation, denial, identification and regression as described."
+    },
+    {
+      "id": "NUR-MHN-029",
+      "topic": "Crisis intervention",
+      "difficulty": "easy",
+      "question": "What is the primary goal of crisis intervention?",
+      "options": {
+        "A": "To restructure the person's personality through several years of therapy",
+        "B": "To explore the person's unresolved childhood conflicts in depth",
+        "C": "To restore the person to at least their pre-crisis level of functioning",
+        "D": "To arrange long-term admission to a psychiatric hospital for safety"
+      },
+      "answer": "C",
+      "explanation": "Crisis intervention is brief and focused on the present problem, aiming to return the person to their pre-crisis level of functioning, or better, as quickly as possible. Restructuring personality and exploring childhood conflicts in depth belong to long-term psychotherapy, not to this short, here-and-now approach. A crisis is usually time-limited, lasting no more than about 4-6 weeks, and is managed in the least restrictive setting rather than by routine long-term admission.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Stress, Coping, and Crisis Intervention', section 'Crisis and Crisis Intervention'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 3.5 'Crisis and Crisis Intervention' (goal: return to the prior level of functioning as quickly as possible; a crisis lasts several days and no longer than four to six weeks)."
+    },
+    {
+      "id": "NUR-MHN-030",
+      "topic": "Crisis intervention",
+      "difficulty": "hard",
+      "question": "A woman whose husband died suddenly last week is overwhelmed and unable to manage her daily life. In assessing the balancing factors that decide whether a stressful event becomes a crisis, which three areas should the nurse explore?",
+      "options": {
+        "A": "Her perception of the event, her available supports, and her usual ways of coping",
+        "B": "Her childhood experiences, her dreams, and the unconscious conflicts behind her grief",
+        "C": "Her intelligence, her personality type, and her level of education",
+        "D": "The severity of the loss, her age, and her family's monthly income"
+      },
+      "answer": "A",
+      "explanation": "Crisis theory (Aguilera's balancing factors) holds that a realistic perception of the event, adequate situational support and adequate coping mechanisms protect a person from crisis, and a gap in one or more of them tips the balance into crisis; crisis intervention works by strengthening these three. Childhood experiences, dreams and unconscious conflicts are the material of long-term psychodynamic therapy, not of crisis assessment. Intelligence, personality, education, age, income and the severity of the event may affect stress, but they are not the balancing factors the model uses to guide intervention.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Stress, Coping, and Crisis Intervention', section 'Crisis and Crisis Intervention'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 3.5 (realistic perception of the event, adequate situational support and adequate coping strategies decide whether a crisis resolves), i.e. Aguilera's balancing factors."
+    },
+    {
+      "id": "NUR-MHN-031",
+      "topic": "Child mental health",
+      "difficulty": "medium",
+      "question": "A 7-year-old with attention-deficit/hyperactivity disorder (ADHD) is admitted to a paediatric ward. How should the nurse give him instructions?",
+      "options": {
+        "A": "Give one short, clear instruction at a time, then praise him when he completes it",
+        "B": "Give him the whole list of the day's tasks at once, so that he knows what to expect",
+        "C": "Explain at length why each rule matters before asking him to do any task",
+        "D": "Give instructions while the television is on, so that he stays calm and settled"
+      },
+      "answer": "A",
+      "explanation": "Children with ADHD find it hard to sustain attention and follow multi-step directions, so clear, brief instructions given one at a time after getting the child's attention, complex tasks broken into short steps, and prompt praise help them succeed. A long list of tasks at once overloads his attention and memory, and long explanations go beyond his attention span. Background noise such as television is a distraction to be limited, not a way to calm him.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Childhood and Adolescence Disorders', section 'Common Disorders and Disabilities in Children and Adolescents'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 12.2 (section exists) and standard ADHD behavioural guidance (get attention, brief one-step instructions, limit distraction, prompt praise)."
+    },
+    {
+      "id": "NUR-MHN-032",
+      "topic": "Child mental health",
+      "difficulty": "easy",
+      "question": "A 6-year-old with autism spectrum disorder becomes very distressed in hospital whenever his daily routine changes. Which nursing approach is most helpful?",
+      "options": {
+        "A": "Change his routine often and without warning, so that he gets used to change quickly",
+        "B": "Keep a predictable routine with a picture schedule, and prepare him before any change",
+        "C": "Give long verbal explanations to persuade him that every change is harmless",
+        "D": "Move him to a busy, brightly lit play area to take his mind off the changes"
+      },
+      "answer": "B",
+      "explanation": "Children with autism are often upset by small changes in routine and learn well visually, so a consistent routine, a visual schedule kept in sight and advance preparation for unavoidable changes reduce distress. Frequent, unpredictable changes increase anxiety and outbursts rather than building tolerance. Long verbal explanations are hard for many autistic children to process, and a busy, bright, noisy area can cause sensory overload.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Childhood and Adolescence Disorders', section 'Autism Spectrum Disorder'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Mental Health 12.4 'Autism Spectrum Disorder' (upset by slight changes in routine; consistency and visual learning; routines placed in clear sight; sensitivity to light and noise)."
+    },
+    {
+      "id": "NUR-MHN-033",
+      "topic": "Geriatric mental health",
+      "difficulty": "medium",
+      "question": "A 79-year-old woman who was independent and mentally alert before admission becomes confused two days after hip surgery. Her attention wanders, her alertness changes from hour to hour, and she is worse at night. Which condition is most likely, and what is the nursing priority?",
+      "options": {
+        "A": "Dementia; begin a programme of long-term memory training with her family",
+        "B": "Depression; start a structured daily activity programme and encourage visitors",
+        "C": "Delirium; report it promptly so the physical cause can be found and treated",
+        "D": "Normal ageing; reassure the family that no special action is needed"
+      },
+      "answer": "C",
+      "explanation": "Sudden onset over hours to days, inattention, fluctuating consciousness and night-time worsening in a previously alert person point to delirium, an emergency that is often reversible once its cause (such as infection, hypoxia, pain, electrolyte imbalance or a drug effect) is treated; supportive care includes clocks and calendars in view, family visits and avoiding sedatives where possible. Dementia develops gradually over months to years with normal consciousness, so it does not explain an acute change after surgery. Depression does not cause fluctuating alertness, and acute confusion is never a normal part of ageing.",
+      "reference": "Open RN, Nursing Fundamentals (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Cognitive Impairments', section 'Basic Concepts'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Fundamentals 6.2 'Basic Concepts' (delirium: sudden onset over hours to days, fluctuating, impaired attention, worse in the evening, physiological cause; dementia gradual with normal consciousness) and 6.4 (report urgently)."
+    },
+    {
+      "id": "NUR-MHN-034",
+      "topic": "Geriatric mental health",
+      "difficulty": "hard",
+      "question": "A woman with moderate Alzheimer's disease keeps asking staff when her husband, who died five years ago, will visit, and becomes upset each time she is told that he is dead. Which response best reflects a validation approach?",
+      "options": {
+        "A": "'Your husband died five years ago; you need to remember that.'",
+        "B": "'You seem to be missing him. Tell me about him; what was he like?'",
+        "C": "'He is on his way and will be here soon.'",
+        "D": "'Please stop asking that question; it upsets the other patients.'"
+      },
+      "answer": "B",
+      "explanation": "Validation focuses on the feelings behind the words rather than on correcting facts, so acknowledging that she misses her husband and inviting her to talk about him comforts her without reinforcing or arguing about the facts. Repeatedly confronting her with his death makes her relive the loss each time, and reality orientation of this kind suits people who are cognitively able to use it. Promising that he will come is untrue and leads to further distress and loss of trust, and telling her to stop asking dismisses her feelings.",
+      "reference": "Open RN, Nursing Fundamentals (Ernstmeyer K, Christman E, eds.; Chippewa Valley Technical College; CC BY 4.0), chapter 'Cognitive Impairments', section 'Applying the Nursing Process'.",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Fundamentals 6.4 'Applying the Nursing Process' (validation focuses on the feelings behind the words rather than correcting facts; reality orientation suits others)."
+    },
+    {
+      "id": "NUR-MHN-035",
+      "topic": "Mental Healthcare Act 2017",
+      "difficulty": "easy",
+      "question": "Under India's Mental Healthcare Act 2017, who may make an advance directive about their future mental healthcare and treatment?",
+      "options": {
+        "A": "Any person who is not a minor, in writing, regardless of past mental illness",
+        "B": "Only a person who is currently admitted to a mental health establishment",
+        "C": "Only the treating psychiatrist, on behalf of the patient after an assessment",
+        "D": "Only a relative or caregiver, acting on behalf of the patient during admission"
+      },
+      "answer": "A",
+      "explanation": "Section 5 gives every person who is not a minor the right to make a written advance directive stating how they wish, and do not wish, to be cared for and treated for a mental illness, and whom they appoint as nominated representative, regardless of any past mental illness or treatment. The right is not limited to people currently admitted. An adult's directive is the person's own decision, not one made for them by a psychiatrist, relative or caregiver (only for a minor may a legal guardian make one, under section 11(4)), and it takes effect only when the person loses the capacity to make mental healthcare or treatment decisions.",
+      "reference": "The Mental Healthcare Act, 2017 (Act No. 10 of 2017), Chapter III 'Advance Directive', sections 5 and 11.",
+      "verified": true,
+      "verification_note": "Checked against the bare-act text of MHA 2017 sections 5 and 11 (every person who is not a minor may make a written directive irrespective of past mental illness; it applies only while capacity is lost). Changed: explanation now notes the one exception, a legal guardian's directive for a minor (s 11(4)); reference adds section 11."
+    },
+    {
+      "id": "NUR-MHN-036",
+      "topic": "Mental Healthcare Act 2017",
+      "difficulty": "hard",
+      "question": "A woman's registered advance directive under the Mental Healthcare Act 2017 says she does not want a particular medicine. She is brought in acutely disturbed and assaulting others, and the doctor decides that emergency treatment is needed to prevent serious harm. How does her advance directive apply?",
+      "options": {
+        "A": "It must still be followed in an emergency, so the medicine may not be given at all",
+        "B": "It is cancelled automatically as soon as she is admitted to hospital",
+        "C": "It can be set aside by the police officer who brought her to hospital",
+        "D": "It does not apply to emergency treatment, which the Act limits in scope and time"
+      },
+      "answer": "D",
+      "explanation": "Section 9 states that an advance directive does not apply to emergency treatment, and section 94 limits such treatment to what is immediately necessary to prevent death or irreversible harm, serious harm to the person or others, or serious damage to property, for up to 72 hours or until assessment at a mental health establishment, whichever is earlier (up to 7 days in a declared disaster), with the nominated representative's consent where available. Admission does not cancel the directive, which applies again whenever she lacks capacity outside the emergency. The person can revoke or amend her directive at any time, and a mental health professional, relative or caregiver who wants it set aside must apply to the Mental Health Review Board, so the police have no power to override it.",
+      "reference": "The Mental Healthcare Act, 2017 (Act No. 10 of 2017), sections 5, 8, 9, 11 and 94.",
+      "verified": true,
+      "verification_note": "Checked against the bare-act text of MHA 2017: s 9 (advance directive does not apply to emergency treatment under s 94); s 94 (immediately necessary treatment, nominated representative's consent where available, 72 h or until assessment, up to 7 days in a declared disaster); s 8 (revoke at any time); s 11 (application to the Board). Key and explanation correct."
+    },
+    {
+      "id": "NUR-MHN-037",
+      "topic": "Mental Healthcare Act 2017",
+      "difficulty": "hard",
+      "question": "Under the Mental Healthcare Act 2017, which use of electroconvulsive therapy (ECT) is permitted?",
+      "options": {
+        "A": "Unmodified ECT, without anaesthesia or muscle relaxant, if anaesthesia is unavailable",
+        "B": "ECT for a 16-year-old, with the guardian's consent and the Board's prior permission",
+        "C": "ECT given as emergency treatment before assessment in a mental health establishment",
+        "D": "ECT for any minor, provided both parents request it in writing"
+      },
+      "answer": "B",
+      "explanation": "Section 95 prohibits ECT without muscle relaxants and anaesthesia and prohibits ECT for minors, but section 95(2) allows it for a minor when the psychiatrist in charge considers it required, with the guardian's informed consent and the prior permission of the concerned Mental Health Review Board. Unmodified ECT is banned in all circumstances, and section 94(3) excludes ECT from the treatment that may be given as emergency treatment. A written parental request alone is not enough, because the Board's prior permission is also required.",
+      "reference": "The Mental Healthcare Act, 2017 (Act No. 10 of 2017), sections 94 and 95.",
+      "verified": true,
+      "verification_note": "Checked against the bare-act text of MHA 2017: s 95(1) bans ECT without anaesthesia and muscle relaxants and ECT for minors; s 95(2) allows ECT for a minor with the guardian's informed consent and the Board's prior permission; s 94(3) bars ECT as emergency treatment."
+    },
+    {
+      "id": "NUR-MHN-038",
+      "topic": "Mental Healthcare Act 2017",
+      "difficulty": "medium",
+      "question": "How does the Mental Healthcare Act 2017 treat a person who has attempted suicide?",
+      "options": {
+        "A": "The person is presumed to be under severe stress and is not to be tried or punished",
+        "B": "The person is to be prosecuted and punished under the criminal law for the attempt",
+        "C": "The person is automatically admitted to a mental health establishment for six months",
+        "D": "The person loses the right to make an advance directive about future treatment"
+      },
+      "answer": "A",
+      "explanation": "Section 115 presumes, unless proved otherwise, that a person who attempts suicide has severe stress, bars trying and punishing them for the attempt, and places a duty on the appropriate government to provide care, treatment and rehabilitation to reduce the risk of another attempt. Prosecution is the opposite of what the section intends; since the Bharatiya Nyaya Sanhita replaced the Indian Penal Code on 1 July 2024 there has been no general offence of attempted suicide, only a narrow offence of attempting suicide to compel or restrain a public servant (section 226). The Act has no automatic six-month admission, and an attempt does not remove any right, including the right to make an advance directive.",
+      "reference": "The Mental Healthcare Act, 2017 (Act No. 10 of 2017), section 115; Bharatiya Nyaya Sanhita, 2023, section 226.",
+      "verified": true,
+      "verification_note": "Checked against the bare-act text of MHA 2017 s 115 (presumed severe stress unless proved otherwise, not to be tried and punished; government duty of care) and BNS 2023 s 226 (attempt to commit suicide to compel or restrain a public servant: simple imprisonment up to one year, fine or community service); BNS in force since 1 July 2024. Key and explanation correct."
+    },
+    {
+      "id": "NUR-MHN-039",
+      "topic": "National Mental Health Programme and Tele-MANAS",
+      "difficulty": "easy",
+      "question": "A college student tells the campus health nurse that she has been feeling hopeless and wants to talk to someone tonight. Which national toll-free number connects her to Tele-MANAS, India's 24×7 tele-mental health service?",
+      "options": {
+        "A": "1098",
+        "B": "14416",
+        "C": "108",
+        "D": "102"
+      },
+      "answer": "B",
+      "explanation": "Tele-MANAS, launched by the Ministry of Health and Family Welfare on World Mental Health Day, 10 October 2022, gives free 24×7 counselling and referral in many languages on 14416 or 1-800-891-4416. 1098 is the national child helpline, 108 is the emergency ambulance number in most states, and 102 is the ambulance service used mainly for pregnant women and sick infants. If she is in immediate danger, emergency help (112) should also be called.",
+      "reference": "Ministry of Health and Family Welfare, Government of India. Tele-MANAS (Tele Mental Health Assistance and Networking Across States) programme; Press Information Bureau releases on Tele-MANAS.",
+      "verified": true,
+      "verification_note": "Checked against the DGHS (MoHFW) National Mental Health Programme page (Tele-MANAS: toll-free 1800-89-14416 or short code 14416, 24x7) and the programme's launch on World Mental Health Day, 10 October 2022; 1098, 108, 102 and 112 descriptions correct."
+    },
+    {
+      "id": "NUR-MHN-040",
+      "topic": "National Mental Health Programme and Tele-MANAS",
+      "difficulty": "easy",
+      "question": "India's National Mental Health Programme (1982) was extended through the District Mental Health Programme (DMHP) from 1996. What is the central approach of the DMHP?",
+      "options": {
+        "A": "Building more large mental hospitals to provide long-term custodial care",
+        "B": "Restricting psychiatric treatment to specialist medical college hospitals only",
+        "C": "Community-based care at district level, integrated with general health services",
+        "D": "Replacing in-person psychiatric care with telephone counselling services"
+      },
+      "answer": "C",
+      "explanation": "The DMHP, modelled on the Bellary pilot in Karnataka and started in four districts in 1996, decentralises care so that mental health services are available in the community and integrated with general health care, through early detection and treatment, training of health staff and awareness (IEC) activities. Expanding custodial institutions runs against this community approach, and the programme deliberately extends care beyond medical colleges to district and primary levels. Telephone services such as Tele-MANAS add to in-person care but do not replace it.",
+      "reference": "Directorate General of Health Services, Ministry of Health and Family Welfare, Government of India. National Mental Health Programme (NMHP) and District Mental Health Programme (DMHP).",
+      "verified": true,
+      "verification_note": "Checked against the DGHS (MoHFW) National Mental Health Programme page (NMHP since 1982; DMHP added in 1996 in 4 districts on the Bellary model of Karnataka; early detection and treatment, training, IEC; mental health in general health care)."
+    }
+  ]
+}

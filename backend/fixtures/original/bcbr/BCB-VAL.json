@@ -1,0 +1,346 @@
+{
+  "bank": "bcbr",
+  "subject": {"code": "BCB-VAL", "name": "Bias, Confounding and Validity (BCBR)"},
+  "questions": [
+    {
+      "id": "BCB-VAL-001",
+      "topic": "Selection bias: healthy worker effect",
+      "difficulty": "easy",
+      "question": "A cohort study compares the all-cause mortality of 5,000 workers employed in a cement factory with the mortality of the general population of the same state, and finds that the workers have a lower death rate. Which explanation should the investigators consider first?",
+      "options": {
+        "A": "Recall bias, because workers remember their past exposures better",
+        "B": "The healthy worker effect, because employed people are healthier than a general population that includes the sick and disabled",
+        "C": "Lead-time bias, because factory workers are screened for disease earlier",
+        "D": "Non-differential misclassification of the cause of death on death certificates"
+      },
+      "answer": "B",
+      "explanation": "People must be reasonably healthy to obtain and keep a job, whereas the general population also includes people too ill or disabled to work, so employed cohorts usually show lower mortality than the general population: the healthy worker effect, a form of selection bias. A fairer comparison group is another employed population. Recall bias concerns self-reported exposures, which play no part in a mortality comparison; lead-time bias arises when survival is measured from a diagnosis made earlier by screening; and misclassifying the cause of death cannot change all-cause mortality, which counts every death.",
+      "reference": "Rothman KJ. Epidemiology: An Introduction, 2nd edition (2012), chapter 'Dealing with Biases' (selection bias)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against standard teaching on the healthy worker effect as a selection bias (Rothman; Gordis); recall, lead-time and cause-of-death misclassification correctly dismissed. Reference fixed: in the 2nd edition (2012) of Rothman's Epidemiology: An Introduction the bias chapter is titled 'Dealing with Biases' (table of contents checked on Google Books); 'Biases in Study Design' was the 1st-edition (2002) title."
+    },
+    {
+      "id": "BCB-VAL-002",
+      "topic": "Information bias: recall bias",
+      "difficulty": "medium",
+      "question": "In a case-control study of congenital heart defects, mothers of affected infants and mothers of healthy infants are interviewed about medicines taken in early pregnancy. Mothers of affected infants have often thought hard about what might have caused the defect. Which bias is most likely, and in which direction does it usually move the odds ratio?",
+      "options": {
+        "A": "Recall bias, usually exaggerating the odds ratio (moving it away from 1)",
+        "B": "Recall bias, usually moving the odds ratio towards 1",
+        "C": "Selection bias from the choice of controls, always moving the odds ratio towards 1",
+        "D": "Non-differential misclassification, moving the odds ratio away from 1"
+      },
+      "answer": "A",
+      "explanation": "Case mothers search their memories more thoroughly and so report exposures more completely than control mothers; this differential misclassification of exposure makes exposure look more common among cases and usually inflates the odds ratio. B gives the wrong usual direction. C describes a problem with recruitment rather than with reporting, and selection bias can act in either direction. D is wrong because the error differs between cases and controls (it is differential), and non-differential misclassification of a binary exposure tends to move estimates towards 1; using antenatal records instead of memory reduces recall bias.",
+      "reference": "Rothman KJ. Epidemiology: An Introduction, 2nd edition (2012), chapter 'Dealing with Biases' (information bias)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: recall bias is differential misclassification of exposure that usually inflates the odds ratio; non-differential misclassification of a binary exposure biases towards 1 (Rothman; Gordis). Reference fixed: in the 2nd edition (2012) of Rothman's Epidemiology: An Introduction the bias chapter is titled 'Dealing with Biases' (table of contents checked on Google Books); 'Biases in Study Design' was the 1st-edition (2002) title."
+    },
+    {
+      "id": "BCB-VAL-003",
+      "topic": "Confounding",
+      "difficulty": "easy",
+      "question": "A case-control study finds that people with lung cancer drank more coffee than controls. In this population smokers drink more coffee than non-smokers, and smoking causes lung cancer. What is the role of smoking in the observed association between coffee and lung cancer?",
+      "options": {
+        "A": "An effect modifier",
+        "B": "An intermediate variable on the pathway from coffee to lung cancer",
+        "C": "A confounder",
+        "D": "A collider"
+      },
+      "answer": "C",
+      "explanation": "Smoking is associated with the exposure (coffee drinking), is an independent cause of the outcome (lung cancer) and is not caused by coffee drinking, so it meets the criteria for a confounder and can produce a spurious coffee-cancer association. Effect modification would mean that the coffee-cancer association differs between smokers and non-smokers, which is not what is described. An intermediate variable would have to be caused by coffee drinking, and a collider is a variable caused by both the exposure and the outcome.",
+      "reference": "Gordis Epidemiology (Celentano DD, Szklo M), chapter on bias, confounding and interaction",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the standard confounder criteria (associated with the exposure, a cause of the outcome, not on the causal path) and the definitions of effect modifier, mediator and collider (Gordis; Rothman). Classic textbook example in original wording; reference is descriptive (no exact chapter title claimed)."
+    },
+    {
+      "id": "BCB-VAL-004",
+      "topic": "Control of confounding: restriction",
+      "difficulty": "medium",
+      "question": "In a case-control study of alcohol use and oral cancer, investigators are concerned about confounding by tobacco use. They decide to enrol only people who have never used tobacco in any form. Which method of controlling confounding is this, and what is its main drawback?",
+      "options": {
+        "A": "Matching; the effect of tobacco can no longer be studied",
+        "B": "Stratification; it needs many participants in each stratum",
+        "C": "Randomisation; it is unethical to randomise people to alcohol use",
+        "D": "Restriction; the findings may not apply to tobacco users, and fewer people are eligible"
+      },
+      "answer": "D",
+      "explanation": "Limiting eligibility to a single level of the confounder (never-users of tobacco) is restriction, which removes confounding by tobacco simply and completely. Its costs are reduced generalisability, because the result may not hold for tobacco users in whom alcohol and tobacco can act together, and a smaller pool of eligible participants. Matching would pair cases and controls on tobacco use rather than exclude users, stratification is an analysis-stage method, and nobody is randomised in a case-control study.",
+      "reference": "Rothman KJ. Epidemiology: An Introduction, 2nd edition (2012), chapter 'Dealing with Biases' (control of confounding in the study design)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: enrolling only never-users of tobacco is restriction, which removes confounding by tobacco at the cost of generalisability and eligible numbers; matching, stratification and randomisation correctly dismissed. Reference fixed: in the 2nd edition (2012) of Rothman's Epidemiology: An Introduction the bias chapter is titled 'Dealing with Biases' (table of contents checked on Google Books); 'Biases in Study Design' was the 1st-edition (2002) title."
+    },
+    {
+      "id": "BCB-VAL-005",
+      "topic": "Control of confounding: stratification",
+      "difficulty": "medium",
+      "question": "A case-control study finds a crude odds ratio of 3.0 for the association between regular painkiller use and cataract. When the data are stratified by age (under 60 years and 60 years or more), the odds ratio is 1.1 in the younger stratum and 1.0 in the older stratum, and the Mantel-Haenszel summary odds ratio is 1.05. What is the best interpretation?",
+      "options": {
+        "A": "Age is an effect modifier, because the stratum-specific odds ratios differ from the crude odds ratio",
+        "B": "Age confounds the crude association; after adjustment, painkiller use shows little association with cataract",
+        "C": "Painkiller use strongly causes cataract, and stratifying by age has introduced bias",
+        "D": "The crude odds ratio should be reported, because it uses all the participants"
+      },
+      "answer": "B",
+      "explanation": "When the stratum-specific estimates are similar to each other but differ markedly from the crude estimate, the stratifying factor is a confounder; the adjusted odds ratio of 1.05 shows that the crude odds ratio of 3.0 was largely produced by age, since older people both use more painkillers and have more cataract. Effect modification is judged by comparing the stratum-specific estimates with each other, not with the crude estimate. Stratifying on a genuine confounder removes bias rather than adding it, and the crude odds ratio, although based on everyone, is confounded.",
+      "reference": "Rothman KJ. Epidemiology: An Introduction, chapter 'Controlling Confounding by Stratifying Data'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: similar stratum-specific odds ratios (1.1, 1.0) and a Mantel-Haenszel odds ratio of 1.05, far from the crude 3.0, indicate confounding by age, not effect modification (Rothman). Chapter title 'Controlling Confounding by Stratifying Data' confirmed in the 2nd edition (2012) table of contents."
+    },
+    {
+      "id": "BCB-VAL-006",
+      "topic": "Effect modification",
+      "difficulty": "medium",
+      "question": "In a cohort study of a non-steroidal anti-inflammatory drug and upper gastrointestinal bleeding, the relative risk is 1.5 (95% CI 1.1 to 2.0) in people under 60 years and 6.0 (95% CI 4.5 to 8.0) in people aged 60 years or more. The crude relative risk is 3.4. How should the investigators handle age?",
+      "options": {
+        "A": "Treat age as a confounder and report a single Mantel-Haenszel adjusted relative risk",
+        "B": "Conclude that the drug has no effect, because the two estimates disagree",
+        "C": "Treat age as an effect modifier and report the age-specific relative risks separately",
+        "D": "Attribute the difference to selection bias and drop the older age group"
+      },
+      "answer": "C",
+      "explanation": "When stratum-specific estimates differ clearly from each other (here with non-overlapping confidence intervals), the stratifying factor modifies the effect, and the separate estimates are the finding: the drug carries a much higher relative risk in older people. A single summary relative risk (A) would average two different effects and hide this. Disagreement between strata does not mean no effect (B), since both relative risks exceed 1, and nothing in the data points to selection bias; dropping the older group (D) would throw away the most important result.",
+      "reference": "Rothman KJ. Epidemiology: An Introduction, chapter 'Measuring Interactions'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: stratum relative risks of 1.5 (1.1 to 2.0) and 6.0 (4.5 to 8.0), with non-overlapping intervals, indicate effect modification, so age-specific estimates should be reported rather than one pooled estimate. Chapter title 'Measuring Interactions' confirmed in the 2nd edition (2012) table of contents."
+    },
+    {
+      "id": "BCB-VAL-007",
+      "topic": "Control of confounding: randomisation",
+      "difficulty": "easy",
+      "question": "Why is randomising a large number of participants considered the best way to prevent confounding when two treatments are compared?",
+      "options": {
+        "A": "It tends to balance both known and unknown prognostic factors between the groups",
+        "B": "It keeps participants unaware of which treatment they receive",
+        "C": "It guarantees identical groups even in a trial of 20 patients",
+        "D": "It makes an intention-to-treat analysis unnecessary"
+      },
+      "answer": "A",
+      "explanation": "Randomisation gives every participant the same chance of each allocation, so with enough participants prognostic factors, including unmeasured ones, tend to be distributed equally between groups, which no adjustment for measured variables can achieve. Keeping participants unaware of their treatment is blinding, a separate safeguard. In small trials chance imbalances are common, so randomisation guarantees nothing about any single trial, and intention-to-treat analysis is what preserves the benefit of randomisation rather than something it replaces.",
+      "reference": "Gordis Epidemiology (Celentano DD, Szklo M), chapter on randomized trials",
+      "verified": true,
+      "verification_note": "Key and explanation checked against standard teaching on randomised trials (Gordis): randomisation balances known and unknown prognostic factors on average and in large trials; blinding and intention-to-treat analysis correctly distinguished."
+    },
+    {
+      "id": "BCB-VAL-008",
+      "topic": "Control of confounding: matching",
+      "difficulty": "medium",
+      "question": "In a case-control study of risk factors for neonatal sepsis, each case is individually matched to one control born in the same hospital in the same birth-weight category. Which statement about this study is correct?",
+      "options": {
+        "A": "The effect of birth weight on the risk of sepsis can still be estimated from these data",
+        "B": "The analysis should use methods for matched data, such as conditional logistic regression",
+        "C": "Matching removes confounding by every other variable, so no further adjustment is needed",
+        "D": "Individual matching turns the design into a cohort study"
+      },
+      "answer": "B",
+      "explanation": "Individually matched case-control data should be analysed with matched methods (for pairs, the odds ratio from discordant pairs; in general, conditional logistic regression), because ignoring the matching can bias the odds ratio, typically towards 1. Birth weight cannot be studied as a risk factor (A), because matching deliberately made cases and controls alike on it. Matching controls only the matched factors, so other confounders still need adjustment (C), and the study remains a case-control study (D) because participants are selected by outcome.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on matched studies",
+      "verified": true,
+      "verification_note": "Key and explanation checked: individually matched case-control data need a matched analysis (discordant-pair odds ratio, conditional logistic regression); the matching factor cannot be studied, other confounders still need adjustment, and the design stays case-control (Kirkwood & Sterne)."
+    },
+    {
+      "id": "BCB-VAL-009",
+      "topic": "Internal and external validity",
+      "difficulty": "easy",
+      "question": "A well-conducted randomised trial in a tertiary hospital enrolled only men aged 40 to 60 years without diabetes or kidney disease and showed that a new antihypertensive drug lowers blood pressure. A district hospital physician asks whether the result applies to her elderly women patients with diabetes. Which aspect of the trial is she questioning?",
+      "options": {
+        "A": "Its internal validity",
+        "B": "The reliability of its blood pressure measurements",
+        "C": "Its statistical significance",
+        "D": "Its external validity (generalisability)"
+      },
+      "answer": "D",
+      "explanation": "External validity is the extent to which a study's results apply to people and settings outside the study, and her patients differ from the participants in age, sex and comorbidity. Internal validity concerns whether the result is correct for the participants actually studied, which she is not challenging. Reliability concerns the repeatability of a measurement, and statistical significance concerns the role of chance.",
+      "reference": "Gordis Epidemiology (Celentano DD, Szklo M), chapters on randomized trials (generalizability of results)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: whether results apply to patients who differ in age, sex and comorbidity is external validity (generalisability), distinct from internal validity, reliability and statistical significance (Gordis)."
+    },
+    {
+      "id": "BCB-VAL-010",
+      "topic": "Diagnostic test validity: sensitivity and specificity",
+      "difficulty": "easy",
+      "question": "A rapid urine test for urinary tract infection is evaluated against urine culture (the reference standard) in 1,000 women. Of the 250 women with a positive culture, 200 test positive; of the 750 women with a negative culture, 675 test negative. What are the sensitivity and specificity of the rapid test?",
+      "options": {
+        "A": "Sensitivity 80%, specificity 90%",
+        "B": "Sensitivity 72.7%, specificity 93.1%",
+        "C": "Sensitivity 90%, specificity 80%",
+        "D": "Sensitivity 80%, specificity 72.7%"
+      },
+      "answer": "A",
+      "explanation": "Sensitivity = true positives / all with the disease = 200/250 = 80%; specificity = true negatives / all without the disease = 675/750 = 90%. With 75 false positives and 50 false negatives, 72.7% (200/275) is the positive predictive value and 93.1% (675/725) the negative predictive value, so B gives the predictive values instead. C swaps the two measures, and D pairs the sensitivity with the positive predictive value.",
+      "reference": "Gordis Epidemiology (Celentano DD, Szklo M), chapter 'Assessing the Validity and Reliability of Diagnostic and Screening Tests'",
+      "verified": true,
+      "verification_note": "Recomputed: sensitivity 200/250 = 80%, specificity 675/750 = 90%, PPV 200/275 = 72.7%, NPV 675/725 = 93.1%; key and all distractor explanations correct. Gordis chapter title 'Assessing the Validity and Reliability of Diagnostic and Screening Tests' corroborated by a published table of contents (chapter 5)."
+    },
+    {
+      "id": "BCB-VAL-011",
+      "topic": "Predictive values",
+      "difficulty": "medium",
+      "question": "A rapid antigen test with a sensitivity of 90% and a specificity of 95% is used to screen 10,000 people in a community where the prevalence of the infection is 2%. Approximately what proportion of the people who test positive actually have the infection?",
+      "options": {
+        "A": "90%",
+        "B": "95%",
+        "C": "About 27%",
+        "D": "About 50%"
+      },
+      "answer": "C",
+      "explanation": "With 2% prevalence, 200 people are infected, and 90% of them (180) test positive; of the 9,800 uninfected people, 5% (490) are false positives. The positive predictive value is 180/(180 + 490) = 180/670 = 26.9%, so about three in four positive results are false at this low prevalence. 90% is the sensitivity and 95% the specificity, neither of which answers how likely a positive result is to be true, and 50% has no basis in the numbers.",
+      "reference": "Gordis Epidemiology (Celentano DD, Szklo M), chapter 'Assessing the Validity and Reliability of Diagnostic and Screening Tests'",
+      "verified": true,
+      "verification_note": "Recomputed: 200 infected, 180 true positives, 490 false positives, PPV 180/670 = 26.9%; key and explanation correct. Gordis chapter title 'Assessing the Validity and Reliability of Diagnostic and Screening Tests' corroborated by a published table of contents (chapter 5)."
+    },
+    {
+      "id": "BCB-VAL-012",
+      "topic": "Predictive values and prevalence",
+      "difficulty": "medium",
+      "question": "The same test (sensitivity 90%, specificity 95%) is moved from community screening, where the prevalence is 2%, to a referral clinic where 30% of the patients tested have the infection. How do its predictive values change?",
+      "options": {
+        "A": "Its sensitivity rises and its specificity falls",
+        "B": "The positive predictive value falls and the negative predictive value rises",
+        "C": "Both predictive values stay the same, because they are fixed properties of the test",
+        "D": "The positive predictive value rises and the negative predictive value falls"
+      },
+      "answer": "D",
+      "explanation": "Per 1,000 clinic patients, 300 are infected (270 true positives, 30 false negatives) and 700 are not (35 false positives, 665 true negatives), so the positive predictive value is 270/305 = 88.5% (against about 27% in the community) and the negative predictive value is 665/695 = 95.7% (against about 99.8%). Predictive values depend on prevalence, so C is wrong and B states the opposite direction. Sensitivity and specificity are characteristics of the test that do not change simply because the prevalence changes, so A is wrong.",
+      "reference": "Gordis Epidemiology (Celentano DD, Szklo M), chapter 'Assessing the Validity and Reliability of Diagnostic and Screening Tests'",
+      "verified": true,
+      "verification_note": "Recomputed per 1,000 clinic patients: PPV 270/305 = 88.5%, NPV 665/695 = 95.7%; community NPV 9,310/9,330 = 99.8%. Key correct; the stem fixes sensitivity and specificity, so A is clearly wrong. Gordis chapter title 'Assessing the Validity and Reliability of Diagnostic and Screening Tests' corroborated by a published table of contents (chapter 5)."
+    },
+    {
+      "id": "BCB-VAL-013",
+      "topic": "Likelihood ratios and post-test probability",
+      "difficulty": "hard",
+      "question": "A physician estimates that a patient with fever and joint pain has a 20% probability of a particular viral infection before testing. The laboratory test she orders has a sensitivity of 80% and a specificity of 90%, and the result is positive. Using the likelihood ratio, what is the post-test probability of the infection?",
+      "options": {
+        "A": "8%",
+        "B": "About 67%",
+        "C": "About 89%",
+        "D": "80%"
+      },
+      "answer": "B",
+      "explanation": "The positive likelihood ratio is sensitivity / (1 - specificity) = 0.80/0.10 = 8. Pre-test odds = 0.20/0.80 = 0.25; post-test odds = 0.25 x 8 = 2; post-test probability = 2/(1 + 2) = 0.67, about 67%. A treats the likelihood ratio itself as a percentage, C (8/9 = 89%) is what results from applying the likelihood ratio to pre-test odds of 1 (a 50% pre-test probability) instead of this patient's 20%, and D is simply the sensitivity.",
+      "reference": "Straus SE, Glasziou P, Richardson WS, Haynes RB. Evidence-Based Medicine: How to Practice and Teach EBM, chapter on diagnosis and screening",
+      "verified": true,
+      "verification_note": "Recomputed: LR+ = 0.80/0.10 = 8; pre-test odds 0.25, post-test odds 2, post-test probability 66.7%; distractor C = 8/9 (pre-test odds of 1). Key and explanation correct; Straus et al., Evidence-Based Medicine, is a real text with a diagnosis and screening chapter, cited descriptively."
+    },
+    {
+      "id": "BCB-VAL-014",
+      "topic": "Likelihood ratios",
+      "difficulty": "medium",
+      "question": "A new clinical scoring rule for a serious condition has a sensitivity of 95% and a specificity of 60%. What is its negative likelihood ratio, and for what is the rule most useful?",
+      "options": {
+        "A": "About 0.08; a negative result helps to rule the condition out",
+        "B": "About 2.4; a positive result helps to rule the condition in",
+        "C": "About 0.4; a positive result helps to rule the condition in",
+        "D": "About 1.6; a negative result helps to rule the condition out"
+      },
+      "answer": "A",
+      "explanation": "The negative likelihood ratio is (1 - sensitivity) / specificity = 0.05/0.60 = 0.083, which lowers the odds of disease about twelve-fold after a negative result, so a highly sensitive rule is best for ruling the condition out. 2.4 is the positive likelihood ratio (0.95/0.40), a modest value that shifts the probability only a little, so B overstates the rule's value for ruling in. 0.4 in C is 1 - specificity (the false-positive rate), and 1.6 in D is sensitivity divided by specificity (0.95/0.60 = 1.58), which is not a likelihood ratio.",
+      "reference": "Straus SE, Glasziou P, Richardson WS, Haynes RB. Evidence-Based Medicine: How to Practice and Teach EBM, chapter on diagnosis and screening",
+      "verified": true,
+      "verification_note": "Recomputed: LR- = 0.05/0.60 = 0.083 (odds fall about 12-fold), LR+ = 0.95/0.40 = 2.4; key correct. Fixed the explanation of distractor D: 1/specificity is 1.67, not 1.6; 1.6 is sensitivity divided by specificity (1.58), which the explanation now says."
+    },
+    {
+      "id": "BCB-VAL-015",
+      "topic": "Non-differential misclassification",
+      "difficulty": "hard",
+      "question": "In a cohort study of physical activity and type 2 diabetes, self-reported activity (active or inactive) is misclassified in both directions to a similar extent in people who later develop diabetes and in people who do not. Suppose the true relative risk of diabetes for active compared with inactive people is 0.5. What is the most likely effect of this misclassification on the observed relative risk?",
+      "options": {
+        "A": "It will move further from 1, for example to 0.3",
+        "B": "It will be unchanged, because the errors are equal in both outcome groups",
+        "C": "It will tend to move towards 1, for example to 0.7",
+        "D": "It will reverse, giving a relative risk above 1"
+      },
+      "answer": "C",
+      "explanation": "Misclassification of a binary exposure that does not depend on the outcome (non-differential) mixes some truly active people into the inactive group and vice versa, blurring the contrast, so the estimate tends to move towards the null value of 1. Equal error rates do not leave the estimate unchanged (B); they dilute it. Bias away from the null (A) is a feature of differential misclassification such as recall bias, not of non-differential misclassification of a binary exposure, and a reversal (D) would need misclassification worse than chance.",
+      "reference": "Rothman KJ. Epidemiology: An Introduction, 2nd edition (2012), chapter 'Dealing with Biases' (information bias)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: non-differential misclassification of a binary exposure tends to bias the relative risk towards 1 (0.5 towards 0.7), and a reversal needs sensitivity plus specificity below 1 (Rothman). Reference fixed: in the 2nd edition (2012) of Rothman's Epidemiology: An Introduction the bias chapter is titled 'Dealing with Biases' (table of contents checked on Google Books); 'Biases in Study Design' was the 1st-edition (2002) title."
+    },
+    {
+      "id": "BCB-VAL-016",
+      "topic": "Selection bias: loss to follow-up",
+      "difficulty": "medium",
+      "question": "A cohort study compares a new laparoscopic hernia repair with open repair. At one year, 30% of the laparoscopic group and 5% of the open-repair group cannot be traced, and many of the untraced laparoscopic patients had developed complications and sought care at other hospitals. How is this most likely to affect the findings?",
+      "options": {
+        "A": "Observer bias that makes the open repair look better",
+        "B": "Selection bias from differential loss to follow-up that makes the laparoscopic repair look better than it is",
+        "C": "Recall bias that makes both repairs look worse",
+        "D": "Lead-time bias that exaggerates survival after laparoscopic repair"
+      },
+      "answer": "B",
+      "explanation": "The losses are related both to the exposure group and to the outcome (complications), so the patients who remain in the laparoscopic group are a selected, healthier subset and its complication rate is underestimated: selection (attrition) bias favouring the new repair. Observer bias concerns how assessors measure the outcome, recall bias concerns how participants report past exposures, and lead-time bias arises when screening brings forward the date of diagnosis from which survival is measured; none of these describes the problem here.",
+      "reference": "Rothman KJ. Epidemiology: An Introduction, 2nd edition (2012), chapter 'Dealing with Biases' (selection bias)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: loss to follow-up related to both the exposure group and the outcome is selection (attrition) bias, here favouring the laparoscopic repair; observer, recall and lead-time bias correctly dismissed. Reference fixed: in the 2nd edition (2012) of Rothman's Epidemiology: An Introduction the bias chapter is titled 'Dealing with Biases' (table of contents checked on Google Books); 'Biases in Study Design' was the 1st-edition (2002) title."
+    },
+    {
+      "id": "BCB-VAL-017",
+      "topic": "Confounding by indication and multivariable adjustment",
+      "difficulty": "hard",
+      "question": "An analysis of hospital records finds that intensive care patients who received drug X had higher 28-day mortality than those who did not. Doctors gave drug X mainly to the sickest patients. Which approach best addresses the main problem when analysing these existing data?",
+      "options": {
+        "A": "Double the number of records analysed, to reduce random error",
+        "B": "Report the crude mortality ratio, because adjustment can hide the true effect",
+        "C": "Restrict the analysis to patients who died and compare their use of drug X",
+        "D": "Adjust for measured illness severity, for example with multivariable regression or a propensity score, and acknowledge that unmeasured severity may still confound the result"
+      },
+      "answer": "D",
+      "explanation": "This is confounding by indication: severity of illness influences both who receives drug X and who dies. Adjusting for measured severity (multivariable models, or propensity scores used for matching, stratification or weighting) reduces this confounding, but residual confounding by unmeasured or poorly measured severity can remain, which is why a randomised trial is the definitive test. A larger sample (A) reduces random error, not bias; the crude ratio (B) is the confounded estimate; and analysing only those who died (C) removes the outcome comparison altogether.",
+      "reference": "Gordis Epidemiology (Celentano DD, Szklo M), chapter on bias, confounding and interaction; Rothman KJ. Epidemiology: An Introduction, chapter 'Using Regression Models in Epidemiologic Analysis'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: confounding by indication is reduced but not removed by adjusting for measured severity (multivariable regression, propensity scores); the residual-confounding caveat is correct. Rothman chapter title 'Using Regression Models in Epidemiologic Analysis' confirmed in the 2nd edition (2012) table of contents; the Gordis citation is descriptive."
+    },
+    {
+      "id": "BCB-VAL-018",
+      "topic": "Observer bias and blinding",
+      "difficulty": "easy",
+      "question": "In a randomised trial comparing two physiotherapy programmes after knee replacement, the physiotherapist who measures knee flexion with a goniometer at 6 weeks knows which programme each patient followed. Which step would best prevent the bias this creates?",
+      "options": {
+        "A": "Have a different assessor, unaware of the group allocation, measure knee flexion",
+        "B": "Increase the sample size",
+        "C": "Match patients on age before randomisation",
+        "D": "Use a one-tailed significance test"
+      },
+      "answer": "A",
+      "explanation": "An assessor who knows the allocation may, even unconsciously, measure or record the outcome differently in the two groups (observer or detection bias, a form of information bias); blinding the outcome assessor prevents this. A larger sample reduces random error but not a systematic measurement error. Matching on age addresses confounding, which randomisation already handles, and a one-tailed test only changes the statistical threshold.",
+      "reference": "Gordis Epidemiology (Celentano DD, Szklo M), chapter on randomized trials (masking)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: an assessor who knows the allocation creates observer (detection) bias, prevented by a blinded assessor; sample size, matching and one-tailed tests do not address it (Gordis)."
+    },
+    {
+      "id": "BCB-VAL-019",
+      "topic": "Multiple tests: sequential testing",
+      "difficulty": "hard",
+      "question": "In a screening programme, everyone receives test 1 (sensitivity 90%, specificity 80%), and only those positive on test 1 receive test 2 (sensitivity 80%, specificity 95%). A person is classed as positive only if both tests are positive. Assuming the errors of the two tests are independent, what are the net sensitivity and net specificity of the programme?",
+      "options": {
+        "A": "Net sensitivity 98%, net specificity 76%",
+        "B": "Net sensitivity 85%, net specificity 87.5%",
+        "C": "Net sensitivity 72%, net specificity 99%",
+        "D": "Net sensitivity 90%, net specificity 95%"
+      },
+      "answer": "C",
+      "explanation": "In sequential (series) testing a person with the disease is detected only if positive on both tests, so net sensitivity = 0.90 x 0.80 = 0.72; a person without the disease is wrongly called positive only if both tests are falsely positive, so net specificity = 1 - (0.20 x 0.05) = 1 - 0.01 = 0.99. Series testing therefore loses sensitivity and gains specificity. A gives the result of simultaneous (parallel) testing, where either positive test counts (sensitivity 1 - 0.10 x 0.20 = 0.98, specificity 0.80 x 0.95 = 0.76); B is an average with no basis; and D takes the best value of each test, which no combination achieves.",
+      "reference": "Gordis Epidemiology (Celentano DD, Szklo M), chapter 'Assessing the Validity and Reliability of Diagnostic and Screening Tests' (use of multiple tests)",
+      "verified": true,
+      "verification_note": "Recomputed: series testing gives sensitivity 0.90 x 0.80 = 72% and specificity 1 - 0.20 x 0.05 = 99%; parallel testing gives 98% and 76% (A); B is the average. Key correct and consistent with Gordis's treatment of sequential and simultaneous testing. Gordis chapter title 'Assessing the Validity and Reliability of Diagnostic and Screening Tests' corroborated by a published table of contents (chapter 5)."
+    },
+    {
+      "id": "BCB-VAL-020",
+      "topic": "Confounders and intermediate variables",
+      "difficulty": "medium",
+      "question": "Investigators studying whether obesity causes coronary heart disease plan to adjust for systolic blood pressure. Obesity raises blood pressure, and raised blood pressure in turn increases the risk of coronary heart disease. If the aim is to estimate the total effect of obesity, what is the main consequence of adjusting for blood pressure?",
+      "options": {
+        "A": "It removes confounding and gives the total effect of obesity",
+        "B": "It has no effect, because blood pressure is measured with error",
+        "C": "It converts the cohort study into a case-control study",
+        "D": "It removes the part of obesity's effect that acts through blood pressure, so the total effect is underestimated"
+      },
+      "answer": "D",
+      "explanation": "Blood pressure here is an intermediate variable (mediator) on the causal pathway, not a confounder, because a confounder must not be caused by the exposure. Adjusting for it blocks that pathway and biases the estimate of the total effect towards the null (over-adjustment), so A is wrong; such adjustment is appropriate only when the question is the effect of obesity not mediated by blood pressure. Measurement error (B) weakens, but does not cancel, the consequence of adjustment, and adjustment in the analysis never changes the study design (C).",
+      "reference": "Rothman KJ. Epidemiology: An Introduction, 2nd edition (2012), chapter 'Dealing with Biases' (confounding)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: blood pressure is a mediator; adjusting for it removes the indirect effect and underestimates the total effect of obesity (over-adjustment); a confounder must not be an effect of the exposure (Rothman). Reference fixed: in the 2nd edition (2012) of Rothman's Epidemiology: An Introduction the bias chapter is titled 'Dealing with Biases' (table of contents checked on Google Books); 'Biases in Study Design' was the 1st-edition (2002) title."
+    }
+  ]
+}

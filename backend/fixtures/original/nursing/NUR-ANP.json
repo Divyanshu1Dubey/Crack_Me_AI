@@ -1,0 +1,690 @@
+{
+  "bank": "nursing",
+  "subject": {
+    "code": "NUR-ANP",
+    "name": "Anatomy and Physiology (Nursing)"
+  },
+  "questions": [
+    {
+      "id": "NUR-ANP-001",
+      "topic": "Cardiovascular system: heart sounds",
+      "difficulty": "easy",
+      "question": "While auscultating a patient's heart, the nurse identifies the first heart sound (S1). Closure of which valves produces S1?",
+      "options": {
+        "A": "Aortic and pulmonary valves",
+        "B": "Mitral and tricuspid valves",
+        "C": "Aortic and mitral valves",
+        "D": "Pulmonary and tricuspid valves"
+      },
+      "answer": "B",
+      "explanation": "S1 is produced when the atrioventricular valves (mitral and tricuspid) close at the start of ventricular systole, and it is heard best at the apex. Closure of the semilunar valves (aortic and pulmonary) at the start of diastole produces the second heart sound, S2, so option A describes S2. Options C and D each pair an atrioventricular valve with a semilunar valve; these close at different phases of the cardiac cycle, so they cannot produce one heart sound together.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 19 'The Cardiovascular System: The Heart', section 19.3 'Cardiac Cycle'",
+      "verified": true,
+      "verification_note": "Key and explanation checked against standard cardiac-cycle physiology (S1 = closure of the AV valves, S2 = closure of the semilunar valves) and OpenStax A&P 2e section 19.3; reference exists as cited; wording original."
+    },
+    {
+      "id": "NUR-ANP-002",
+      "topic": "Cardiovascular system: conduction and the ECG",
+      "difficulty": "medium",
+      "question": "A nurse measures the PR interval on a patient's rhythm strip as 0.28 seconds (normal 0.12 to 0.20 seconds). Slowed conduction through which structure most commonly explains this finding?",
+      "options": {
+        "A": "Sinoatrial node",
+        "B": "Purkinje fibres",
+        "C": "Right bundle branch",
+        "D": "Atrioventricular node"
+      },
+      "answer": "D",
+      "explanation": "The PR interval runs from the start of atrial depolarisation to the start of ventricular depolarisation, and most of it is the normal pause at the atrioventricular (AV) node, so a PR interval above 0.20 seconds (first-degree AV block) usually reflects slowed AV nodal conduction. The sinoatrial node is the pacemaker that sets the heart rate; its own firing is not visible on the surface ECG and does not set the PR length. The bundle branches and Purkinje fibres conduct within the ventricles; block in a bundle branch widens the QRS complex instead, and slowed conduction below the AV node is a much less common cause of a long PR interval.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 19 'The Cardiovascular System: The Heart', section 19.2 'Cardiac Muscle and Electrical Activity'",
+      "verified": true,
+      "verification_note": "Key checked: first-degree AV block (PR > 0.20 s) usually reflects AV-nodal delay (standard ECG physiology; OpenStax A&P 2e section 19.2). Changed: last sentence of the explanation, which implied that delay below the AV node never lengthens the PR interval; it now says bundle-branch block widens the QRS and infranodal delay is a less common cause."
+    },
+    {
+      "id": "NUR-ANP-003",
+      "topic": "Cardiovascular system: apical pulse",
+      "difficulty": "easy",
+      "question": "Where should the nurse place the stethoscope to count the apical pulse of a healthy adult?",
+      "options": {
+        "A": "Left fifth intercostal space in the midclavicular line",
+        "B": "Right second intercostal space at the sternal border",
+        "C": "Left second intercostal space at the sternal border",
+        "D": "Left fourth intercostal space in the anterior axillary line"
+      },
+      "answer": "A",
+      "explanation": "The apex of the heart, and with it the apical pulse (point of maximal impulse), normally lies at the left fifth intercostal space in the midclavicular line, where the pulse is counted for one full minute. The right second intercostal space at the sternal border is the aortic area and the left second intercostal space at the sternal border is the pulmonic area; both are used to listen to valve sounds, not to count the apical pulse. An apex beat as far out as the anterior axillary line suggests a displaced apex, as in an enlarged left ventricle.",
+      "reference": "Open RN, Nursing Skills 2e (CC BY 4.0), Chapter 9 'Cardiovascular Assessment'",
+      "verified": true,
+      "verification_note": "Key checked: apical pulse at the left 5th intercostal space, midclavicular line; aortic and pulmonic areas correctly described. Open RN Nursing Skills chapter 9 'Cardiovascular Assessment' confirmed in the book's table of contents."
+    },
+    {
+      "id": "NUR-ANP-004",
+      "topic": "Cardiovascular system: cardiac output",
+      "difficulty": "medium",
+      "question": "A patient's left ventricle has an end-diastolic volume of 120 mL and an end-systolic volume of 50 mL, and the heart rate is 80 beats per minute. What is the cardiac output?",
+      "options": {
+        "A": "9.6 L/min",
+        "B": "4.0 L/min",
+        "C": "5.6 L/min",
+        "D": "13.6 L/min"
+      },
+      "answer": "C",
+      "explanation": "Stroke volume is end-diastolic volume minus end-systolic volume (120 − 50 = 70 mL), and cardiac output is stroke volume multiplied by heart rate (70 mL × 80 = 5600 mL/min, or 5.6 L/min). The value of 9.6 L/min wrongly uses the end-diastolic volume, as if the ventricle emptied completely with each beat, and 4.0 L/min uses the end-systolic volume, which is the blood left behind after ejection. The value of 13.6 L/min adds the two volumes together, which has no physiological meaning.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 19 'The Cardiovascular System: The Heart', section 19.4 'Cardiac Physiology'",
+      "verified": true,
+      "verification_note": "Recomputed: stroke volume 120 − 50 = 70 mL; cardiac output 70 mL × 80 = 5.6 L/min; distractors 9.6, 4.0 and 13.6 L/min match the errors the explanation names. Reference (OpenStax A&P 2e section 19.4) exists."
+    },
+    {
+      "id": "NUR-ANP-005",
+      "topic": "Cardiovascular system: baroreceptor reflex",
+      "difficulty": "medium",
+      "question": "When a patient stands up after lying in bed, the baroreceptor reflex normally prevents a large fall in blood pressure. Where are the main arterial baroreceptors located?",
+      "options": {
+        "A": "In the carotid bodies and the aortic bodies",
+        "B": "In the cardiovascular centre of the medulla oblongata",
+        "C": "In the carotid sinuses and the aortic arch",
+        "D": "In the juxtaglomerular cells of the kidneys"
+      },
+      "answer": "C",
+      "explanation": "Stretch-sensitive baroreceptors in the carotid sinuses and the aortic arch detect the drop in pressure on standing and signal the medulla to raise the heart rate and constrict blood vessels within seconds; when this reflex is sluggish, as in many older adults, orthostatic hypotension follows, so the nurse teaches patients to rise slowly. The carotid and aortic bodies are chemoreceptors that respond mainly to oxygen, carbon dioxide and pH. The medulla integrates the reflex but is not the sensor, and the juxtaglomerular cells release renin, a slower hormonal response to low kidney perfusion.",
+      "reference": "Guyton and Hall Textbook of Medical Physiology, chapter 'Nervous Regulation of the Circulation and Rapid Control of Arterial Pressure'; OpenStax, Anatomy and Physiology 2e (CC BY 4.0), section 20.4 'Homeostatic Regulation of the Vascular System'",
+      "verified": true,
+      "verification_note": "Writer's flag checked: the arterial baroreceptors are in the carotid sinuses and aortic arch; the carotid and aortic bodies are chemoreceptors (Guyton and Hall chapter 'Nervous Regulation of the Circulation and Rapid Control of Arterial Pressure'; OpenStax A&P 2e section 20.4). Key and explanation correct as written."
+    },
+    {
+      "id": "NUR-ANP-006",
+      "topic": "Respiratory system: muscles of breathing",
+      "difficulty": "easy",
+      "question": "A nurse is observing a resting patient's breathing. Which muscle does most of the work of quiet, normal inspiration?",
+      "options": {
+        "A": "Diaphragm",
+        "B": "Sternocleidomastoid",
+        "C": "Internal intercostal muscles",
+        "D": "Rectus abdominis"
+      },
+      "answer": "A",
+      "explanation": "Contraction of the dome-shaped diaphragm, helped by the external intercostal muscles, enlarges the chest cavity and draws air in during quiet breathing, while quiet expiration is passive. The sternocleidomastoid is an accessory muscle of inspiration, and its visible use at rest is a sign of respiratory distress that the nurse should report. The internal intercostals and abdominal muscles such as the rectus abdominis act in forced expiration, for example during coughing.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 22 'The Respiratory System', section 22.3 'The Process of Breathing'",
+      "verified": true,
+      "verification_note": "Key checked: diaphragm (with external intercostals) does quiet inspiration; internal intercostals and abdominal muscles act in forced expiration; OpenStax A&P 2e section 22.3 states these points."
+    },
+    {
+      "id": "NUR-ANP-007",
+      "topic": "Respiratory system: surfactant",
+      "difficulty": "medium",
+      "question": "A baby born at 28 weeks of gestation develops grunting, nasal flaring and chest retractions within hours of birth. Immaturity of which cells, which produce pulmonary surfactant, is the main cause?",
+      "options": {
+        "A": "Type I alveolar cells",
+        "B": "Alveolar macrophages",
+        "C": "Goblet cells of the bronchi",
+        "D": "Type II alveolar cells"
+      },
+      "answer": "D",
+      "explanation": "Type II alveolar cells secrete surfactant, which lowers surface tension so that the alveoli do not collapse at the end of expiration; very preterm babies make too little, which causes respiratory distress syndrome. Type I alveolar cells are thin squamous cells that form most of the alveolar wall for gas exchange and do not make surfactant. Alveolar macrophages remove dust and microbes, and goblet cells secrete mucus in the airways, so neither explains surfactant deficiency.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 22 'The Respiratory System', section 22.1 'Organs and Structures of the Respiratory System'",
+      "verified": true,
+      "verification_note": "Key checked: type II alveolar cells secrete surfactant; deficiency causes respiratory distress syndrome in preterm babies (standard physiology; OpenStax A&P 2e section 22.1)."
+    },
+    {
+      "id": "NUR-ANP-008",
+      "topic": "Respiratory system: oxygen–haemoglobin dissociation",
+      "difficulty": "medium",
+      "question": "In exercising muscle, haemoglobin releases oxygen more readily than it does in the lungs. Which change causes this rightward shift of the oxygen–haemoglobin dissociation curve?",
+      "options": {
+        "A": "A fall in local tissue temperature",
+        "B": "A rise in carbon dioxide and hydrogen ion concentration",
+        "C": "A fall in red-cell 2,3-bisphosphoglycerate (2,3-BPG)",
+        "D": "Binding of carbon monoxide to haemoglobin"
+      },
+      "answer": "B",
+      "explanation": "Active muscle produces carbon dioxide and acid, and the lower pH reduces haemoglobin's affinity for oxygen (the Bohr effect), shifting the curve to the right so that more oxygen is unloaded where it is needed. A higher temperature and more 2,3-BPG also shift the curve to the right, so a fall in either does the opposite and holds oxygen on haemoglobin. Carbon monoxide shifts the curve to the left and also occupies the oxygen-binding sites, which is why carbon monoxide poisoning starves the tissues of oxygen.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 22 'The Respiratory System', section 22.5 'Transport of Gases'",
+      "verified": true,
+      "verification_note": "Key checked: raised CO2 and H+ (Bohr effect), higher temperature and more 2,3-BPG shift the curve right; carbon monoxide shifts it left. OpenStax A&P 2e section 22.5 exists."
+    },
+    {
+      "id": "NUR-ANP-009",
+      "topic": "Respiratory system: alveolar ventilation",
+      "difficulty": "hard",
+      "question": "A patient after abdominal surgery is breathing rapidly and shallowly at 30 breaths per minute with a tidal volume of 250 mL. Taking the anatomical dead space as 150 mL, what is the alveolar ventilation?",
+      "options": {
+        "A": "3.0 L/min",
+        "B": "7.5 L/min",
+        "C": "4.5 L/min",
+        "D": "12.0 L/min"
+      },
+      "answer": "A",
+      "explanation": "Alveolar ventilation is (tidal volume − dead space) × respiratory rate, which here is (250 − 150) × 30 = 3000 mL/min, or 3.0 L/min. The value of 7.5 L/min is the total minute ventilation (250 × 30), which includes air that never reaches the alveoli, and 4.5 L/min is the dead-space ventilation alone (150 × 30). The value of 12.0 L/min wrongly adds the dead space to the tidal volume. This is why rapid, shallow breathing ventilates the alveoli poorly even when minute ventilation looks adequate, and why nurses encourage deep breathing after surgery.",
+      "reference": "Guyton and Hall Textbook of Medical Physiology, chapter 'Pulmonary Ventilation'; OpenStax, Anatomy and Physiology 2e (CC BY 4.0), section 22.3 'The Process of Breathing' (anatomical dead space)",
+      "verified": true,
+      "verification_note": "Recomputed: (250 − 150) × 30 = 3.0 L/min; 7.5, 4.5 and 12.0 L/min match the named errors. OpenStax A&P 2e section 22.3 defines anatomical dead space; the Guyton and Hall chapter title is real."
+    },
+    {
+      "id": "NUR-ANP-010",
+      "topic": "Renal system: urine output monitoring",
+      "difficulty": "easy",
+      "question": "A nurse is monitoring the hourly urine output of a 60 kg adult after major surgery. Using the threshold of 0.5 mL/kg per hour, what is the lowest acceptable hourly urine output?",
+      "options": {
+        "A": "10 mL per hour",
+        "B": "60 mL per hour",
+        "C": "120 mL per hour",
+        "D": "30 mL per hour"
+      },
+      "answer": "D",
+      "explanation": "The minimum is 0.5 mL × 60 kg = 30 mL per hour; an output below this for 6 hours meets the KDIGO urine-output criterion for acute kidney injury and should be reported promptly. An output of 10 mL per hour is well below the threshold, so it is not acceptable. Outputs of 60 and 120 mL per hour are above the minimum (they correspond to 1 and 2 mL/kg per hour), so neither is the lowest acceptable value.",
+      "reference": "KDIGO Clinical Practice Guideline for Acute Kidney Injury (Kidney International Supplements, 2012), Section 2: AKI Definition",
+      "verified": true,
+      "verification_note": "Recomputed: 0.5 mL/kg/h × 60 kg = 30 mL/h. Urine-output criterion (< 0.5 mL/kg/h for 6 h) checked against KDIGO 2012 AKI guideline, Section 2."
+    },
+    {
+      "id": "NUR-ANP-011",
+      "topic": "Renal system: antidiuretic hormone",
+      "difficulty": "hard",
+      "question": "Two days after a severe head injury, a patient passes about 6 litres of urine a day with a specific gravity of 1.002. The serum sodium is 152 mmol/L and the blood glucose is normal. Which mechanism best explains these findings?",
+      "options": {
+        "A": "Excess antidiuretic hormone (ADH), causing water retention",
+        "B": "Lack of ADH, so the collecting ducts stay impermeable to water",
+        "C": "Osmotic diuresis caused by glucose in the tubular fluid",
+        "D": "Renal salt wasting driven by natriuretic peptides"
+      },
+      "answer": "B",
+      "explanation": "Without ADH (central diabetes insipidus, which can follow head injury), the collecting ducts stay impermeable to water, so large volumes of very dilute urine are lost and the serum sodium rises; the nurse monitors intake, output, urine specific gravity and sodium closely. Excess ADH (SIADH) does the opposite, producing concentrated urine and a low serum sodium. Glucose-driven osmotic diuresis is excluded by the normal blood glucose and would give urine of high specific gravity, and natriuretic-peptide salt wasting (cerebral salt wasting) lowers rather than raises the serum sodium.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 17 'The Endocrine System', section 17.3 'The Pituitary Gland and Hypothalamus'; Chapter 25 'The Urinary System'",
+      "verified": true,
+      "verification_note": "Key checked: large-volume dilute urine (SG 1.002) with Na 152 after head injury = central diabetes insipidus (lack of ADH); SIADH, glucose osmotic diuresis and cerebral salt wasting correctly excluded. OpenStax A&P 2e section 17.3 exists."
+    },
+    {
+      "id": "NUR-ANP-012",
+      "topic": "Renal system: tubular reabsorption of glucose",
+      "difficulty": "hard",
+      "question": "A patient with poorly controlled diabetes has a blood glucose of 300 mg/dL, and a urine dipstick shows glucose. Which explanation is correct?",
+      "options": {
+        "A": "Glucose is actively secreted into the tubules when blood levels are high",
+        "B": "Insulin deficiency switches off glucose reabsorption in the kidney tubules",
+        "C": "The filtered glucose load exceeds the transport maximum of the proximal tubule carriers",
+        "D": "High blood glucose damages the glomerulus, letting glucose leak into the filtrate"
+      },
+      "answer": "C",
+      "explanation": "Glucose is freely filtered and normally reabsorbed completely in the proximal convoluted tubule by sodium-linked carriers, but these carriers have a transport maximum; above a blood level of roughly 180 mg/dL the filtered load exceeds it and glucose spills into the urine. Glucose is not secreted into the tubules, and its reabsorption by these carriers does not depend on insulin. Glucose also passes freely through a healthy glomerulus, so glomerular damage is not needed to explain glycosuria.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 25 'The Urinary System', section 25.6 'Tubular Reabsorption'",
+      "verified": true,
+      "verification_note": "Key checked: glycosuria when the filtered load exceeds the proximal-tubule transport maximum (renal threshold about 180 mg/dL); SGLT reabsorption is insulin-independent and glucose is not secreted. OpenStax A&P 2e section 25.6 'Tubular Reabsorption' exists."
+    },
+    {
+      "id": "NUR-ANP-013",
+      "topic": "Digestive system: gastric secretions",
+      "difficulty": "easy",
+      "question": "After a total gastrectomy, a patient is told that vitamin B12 injections will be needed for life. Loss of which gastric secretion makes this necessary?",
+      "options": {
+        "A": "Pepsinogen",
+        "B": "Gastrin",
+        "C": "Mucus",
+        "D": "Intrinsic factor"
+      },
+      "answer": "D",
+      "explanation": "Parietal cells of the stomach secrete intrinsic factor, which binds vitamin B12 so that it can be absorbed in the terminal ileum; without the stomach, oral B12 is poorly absorbed and deficiency (megaloblastic anaemia, neuropathy) follows unless B12 is given by injection. Pepsinogen is the inactive precursor of the protein-digesting enzyme pepsin, and gastrin is a hormone that stimulates acid secretion. Mucus protects the stomach lining, and none of these three is needed for B12 absorption.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 23 'The Digestive System', section 23.4 'The Stomach'",
+      "verified": true,
+      "verification_note": "Key checked: parietal-cell intrinsic factor is needed for B12 absorption in the terminal ileum; distractor roles correct (OpenStax A&P 2e section 23.4)."
+    },
+    {
+      "id": "NUR-ANP-014",
+      "topic": "Digestive system: gallbladder and cholecystokinin",
+      "difficulty": "easy",
+      "question": "A patient with gallstones reports pain about an hour after eating fried food. Which hormone, released from the duodenum when fat enters it, makes the gallbladder contract?",
+      "options": {
+        "A": "Cholecystokinin",
+        "B": "Secretin",
+        "C": "Gastrin",
+        "D": "Somatostatin"
+      },
+      "answer": "A",
+      "explanation": "Fat and protein in the duodenum trigger the release of cholecystokinin (CCK), which contracts the gallbladder, relaxes the sphincter of Oddi and stimulates pancreatic enzyme secretion; contraction against a stone causes the pain, which is why a low-fat diet is advised. Secretin is released mainly in response to acid and stimulates bicarbonate-rich pancreatic juice. Gastrin from the stomach stimulates acid secretion, and somatostatin inhibits gut secretions rather than contracting the gallbladder.",
+      "reference": "Guyton and Hall Textbook of Medical Physiology, chapter 'Secretory Functions of the Alimentary Tract'; OpenStax, Anatomy and Physiology 2e (CC BY 4.0), section 23.6 'Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder'",
+      "verified": true,
+      "verification_note": "Key checked: duodenal cholecystokinin contracts the gallbladder and relaxes the sphincter of Oddi; secretin, gastrin and somatostatin roles correct. Guyton and Hall chapter title and OpenStax A&P 2e section 23.6 are real."
+    },
+    {
+      "id": "NUR-ANP-015",
+      "topic": "Digestive system: liver and plasma proteins",
+      "difficulty": "medium",
+      "question": "A patient with cirrhosis of the liver has ascites and pitting oedema of the ankles. Reduced liver synthesis of which plasma protein lowers plasma oncotic pressure and contributes to this fluid shift?",
+      "options": {
+        "A": "Prothrombin",
+        "B": "Albumin",
+        "C": "Immunoglobulin G",
+        "D": "Fibrinogen"
+      },
+      "answer": "B",
+      "explanation": "Albumin is made by the liver, is the most abundant plasma protein and provides most of the plasma's oncotic (colloid osmotic) pressure, which holds fluid inside the capillaries; when its level falls, fluid moves into the tissues and the peritoneal cavity. Prothrombin and fibrinogen are liver-made clotting factors whose deficiency causes bleeding, and they contribute little to oncotic pressure. Immunoglobulin G is made by plasma cells, not by the liver, and is often raised rather than reduced in cirrhosis.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 18 'The Cardiovascular System: Blood', section 18.1 'An Overview of Blood'; Chapter 20, section 20.3 'Capillary Exchange'",
+      "verified": true,
+      "verification_note": "Key checked: albumin supplies most of the plasma oncotic pressure; immunoglobulins come from plasma cells and are often raised in cirrhosis. OpenStax A&P 2e sections 18.1 and 20.3 exist."
+    },
+    {
+      "id": "NUR-ANP-016",
+      "topic": "Digestive system: bilirubin and jaundice",
+      "difficulty": "hard",
+      "question": "A patient has yellow sclerae, itching, dark tea-coloured urine and pale clay-coloured stools. Which statement best explains this combination of findings?",
+      "options": {
+        "A": "Increased red-cell breakdown has raised the unconjugated bilirubin",
+        "B": "The liver cells cannot take up unconjugated bilirubin from the blood",
+        "C": "Conjugated bilirubin cannot reach the gut, so it spills into the urine",
+        "D": "The intestine is converting bilirubin into an excess of stercobilin"
+      },
+      "answer": "C",
+      "explanation": "When bile flow is blocked (obstructive jaundice), water-soluble conjugated bilirubin backs up into the blood and is filtered into the urine, darkening it, while little bilirubin reaches the gut to form stercobilin, so the stools turn pale; retained bile salts cause the itching. In haemolysis or reduced liver uptake, the excess bilirubin is unconjugated, which is bound to albumin and is not filtered by the kidneys, so bilirubin does not appear in the urine and the stools are not pale. Stercobilin is the pigment that colours stools brown, so pale stools mean less of it, not more.",
+      "reference": "StatPearls (NCBI Bookshelf), 'Physiology, Bilirubin'; OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 18 'The Cardiovascular System: Blood', section 18.3 'Erythrocytes'",
+      "verified": true,
+      "verification_note": "Key checked: dark urine, pale stools and itching = obstructive (conjugated) hyperbilirubinaemia; unconjugated bilirubin is albumin-bound and not filtered. OpenStax A&P 2e section 18.3 covers bilirubin and stercobilin; StatPearls 'Physiology, Bilirubin' exists."
+    },
+    {
+      "id": "NUR-ANP-017",
+      "topic": "Nervous system: cranial nerves",
+      "difficulty": "easy",
+      "question": "During a neurological assessment, the nurse asks the patient to shrug both shoulders against the nurse's hands. Which cranial nerve is being tested?",
+      "options": {
+        "A": "Accessory nerve (XI)",
+        "B": "Hypoglossal nerve (XII)",
+        "C": "Facial nerve (VII)",
+        "D": "Trigeminal nerve (V)"
+      },
+      "answer": "A",
+      "explanation": "The accessory nerve supplies the trapezius and sternocleidomastoid muscles, so shrugging the shoulders and turning the head against resistance test cranial nerve XI. The hypoglossal nerve moves the tongue and is tested by asking the patient to stick the tongue out. The facial nerve controls facial expression, and the trigeminal nerve carries facial sensation and supplies the muscles of chewing.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 16 'The Neurological Exam', section 16.3 'The Cranial Nerve Exam'",
+      "verified": true,
+      "verification_note": "Key checked: the accessory nerve (XI) supplies trapezius and sternocleidomastoid; distractor nerve functions correct. OpenStax A&P 2e section 16.3 exists."
+    },
+    {
+      "id": "NUR-ANP-018",
+      "topic": "Nervous system: plantar reflex",
+      "difficulty": "medium",
+      "question": "When the nurse firmly strokes the sole of an adult patient's foot, the big toe extends upward and the other toes fan out. Damage to which pathway does this sign indicate?",
+      "options": {
+        "A": "Dorsal column (posterior column) pathway",
+        "B": "Spinothalamic tract",
+        "C": "Corticospinal (pyramidal) tract",
+        "D": "Peripheral motor nerves to the foot"
+      },
+      "answer": "C",
+      "explanation": "An extensor plantar response (positive Babinski sign) in an adult indicates an upper motor neuron lesion of the corticospinal tract, as after a stroke or spinal cord injury; in infants it can be normal because the tract is not yet fully myelinated. The dorsal columns carry fine touch, vibration and position sense, and the spinothalamic tract carries pain and temperature, so damage to either does not reverse this motor reflex. A lesion of the peripheral (lower motor neuron) nerves weakens or abolishes the reflex rather than making the big toe extend.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 16 'The Neurological Exam', section 16.4 'The Sensory and Motor Exams'",
+      "verified": true,
+      "verification_note": "Key checked: an extensor plantar response in an adult indicates a corticospinal (upper motor neuron) lesion and is expected in infants; OpenStax A&P 2e section 16.4 states this."
+    },
+    {
+      "id": "NUR-ANP-019",
+      "topic": "Nervous system: spinal cord and lumbar puncture",
+      "difficulty": "medium",
+      "question": "A nurse is positioning an adult for a lumbar puncture. Why is the needle normally inserted at the L3–L4 or L4–L5 interspace?",
+      "options": {
+        "A": "The subarachnoid space ends at about the L2 level",
+        "B": "Cerebrospinal fluid is produced in the lumbar region",
+        "C": "There is no epidural space at this level, so the dura is reached easily",
+        "D": "The spinal cord usually ends at about L1–L2, so the needle passes below it"
+      },
+      "answer": "D",
+      "explanation": "In adults the spinal cord ends at about the L1–L2 level, while the subarachnoid space and its cerebrospinal fluid continue down to the sacrum, so a needle placed lower meets only floating nerve roots (the cauda equina) and is unlikely to injure the cord. The subarachnoid space does not end at L2, so option A is false. Cerebrospinal fluid is made mainly by the choroid plexuses in the brain's ventricles, and the epidural space runs the whole length of the vertebral canal, so options B and C are also false; flexing the patient's back widens the spaces between the vertebrae for the needle.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 13 'Anatomy of the Nervous System', section 13.3 'Circulation and the Central Nervous System'",
+      "verified": true,
+      "verification_note": "Key checked: the adult cord ends at about L1–L2 while the subarachnoid space continues to the sacrum, and the epidural space runs the length of the canal; OpenStax A&P 2e section 13.3 describes lumbar puncture below the end of the cord."
+    },
+    {
+      "id": "NUR-ANP-020",
+      "topic": "Nervous system: vagal reflex during suctioning",
+      "difficulty": "medium",
+      "question": "During tracheal suctioning, a patient's heart rate falls suddenly from 88 to 48 beats per minute. Stimulation of which nerve most likely caused this?",
+      "options": {
+        "A": "Phrenic nerve",
+        "B": "Vagus nerve",
+        "C": "Hypoglossal nerve",
+        "D": "Cardiac sympathetic nerves"
+      },
+      "answer": "B",
+      "explanation": "The suction catheter stimulates vagal receptors in the airway, and vagal (parasympathetic) fibres to the sinoatrial and atrioventricular nodes slow the heart, so the nurse stops suctioning, oxygenates the patient and keeps each pass short. The phrenic nerve supplies the diaphragm and the hypoglossal nerve moves the tongue; neither controls the heart rate. Cardiac sympathetic nerves speed the heart up, so their stimulation would cause tachycardia, not bradycardia.",
+      "reference": "Open RN, Nursing Skills 2e (CC BY 4.0), Chapter 22 'Tracheostomy Care & Suctioning'; OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 15 'The Autonomic Nervous System'",
+      "verified": true,
+      "verification_note": "Key checked: vagal stimulation during suctioning causes bradycardia; distractor nerves correct. Open RN Nursing Skills chapter 22 'Tracheostomy Care & Suctioning' confirmed in the table of contents; OpenStax A&P 2e chapter 15 exists."
+    },
+    {
+      "id": "NUR-ANP-021",
+      "topic": "Endocrine system: oxytocin and breastfeeding",
+      "difficulty": "easy",
+      "question": "A breastfeeding mother notices uterine cramps each time her baby suckles. Which hormone released from the posterior pituitary causes both these cramps and the milk let-down?",
+      "options": {
+        "A": "Prolactin",
+        "B": "Progesterone",
+        "C": "Oxytocin",
+        "D": "Oestrogen"
+      },
+      "answer": "C",
+      "explanation": "Suckling triggers the reflex release of oxytocin, which is made in the hypothalamus and released from the posterior pituitary; it contracts the cells around the milk-producing alveoli (milk ejection) and the uterine muscle, and these after-pains help the uterus to involute and limit postpartum bleeding. Prolactin, from the anterior pituitary, stimulates milk production but neither ejects milk nor contracts the uterus. Oestrogen and progesterone fall sharply after delivery of the placenta and do not cause the let-down reflex.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 17 'The Endocrine System', section 17.3 'The Pituitary Gland and Hypothalamus'; Chapter 28, section 28.6 'Lactation'",
+      "verified": true,
+      "verification_note": "Key checked: oxytocin from the posterior pituitary causes milk ejection and uterine after-pains; prolactin, oestrogen and progesterone roles correct. OpenStax A&P 2e sections 17.3 and 28.6 exist."
+    },
+    {
+      "id": "NUR-ANP-022",
+      "topic": "Endocrine system: thyroid feedback",
+      "difficulty": "medium",
+      "question": "A woman's thyroid function tests show a raised thyroid-stimulating hormone (TSH) and a low free thyroxine (T4). Where is the problem most likely to be?",
+      "options": {
+        "A": "Anterior pituitary gland",
+        "B": "Thyroid gland",
+        "C": "Hypothalamus",
+        "D": "Adrenal cortex"
+      },
+      "answer": "B",
+      "explanation": "When the thyroid gland itself fails (primary hypothyroidism), the low thyroid hormone level removes negative feedback, so the anterior pituitary secretes more TSH; a high TSH with a low T4 therefore points to the thyroid. If the pituitary or the hypothalamus were at fault, TSH would be low or inappropriately normal despite the low T4. The adrenal cortex does not regulate TSH or thyroxine.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 17 'The Endocrine System', section 17.4 'The Thyroid Gland'",
+      "verified": true,
+      "verification_note": "Key checked: raised TSH with low free T4 = primary hypothyroidism (thyroid gland); central causes give low or inappropriately normal TSH. OpenStax A&P 2e section 17.4 exists."
+    },
+    {
+      "id": "NUR-ANP-023",
+      "topic": "Endocrine system: parathyroid hormone and calcium",
+      "difficulty": "medium",
+      "question": "On the day after a total thyroidectomy, a patient reports tingling around the mouth and in the fingertips, and the nurse finds a positive Chvostek sign. Deficiency of which hormone most likely explains this?",
+      "options": {
+        "A": "Parathyroid hormone",
+        "B": "Calcitonin",
+        "C": "Thyroxine",
+        "D": "Aldosterone"
+      },
+      "answer": "A",
+      "explanation": "The parathyroid glands lie behind the thyroid and can be removed or bruised during thyroidectomy; the resulting fall in parathyroid hormone lowers blood calcium, which makes nerves and muscles over-excitable (tingling, Chvostek and Trousseau signs, tetany), so the nurse reports it at once and keeps intravenous calcium available as ordered. Calcitonin lowers blood calcium, so losing it would not cause hypocalcaemia. Thyroxine falls only slowly after surgery and does not cause tingling or tetany, and aldosterone is an adrenal hormone that regulates sodium and potassium.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 17 'The Endocrine System', section 17.5 'The Parathyroid Glands'",
+      "verified": true,
+      "verification_note": "Key checked: hypocalcaemia (perioral tingling, Chvostek sign) after thyroidectomy from parathyroid removal or injury; calcitonin lowers calcium. OpenStax A&P 2e section 17.5 exists.",
+      "duplicate_of": "NUR-MSN-031"
+    },
+    {
+      "id": "NUR-ANP-024",
+      "topic": "Endocrine system: adrenal cortex",
+      "difficulty": "hard",
+      "question": "A patient with primary adrenal insufficiency (Addison disease) has a serum sodium of 126 mmol/L and a potassium of 6.0 mmol/L. Lack of which hormone chiefly accounts for the high potassium?",
+      "options": {
+        "A": "Cortisol",
+        "B": "Parathyroid hormone",
+        "C": "Antidiuretic hormone",
+        "D": "Aldosterone"
+      },
+      "answer": "D",
+      "explanation": "Aldosterone from the adrenal cortex makes the distal nephron reabsorb sodium and excrete potassium, so its lack in Addison disease leads to potassium retention, sodium loss and a low blood volume. Cortisol is also deficient and contributes to hypoglycaemia, hypotension and a low sodium, but its mineralocorticoid effect is weak, so it is not the chief cause of the hyperkalaemia. Parathyroid hormone controls calcium and phosphate rather than potassium, and antidiuretic hormone is not deficient in this condition and does not regulate potassium excretion.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 17 'The Endocrine System', section 17.6 'The Adrenal Glands'; Chapter 26, section 26.3 'Electrolyte Balance'",
+      "verified": true,
+      "verification_note": "Key checked: aldosterone deficiency is the chief cause of hyperkalaemia in Addison disease; cortisol's mineralocorticoid effect is weak. OpenStax A&P 2e sections 17.6 and 26.3 exist."
+    },
+    {
+      "id": "NUR-ANP-025",
+      "topic": "Musculoskeletal system: bone cells",
+      "difficulty": "easy",
+      "question": "Prolonged bed rest increases bone loss and the amount of calcium in the urine. Which bone cells break down bone matrix and release its calcium into the blood?",
+      "options": {
+        "A": "Osteoblasts",
+        "B": "Osteocytes",
+        "C": "Chondrocytes",
+        "D": "Osteoclasts"
+      },
+      "answer": "D",
+      "explanation": "Osteoclasts are large cells that resorb bone, dissolving the mineral matrix and releasing its calcium; without weight-bearing, resorption outpaces formation, which is one reason nurses encourage early mobilisation. Osteoblasts build new bone matrix, and osteocytes are mature bone cells that maintain the matrix. Chondrocytes are cartilage cells, not bone cells.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 6 'Bone Tissue and the Skeletal System', section 6.3 'Bone Structure'",
+      "verified": true,
+      "verification_note": "Key checked: osteoclasts resorb bone and release calcium; immobilisation increases resorption and urinary calcium. OpenStax A&P 2e section 6.3 'Bone Structure' covers the bone cells."
+    },
+    {
+      "id": "NUR-ANP-026",
+      "topic": "Musculoskeletal system: intramuscular injection sites",
+      "difficulty": "medium",
+      "question": "For a ventrogluteal intramuscular injection, the nurse places the heel of the hand over the greater trochanter, points the index finger towards the anterior superior iliac spine and spreads the middle finger along the iliac crest. Into which muscle is the injection given?",
+      "options": {
+        "A": "Gluteus maximus",
+        "B": "Vastus lateralis",
+        "C": "Gluteus medius",
+        "D": "Rectus femoris"
+      },
+      "answer": "C",
+      "explanation": "The V formed between the index and middle fingers lies over the gluteus medius (with the gluteus minimus beneath it), a thick muscle away from the sciatic nerve and major blood vessels, which is why the ventrogluteal site is recommended for adults. The gluteus maximus is the dorsogluteal site, which lies close to the sciatic nerve. The vastus lateralis and rectus femoris are thigh muscles located using landmarks on the femur, not the iliac crest and iliac spine.",
+      "reference": "Open RN, Nursing Skills 2e (CC BY 4.0), Chapter 18 'Administration of Parenteral Medications'",
+      "verified": true,
+      "verification_note": "Key checked: the described ventrogluteal landmarks (heel on greater trochanter, index finger to the anterior superior iliac spine, middle finger to the iliac crest) place the injection in gluteus medius. Open RN Nursing Skills chapter 18 'Administration of Parenteral Medications' confirmed in the table of contents."
+    },
+    {
+      "id": "NUR-ANP-027",
+      "topic": "Musculoskeletal system: muscle contraction",
+      "difficulty": "medium",
+      "question": "In skeletal muscle, calcium released from the sarcoplasmic reticulum starts contraction by binding to which protein?",
+      "options": {
+        "A": "Myosin",
+        "B": "Troponin",
+        "C": "Actin",
+        "D": "Tropomyosin"
+      },
+      "answer": "B",
+      "explanation": "Calcium binds to troponin, which changes shape and pulls tropomyosin away from the myosin-binding sites on actin, so the myosin heads can attach and form cross-bridges. Tropomyosin is the strand that blocks these sites at rest; it moves because of troponin and does not bind calcium itself. Myosin heads bind actin and split ATP, and actin is the thin filament that carries the binding sites, but neither is the calcium sensor in skeletal muscle.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 10 'Muscle Tissue', section 10.3 'Muscle Fiber Contraction and Relaxation'",
+      "verified": true,
+      "verification_note": "Key checked: calcium binds troponin, which shifts tropomyosin off the myosin-binding sites on actin (OpenStax A&P 2e section 10.3)."
+    },
+    {
+      "id": "NUR-ANP-028",
+      "topic": "Reproductive system: menstrual cycle",
+      "difficulty": "medium",
+      "question": "A woman with regular 32-day menstrual cycles asks when she is most likely to ovulate. Counting the first day of bleeding as day 1, which is the best estimate?",
+      "options": {
+        "A": "Day 18",
+        "B": "Day 14",
+        "C": "Day 11",
+        "D": "Day 25"
+      },
+      "answer": "A",
+      "explanation": "The length of a cycle varies mainly because the follicular phase before ovulation varies, while the luteal phase after it, which depends on the lifespan of the corpus luteum, is much more constant and is classically taken as about 14 days; ovulation is therefore estimated as cycle length minus 14, which is day 18 for a 32-day cycle. Day 14 fits only a 28-day cycle. Day 11 would mean a shorter follicular phase than in a 28-day cycle even though this cycle is longer, and day 25 would leave only about a week for the luteal phase, which is too short for a normal cycle. Because the luteal phase also varies somewhat, the result is an estimate rather than an exact day.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 27 'The Reproductive System', section 27.2 'Anatomy and Physiology of the Ovarian Reproductive System'; StatPearls (NCBI Bookshelf), 'Physiology, Menstrual Cycle'",
+      "verified": true,
+      "verification_note": "Writer's flag checked: cycle-length variation comes mainly from the follicular phase and the luteal phase is more constant (OpenStax A&P 2e 27.2: ovulation on day 14 of a 28-day cycle, corpus luteum about 10–12 days), so cycle length minus 14 = day 18 is the only defensible option. Changed: explanation now calls the 14-day luteal phase the classical estimate and notes that it varies (a 2024 Human Reproduction cohort study found it less fixed than assumed); StatPearls 'Physiology, Menstrual Cycle' added to the reference. Key unchanged."
+    },
+    {
+      "id": "NUR-ANP-029",
+      "topic": "Reproductive system: testis",
+      "difficulty": "easy",
+      "question": "Which cells in the testis secrete testosterone in response to luteinising hormone (LH)?",
+      "options": {
+        "A": "Sertoli cells",
+        "B": "Interstitial (Leydig) cells",
+        "C": "Spermatogonia",
+        "D": "Epithelial cells of the epididymis"
+      },
+      "answer": "B",
+      "explanation": "Leydig cells lie between the seminiferous tubules and produce testosterone when stimulated by LH from the anterior pituitary. Sertoli cells line the tubules, respond to FSH and support developing sperm, and spermatogonia are the stem cells that divide to form sperm. The epididymis stores and matures sperm and does not secrete testosterone.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 27 'The Reproductive System', section 27.1 'Anatomy and Physiology of the Testicular Reproductive System'",
+      "verified": true,
+      "verification_note": "Key checked: Leydig (interstitial) cells make testosterone under LH; Sertoli cells respond to FSH. OpenStax A&P 2e section 27.1 title and content confirmed."
+    },
+    {
+      "id": "NUR-ANP-030",
+      "topic": "Blood: ABO groups and plasma",
+      "difficulty": "medium",
+      "question": "Fresh frozen plasma is needed urgently for a bleeding patient whose blood group is not yet known. Plasma of which ABO group is compatible with every recipient because it contains neither anti-A nor anti-B antibodies?",
+      "options": {
+        "A": "Group O",
+        "B": "Group A",
+        "C": "Group B",
+        "D": "Group AB"
+      },
+      "answer": "D",
+      "explanation": "People of group AB carry both A and B antigens on their red cells and therefore make neither anti-A nor anti-B, so their plasma will not attack any recipient's red cells; AB is the universal plasma donor. Group O plasma contains both anti-A and anti-B, because group O is the universal donor of red cells, not of plasma. Group A plasma contains anti-B and group B plasma contains anti-A, so each could damage the red cells of some recipients.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 18 'The Cardiovascular System: Blood', section 18.6 'Blood Typing'",
+      "verified": true,
+      "verification_note": "Key checked: group AB plasma contains neither anti-A nor anti-B (universal plasma donor); group O is the universal red-cell donor. OpenStax A&P 2e section 18.6 exists."
+    },
+    {
+      "id": "NUR-ANP-031",
+      "topic": "Blood: haemostasis and vitamin K",
+      "difficulty": "medium",
+      "question": "Newborns are given vitamin K soon after birth to prevent vitamin K deficiency bleeding. Vitamin K is needed by the liver to produce which clotting factors?",
+      "options": {
+        "A": "Factors II, VII, IX and X",
+        "B": "Factors I, V and VIII",
+        "C": "Factors XI and XII",
+        "D": "Von Willebrand factor and factor XIII"
+      },
+      "answer": "A",
+      "explanation": "The liver needs vitamin K to make functional factors II (prothrombin), VII, IX and X; newborns have little vitamin K because little crosses the placenta, breast milk contains little and the gut has few of the bacteria that make it. Factors I (fibrinogen), V, VIII, XI and XII are made without vitamin K. Von Willebrand factor is made by endothelial cells and megakaryocytes, and factor XIII does not depend on vitamin K either.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 18 'The Cardiovascular System: Blood', section 18.5 'Hemostasis'",
+      "verified": true,
+      "verification_note": "Key checked: vitamin K-dependent factors are II, VII, IX and X; reasons for newborn deficiency correct. OpenStax A&P 2e section 18.5 exists."
+    },
+    {
+      "id": "NUR-ANP-032",
+      "topic": "Blood: erythropoietin",
+      "difficulty": "easy",
+      "question": "Patients with chronic kidney disease commonly develop anaemia. Reduced kidney production of which hormone is the main cause?",
+      "options": {
+        "A": "Renin",
+        "B": "Calcitriol",
+        "C": "Erythropoietin",
+        "D": "Thrombopoietin"
+      },
+      "answer": "C",
+      "explanation": "Cells in the kidney release erythropoietin when oxygen delivery falls, and it stimulates the bone marrow to make red cells; damaged kidneys make too little, causing anaemia that is treated with erythropoiesis-stimulating agents and iron. Renin regulates blood pressure through the renin–angiotensin–aldosterone system. Lack of calcitriol (active vitamin D) in kidney disease causes bone disease rather than anaemia, and thrombopoietin, made mainly by the liver, regulates platelet production.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 18 'The Cardiovascular System: Blood', section 18.3 'Erythrocytes'",
+      "verified": true,
+      "verification_note": "Key checked: reduced renal erythropoietin causes the anaemia of chronic kidney disease; OpenStax A&P 2e section 18.3 states that renal interstitial fibroblasts secrete EPO."
+    },
+    {
+      "id": "NUR-ANP-033",
+      "topic": "Integumentary system: layers of the skin",
+      "difficulty": "easy",
+      "question": "A child's grazed knee is oozing blood. The injury must have reached which layer, the most superficial layer of the skin that contains blood vessels?",
+      "options": {
+        "A": "Stratum corneum",
+        "B": "Stratum basale",
+        "C": "Dermis",
+        "D": "Stratum granulosum"
+      },
+      "answer": "C",
+      "explanation": "The epidermis has no blood vessels and is nourished by diffusion from the dermis below, so bleeding shows that the wound has reached the vascular dermis. The stratum corneum, stratum granulosum and stratum basale are all layers of the avascular epidermis. The stratum basale is the deepest epidermal layer, where new cells form, but it still contains no blood vessels.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 5 'The Integumentary System', section 5.1 'Layers of the Skin'",
+      "verified": true,
+      "verification_note": "Key checked: the epidermis (all its strata) is avascular, so bleeding means the dermis has been reached (OpenStax A&P 2e section 5.1)."
+    },
+    {
+      "id": "NUR-ANP-034",
+      "topic": "Integumentary system: vitamin D synthesis",
+      "difficulty": "medium",
+      "question": "A housebound older adult is found to have vitamin D deficiency. After vitamin D3 is made in the skin under ultraviolet B light, in which order is it converted to its active hormone form?",
+      "options": {
+        "A": "In the liver and then in the kidney",
+        "B": "In the kidney and then in the liver",
+        "C": "In the intestine and then in the liver",
+        "D": "In bone and then in the kidney"
+      },
+      "answer": "A",
+      "explanation": "The liver converts cholecalciferol to 25-hydroxyvitamin D (calcidiol, the form measured in blood tests), and the kidney then converts this to 1,25-dihydroxyvitamin D (calcitriol), the active hormone that increases calcium absorption from the gut. Option B reverses the order. The intestine is where active vitamin D acts and where dietary vitamin D is absorbed, not where it is activated, and bone is a target tissue rather than a site of activation; little sunlight, liver disease and kidney disease all raise the risk of deficiency.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 5 'The Integumentary System', section 5.3 'Functions of the Integumentary System'",
+      "verified": true,
+      "verification_note": "Key checked: 25-hydroxylation in the liver, then 1-alpha-hydroxylation in the kidney to calcitriol (OpenStax A&P 2e section 5.3)."
+    },
+    {
+      "id": "NUR-ANP-035",
+      "topic": "Special senses: accommodation of the eye",
+      "difficulty": "medium",
+      "question": "A patient looks up from a distant wall clock to read a medicine label held close to the eyes. Which change in the eye allows the near object to be focused?",
+      "options": {
+        "A": "The ciliary muscle relaxes and the lens becomes flatter",
+        "B": "The pupils dilate to let in more light",
+        "C": "The eyes turn outward (diverge)",
+        "D": "The ciliary muscle contracts and the lens becomes more rounded"
+      },
+      "answer": "D",
+      "explanation": "For near vision, contraction of the ciliary muscle slackens the suspensory ligaments, so the elastic lens becomes more convex and bends light more strongly; at the same time the pupils constrict and the eyes converge. Relaxation of the ciliary muscle with a flatter lens is the setting for distant vision, so option A is the reverse. Dilated pupils and outward turning of the eyes are the opposite of the near response; with age the lens stiffens (presbyopia), which is why older adults need reading glasses.",
+      "reference": "Guyton and Hall Textbook of Medical Physiology, chapter 'The Eye: I. Optics of Vision'",
+      "verified": true,
+      "verification_note": "Key checked: near response = ciliary muscle contraction with a more convex lens, pupil constriction and convergence. Guyton and Hall chapter 'The Eye: I. Optics of Vision' is a real title."
+    },
+    {
+      "id": "NUR-ANP-036",
+      "topic": "Special senses: balance and the inner ear",
+      "difficulty": "medium",
+      "question": "During ear irrigation, a patient becomes dizzy and nauseated because the irrigating solution was much cooler than body temperature. Which structure was stimulated?",
+      "options": {
+        "A": "Cochlea",
+        "B": "Semicircular canals",
+        "C": "Tympanic membrane",
+        "D": "Auditory (Eustachian) tube"
+      },
+      "answer": "B",
+      "explanation": "Fluid that is colder or warmer than body temperature sets up currents in the fluid of the semicircular canals, mainly the horizontal canal, which stimulate the hair cells that sense head rotation and cause vertigo, nausea and nystagmus; irrigating solution should therefore be at body temperature. The cochlea contains the receptors for hearing, not for rotation. The tympanic membrane transmits sound vibrations and the auditory tube equalises pressure in the middle ear, so neither senses movement.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 14 'The Somatic Nervous System', section 14.1 'Sensory Perception' (equilibrium)",
+      "verified": true,
+      "verification_note": "Key checked: cold irrigating fluid causes caloric stimulation of the semicircular canals (vertigo, nausea, nystagmus); cochlea, tympanic membrane and auditory tube roles correct. OpenStax A&P 2e section 14.1 covers equilibrium."
+    },
+    {
+      "id": "NUR-ANP-037",
+      "topic": "Fluids and electrolytes: hyperkalaemia",
+      "difficulty": "hard",
+      "question": "A patient's serum potassium is 7.0 mmol/L, and the nurse starts continuous cardiac monitoring. Which effect of the high extracellular potassium makes dangerous arrhythmias likely?",
+      "options": {
+        "A": "The resting membrane potential becomes less negative, disturbing excitability and conduction",
+        "B": "The resting membrane potential becomes more negative, so cells cannot reach threshold",
+        "C": "Calcium release from the sarcoplasmic reticulum of heart cells is blocked",
+        "D": "The sodium concentration inside the heart cells rises sharply"
+      },
+      "answer": "A",
+      "explanation": "The resting membrane potential depends mainly on the potassium gradient across the cell membrane; a high extracellular potassium narrows this gradient, so the resting potential moves closer to zero (partial depolarisation). This first increases excitability and then inactivates fast sodium channels, slowing conduction, which shows as peaked T waves and a widening QRS and can progress to ventricular fibrillation or asystole. A high extracellular potassium does not make the membrane more negative, and blocked calcium release or a raised intracellular sodium is not the mechanism of hyperkalaemic arrhythmia.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 26 'Fluid, Electrolyte, and Acid-Base Balance', section 26.3 'Electrolyte Balance'; Guyton and Hall Textbook of Medical Physiology, chapter 'Membrane Potentials and Action Potentials'",
+      "verified": true,
+      "verification_note": "Key checked: hyperkalaemia makes the resting membrane potential less negative, then inactivates fast sodium channels and slows conduction (peaked T waves, wide QRS). OpenStax A&P 2e section 26.3 and the Guyton and Hall chapter title are real."
+    },
+    {
+      "id": "NUR-ANP-038",
+      "topic": "Fluids and electrolytes: distribution of IV fluids",
+      "difficulty": "hard",
+      "question": "Litre for litre, which intravenous fluid adds the least volume to the circulating blood once it has distributed through the body's fluid compartments?",
+      "options": {
+        "A": "0.9% sodium chloride",
+        "B": "Ringer's lactate",
+        "C": "5% albumin",
+        "D": "5% dextrose in water"
+      },
+      "answer": "D",
+      "explanation": "Once its glucose is metabolised, 5% dextrose leaves free water, which spreads through all the body water; about two-thirds enters the cells and less than a tenth stays in the plasma. Isotonic crystalloids such as 0.9% sodium chloride and Ringer's lactate stay in the extracellular fluid, so roughly a fifth to a quarter of each litre remains in the vessels. A colloid such as 5% albumin stays largely inside the vessels, and 5% dextrose is therefore not used to restore circulating volume in shock.",
+      "reference": "Open RN, Nursing Fundamentals 2e (CC BY 4.0), Chapter 15 'Fluids and Electrolytes', section 15.3 'Intravenous Solutions'; OpenStax, Anatomy and Physiology 2e (CC BY 4.0), section 26.1 'Body Fluids and Fluid Compartments'",
+      "verified": true,
+      "verification_note": "Distribution recomputed: 5% dextrose becomes free water spread through total body water (about 1/12 stays in plasma); isotonic crystalloids stay in the ECF (about 1/4 to 1/5 intravascular); 5% albumin stays mostly intravascular. Open RN Nursing Fundamentals section 15.3 'Intravenous Solutions' confirmed in the table of contents."
+    },
+    {
+      "id": "NUR-ANP-039",
+      "topic": "Acid–base balance: loss of gastric fluid",
+      "difficulty": "medium",
+      "question": "A patient has had continuous nasogastric suction of gastric contents for three days. Which acid–base disturbance should the nurse anticipate?",
+      "options": {
+        "A": "Metabolic acidosis",
+        "B": "Respiratory acidosis",
+        "C": "Metabolic alkalosis",
+        "D": "Respiratory alkalosis"
+      },
+      "answer": "C",
+      "explanation": "Gastric juice is rich in hydrochloric acid, so removing it by suction or vomiting removes hydrogen ions and leaves an excess of bicarbonate (metabolic alkalosis), often with low potassium and chloride; the nurse measures the drainage and monitors the electrolytes. Metabolic acidosis typically follows the loss of bicarbonate-rich intestinal fluid, as in diarrhoea, or a build-up of acids, as in ketoacidosis. Respiratory acidosis and respiratory alkalosis come from changes in breathing that alter carbon dioxide, not from the loss of gastric fluid.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 26 'Fluid, Electrolyte, and Acid-Base Balance', section 26.5 'Disorders of Acid-Base Balance'",
+      "verified": true,
+      "verification_note": "Key checked: loss of gastric HCl by nasogastric suction causes metabolic alkalosis, often with low potassium and chloride (OpenStax A&P 2e section 26.5)."
+    },
+    {
+      "id": "NUR-ANP-040",
+      "topic": "Acid–base balance: arterial blood gas interpretation",
+      "difficulty": "hard",
+      "question": "A patient with diabetic ketoacidosis has deep, rapid breathing. The arterial blood gas shows pH 7.29, PaCO2 28 mmHg and HCO3− 13 mmol/L. How should the nurse interpret these results?",
+      "options": {
+        "A": "Respiratory acidosis with metabolic compensation",
+        "B": "Metabolic acidosis with partial respiratory compensation",
+        "C": "Metabolic acidosis with no respiratory compensation",
+        "D": "Mixed respiratory and metabolic acidosis"
+      },
+      "answer": "B",
+      "explanation": "The pH is below 7.35 (acidaemia) and the bicarbonate is low, matching the direction of the pH change, so the primary problem is metabolic acidosis from ketoacids. The low PaCO2 shows the lungs blowing off carbon dioxide through Kussmaul breathing to compensate, but because the pH is still below normal the compensation is only partial. Respiratory acidosis and a mixed acidosis both require a raised PaCO2, and an uncompensated picture would have a normal PaCO2 of 35 to 45 mmHg.",
+      "reference": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), Chapter 26 'Fluid, Electrolyte, and Acid-Base Balance', section 26.5 'Disorders of Acid-Base Balance'",
+      "verified": true,
+      "verification_note": "Key checked: low pH, low HCO3− and low PaCO2 = metabolic acidosis with partial respiratory compensation. Changed: the stem's values (pH 7.28 with PaCO2 28 and HCO3− 14) did not fit the Henderson–Hasselbalch equation (computed pH 7.32), so the stem now reads pH 7.29, PaCO2 28 mmHg, HCO3− 13 mmol/L (computed pH 7.29; Winter's formula expects PaCO2 of about 25.5–29.5). Key unchanged."
+    }
+  ]
+}

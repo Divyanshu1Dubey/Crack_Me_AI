@@ -1,0 +1,431 @@
+{
+  "bank": "bcbr",
+  "subject": {"code": "BCB-STA", "name": "Data Management and Biostatistics (BCBR)"},
+  "questions": [
+    {
+      "id": "BCB-STA-001",
+      "topic": "Scales of measurement: ordinal data",
+      "difficulty": "easy",
+      "question": "In a trial of post-operative analgesia, pain is recorded as none, mild, moderate or severe. On which scale of measurement is this variable recorded?",
+      "options": {
+        "A": "Nominal",
+        "B": "Ordinal",
+        "C": "Interval",
+        "D": "Ratio"
+      },
+      "answer": "B",
+      "explanation": "The categories have a natural order, but the distances between them are not equal or measurable, which defines an ordinal variable; it is summarised with proportions or medians and analysed with rank-based or ordinal methods. Nominal categories have no order (for example, blood group). Interval and ratio scales are numerical with equal intervals, and a ratio scale also has a true zero.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on defining the data (types of variable)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: ordered categories without equal intervals are ordinal; nominal, interval and ratio scales correctly defined (Kirkwood & Sterne)."
+    },
+    {
+      "id": "BCB-STA-002",
+      "topic": "Scales of measurement: ratio data",
+      "difficulty": "easy",
+      "question": "Which of the following variables is measured on a ratio scale?",
+      "options": {
+        "A": "Body temperature in degrees Celsius",
+        "B": "ABO blood group",
+        "C": "Serum creatinine in mg/dL",
+        "D": "Socioeconomic class I to V"
+      },
+      "answer": "C",
+      "explanation": "A ratio scale has equal intervals and a true zero meaning 'none', so ratios are meaningful: a serum creatinine of 2.0 mg/dL is twice 1.0 mg/dL. Temperature in degrees Celsius has equal intervals but an arbitrary zero (0 °C is not 'no temperature'), so it is an interval scale. Blood group is nominal, and socioeconomic class is ordinal.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on defining the data (types of variable)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: serum creatinine has a true zero (ratio scale); temperature in degrees Celsius is interval, blood group nominal and social class ordinal."
+    },
+    {
+      "id": "BCB-STA-003",
+      "topic": "Data cleaning: range checks",
+      "difficulty": "easy",
+      "question": "In a study database, sex is coded 1 = male and 2 = female. During data cleaning, a range check finds a value of 7 for one participant. What should the data manager do?",
+      "options": {
+        "A": "Change it to 2, because most participants are female",
+        "B": "Delete the participant's whole record",
+        "C": "Leave it unchanged, because the analysis software will ignore it",
+        "D": "Check the original case record form and correct the entry; if the true value cannot be established, code it as missing"
+      },
+      "answer": "D",
+      "explanation": "An out-of-range value should be traced back to the source document and corrected, with the change documented; if the true value cannot be found, it is set to missing rather than guessed. Replacing it with the commonest value (A) fabricates data, and deleting the whole record (B) discards valid information and can bias the results. Software does not ignore the value (C): unless 7 is declared missing, it is treated as a real code and creates a spurious third category.",
+      "reference": "Van den Broeck J, Cunningham SA, Eeckels R, Herbst K. Data cleaning: detecting, diagnosing, and editing data abnormalities. PLoS Medicine, 2005",
+      "verified": true,
+      "verification_note": "Key and explanation checked against Van den Broeck et al., PLoS Medicine 2005 (article page read): impossible values are never left unchanged; they are corrected from the source if possible, otherwise deleted (set to missing)."
+    },
+    {
+      "id": "BCB-STA-004",
+      "topic": "Data entry: double data entry",
+      "difficulty": "medium",
+      "question": "In a large survey, each paper questionnaire is entered into the database twice, by two operators working independently, and software compares the two files. What is the main purpose of this procedure?",
+      "options": {
+        "A": "To detect keying errors, which appear as discrepancies between the two entries and are resolved against the paper form",
+        "B": "To double the effective sample size",
+        "C": "To create a backup copy of the data",
+        "D": "To keep the analysts blind to the participants' identities"
+      },
+      "answer": "A",
+      "explanation": "Double data entry finds transcription errors: wherever the two independent entries disagree, the original form is checked and the correct value entered. It does not change the number of participants (B), a backup is made by copying the file rather than by re-keying it (C), and identities are protected by coding and de-identification, not by repeated entry (D). It cannot detect errors already present on the paper form, which need range and consistency checks.",
+      "reference": "Day S, Fayers P, Harvey D. Double data entry: what value, what price? Controlled Clinical Trials, 1998",
+      "verified": true,
+      "verification_note": "Key and explanation checked: independent double entry detects keying errors through discrepancies resolved against the paper form, but not errors already on the form (Day, Fayers & Harvey, Controlled Clinical Trials 1998)."
+    },
+    {
+      "id": "BCB-STA-005",
+      "topic": "Coding missing values",
+      "difficulty": "medium",
+      "question": "In a questionnaire, 'number of cigarettes smoked per day' is recorded as 0 for non-smokers. The data entry operator also enters 0 whenever the question was left blank. Why is this a problem, and what is the correct practice?",
+      "options": {
+        "A": "It is not a problem, because blank answers are usually few",
+        "B": "Blank answers are then counted as non-smokers; missing answers need their own code, defined as missing in the codebook, so they can be reported and handled explicitly",
+        "C": "Blank answers should instead be entered as the largest value recorded, to be conservative",
+        "D": "The whole variable should be dropped from the analysis"
+      },
+      "answer": "B",
+      "explanation": "Coding missing as 0 merges 'no answer' with a genuine value, so non-responders, some of whom may be heavy smokers, are counted as non-smokers, which biases the prevalence and the mean consumption downwards. A distinct missing code (a blank, or a code such as 999 that cannot be a genuine answer, declared as missing in the codebook and the software) keeps the two apart. Even a few miscoded values bias the result (A), substituting the maximum value (C) invents data, and dropping the variable (D) discards all the valid answers.",
+      "reference": "Van den Broeck J, Cunningham SA, Eeckels R, Herbst K. Data cleaning: detecting, diagnosing, and editing data abnormalities. PLoS Medicine, 2005",
+      "verified": true,
+      "verification_note": "Key and explanation checked: coding blanks as 0 merges missing answers with a real value and biases the estimates downwards. Small fix: the example missing code is now 999, a value that cannot be a genuine answer, instead of 99."
+    },
+    {
+      "id": "BCB-STA-006",
+      "topic": "Descriptive statistics: skewed data",
+      "difficulty": "easy",
+      "question": "The lengths of hospital stay of 9 patients are 2, 3, 3, 4, 4, 5, 6, 7 and 40 days. Which summary best describes a typical stay?",
+      "options": {
+        "A": "The mean, 8.2 days, with the standard deviation",
+        "B": "The range, 2 to 40 days, on its own",
+        "C": "The median, 4 days, with the interquartile range",
+        "D": "The mean of 4.25 days obtained after deleting the value of 40"
+      },
+      "answer": "C",
+      "explanation": "One long stay skews the data: the mean (74/9 = 8.2 days) is higher than every value but one, whereas the median, the middle (5th) of the 9 ordered values, is 4 days and is not affected by the extreme value, so the median with the interquartile range is the usual summary for skewed data. The range alone gives no central value. Deleting a genuine observation to make the mean look typical (D) is data manipulation; the 40-day stay is real and must stay in the data.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on means, standard deviations and standard errors (and the chapter on displaying the data)",
+      "verified": true,
+      "verification_note": "Recomputed: total 74, mean 8.2, median (5th of 9 values) 4, mean without the 40-day stay 4.25. Key and explanation correct: median with IQR for skewed data."
+    },
+    {
+      "id": "BCB-STA-007",
+      "topic": "Normal distribution",
+      "difficulty": "medium",
+      "question": "Systolic blood pressure in a population of healthy adults is approximately normally distributed, with a mean of 120 mmHg and a standard deviation of 10 mmHg. Approximately what percentage of these adults have a systolic pressure above 140 mmHg?",
+      "options": {
+        "A": "5%",
+        "B": "About 2.5%",
+        "C": "16%",
+        "D": "0.15%"
+      },
+      "answer": "B",
+      "explanation": "140 mmHg lies 2 standard deviations above the mean; about 95% of a normal distribution lies within 2 (more exactly 1.96) standard deviations of the mean, leaving about 5% split equally between the two tails, so about 2.5% (more precisely 2.3%) lie above 140 mmHg. 5% (A) counts both tails. 16% (C) is the proportion above 1 standard deviation (130 mmHg), and 0.15% (D) is the 68-95-99.7 rule's figure for the proportion above 3 standard deviations (150 mmHg; more exactly 0.13%), a different cut-off from the one asked about.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on the normal distribution",
+      "verified": true,
+      "verification_note": "Recomputed: P(Z > 2) = 2.3%, P(Z > 1) = 15.9%, P(Z > 3) = 0.13%. Only B fits 140 mmHg (2 SD above the mean, one tail); A counts both tails and D belongs to a different cut-off (3 SD, 150 mmHg), so no second option can be read as correct. Explanation now labels 0.15% as the 68-95-99.7 rule's figure and gives the exact 0.13%."
+    },
+    {
+      "id": "BCB-STA-008",
+      "topic": "Standard deviation versus standard error",
+      "difficulty": "medium",
+      "question": "A study of 100 schoolchildren reports a mean haemoglobin of 11.0 g/dL with a standard deviation of 1.5 g/dL. What is the standard error of the mean, and what does it describe?",
+      "options": {
+        "A": "0.15 g/dL; the precision of the sample mean as an estimate of the population mean",
+        "B": "0.15 g/dL; the spread of individual children's haemoglobin values",
+        "C": "1.5 g/dL; the precision of the sample mean",
+        "D": "0.015 g/dL; the spread of individual children's haemoglobin values"
+      },
+      "answer": "A",
+      "explanation": "SE = SD / square root of n = 1.5 / 10 = 0.15 g/dL; it describes how much the sample mean would vary from sample to sample, that is, its precision as an estimate of the population mean. The standard deviation (1.5 g/dL) describes the variability among individual children, so B gives the right number with the wrong meaning and C the wrong number. D divides by n instead of by the square root of n.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on means, standard deviations and standard errors",
+      "verified": true,
+      "verification_note": "Recomputed: SE = 1.5 / sqrt(100) = 0.15 g/dL; D divides by n (0.015). Key correct: the SE describes the precision of the mean, the SD the spread of individual values."
+    },
+    {
+      "id": "BCB-STA-009",
+      "topic": "Confidence interval for a mean",
+      "difficulty": "medium",
+      "question": "A study of 100 schoolchildren finds a mean haemoglobin of 11.0 g/dL with a standard deviation of 1.5 g/dL. What is the approximate 95% confidence interval for the mean haemoglobin of the population from which the children were sampled?",
+      "options": {
+        "A": "8.06 to 13.94 g/dL",
+        "B": "10.85 to 11.15 g/dL",
+        "C": "10.97 to 11.03 g/dL",
+        "D": "10.71 to 11.29 g/dL"
+      },
+      "answer": "D",
+      "explanation": "The standard error is 1.5 / square root of 100 = 0.15, and the 95% confidence interval is mean +/- 1.96 x SE = 11.0 +/- 0.29 = 10.71 to 11.29 g/dL. A is mean +/- 1.96 SD, the range within which about 95% of individual children's values lie, not an interval for the population mean. B is mean +/- 1 SE (only about a 68% interval), and C uses SD/n instead of SD divided by the square root of n.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on the confidence interval for a mean",
+      "verified": true,
+      "verification_note": "Recomputed: 11.0 +/- 1.96 x 0.15 = 10.71 to 11.29; A = mean +/- 1.96 SD (8.06 to 13.94), B = mean +/- 1 SE, C = mean +/- 1.96 x SD/n (10.97 to 11.03). Key correct."
+    },
+    {
+      "id": "BCB-STA-010",
+      "topic": "Interpreting confidence intervals",
+      "difficulty": "hard",
+      "question": "A trial reports a risk ratio for death of 0.80 (95% CI 0.62 to 1.03) with a new drug compared with placebo. Which interpretation is correct?",
+      "options": {
+        "A": "The drug significantly reduces deaths at the 5% level",
+        "B": "The data are compatible with effects from a 38% reduction to a 3% increase in the risk of death, so the result is not statistically significant at the 5% level, but a clinically important benefit cannot be ruled out",
+        "C": "The trial shows that the drug has no effect on deaths",
+        "D": "There is a 95% probability that the true risk ratio is exactly 0.80"
+      },
+      "answer": "B",
+      "explanation": "The interval includes 1 (no effect), so p > 0.05, but its lower limit of 0.62 corresponds to a 38% reduction in risk, so a worthwhile benefit remains plausible and the result is inconclusive rather than negative. A ignores that the interval crosses 1. C treats 'not statistically significant' as 'no effect', although absence of evidence is not evidence of absence, and D misstates what the interval means: 0.80 is the point estimate, and the interval, not a single value, expresses the uncertainty about the true effect.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on using P-values and confidence intervals to interpret the results of statistical analyses",
+      "verified": true,
+      "verification_note": "Key and explanation checked: an interval of 0.62 to 1.03 includes 1 (p > 0.05) but is compatible with anything from a 38% reduction to a 3% increase in risk, so the result is inconclusive (Kirkwood & Sterne)."
+    },
+    {
+      "id": "BCB-STA-011",
+      "topic": "Interpreting p-values",
+      "difficulty": "medium",
+      "question": "A trial reports that mean LDL cholesterol was 8 mg/dL lower on diet A than on diet B (p = 0.04). Which statement correctly interprets the p-value?",
+      "options": {
+        "A": "There is a 4% probability that the two diets have the same effect",
+        "B": "There is a 96% probability that diet A is better than diet B",
+        "C": "If the diets truly had the same effect, a difference at least as large as 8 mg/dL would arise by chance in about 4% of similar trials",
+        "D": "The 8 mg/dL difference is clinically important"
+      },
+      "answer": "C",
+      "explanation": "A p-value is calculated assuming the null hypothesis is true: it is the probability of a difference at least as extreme as the one observed if there were really no difference. It is not the probability that the null hypothesis is true (A) or that the alternative is true (B). Statistical significance says nothing about whether the difference matters clinically (D), which must be judged from the size of the effect and its confidence interval.",
+      "reference": "Wasserstein RL, Lazar NA. The ASA's statement on p-values: context, process, and purpose. The American Statistician, 2016",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the ASA statement: a p-value is computed assuming the null hypothesis, is not the probability that a hypothesis is true and does not measure importance. Reference title corrected to 'The ASA's statement on p-values: context, process, and purpose' (The American Statistician 2016;70(2):129-133), as confirmed in a published citation."
+    },
+    {
+      "id": "BCB-STA-012",
+      "topic": "Choice of test: unpaired t-test",
+      "difficulty": "easy",
+      "question": "Investigators compare the mean birth weight of babies born to 120 anaemic mothers with that of babies born to 150 non-anaemic mothers. Birth weight is approximately normally distributed in both groups. Which test is most appropriate?",
+      "options": {
+        "A": "Paired t-test",
+        "B": "Chi-square test",
+        "C": "Wilcoxon signed-rank test",
+        "D": "Independent-samples (unpaired) t-test"
+      },
+      "answer": "D",
+      "explanation": "Comparing the means of an approximately normally distributed continuous variable between two independent groups calls for the unpaired (two-sample) t-test. The paired t-test (A) and the Wilcoxon signed-rank test (C) are for paired observations, such as before-and-after measurements in the same people. The chi-square test (B) compares proportions of a categorical variable, not means.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on comparison of two means",
+      "verified": true,
+      "verification_note": "Key and explanation checked: two independent groups with an approximately normal continuous outcome call for the unpaired t-test; the paired tests and the chi-square test are correctly dismissed."
+    },
+    {
+      "id": "BCB-STA-013",
+      "topic": "Choice of test: paired t-test",
+      "difficulty": "easy",
+      "question": "Systolic blood pressure is measured in 30 patients before and after 8 weeks of a new drug, and the before-after differences are approximately normally distributed. Which test should be used to assess the change?",
+      "options": {
+        "A": "Paired t-test",
+        "B": "Unpaired t-test",
+        "C": "Chi-square test",
+        "D": "Mann-Whitney U test"
+      },
+      "answer": "A",
+      "explanation": "Each patient provides two linked measurements, so the analysis uses the within-patient differences, and the paired t-test tests whether their mean differs from zero. The unpaired t-test (B) and the Mann-Whitney U test (D) treat the two sets of readings as independent groups, ignoring the pairing and losing power. The chi-square test (C) is for categorical data.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on comparison of two means (paired measurements)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: before-after measurements in the same patients with approximately normal differences call for the paired t-test; the unpaired, Mann-Whitney and chi-square tests are correctly dismissed."
+    },
+    {
+      "id": "BCB-STA-014",
+      "topic": "Choice of test: Fisher's exact test",
+      "difficulty": "medium",
+      "question": "A study compares wound infection after two types of dressing in 40 patients. In the resulting 2 x 2 table, two of the four cells have expected counts below 5. Which test should be used to compare the proportions infected?",
+      "options": {
+        "A": "The chi-square test without any correction",
+        "B": "Fisher's exact test",
+        "C": "Unpaired t-test",
+        "D": "McNemar's test"
+      },
+      "answer": "B",
+      "explanation": "The chi-square test relies on a large-sample approximation that becomes unreliable when expected counts are small (a common rule for a 2 x 2 table is that every expected count should be at least 5), whereas Fisher's exact test calculates the exact probability and remains valid in small samples. The unpaired t-test (C) compares means, not proportions. McNemar's test (D) is for paired binary data, such as the same patients classified twice.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on chi-squared tests for 2 x 2 and larger contingency tables (exact test for small samples)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: with a total of 40 and expected counts below 5, the chi-squared approximation is unreliable (Cochran's rule), so Fisher's exact test; the t-test and McNemar's test are correctly dismissed (Kirkwood & Sterne)."
+    },
+    {
+      "id": "BCB-STA-015",
+      "topic": "Choice of test: one-way ANOVA",
+      "difficulty": "medium",
+      "question": "A study compares mean HbA1c after 6 months in three independent groups of patients with type 2 diabetes, each following a different diet. HbA1c is approximately normally distributed, with similar variances in the three groups. Which analysis is most appropriate?",
+      "options": {
+        "A": "Three separate unpaired t-tests, each at the 0.05 level",
+        "B": "Chi-square test",
+        "C": "Paired t-test",
+        "D": "One-way analysis of variance (ANOVA), followed if needed by post-hoc comparisons that allow for multiple testing"
+      },
+      "answer": "D",
+      "explanation": "One-way ANOVA tests the null hypothesis that all three means are equal in a single test, keeping the overall type I error at 0.05. Running three separate t-tests (A) raises the chance of at least one false-positive result to about 1 - 0.95^3 = 14% (treating the tests as independent). The chi-square test (B) compares proportions, and the paired t-test (C) is for two linked measurements in the same individuals.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on comparison of means from several groups: analysis of variance",
+      "verified": true,
+      "verification_note": "Recomputed: 1 - 0.95^3 = 14.3%. Key and explanation checked: one-way ANOVA, with post-hoc comparisons that allow for multiple testing, for three independent approximately normal groups."
+    },
+    {
+      "id": "BCB-STA-016",
+      "topic": "Choice of test: Mann-Whitney U test",
+      "difficulty": "medium",
+      "question": "Length of hospital stay, which is strongly right-skewed, is compared between two independent groups of 25 patients who had different surgical techniques. Which test is most appropriate?",
+      "options": {
+        "A": "Mann-Whitney U test (Wilcoxon rank-sum test)",
+        "B": "Paired t-test",
+        "C": "Wilcoxon signed-rank test",
+        "D": "Pearson's correlation coefficient"
+      },
+      "answer": "A",
+      "explanation": "For a strongly skewed outcome in two small independent groups, a rank-based (non-parametric) test such as the Mann-Whitney U test avoids the normality assumption of the t-test; an alternative is a t-test after a log transformation, if that makes the data approximately normal. The paired t-test (B) and the Wilcoxon signed-rank test (C) are for paired data. Pearson's correlation (D) measures linear association between two continuous variables, not a difference between groups.",
+      "reference": "Altman DG. Practical Statistics for Medical Research, chapter on comparing groups: continuous data",
+      "verified": true,
+      "verification_note": "Key and explanation checked: a strongly skewed outcome in two small independent groups calls for the Mann-Whitney U (Wilcoxon rank-sum) test, with a t-test after log transformation as an alternative (Altman, Practical Statistics for Medical Research)."
+    },
+    {
+      "id": "BCB-STA-017",
+      "topic": "Choice of test: Kruskal-Wallis test",
+      "difficulty": "medium",
+      "question": "Pain scores on a 0 to 10 scale, which are strongly skewed, are compared among three independent groups of 15 patients, each given a different anaesthetic technique. Which test is most appropriate?",
+      "options": {
+        "A": "One-way ANOVA",
+        "B": "Friedman test",
+        "C": "Kruskal-Wallis test",
+        "D": "Wilcoxon signed-rank test"
+      },
+      "answer": "C",
+      "explanation": "The Kruskal-Wallis test extends the rank-based Mann-Whitney U test to three or more independent groups and does not assume normality, which suits strongly skewed scores in small groups. One-way ANOVA (A) assumes approximately normal data with similar variances. The Friedman test (B) is for three or more related measurements on the same individuals, and the Wilcoxon signed-rank test (D) is for two paired measurements.",
+      "reference": "Altman DG. Practical Statistics for Medical Research, chapter on comparing groups: continuous data",
+      "verified": true,
+      "verification_note": "Key and explanation checked: the Kruskal-Wallis test suits three or more independent groups with skewed data; the Friedman and Wilcoxon signed-rank tests are for related measurements (Altman)."
+    },
+    {
+      "id": "BCB-STA-018",
+      "topic": "Correlation versus regression",
+      "difficulty": "medium",
+      "question": "A researcher wants to estimate how much mean birth weight changes for each 1 g/dL increase in maternal haemoglobin, using data from 300 mother-baby pairs. Which method gives this estimate?",
+      "options": {
+        "A": "Pearson's correlation coefficient",
+        "B": "Simple linear regression of birth weight on haemoglobin, whose slope gives the change in mean birth weight per 1 g/dL",
+        "C": "Chi-square test for trend",
+        "D": "Paired t-test"
+      },
+      "answer": "B",
+      "explanation": "Linear regression describes how the mean of the outcome (birth weight) changes with the predictor (haemoglobin), and its slope is expressed in the outcome's units per unit of the predictor, for example grams per g/dL. The correlation coefficient (A) measures only the strength and direction of a linear association, has no units and is the same whichever variable is called the outcome. The chi-square test for trend (C) is for categorical data, and the paired t-test (D) compares two linked measurements of the same variable.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on linear regression and correlation",
+      "verified": true,
+      "verification_note": "Key and explanation checked: the regression slope gives the change in mean birth weight per 1 g/dL; correlation is unit-free and symmetric (Kirkwood & Sterne)."
+    },
+    {
+      "id": "BCB-STA-019",
+      "topic": "Agreement between methods",
+      "difficulty": "hard",
+      "question": "Two devices measure haemoglobin in the same 50 people, and the Pearson correlation between their readings is 0.95 (p < 0.001). The researcher concludes that the devices agree and can be used interchangeably. Which comment is correct?",
+      "options": {
+        "A": "The conclusion is correct, because r is close to 1",
+        "B": "The conclusion is correct, because p < 0.001",
+        "C": "Correlation measures linear association, not agreement; the differences between paired readings should be analysed, for example with Bland-Altman limits of agreement",
+        "D": "The devices should instead be compared with a chi-square test"
+      },
+      "answer": "C",
+      "explanation": "Two methods can be highly correlated yet disagree, for example if one device always reads 1 g/dL higher than the other; agreement is assessed from the mean of the paired differences (the bias) and the 95% limits of agreement, as proposed by Bland and Altman. A high r (A) and a small p-value (B) show only that the readings are related, which is expected when two devices measure the same quantity. A chi-square test (D) is for categorical data and would throw away the measurements.",
+      "reference": "Bland JM, Altman DG. Statistical methods for assessing agreement between two methods of clinical measurement. The Lancet, 1986",
+      "verified": true,
+      "verification_note": "Key and explanation checked against Bland & Altman, Lancet 1986: correlation measures association, not agreement; agreement is assessed from the mean difference and the 95% limits of agreement."
+    },
+    {
+      "id": "BCB-STA-020",
+      "topic": "Interpreting the correlation coefficient",
+      "difficulty": "medium",
+      "question": "In a study of 200 adults, the Pearson correlation coefficient between body mass index and systolic blood pressure is 0.6. Which statement is correct?",
+      "options": {
+        "A": "60% of the variation in systolic blood pressure is explained by body mass index",
+        "B": "Each 1 kg/m2 increase in body mass index raises systolic blood pressure by 0.6 mmHg",
+        "C": "Body mass index causes 36% of cases of hypertension",
+        "D": "About 36% of the variation in systolic blood pressure is explained by its linear relationship with body mass index"
+      },
+      "answer": "D",
+      "explanation": "The square of the correlation coefficient, r^2 = 0.6^2 = 0.36, is the proportion of the variation in one variable explained by its linear relationship with the other. r itself is not a proportion (A), and because it has no units it cannot be read as a slope (B), which needs regression. Correlation in an observational study does not establish causation, and r^2 refers to variation in a continuous measurement, not to the proportion of cases caused (C).",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on linear regression and correlation",
+      "verified": true,
+      "verification_note": "Recomputed r^2 = 0.36. Key and explanation checked: r^2 is the proportion of variation explained by the linear relationship; r is neither a slope nor a proportion, and correlation is not causation."
+    },
+    {
+      "id": "BCB-STA-021",
+      "topic": "Survival analysis: censoring",
+      "difficulty": "easy",
+      "question": "In a 5-year follow-up study of patients after cancer surgery, one patient emigrates after 2 years while still alive and cannot be traced further. How is this patient handled in a Kaplan-Meier analysis?",
+      "options": {
+        "A": "Censored at 2 years, contributing follow-up time up to then",
+        "B": "Counted as a death at 2 years",
+        "C": "Excluded from the analysis entirely",
+        "D": "Counted as surviving the full 5 years"
+      },
+      "answer": "A",
+      "explanation": "A participant whose follow-up ends without the event is censored at the last time known to be event-free: he counts among those at risk until 2 years and then leaves the risk set, so his information is used without guessing what happened later. Counting him as a death (B) or as a 5-year survivor (D) invents an outcome, and excluding him (C) wastes 2 years of follow-up and can bias the estimate. The method assumes that censored patients have the same outlook as those who remain under follow-up (non-informative censoring).",
+      "reference": "Bland JM, Altman DG. Survival probabilities (the Kaplan-Meier method). BMJ, 1998",
+      "verified": true,
+      "verification_note": "Key and explanation checked: a patient lost to follow-up alive at 2 years is censored at 2 years and contributes follow-up to then; the non-informative censoring assumption is correctly stated (Bland & Altman, BMJ 1998)."
+    },
+    {
+      "id": "BCB-STA-022",
+      "topic": "Survival analysis: Kaplan-Meier estimate",
+      "difficulty": "hard",
+      "question": "Ten patients are followed after surgery. One dies at 2 months, one is lost to follow-up alive (censored) at 3 months, and two die at 5 months; the remaining six are alive at 6 months. What is the Kaplan-Meier estimate of the probability of surviving beyond 5 months?",
+      "options": {
+        "A": "0.600",
+        "B": "0.700",
+        "C": "0.667",
+        "D": "0.675"
+      },
+      "answer": "D",
+      "explanation": "At 2 months 1 of the 10 at risk dies, so S = 9/10 = 0.900. The censored patient leaves the risk set at 3 months, so 8 are at risk at 5 months, when 2 die: S = 0.900 x 6/8 = 0.675. A treats the censored patient as a death (6/10), B keeps him in the denominator as if he were known to survive (7/10), and C drops him from the start (6/9), discarding his 3 months of event-free follow-up.",
+      "reference": "Bland JM, Altman DG. Survival probabilities (the Kaplan-Meier method). BMJ, 1998",
+      "verified": true,
+      "verification_note": "Recomputed Kaplan-Meier: 9/10 = 0.900 after 2 months; 8 at risk at 5 months, 0.900 x 6/8 = 0.675. Distractors 6/10 = 0.600, 0.900 x 7/9 = 0.700 and 8/9 x 6/8 = 0.667 are as explained. Key correct."
+    },
+    {
+      "id": "BCB-STA-023",
+      "topic": "Survival analysis: hazard ratio",
+      "difficulty": "hard",
+      "question": "A Cox proportional hazards analysis of a cancer trial reports a hazard ratio for death of 0.70 (95% CI 0.55 to 0.89) for a new treatment compared with standard treatment. Which interpretation is correct?",
+      "options": {
+        "A": "70% of patients on the new treatment survive to the end of the study",
+        "B": "The new treatment lengthens survival time by 30%",
+        "C": "At any time during follow-up, the death rate (hazard) on the new treatment is about 30% lower than on standard treatment, assuming proportional hazards, and the result is statistically significant at the 5% level",
+        "D": "The result is not statistically significant, because the interval does not include 0"
+      },
+      "answer": "C",
+      "explanation": "A hazard ratio compares instantaneous event rates between groups: 0.70 means a 30% lower hazard of death at any point in follow-up, under the assumption that the ratio is constant over time, and because the 95% CI excludes 1 the result is significant at the 5% level. A confuses the hazard ratio with a survival proportion, and B confuses it with a ratio of survival times, which a hazard ratio does not directly give. For ratio measures the null value is 1, not 0, so D is wrong.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on regression analysis of survival data (Cox regression)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: a hazard ratio of 0.70 means a 30% lower hazard under proportional hazards, and the interval 0.55 to 0.89 excludes 1 (p < 0.05); the survival-proportion, survival-time and null-value-0 readings are correctly dismissed."
+    },
+    {
+      "id": "BCB-STA-024",
+      "topic": "Displaying data: histogram",
+      "difficulty": "easy",
+      "question": "A researcher wants to display the distribution of serum cholesterol, measured in 500 adults, to see whether it is symmetrical or skewed. Which graph is most suitable?",
+      "options": {
+        "A": "Histogram",
+        "B": "Pie chart",
+        "C": "Scatter plot",
+        "D": "A single bar showing the mean cholesterol"
+      },
+      "answer": "A",
+      "explanation": "A histogram groups a continuous variable into adjacent intervals and shows the frequency in each, revealing the shape of the distribution (symmetry, skewness, outliers); a box plot is another option. A pie chart shows the shares of a categorical variable, and a scatter plot shows the relationship between two continuous variables. A bar showing only the mean hides the distribution entirely.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on displaying the data",
+      "verified": true,
+      "verification_note": "Key and explanation checked: a histogram shows the shape of a continuous distribution; a pie chart, a scatter plot and a single bar for the mean do not."
+    },
+    {
+      "id": "BCB-STA-025",
+      "topic": "Survival analysis: proportional hazards and the log-rank test",
+      "difficulty": "hard",
+      "question": "Kaplan-Meier survival curves for surgery and for medical treatment cross at 12 months: surgery has higher early mortality but better long-term survival. Which statement is correct?",
+      "options": {
+        "A": "A single Cox hazard ratio summarises the effect well, because Cox models make no assumptions about the hazards",
+        "B": "The log-rank test is the most powerful way to compare these two curves",
+        "C": "Crossing curves show that the data must be wrong",
+        "D": "The proportional hazards assumption is violated, so a single hazard ratio would be misleading; the effect should be described by period, or with methods that allow it to change over time"
+      },
+      "answer": "D",
+      "explanation": "The Cox model leaves the shape of the baseline hazard unspecified but assumes that the hazard ratio is constant over time (A is wrong); here it is above 1 early and below 1 later, so a single averaged hazard ratio can suggest little difference and hide both the early harm and the late benefit. The log-rank test also loses power when hazards cross, because early and late differences in opposite directions cancel out (B). Crossing curves are a recognised real pattern (C), for example when surgery carries an up-front risk followed by a lasting benefit; options include hazard ratios for separate time periods, time-varying effects and the restricted mean survival time.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapters on survival analysis and on regression analysis of survival data; Bland JM, Altman DG. The logrank test. BMJ, 2004",
+      "verified": true,
+      "verification_note": "Key and explanation checked: crossing survival curves violate proportional hazards, so a single Cox hazard ratio misleads and the log-rank test loses power; period-specific hazard ratios, time-varying effects and restricted mean survival time are standard alternatives (Bland & Altman, BMJ 2004)."
+    }
+  ]
+}

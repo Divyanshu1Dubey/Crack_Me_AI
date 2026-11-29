@@ -1,0 +1,691 @@
+{
+  "bank": "nursing",
+  "subject": {
+    "code": "NUR-NUT",
+    "name": "Nutrition and Biochemistry (Nursing)"
+  },
+  "questions": [
+    {
+      "id": "NUR-NUT-001",
+      "topic": "Macronutrients: energy values",
+      "difficulty": "easy",
+      "question": "A snack provides 10 g protein, 30 g carbohydrate and 10 g fat. Using the standard energy values of these nutrients, how much energy does it supply?",
+      "options": {
+        "A": "200 kcal",
+        "B": "250 kcal",
+        "C": "300 kcal",
+        "D": "450 kcal"
+      },
+      "answer": "B",
+      "explanation": "Protein and carbohydrate each provide about 4 kcal/g and fat about 9 kcal/g, so (10 × 4) + (30 × 4) + (10 × 9) = 40 + 120 + 90 = 250 kcal. 200 kcal counts fat at 4 kcal/g, 300 kcal wrongly counts protein at 9 kcal/g as well, and 450 kcal counts every nutrient at 9 kcal/g.",
+      "reference": "FAO, Food energy – methods of analysis and conversion factors (FAO Food and Nutrition Paper 77, 2003); Lippincott Illustrated Reviews: Biochemistry, chapter 'Nutrition: Overview and Macronutrients'",
+      "verified": true,
+      "verification_note": "Calculation recomputed: (10 × 4) + (30 × 4) + (10 × 9) = 250 kcal using the 4/4/9 kcal per g factors (FAO Food and Nutrition Paper 77); each distractor's error recomputed (200, 300, 450)."
+    },
+    {
+      "id": "NUR-NUT-002",
+      "topic": "Macronutrients: protein quality",
+      "difficulty": "medium",
+      "question": "A vegetarian family eats rice with dal at most meals. Why does this combination provide better-quality protein than either food alone?",
+      "options": {
+        "A": "Rice supplies the vitamin B12 that dal lacks, so the body uses the protein better",
+        "B": "The combination raises the fat content, which spares the protein for growth",
+        "C": "Dal provides the lysine rice lacks; rice provides the methionine dal lacks",
+        "D": "Rice and dal both lack lysine, so eating them together makes the body produce more"
+      },
+      "answer": "C",
+      "explanation": "Cereal proteins are limited in lysine and pulse proteins in methionine, so eaten together they supply the essential amino acids in a better balance; this is called mutual supplementation. Neither rice nor dal contains vitamin B12, which comes from animal-source foods. Extra fat spares protein only by covering energy needs and does not improve protein quality, and the body cannot make an essential amino acid such as lysine.",
+      "reference": "Lippincott Illustrated Reviews: Biochemistry, chapter 'Nutrition: Overview and Macronutrients'; ICMR-NIN, Dietary Guidelines for Indians (2024)",
+      "verified": true,
+      "verification_note": "Key checked: cereal protein is limited in lysine and pulse protein in methionine, so rice with dal is complementary; distractors correctly refuted (standard nutrition teaching; ICMR-NIN 2024)."
+    },
+    {
+      "id": "NUR-NUT-003",
+      "topic": "Macronutrients: essential fatty acids",
+      "difficulty": "medium",
+      "question": "Which pair of fatty acids must come from the diet because the human body cannot make them?",
+      "options": {
+        "A": "Palmitic acid and stearic acid",
+        "B": "Oleic acid and palmitic acid",
+        "C": "Stearic acid and oleic acid",
+        "D": "Linoleic acid and alpha-linolenic acid"
+      },
+      "answer": "D",
+      "explanation": "Human cells cannot insert double bonds beyond carbon 9 of a fatty acid chain, so linoleic acid (omega-6) and alpha-linolenic acid (omega-3) are essential and must come from foods such as vegetable oils, nuts and seeds. Palmitic and stearic acids are saturated fatty acids made from acetyl-CoA, and oleic acid (omega-9) is made by desaturating stearic acid, so none of them is essential.",
+      "reference": "Lippincott Illustrated Reviews: Biochemistry, chapter 'Fatty Acid, Ketone Body, and Triacylglycerol Metabolism'",
+      "verified": true,
+      "verification_note": "Key checked: linoleic and alpha-linolenic acids are essential because humans cannot desaturate beyond carbon 9; palmitic, stearic and oleic acids are synthesised."
+    },
+    {
+      "id": "NUR-NUT-004",
+      "topic": "Vitamin A supplementation",
+      "difficulty": "medium",
+      "question": "Under India's national vitamin A supplementation schedule, a child receives the first dose at 9 months together with the measles-rubella (MR) vaccine. Which schedule is correct?",
+      "options": {
+        "A": "1 lakh IU at 9 months, then 2 lakh IU 6-monthly up to 5 years (9 doses)",
+        "B": "2 lakh IU once at birth and once at 9 months of age, with no further doses",
+        "C": "50,000 IU every month from 9 months of age until the second birthday",
+        "D": "1 lakh IU once a year from 9 months of age until 10 years of age"
+      },
+      "answer": "A",
+      "explanation": "The first dose, 1 lakh IU, is given at 9 months with MR vaccine; the second, 2 lakh IU, at 16–18 months with the DPT booster; and then 2 lakh IU every 6 months up to 5 years, making nine doses in all. Doses at birth, monthly doses or yearly doses to age 10 are not part of the programme. Vitamin A is fat-soluble and stored in the liver, which is why large doses are spaced six months apart and extra doses can cause toxicity.",
+      "reference": "MoHFW, Immunization Handbook for Medical Officers (2017), National Immunization Schedule (vitamin A supplementation)",
+      "verified": true,
+      "verification_note": "Key checked against India's National Immunization Schedule (MoHFW Immunization Handbook for Medical Officers 2017): 1 lakh IU at 9 months with MR, 2 lakh IU at 16–18 months, then every 6 months to 5 years, 9 doses."
+    },
+    {
+      "id": "NUR-NUT-005",
+      "topic": "Vitamins: vitamin C",
+      "difficulty": "easy",
+      "question": "An elderly man living alone has eaten little but rice and tea for months. He has swollen, bleeding gums, tiny bleeding spots around his hair follicles and a slow-healing leg wound. Which deficiency is most likely?",
+      "options": {
+        "A": "Vitamin D",
+        "B": "Vitamin B12",
+        "C": "Vitamin K",
+        "D": "Vitamin C"
+      },
+      "answer": "D",
+      "explanation": "Vitamin C is needed to hydroxylate proline and lysine in collagen, so its deficiency (scurvy) causes fragile capillaries with bleeding around hair follicles, swollen bleeding gums and poor wound healing; fresh fruit and vegetables are the main sources. Vitamin K deficiency causes bleeding through a clotting-factor defect but not gum swelling, perifollicular haemorrhages or poor healing. Vitamin D deficiency affects bone, and vitamin B12 deficiency causes megaloblastic anaemia and neuropathy.",
+      "reference": "WHO, Scurvy and its prevention and control in major emergencies (1999); Lippincott Illustrated Reviews: Biochemistry, chapter 'Micronutrients: Vitamins'",
+      "verified": true,
+      "verification_note": "Key checked: scurvy (swollen bleeding gums, perifollicular haemorrhages, poor wound healing from defective collagen hydroxylation); other deficiencies correctly distinguished."
+    },
+    {
+      "id": "NUR-NUT-006",
+      "topic": "Vitamins: thiamine",
+      "difficulty": "hard",
+      "question": "A malnourished man with long-term heavy alcohol use is admitted confused, unsteady on his feet and with nystagmus. His blood glucose is 90 mg/dL and an IV dextrose infusion is planned. What should be given before the dextrose?",
+      "options": {
+        "A": "IM vitamin B12 (hydroxocobalamin)",
+        "B": "IV thiamine (vitamin B1)",
+        "C": "Oral folic acid tablets",
+        "D": "IM vitamin K (phytomenadione)"
+      },
+      "answer": "B",
+      "explanation": "Confusion, ataxia and eye-movement abnormalities in a person with alcohol use disorder suggest Wernicke encephalopathy due to thiamine deficiency. Thiamine pyrophosphate is a coenzyme for pyruvate dehydrogenase, alpha-ketoglutarate dehydrogenase and transketolase, so a glucose load without thiamine can precipitate or worsen the encephalopathy; parenteral thiamine is therefore given before glucose, although treatment of true hypoglycaemia is never delayed. Vitamin B12 and folic acid deficiencies cause anaemia and slowly progressive neurological signs, and vitamin K corrects clotting; none of them treats this emergency.",
+      "reference": "EFNS guidelines for diagnosis, therapy and prevention of Wernicke encephalopathy (European Journal of Neurology, 2010)",
+      "verified": true,
+      "verification_note": "Key checked against the EFNS 2010 Wernicke encephalopathy guideline: parenteral thiamine before glucose in at-risk patients, without delaying treatment of true hypoglycaemia; coenzyme roles correct."
+    },
+    {
+      "id": "NUR-NUT-007",
+      "topic": "Deficiency diseases: pellagra",
+      "difficulty": "medium",
+      "question": "In communities that depend heavily on maize or jowar (sorghum), which deficiency disease presents with dermatitis on sun-exposed skin, diarrhoea and dementia?",
+      "options": {
+        "A": "Beriberi (thiamine deficiency)",
+        "B": "Ariboflavinosis (riboflavin deficiency)",
+        "C": "Pellagra (niacin deficiency)",
+        "D": "Scurvy (vitamin C deficiency)"
+      },
+      "answer": "C",
+      "explanation": "Pellagra, the disease of the 'three Ds' (dermatitis, diarrhoea and dementia), is caused by niacin deficiency. The niacin in maize is largely bound and unavailable and maize is low in tryptophan, from which the body can make niacin, while the high leucine content of jowar is thought to interfere with niacin metabolism. Beriberi affects the nerves and heart, riboflavin deficiency causes angular stomatitis, cheilosis and glossitis, and scurvy causes bleeding gums and poor wound healing.",
+      "reference": "WHO, Pellagra and its prevention and control in major emergencies (2000); Park's Textbook of Preventive and Social Medicine, chapter 'Nutrition and Health'",
+      "verified": true,
+      "verification_note": "Key checked: pellagra (dermatitis, diarrhoea, dementia) in maize-dependent diets (bound niacin, low tryptophan) and jowar eaters (leucine hypothesis, correctly hedged); WHO 2000 pellagra document exists."
+    },
+    {
+      "id": "NUR-NUT-008",
+      "topic": "Vitamins: vitamin K",
+      "difficulty": "easy",
+      "question": "Why is every newborn given a single intramuscular dose of vitamin K soon after birth?",
+      "options": {
+        "A": "To prevent neonatal jaundice by helping the immature liver clear bilirubin",
+        "B": "To prevent vitamin K deficiency bleeding (haemorrhagic disease of the newborn)",
+        "C": "To prevent rickets by improving calcium absorption from breast milk",
+        "D": "To prevent night blindness and to protect the developing retina of the newborn"
+      },
+      "answer": "B",
+      "explanation": "Newborns have low vitamin K stores, little gut bacterial synthesis and a low intake from breast milk, which puts them at risk of vitamin K deficiency bleeding (haemorrhagic disease of the newborn); WHO recommends 1 mg intramuscularly for every newborn after birth. Vitamin K has no role in preventing jaundice, rickets is prevented by vitamin D, and night blindness by vitamin A.",
+      "reference": "WHO recommendations on newborn health (2017), vitamin K prophylaxis",
+      "verified": true,
+      "verification_note": "Key checked against WHO recommendations on newborn health (2017): 1 mg vitamin K IM for every newborn to prevent vitamin K deficiency bleeding."
+    },
+    {
+      "id": "NUR-NUT-009",
+      "topic": "Vitamins: folic acid",
+      "difficulty": "medium",
+      "question": "A woman planning her first pregnancy asks about folic acid. Which advice follows WHO guidance for preventing neural tube defects?",
+      "options": {
+        "A": "Take 400 micrograms daily from when she starts trying to conceive until 12 weeks",
+        "B": "Start only after the 20-week anomaly scan confirms a normal baby",
+        "C": "Take it only after delivery, while breastfeeding, to build up the baby's stores",
+        "D": "It is needed only if a previous baby had a neural tube defect such as spina bifida"
+      },
+      "answer": "A",
+      "explanation": "The neural tube closes by about 28 days after conception, often before a woman knows she is pregnant, so WHO advises 400 micrograms of folic acid daily from the moment she begins trying to conceive until 12 weeks of gestation. Starting at 20 weeks or after delivery is far too late to prevent a neural tube defect. Every woman planning pregnancy needs folic acid; a previous affected pregnancy calls for a higher dose, but it is not the only reason to take it.",
+      "reference": "WHO e-Library of Evidence for Nutrition Actions (eLENA), 'Periconceptional folic acid supplementation to prevent neural tube defects'; WHO recommendations on antenatal care for a positive pregnancy experience (2016)",
+      "verified": true,
+      "verification_note": "Key checked against the WHO eLENA page (confirmed): 400 µg folic acid daily from when a woman begins trying to conceive until 12 weeks of gestation."
+    },
+    {
+      "id": "NUR-NUT-010",
+      "topic": "Vitamins: vitamin B12",
+      "difficulty": "medium",
+      "question": "A 26-year-old who has followed a strict vegan diet (no milk, curd, eggs, fish or meat) for years has tiredness, a smooth sore tongue and tingling in the feet. Blood tests show a macrocytic anaemia. Which deficiency is most likely?",
+      "options": {
+        "A": "Iron",
+        "B": "Vitamin C",
+        "C": "Vitamin D",
+        "D": "Vitamin B12"
+      },
+      "answer": "D",
+      "explanation": "Vitamin B12 is found naturally only in animal-source foods such as milk, curd, eggs, fish and meat, so strict vegans are at risk; deficiency causes megaloblastic (macrocytic) anaemia, a smooth sore tongue and nerve damage such as peripheral neuropathy. Iron deficiency causes a microcytic anaemia, vitamin C deficiency causes scurvy, and vitamin D deficiency causes bone pain and rickets or osteomalacia, not a macrocytic anaemia with neuropathy.",
+      "reference": "Harrison's Principles of Internal Medicine, chapter 'Megaloblastic Anemias'",
+      "verified": true,
+      "verification_note": "Key checked: strict vegan diet leads to B12 deficiency with macrocytic anaemia, glossitis and peripheral neuropathy (Harrison's 'Megaloblastic Anemias'); distractors correctly refuted."
+    },
+    {
+      "id": "NUR-NUT-011",
+      "topic": "Vitamins: pyridoxine",
+      "difficulty": "medium",
+      "question": "A patient with diabetes who is starting anti-TB treatment that includes isoniazid is also prescribed a vitamin to prevent burning and tingling in the feet. Which vitamin is it?",
+      "options": {
+        "A": "Pyridoxine (vitamin B6)",
+        "B": "Thiamine (vitamin B1)",
+        "C": "Riboflavin (vitamin B2)",
+        "D": "Vitamin E"
+      },
+      "answer": "A",
+      "explanation": "Isoniazid combines with pyridoxine and increases its excretion, and the resulting deficiency causes peripheral neuropathy; supplementary pyridoxine prevents it and matters most in people with diabetes, HIV, alcohol use, malnutrition or pregnancy. Thiamine deficiency can also cause neuropathy (dry beriberi), but isoniazid does not deplete thiamine. Riboflavin deficiency affects the lips, tongue and skin, and vitamin E is not used to prevent isoniazid neuropathy.",
+      "reference": "Katzung's Basic & Clinical Pharmacology, chapter 'Antimycobacterial Drugs' (isoniazid)",
+      "verified": true,
+      "verification_note": "Key checked: isoniazid depletes pyridoxine and causes peripheral neuropathy; pyridoxine prophylaxis matters most in diabetes, HIV, alcohol use, malnutrition and pregnancy (Katzung 'Antimycobacterial Drugs')."
+    },
+    {
+      "id": "NUR-NUT-012",
+      "topic": "Micronutrients: iodine (NIDDCP)",
+      "difficulty": "hard",
+      "question": "Under India's iodised salt standard, which supports the National Iodine Deficiency Disorders Control Programme, what is the minimum iodine content that salt must have at the distribution and retail (consumer) level?",
+      "options": {
+        "A": "5 ppm",
+        "B": "15 ppm",
+        "C": "30 ppm",
+        "D": "50 ppm"
+      },
+      "answer": "B",
+      "explanation": "India's food standards require iodised salt to contain at least 30 ppm of iodine at the manufacturing level and at least 15 ppm at the distribution and retail level, allowing for losses during storage and transport. 30 ppm is therefore the production standard, not the consumer standard. 5 ppm is too little to prevent iodine deficiency disorders, and 50 ppm is not the legal minimum at any level.",
+      "reference": "FSSAI, Food Safety and Standards (Food Products Standards and Food Additives) Regulations, 2011, standard for iodised salt; MoHFW, National Iodine Deficiency Disorders Control Programme",
+      "verified": true,
+      "verification_note": "Key checked: FSSAI iodised salt standard (FSS Regulations 2011, 2.9.30, per FSSAI FAQ and WHO indicator catalogue) is at least 30 ppm at manufacture and 15 ppm at distribution/retail. FSSAI's 2018 fortification rules give 20–30 ppm at manufacture but the retail minimum is 15 ppm under either text."
+    },
+    {
+      "id": "NUR-NUT-013",
+      "topic": "Anaemia: iron absorption",
+      "difficulty": "easy",
+      "question": "A pregnant woman taking a daily iron and folic acid (IFA) tablet asks how to get the most benefit from it. Which advice is correct?",
+      "options": {
+        "A": "Take it with a cup of tea after breakfast to settle the stomach",
+        "B": "Take it with a glass of milk or a bowl of curd to protect the stomach lining",
+        "C": "Take it after a meal with a vitamin C source such as amla or lemon, away from tea",
+        "D": "Stop the tablet and see a doctor if the stools turn black, as this means bleeding"
+      },
+      "answer": "C",
+      "explanation": "Vitamin C keeps non-haem iron in its absorbable ferrous form, so taking IFA after a meal rich in vitamin C improves absorption, and taking it after food reduces stomach upset. Tannins in tea and coffee and calcium in milk and curd reduce iron absorption, so they are kept apart from the tablet. Black stools are an expected, harmless effect of oral iron and not a reason to stop.",
+      "reference": "MoHFW, Anemia Mukt Bharat operational guidelines (IFA counselling); ICMR-NIN, Dietary Guidelines for Indians (2024)",
+      "verified": true,
+      "verification_note": "Key checked against NHM/MoHFW IFA counselling (WIFS FAQ, Anemia Mukt Bharat): take after a meal, add vitamin C-rich foods, keep tea, coffee and milk away; dark stools are an expected side effect.",
+      "duplicate_of": "NUR-OBG-007"
+    },
+    {
+      "id": "NUR-NUT-014",
+      "topic": "Micronutrients: zinc",
+      "difficulty": "medium",
+      "question": "A 2-year-old with acute watery diarrhoea is started on low-osmolarity ORS. What zinc treatment do the national IMNCI guidelines recommend?",
+      "options": {
+        "A": "20 mg once only",
+        "B": "10 mg daily for 3 days",
+        "C": "Zinc only if the diarrhoea lasts more than 14 days",
+        "D": "20 mg daily for 14 days"
+      },
+      "answer": "D",
+      "explanation": "Children aged 6 months and older with diarrhoea receive 20 mg of elemental zinc daily for 14 days (10 mg daily for infants under 6 months), together with ORS. Zinc shortens the episode, reduces its severity and lowers the risk of further episodes in the following months. A single dose or a 3-day course is too short to give these benefits, and zinc is given for every episode of diarrhoea, not only persistent diarrhoea.",
+      "reference": "WHO/UNICEF joint statement, Clinical management of acute diarrhoea (2004); MoHFW, Integrated Management of Neonatal and Childhood Illness (IMNCI) chart booklet",
+      "verified": true,
+      "verification_note": "Key checked against India's IMNCI chart booklet and the WHO/UNICEF 2004 joint statement: zinc 20 mg daily for 14 days from 6 months of age (10 mg under 6 months), for every diarrhoea episode."
+    },
+    {
+      "id": "NUR-NUT-015",
+      "topic": "Anaemia: haemoglobin cut-offs",
+      "difficulty": "easy",
+      "question": "According to WHO, below which haemoglobin level is a non-pregnant woman aged 15 years or older classed as anaemic?",
+      "options": {
+        "A": "10.0 g/dL",
+        "B": "11.0 g/dL",
+        "C": "12.0 g/dL",
+        "D": "13.0 g/dL"
+      },
+      "answer": "C",
+      "explanation": "WHO defines anaemia in non-pregnant women aged 15 years and over as haemoglobin below 12.0 g/dL, a value its 2024 guideline on haemoglobin cut-offs kept. 13.0 g/dL is the cut-off for men, and 11.0 g/dL applies to pregnant women in the first and third trimesters and to children aged 24–59 months. 10.0 g/dL is not the anaemia cut-off for any group.",
+      "reference": "WHO, Guideline on haemoglobin cutoffs to define anaemia in individuals and populations (2024)",
+      "verified": true,
+      "verification_note": "Key checked against the WHO 2024 haemoglobin cut-off guideline (confirmed): non-pregnant women 15–65 years under 12.0 g/dL; men under 13.0; 11.0 for 1st/3rd-trimester pregnancy and 24–59 months; no group uses 10.0."
+    },
+    {
+      "id": "NUR-NUT-016",
+      "topic": "Anaemia Mukt Bharat",
+      "difficulty": "medium",
+      "question": "The revised Anemia Mukt Bharat Abhiyaan operational guidelines released by MoHFW in June 2026 expanded the earlier 'T3' approach (Test, Treat, Talk) into 'T4'. Which step was added?",
+      "options": {
+        "A": "Transfuse: giving a blood transfusion for every case of moderate anaemia",
+        "B": "Track: following each beneficiary through treatment, referral and follow-up",
+        "C": "Titrate: changing IFA doses every month according to haemoglobin",
+        "D": "Telemedicine: replacing haemoglobin testing at camps with teleconsultation"
+      },
+      "answer": "B",
+      "explanation": "Under Anemia Mukt Bharat, T3 camps tested, treated and counselled ('talked' to) beneficiaries; the Abhiyaan guidelines released on 29 June 2026 add 'Track', with digital tracking of each beneficiary from screening through treatment, referral and follow-up, as part of a shift from prophylactic towards therapeutic care. The same revision expands the 6×6×6 strategy to 7×7×7, adding low-birth-weight infants (0–6 months) as a beneficiary group and 'Eating Right' as an intervention, and it brings in IV iron for pregnant and lactating women with severe anaemia or no response to oral iron. Transfusion is not used for every case of moderate anaemia, monthly dose titration is not one of the T's, and testing is strengthened, not replaced by teleconsultation.",
+      "reference": "MoHFW, Anemia Mukt Bharat Abhiyaan Operational Guidelines (released 29 June 2026)",
+      "verified": true,
+      "verification_note": "Confirmed from news reports of the 29 June 2026 launch (ETV Bharat, ThePrint, Daily Excelsior; the PIB release exists but could not be opened): 6x6x6 to 7x7x7 (LBW infants 0–6 months, 'Eating Right'), T3 to T4 adding Track, IV iron for pregnant/lactating women with severe anaemia or no response to oral iron, shift from prophylactic to therapeutic care. Fixed: option B and explanation say 'follow-up' (sources' wording) instead of 'recovery'; unconfirmed '(Nutrition Division)' dropped from the reference."
+    },
+    {
+      "id": "NUR-NUT-017",
+      "topic": "Vitamins: vitamin D",
+      "difficulty": "easy",
+      "question": "An 18-month-old who is kept indoors most of the time has bowed legs, widened wrists and a row of bead-like swellings along the ribs. Which deficiency is most likely?",
+      "options": {
+        "A": "Vitamin D",
+        "B": "Vitamin A",
+        "C": "Iron",
+        "D": "Iodine"
+      },
+      "answer": "A",
+      "explanation": "Vitamin D is needed for calcium and phosphate absorption and bone mineralisation; without it the growth plates widen (wide wrists), the long bones bend under body weight and the rib-cartilage junctions swell (rachitic rosary), the picture of rickets. Sunlight on the skin is the main source of vitamin D, so children kept indoors are at risk. Vitamin A deficiency affects the eyes and immunity, iron deficiency causes anaemia, and iodine deficiency causes goitre and impaired development, not these bone changes.",
+      "reference": "Lippincott Illustrated Reviews: Biochemistry, chapter 'Micronutrients: Vitamins'; Park's Textbook of Preventive and Social Medicine, chapter 'Nutrition and Health'",
+      "verified": true,
+      "verification_note": "Key checked: nutritional rickets (bowed legs, wide wrists, rachitic rosary) in a child with little sunlight; distractors correctly refuted."
+    },
+    {
+      "id": "NUR-NUT-018",
+      "topic": "Severe acute malnutrition: identification",
+      "difficulty": "medium",
+      "question": "Which single finding classifies a child aged 6–59 months as having severe acute malnutrition, even if the other measurements are normal?",
+      "options": {
+        "A": "Mid-upper arm circumference of 12.0 cm",
+        "B": "Weight-for-height between −2 and −3 SD",
+        "C": "Height-for-age below −2 SD",
+        "D": "Mid-upper arm circumference below 11.5 cm"
+      },
+      "answer": "D",
+      "explanation": "WHO criteria define severe acute malnutrition in children aged 6–59 months as MUAC below 115 mm (11.5 cm), weight-for-height below −3 SD or bilateral pitting oedema; any one is enough. A MUAC of 12.0 cm (within 11.5–12.5 cm) and a weight-for-height between −2 and −3 SD indicate moderate acute malnutrition. Height-for-age below −2 SD indicates stunting, a sign of chronic rather than acute undernutrition.",
+      "reference": "WHO, Guideline: updates on the management of severe acute malnutrition in infants and children (2013); MoHFW, Operational Guidelines on Facility Based Management of Children with Severe Acute Malnutrition (2011)",
+      "verified": true,
+      "verification_note": "Key checked against WHO 2013 SAM guideline and MoHFW 2011 facility SAM guidelines: MUAC under 115 mm, WHZ below −3 SD or bilateral pitting oedema; MUAC 115–125 mm and WHZ −2 to −3 SD are moderate; HAZ below −2 is stunting."
+    },
+    {
+      "id": "NUR-NUT-019",
+      "topic": "Severe acute malnutrition: therapeutic feeding",
+      "difficulty": "hard",
+      "question": "A child with severe acute malnutrition and medical complications is admitted to a Nutrition Rehabilitation Centre. Which feed is started in the stabilisation phase?",
+      "options": {
+        "A": "F-100, to start catch-up growth at once",
+        "B": "F-75, in small, frequent feeds day and night",
+        "C": "Undiluted cow's milk with added sugar, as much as the child will take",
+        "D": "IV dextrose-saline as the main source of nutrition"
+      },
+      "answer": "B",
+      "explanation": "In the stabilisation phase the child's metabolism and organs cannot cope with much protein, sodium or volume, so F-75 (75 kcal per 100 mL, low in protein and sodium) is given in small feeds every 2–3 hours, including at night, to prevent hypoglycaemia and hypothermia. F-100 is introduced only in the transition and rehabilitation phases, once appetite returns and oedema is subsiding. Large volumes of milk can overload the child, and IV fluids are reserved for shock because they easily cause heart failure in severe malnutrition.",
+      "reference": "WHO, Management of severe malnutrition: a manual for physicians and other senior health workers (1999); MoHFW, Operational Guidelines on Facility Based Management of Children with Severe Acute Malnutrition (2011)",
+      "verified": true,
+      "verification_note": "Key checked against the WHO 1999 severe malnutrition manual and MoHFW 2011 SAM guidelines: F-75 in small 2–3-hourly feeds day and night during stabilisation; F-100 later; IV fluids only for shock."
+    },
+    {
+      "id": "NUR-NUT-020",
+      "topic": "National nutrition programmes: PM POSHAN",
+      "difficulty": "medium",
+      "question": "Under PM POSHAN (formerly the Mid-Day Meal Scheme), the hot cooked meal for a child in classes 1 to 5 is designed to provide how much energy and protein?",
+      "options": {
+        "A": "450 kcal and 12 g protein",
+        "B": "700 kcal and 20 g protein",
+        "C": "300 kcal and 8–12 g protein",
+        "D": "500 kcal and 12–15 g protein"
+      },
+      "answer": "A",
+      "explanation": "The nutritional norm for primary classes (and Balvatika) is 450 kcal and 12 g of protein per meal, as set out in Schedule II of the National Food Security Act, 2013. 700 kcal and 20 g protein is the norm for upper primary classes 6–8, and 300 kcal with 8–12 g protein was the older 2004 norm. 500 kcal with 12–15 g protein is the Schedule II supplementary nutrition norm for children aged 6 months to 6 years at the anganwadi.",
+      "reference": "Ministry of Education, PM POSHAN scheme guidelines (nutritional norms); National Food Security Act, 2013, Schedule II",
+      "verified": true,
+      "verification_note": "Key checked: PM POSHAN norm is 450 kcal and 12 g protein for Balvatika and classes 1–5, 700 kcal and 20 g for classes 6–8 (PM POSHAN pages, parliamentary reply; mid-2026 reports show the scheme extended with norms unchanged). Distractor figures (2004 norm, NFSA Schedule II) correct."
+    },
+    {
+      "id": "NUR-NUT-021",
+      "topic": "National nutrition programmes: ICDS and NFSA",
+      "difficulty": "easy",
+      "question": "Under the National Food Security Act, 2013, who is entitled to free supplementary nutrition through the local anganwadi?",
+      "options": {
+        "A": "All adults over 60 years of age who hold a ration card",
+        "B": "Pregnant women, lactating mothers and children aged 6 months to 6 years",
+        "C": "Only school children in classes 1 to 8, who collect rations from the anganwadi",
+        "D": "Only children admitted to hospital with severe acute malnutrition"
+      },
+      "answer": "B",
+      "explanation": "Sections 4 and 5 of the Act entitle pregnant women and lactating mothers (during pregnancy and for six months after childbirth) and children aged 6 months to 6 years to free meals through the local anganwadi, delivered under ICDS, now Mission Saksham Anganwadi and Poshan 2.0. Children in classes 1–8 receive the school mid-day meal under PM POSHAN rather than anganwadi rations. Older adults are not an anganwadi entitlement group, and supplementary nutrition covers all children in the age group, not only those in hospital.",
+      "reference": "National Food Security Act, 2013, sections 4 and 5; Ministry of Women and Child Development, Mission Saksham Anganwadi and Poshan 2.0 scheme guidelines",
+      "verified": true,
+      "verification_note": "Key checked against NFSA 2013 sections 4 and 5: pregnant women and lactating mothers (pregnancy and 6 months after birth) and children 6 months to 6 years get free meals through the anganwadi; school children get the mid-day meal."
+    },
+    {
+      "id": "NUR-NUT-022",
+      "topic": "Infant and young child feeding: breastfeeding",
+      "difficulty": "easy",
+      "question": "A healthy term baby has just been born by normal vaginal delivery. When should breastfeeding begin?",
+      "options": {
+        "A": "Within the first hour after birth, with skin-to-skin contact",
+        "B": "After 6 hours, once the mother has rested",
+        "C": "After the baby has been given a pre-lacteal feed such as honey or ghutti",
+        "D": "After the colostrum has been expressed and discarded"
+      },
+      "answer": "A",
+      "explanation": "WHO, UNICEF and India's MAA programme advise putting the baby to the breast within the first hour of birth, during skin-to-skin contact, because early initiation improves newborn survival and helps establish breastfeeding. Waiting 6 hours misses this window. Pre-lacteal feeds such as honey, ghutti or water carry infection risk and interfere with breastfeeding, and colostrum, rich in antibodies, is the baby's first protection and must never be discarded.",
+      "reference": "WHO, Guideline: protecting, promoting and supporting breastfeeding in facilities providing maternity and newborn services (2017); MoHFW, MAA (Mothers' Absolute Affection) programme operational guidelines",
+      "verified": true,
+      "verification_note": "Key checked against the WHO 2017 guideline on breastfeeding in maternity facilities and the MoHFW MAA programme: start within the first hour with skin-to-skin contact; no pre-lacteal feeds; colostrum not discarded."
+    },
+    {
+      "id": "NUR-NUT-023",
+      "topic": "Infant and young child feeding: complementary feeding",
+      "difficulty": "medium",
+      "question": "A mother asks what first food to start for her 6-month-old, who is breastfeeding well. Which is the most appropriate choice?",
+      "options": {
+        "A": "Dal water and rice water given by bottle, as they are easy to digest",
+        "B": "Diluted cow's milk given by bottle in place of some of the breastfeeds",
+        "C": "Thick mashed khichdi with a little ghee, spoon-fed, alongside breastfeeding",
+        "D": "Biscuits soaked in tea or milk, as they are soft, sweet and easy to swallow"
+      },
+      "answer": "C",
+      "explanation": "From 6 months breast milk alone no longer meets the infant's energy, iron and zinc needs, so thick, energy-dense foods (thick enough to stay on a spoon) are added while breastfeeding continues to 2 years or beyond; a little fat raises the energy density. Thin dal water, rice water or diluted milk fills the small stomach with little energy and replaces breastfeeds, and bottles are hard to clean and carry infection risk. Tea reduces iron absorption, and biscuits provide little nutrition.",
+      "reference": "WHO, Guideline for complementary feeding of infants and young children 6–23 months of age (2023); ICMR-NIN, Dietary Guidelines for Indians (2024)",
+      "verified": true,
+      "verification_note": "Key checked against the WHO 2023 complementary feeding guideline: thick, energy-dense foods from 6 months with continued breastfeeding; thin gruels, bottles, tea and biscuits correctly refuted."
+    },
+    {
+      "id": "NUR-NUT-024",
+      "topic": "Infant and young child feeding: attachment",
+      "difficulty": "medium",
+      "question": "While observing a breastfeed, which finding shows that the baby is well attached to the breast?",
+      "options": {
+        "A": "Cheeks drawn in with each suck and a clicking sound heard during the feed",
+        "B": "Lips pushed forward around the nipple only, with most of the areola still visible outside",
+        "C": "Sharp nipple pain felt by the mother throughout the feed, easing only at the end",
+        "D": "Chin on the breast, mouth wide open, lower lip turned out, more areola above than below"
+      },
+      "answer": "D",
+      "explanation": "These four signs, taught in IMNCI and WHO breastfeeding counselling, show that the baby has taken a large mouthful of breast and can remove milk effectively. Drawn-in cheeks, clicking sounds and lips pursed around the nipple show that the baby is sucking on the nipple alone. Pain throughout the feed is a sign of poor attachment, which leads to sore, cracked nipples and poor milk transfer.",
+      "reference": "WHO/UNICEF, Infant and Young Child Feeding Counselling: An Integrated Course (2006); MoHFW, IMNCI chart booklet (assessing breastfeeding)",
+      "verified": true,
+      "verification_note": "Key checked against IMNCI and WHO/UNICEF IYCF counselling: the four signs of good attachment (chin on breast, mouth wide open, lower lip turned out, more areola above than below).",
+      "duplicate_of": "NUR-CHN-011"
+    },
+    {
+      "id": "NUR-NUT-025",
+      "topic": "Therapeutic diets: coeliac disease",
+      "difficulty": "easy",
+      "question": "A patient with newly diagnosed coeliac disease asks which cereal is naturally gluten-free. Which should the nurse name?",
+      "options": {
+        "A": "Wheat (atta and suji)",
+        "B": "Barley (jau)",
+        "C": "Rye",
+        "D": "Rice"
+      },
+      "answer": "D",
+      "explanation": "Rice is naturally gluten-free, as are maize, millets such as jowar, bajra and ragi, and pulses. Wheat (including atta, maida and suji), barley and rye contain the gluten proteins that trigger immune damage to the small intestine in coeliac disease, so they are excluded for life.",
+      "reference": "World Gastroenterology Organisation Global Guidelines: Celiac Disease",
+      "verified": true,
+      "verification_note": "Key checked: rice is naturally gluten-free; wheat, barley and rye contain gluten (WGO Global Guidelines: Celiac Disease)."
+    },
+    {
+      "id": "NUR-NUT-026",
+      "topic": "Therapeutic diets: liver disease",
+      "difficulty": "hard",
+      "question": "A patient with cirrhosis who is recovering from an episode of hepatic encephalopathy asks whether he must stop eating dal, milk and eggs. What does current guidance advise?",
+      "options": {
+        "A": "Avoid all protein for at least two weeks, then reintroduce it slowly over a month",
+        "B": "Limit protein to less than 0.5 g/kg/day for life, mainly from rice",
+        "C": "Do not restrict protein: about 1.2–1.5 g/kg/day, plus a late-evening snack",
+        "D": "Replace protein with salty snacks to keep the appetite and energy intake up"
+      },
+      "answer": "C",
+      "explanation": "Older teaching restricted protein, but current EASL guidance is that protein should not be restricted in cirrhosis, including after hepatic encephalopathy, because restriction worsens muscle loss, and muscle helps clear ammonia. About 1.2–1.5 g/kg/day is advised, spread through the day with a late-evening snack to shorten the overnight fast. Avoiding protein for weeks or limiting it severely for life is harmful, and salty foods worsen ascites.",
+      "reference": "EASL Clinical Practice Guidelines on nutrition in chronic liver disease (Journal of Hepatology, 2019)",
+      "verified": true,
+      "verification_note": "Key checked against the EASL 2019 nutrition guideline: protein is not restricted in cirrhosis, including after hepatic encephalopathy; 1.2–1.5 g/kg/day with a late-evening snack."
+    },
+    {
+      "id": "NUR-NUT-027",
+      "topic": "Therapeutic diets: low-sodium diet",
+      "difficulty": "easy",
+      "question": "A patient with hypertension is advised to reduce salt. Which of these foods in a typical Indian diet are high in salt and should be limited?",
+      "options": {
+        "A": "Fresh guava and other fruit",
+        "B": "Pickles (achar), papad and salted snacks",
+        "C": "Plain boiled rice",
+        "D": "Fresh vegetables cooked without added salt"
+      },
+      "answer": "B",
+      "explanation": "Pickles, papad, namkeen and many packaged foods are very high in salt, and cutting them down, along with using less salt in cooking, helps meet the WHO advice of less than 5 g of salt (under 2 g of sodium) a day for adults. Fresh fruit, plain rice and vegetables cooked without added salt are naturally low in sodium, and fruit and vegetables also supply potassium, which helps lower blood pressure.",
+      "reference": "WHO, Guideline: Sodium intake for adults and children (2012); ICMR-NIN, Dietary Guidelines for Indians (2024)",
+      "verified": true,
+      "verification_note": "Key checked: pickles, papad and salted snacks are high in salt; WHO 2012 advises under 5 g salt (2 g sodium) a day. Fixed: stem no longer calls them 'the most important hidden sources' (in Indian diets most sodium comes from cooking salt); explanation adds cutting cooking salt."
+    },
+    {
+      "id": "NUR-NUT-028",
+      "topic": "Therapeutic diets: chronic kidney disease",
+      "difficulty": "medium",
+      "question": "A patient with chronic kidney disease has a serum potassium of 6.0 mmol/L. Which foods should the nurse advise him to limit?",
+      "options": {
+        "A": "Coconut water, bananas and potatoes",
+        "B": "Boiled white rice and white bread",
+        "C": "Apples, pears and fresh pineapple",
+        "D": "Egg whites and boiled cabbage"
+      },
+      "answer": "A",
+      "explanation": "Coconut water, bananas and potatoes are rich in potassium, which failing kidneys cannot excrete, and a level of 6.0 mmol/L (above the usual upper limit of about 5.0) risks dangerous arrhythmias; soaking or boiling vegetables in plenty of water and discarding the water also removes some potassium. Rice, white bread, apples, pears, pineapple and cabbage are relatively low in potassium, and egg whites supply high-quality protein with little potassium, so these foods do not need the same restriction.",
+      "reference": "Open RN, Nursing Fundamentals (CC BY 4.0), Chapter 15 'Fluids and Electrolytes' (hyperkalaemia); KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+      "verified": true,
+      "verification_note": "Key checked: coconut water, bananas and potatoes are high in potassium; apples, pears, pineapple, rice, white bread, egg white and boiled cabbage are lower; 6.0 mmol/L is hyperkalaemia (KDIGO 2024; Open RN Fundamentals Chapter 15)."
+    },
+    {
+      "id": "NUR-NUT-029",
+      "topic": "Enteral feeding: tube placement",
+      "difficulty": "hard",
+      "question": "Before giving a feed through a newly placed nasogastric tube in an adult, which bedside method do current patient-safety guidelines recommend to confirm that the tip is in the stomach?",
+      "options": {
+        "A": "Injecting 20 mL of air down the tube and listening over the stomach for a 'whoosh'",
+        "B": "Placing the end of the tube in a glass of water and watching for bubbles",
+        "C": "Testing aspirate with pH paper (5.5 or below), with an X-ray if this is not obtained",
+        "D": "Checking that the patient can talk normally and is not coughing or distressed"
+      },
+      "answer": "C",
+      "explanation": "A gastric aspirate pH of 5.5 or below is the recommended first-line bedside check; if no aspirate is obtained or the pH is higher, a chest X-ray read by a competent person is needed before anything is given through the tube, and some guidelines, such as ASPEN's, require an X-ray before the first use of any blindly inserted tube. The 'whoosh' test is no longer accepted, because air in the lung or oesophagus can sound the same, and NHS patient-safety alerts list it among methods that must not be used. Bubbling in water and the ability to speak do not reliably exclude placement in the airway.",
+      "reference": "NHS Improvement, Patient Safety Alert 'Nasogastric tube misplacement: continuing risk of death and severe harm' (2016); Open RN, Nursing Skills, 2nd ed. (2023, CC BY 4.0), Chapter 17 'Enteral Tube Management'; ASPEN Safe Practices for Enteral Nutrition Therapy (Journal of Parenteral and Enteral Nutrition, 2017)",
+      "verified": true,
+      "verification_note": "Key checked against the NHS Improvement 2016 alert: aspirate pH 5.5 or below first line, X-ray if no aspirate or pH higher, whoosh test never used. Fixed: explanation and reference add that ASPEN (2017) requires an X-ray before first use of a blindly placed tube. Nursing Skills 2e Chapter 17 confirmed."
+    },
+    {
+      "id": "NUR-NUT-030",
+      "topic": "Enteral and parenteral feeding: refeeding syndrome",
+      "difficulty": "hard",
+      "question": "A severely undernourished adult who has eaten almost nothing for 10 days is started on enteral feeding. Which laboratory change is the hallmark of refeeding syndrome that the nurse must watch for?",
+      "options": {
+        "A": "Low serum phosphate",
+        "B": "High serum sodium",
+        "C": "High serum calcium",
+        "D": "High serum potassium"
+      },
+      "answer": "A",
+      "explanation": "When feeding restarts, insulin drives glucose, phosphate, potassium and magnesium into cells, so serum phosphate (and often potassium and magnesium) falls sharply and can cause heart failure, arrhythmias, respiratory failure and confusion. Feeding is therefore started slowly, these electrolytes are checked and replaced, and thiamine is given. High sodium, calcium or potassium are not features of refeeding syndrome; potassium falls rather than rises.",
+      "reference": "NICE CG32, Nutrition support for adults: oral nutrition support, enteral tube feeding and parenteral nutrition; ASPEN Consensus Recommendations for Refeeding Syndrome (Nutrition in Clinical Practice, 2020)",
+      "verified": true,
+      "verification_note": "Key checked against the ASPEN 2020 refeeding consensus and NICE CG32: hypophosphataemia (with low potassium and magnesium) is the hallmark; more than 10 days of little intake is high risk."
+    },
+    {
+      "id": "NUR-NUT-031",
+      "topic": "Parenteral nutrition",
+      "difficulty": "medium",
+      "question": "A patient receives total parenteral nutrition (TPN) through a dedicated lumen of a central venous catheter. Which nursing action is correct?",
+      "options": {
+        "A": "Use the TPN lumen for IV antibiotics as well, to avoid inserting another cannula",
+        "B": "Speed up the infusion to catch up whenever the bag has fallen behind schedule",
+        "C": "Keep the lumen for TPN only, handle it aseptically and check blood glucose",
+        "D": "Store spare TPN bags in the freezer so that they keep until they are needed"
+      },
+      "answer": "C",
+      "explanation": "A dedicated lumen and strict asepsis reduce the risk of catheter-related bloodstream infection and of incompatibility with the nutrient mixture, and capillary glucose is checked because the concentrated dextrose often causes hyperglycaemia. Giving other drugs through the TPN lumen risks precipitation and contamination. 'Catching up' by speeding the infusion can cause severe hyperglycaemia and fluid overload, and TPN bags are refrigerated, not frozen, and brought to room temperature before use.",
+      "reference": "ASPEN Parenteral Nutrition Safety Consensus Recommendations (Journal of Parenteral and Enteral Nutrition, 2014); NICE CG32, Nutrition support for adults: oral nutrition support, enteral tube feeding and parenteral nutrition",
+      "verified": true,
+      "verification_note": "Key checked against the ASPEN parenteral nutrition safety consensus (2014): dedicated lumen, aseptic handling, glucose monitoring, no 'catching up', bags refrigerated not frozen."
+    },
+    {
+      "id": "NUR-NUT-032",
+      "topic": "Enzymes: digestive enzymes",
+      "difficulty": "medium",
+      "question": "Which pancreatic enzyme is secreted in an inactive form, activated in the duodenum by enteropeptidase (enterokinase), and then activates the other pancreatic protein-digesting enzymes?",
+      "options": {
+        "A": "Pepsinogen",
+        "B": "Pancreatic amylase",
+        "C": "Trypsinogen",
+        "D": "Pancreatic lipase"
+      },
+      "answer": "C",
+      "explanation": "Trypsinogen is converted to trypsin by enteropeptidase on the duodenal brush border, and trypsin then activates chymotrypsinogen, procarboxypeptidase and more trypsinogen; secreting it in inactive form protects the pancreas from digesting itself. Pepsinogen is a gastric, not pancreatic, precursor activated by hydrochloric acid. Pancreatic amylase and lipase are secreted in active form.",
+      "reference": "Guyton and Hall Textbook of Medical Physiology, chapter 'Secretory Functions of the Alimentary Tract'",
+      "verified": true,
+      "verification_note": "Key checked: trypsinogen is activated by enteropeptidase and trypsin activates the other zymogens; pepsinogen is gastric; amylase and lipase are secreted active (Guyton and Hall, 'Secretory Functions of the Alimentary Tract')."
+    },
+    {
+      "id": "NUR-NUT-033",
+      "topic": "Enzymes: diagnostic enzymes",
+      "difficulty": "medium",
+      "question": "A patient is admitted with severe upper abdominal pain radiating to the back, and acute pancreatitis is suspected. Which serum enzyme is more specific than amylase for this diagnosis and stays raised for longer?",
+      "options": {
+        "A": "Lipase",
+        "B": "Alkaline phosphatase",
+        "C": "CK-MB",
+        "D": "Lactate dehydrogenase"
+      },
+      "answer": "A",
+      "explanation": "Serum lipase rises in acute pancreatitis, is more specific to the pancreas than amylase and stays raised longer; a level at least three times the upper limit of normal is one of the diagnostic criteria. Alkaline phosphatase reflects biliary obstruction or bone disease, CK-MB reflects heart muscle injury, and lactate dehydrogenase is released from many damaged tissues, so none of them is specific for the pancreas.",
+      "reference": "American College of Gastroenterology guideline: management of acute pancreatitis (American Journal of Gastroenterology, 2013); revised Atlanta classification of acute pancreatitis (Gut, 2013)",
+      "verified": true,
+      "verification_note": "Key checked: lipase is more pancreas-specific than amylase and stays raised longer; 3 times the upper limit is a diagnostic criterion (ACG 2013 guideline; revised Atlanta classification 2013)."
+    },
+    {
+      "id": "NUR-NUT-034",
+      "topic": "Carbohydrate metabolism",
+      "difficulty": "medium",
+      "question": "Mature red blood cells obtain their energy from glucose. Which statement explains how?",
+      "options": {
+        "A": "They oxidise glucose completely to carbon dioxide in the TCA cycle",
+        "B": "Lacking mitochondria, they use glycolysis and turn pyruvate into lactate",
+        "C": "They burn fatty acids by beta-oxidation when glucose is low",
+        "D": "They use ketone bodies from the liver as their main fuel during fasting"
+      },
+      "answer": "B",
+      "explanation": "Mature red cells have no mitochondria, so their only source of ATP is glycolysis, which ends with pyruvate being reduced to lactate to regenerate NAD+; the lactate returns to the liver for gluconeogenesis (the Cori cycle). The TCA cycle, beta-oxidation of fatty acids and the oxidation of ketone bodies all take place in mitochondria, so red cells cannot use them.",
+      "reference": "Lippincott Illustrated Reviews: Biochemistry, chapter 'Introduction to Metabolism and Glycolysis'",
+      "verified": true,
+      "verification_note": "Key checked: mature red cells lack mitochondria and depend on glycolysis to lactate (Cori cycle); TCA cycle, beta-oxidation and ketone oxidation are mitochondrial."
+    },
+    {
+      "id": "NUR-NUT-035",
+      "topic": "Lipid metabolism: ketone bodies",
+      "difficulty": "hard",
+      "question": "In untreated type 1 diabetes, ketone bodies are produced in large amounts. Which organ makes them but cannot use them as fuel?",
+      "options": {
+        "A": "Brain",
+        "B": "Heart",
+        "C": "Skeletal muscle",
+        "D": "Liver"
+      },
+      "answer": "D",
+      "explanation": "Liver mitochondria convert excess acetyl-CoA from fatty acid oxidation into acetoacetate and beta-hydroxybutyrate, but the liver lacks succinyl-CoA:acetoacetate CoA transferase (thiophorase), the enzyme needed to use them, so it exports them to other tissues. Heart and skeletal muscle readily oxidise ketone bodies, and the brain adapts to use them as a major fuel in prolonged starvation.",
+      "reference": "Lippincott Illustrated Reviews: Biochemistry, chapter 'Fatty Acid, Ketone Body, and Triacylglycerol Metabolism'",
+      "verified": true,
+      "verification_note": "Key checked: the liver makes ketone bodies but lacks succinyl-CoA:acetoacetate CoA transferase (thiophorase), so it cannot use them."
+    },
+    {
+      "id": "NUR-NUT-036",
+      "topic": "Protein metabolism: urea cycle",
+      "difficulty": "medium",
+      "question": "A patient with liver failure becomes confused and develops a flapping tremor. His blood ammonia is high while his blood urea is low. Which process has failed?",
+      "options": {
+        "A": "Conversion of ammonia to urea by the urea cycle in the liver",
+        "B": "Excretion of urea by the kidneys into the urine",
+        "C": "Absorption of amino acids from the small intestine",
+        "D": "Secretion of bile from the liver into the duodenum to digest fats"
+      },
+      "answer": "A",
+      "explanation": "The liver detoxifies ammonia from amino acid breakdown by converting it to urea in the urea cycle; when hepatocytes fail, ammonia accumulates, urea production falls, and ammonia contributes to hepatic encephalopathy. Failure of renal excretion would raise blood urea rather than lower it. Reduced amino acid absorption or bile secretion would not explain a high ammonia with a low urea.",
+      "reference": "Lippincott Illustrated Reviews: Biochemistry, chapter 'Amino Acids: Disposal of Nitrogen'",
+      "verified": true,
+      "verification_note": "Key checked: hepatocellular failure impairs the urea cycle, so ammonia rises and urea falls (hepatic encephalopathy); distractors correctly refuted."
+    },
+    {
+      "id": "NUR-NUT-037",
+      "topic": "Lipid metabolism: lipoproteins",
+      "difficulty": "medium",
+      "question": "Which lipoprotein carries cholesterol from peripheral tissues back to the liver (reverse cholesterol transport), so that higher levels are linked with lower cardiovascular risk?",
+      "options": {
+        "A": "Chylomicrons",
+        "B": "VLDL",
+        "C": "LDL",
+        "D": "HDL"
+      },
+      "answer": "D",
+      "explanation": "HDL collects cholesterol from tissues and returns it to the liver for excretion in bile, which is why higher levels are linked with lower cardiovascular risk. LDL delivers cholesterol to tissues and drives atherosclerosis when raised, VLDL carries triglycerides made in the liver, and chylomicrons carry dietary triglycerides from the intestine.",
+      "reference": "Lippincott Illustrated Reviews: Biochemistry, chapter 'Cholesterol, Lipoprotein, and Steroid Metabolism'",
+      "verified": true,
+      "verification_note": "Key checked: HDL carries out reverse cholesterol transport; roles of LDL, VLDL and chylomicrons correctly stated."
+    },
+    {
+      "id": "NUR-NUT-038",
+      "topic": "Inborn errors of metabolism: galactosaemia",
+      "difficulty": "hard",
+      "question": "A breastfed newborn develops vomiting, jaundice, poor feeding and an enlarged liver in the first week. Classic galactosaemia (galactose-1-phosphate uridyltransferase deficiency) is diagnosed. What feeding change is needed?",
+      "options": {
+        "A": "Continue breastfeeding and add glucose water between feeds to prevent hypoglycaemia",
+        "B": "Switch to diluted cow's milk, which has less lactose than breast milk",
+        "C": "Stop breast milk and all lactose-containing milk, and use a galactose-free formula",
+        "D": "Continue breastfeeding but reduce the number and length of feeds"
+      },
+      "answer": "C",
+      "explanation": "Lactose in milk is digested to glucose and galactose, and in classic galactosaemia galactose-1-phosphate builds up and damages the liver, kidneys, brain and eye lens; it is one of the few conditions in which breastfeeding is contraindicated and a special galactose-free formula (for example a soy-based formula) is needed. Continuing breastfeeding, even with fewer feeds or extra glucose, keeps supplying galactose. Cow's milk also contains lactose, so it is equally unsuitable.",
+      "reference": "WHO/UNICEF, Acceptable medical reasons for use of breast-milk substitutes (2009); Lippincott Illustrated Reviews: Biochemistry, chapter on the metabolism of monosaccharides and disaccharides (galactose metabolism)",
+      "verified": true,
+      "verification_note": "Key checked against WHO/UNICEF 'Acceptable medical reasons for use of breast-milk substitutes' (2009): classic galactosaemia needs a galactose-free formula and breast milk is contraindicated. Fixed: Lippincott chapter title as cited was not the book's; now cited by topic."
+    },
+    {
+      "id": "NUR-NUT-039",
+      "topic": "Normal lab values: potassium",
+      "difficulty": "easy",
+      "question": "Which serum potassium value lies within the usual adult reference range?",
+      "options": {
+        "A": "2.8 mmol/L",
+        "B": "5.9 mmol/L",
+        "C": "6.8 mmol/L",
+        "D": "4.2 mmol/L"
+      },
+      "answer": "D",
+      "explanation": "The usual adult reference range for serum potassium is about 3.5–5.0 mmol/L (mEq/L), so 4.2 is normal. 2.8 mmol/L is hypokalaemia, which causes muscle weakness, while 5.9 and 6.8 mmol/L are hyperkalaemia; both extremes can cause dangerous cardiac arrhythmias and must be reported promptly.",
+      "reference": "Open RN, Nursing Fundamentals (CC BY 4.0), Chapter 15 'Fluids and Electrolytes' (normal serum electrolyte values)",
+      "verified": true,
+      "verification_note": "Key checked: usual adult serum potassium range is about 3.5–5.0 mmol/L, so 4.2 is normal; 2.8 is hypokalaemia and 5.9 and 6.8 are hyperkalaemia."
+    },
+    {
+      "id": "NUR-NUT-040",
+      "topic": "Normal lab values: HbA1c",
+      "difficulty": "easy",
+      "question": "What does an HbA1c test reflect, and which value meets the diagnostic threshold for diabetes?",
+      "options": {
+        "A": "Average blood glucose over the previous 2 weeks; 5.7% or higher",
+        "B": "Average glucose over the previous 2–3 months; 6.5% or higher",
+        "C": "Blood glucose levels over the previous 24 hours; 7.0% or higher",
+        "D": "Fasting blood glucose on the morning of the test; 6.0% or higher"
+      },
+      "answer": "B",
+      "explanation": "Glucose attaches irreversibly to haemoglobin throughout the red cell's roughly 120-day life, so HbA1c reflects average glucose over the previous 2–3 months, and 6.5% (48 mmol/mol) or higher meets the ADA diagnostic criterion for diabetes. 5.7–6.4% indicates prediabetes, and glucose over the previous days or weeks is better reflected by fructosamine or glucose monitoring. HbA1c is neither a 24-hour nor a fasting measurement.",
+      "reference": "American Diabetes Association, Standards of Care in Diabetes—2026, section 2 'Diagnosis and Classification of Diabetes'",
+      "verified": true,
+      "verification_note": "Key checked against ADA Standards of Care—2026 section 2 'Diagnosis and Classification of Diabetes' (confirmed: A1C 6.5% or 48 mmol/mol or higher is diagnostic); prediabetes 5.7–6.4%; reflects about 2–3 months. Fixed: reference now names the 2026 edition."
+    }
+  ]
+}

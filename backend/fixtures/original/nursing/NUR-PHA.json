@@ -1,0 +1,691 @@
+{
+  "bank": "nursing",
+  "subject": {
+    "code": "NUR-PHA",
+    "name": "Pharmacology (Nursing)"
+  },
+  "questions": [
+    {
+      "id": "NUR-PHA-001",
+      "topic": "Rights of medication administration",
+      "difficulty": "easy",
+      "question": "A nurse is about to give an oral antibiotic on a busy medical ward. Which method of confirming the patient's identity meets accepted patient-safety practice?",
+      "options": {
+        "A": "Calling out the patient's name from the doorway and giving the dose to whoever answers to it",
+        "B": "Matching two identifiers, such as name and hospital number, on the ID band with the chart",
+        "C": "Confirming that the bed number written on the medication chart matches the patient's bed",
+        "D": "Asking the bystander at the bedside which medicines the patient usually takes at home"
+      },
+      "answer": "B",
+      "explanation": "Two patient identifiers, such as full name with date of birth or hospital registration number, checked against the identity band and the medication chart, are the accepted standard before any medicine is given. A bed or room number is never an identifier, because patients are moved. A confused or hard-of-hearing patient may answer to someone else's name, so calling out a name is unreliable. A bystander's account of usual medicines says nothing about who the patient is.",
+      "reference": "WHO Collaborating Centre for Patient Safety Solutions, Patient Safety Solutions (2007), Solution 2 'Patient Identification'; Open RN, Nursing Skills, 2nd ed. (2023, CC BY 4.0), Chapter 15 'Administration of Enteral Medications'",
+      "verified": true,
+      "verification_note": "Key and explanation checked against WHO Patient Safety Solutions (2007), Solution 2 Patient Identification (two identifiers, never bed/room number). Nursing Skills 2e Chapter 15 title confirmed."
+    },
+    {
+      "id": "NUR-PHA-002",
+      "topic": "Rights of medication administration",
+      "difficulty": "easy",
+      "question": "A fully alert adult patient refuses his evening antihypertensive tablet, saying it makes him dizzy when he stands up. What should the nurse do?",
+      "options": {
+        "A": "Crush the tablet into his dinner so that he takes it without noticing",
+        "B": "Tell him the tablet is compulsory and that patients cannot refuse prescribed medicines",
+        "C": "Withhold it, explore the dizziness, inform the prescriber and document the refusal",
+        "D": "Chart the dose as given, because the prescription is valid"
+      },
+      "answer": "C",
+      "explanation": "A competent adult has the right to refuse any medicine, so the nurse withholds the dose, explores the reason and informs the prescriber; dizziness on standing may be postural hypotension that needs a dose review. Hiding a medicine in food without consent is covert administration and breaches consent. Telling him he cannot refuse denies a basic patient right. Charting a dose that was not given falsifies the record.",
+      "reference": "Open RN, Nursing Pharmacology, 2nd ed. (2023, CC BY 4.0), Chapter 2 'Legal/Ethical' (the client's right to refuse treatment, including medications)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: a competent adult may refuse; withhold, explore (possible postural hypotension), inform prescriber, document. Nursing Pharmacology 2e Chapter 2 'Legal/Ethical' confirmed in the 2e contents."
+    },
+    {
+      "id": "NUR-PHA-003",
+      "topic": "Routes and injection sites",
+      "difficulty": "medium",
+      "question": "A nurse is to give a 2 mL intramuscular injection to an adult. Which site is recommended because it lies away from the sciatic nerve and large blood vessels?",
+      "options": {
+        "A": "Dorsogluteal (upper outer quadrant of the buttock)",
+        "B": "Deltoid",
+        "C": "Rectus femoris",
+        "D": "Ventrogluteal"
+      },
+      "answer": "D",
+      "explanation": "The ventrogluteal site (gluteus medius and minimus) has thick muscle and no large nerves or blood vessels, so it is the recommended site for adult intramuscular injections. The dorsogluteal site is no longer recommended because of the risk of injuring the sciatic nerve and the superior gluteal artery. The deltoid is a small muscle suited to small volumes such as vaccines, not 2 mL. The rectus femoris is used mainly for self-injection and is more painful.",
+      "reference": "Open RN, Nursing Skills, 2nd ed. (2023, CC BY 4.0), Chapter 18 'Administration of Parenteral Medications' (intramuscular injection sites)",
+      "verified": true,
+      "verification_note": "Key checked: ventrogluteal is the recommended adult IM site; dorsogluteal risks sciatic nerve and superior gluteal artery; deltoid for small volumes. Nursing Skills 2e Chapter 18 title confirmed."
+    },
+    {
+      "id": "NUR-PHA-004",
+      "topic": "Routes and injection sites",
+      "difficulty": "easy",
+      "question": "A nurse is placing a tuberculin skin test (Mantoux test) on the inner forearm. Which technique produces a correct intradermal injection?",
+      "options": {
+        "A": "Bevel up at about 5–15°, almost flat to the skin, raising a small pale bleb",
+        "B": "Needle at 45° into a pinched skin fold, as for a subcutaneous injection",
+        "C": "Needle at 90° to the skin and inserted fully, as for an intramuscular injection",
+        "D": "Bevel down at about 30°, then rubbing the site firmly to spread the fluid"
+      },
+      "answer": "A",
+      "explanation": "An intradermal injection places the fluid just beneath the epidermis: the bevel faces up, the needle is almost parallel to the skin (about 5–15°), and a correctly placed dose raises a small pale bleb. A 45° angle into a pinched fold deposits the dose subcutaneously and 90° deposits it in muscle, so the test would be invalid. A steeper bevel-down approach tends to go too deep, and rubbing a skin-test site disperses the antigen and can alter the reaction.",
+      "reference": "Open RN, Nursing Skills, 2nd ed. (2023, CC BY 4.0), Chapter 18 'Administration of Parenteral Medications' (intradermal injections)",
+      "verified": true,
+      "verification_note": "Key checked: intradermal (Mantoux) bevel up at 5–15° raising a bleb; 45° and 90° are SC and IM techniques. Nursing Skills 2e Chapter 18 confirmed."
+    },
+    {
+      "id": "NUR-PHA-005",
+      "topic": "Routes and injection sites",
+      "difficulty": "medium",
+      "question": "An older adult is started on timolol eye drops for glaucoma. To reduce the amount of drug that reaches the bloodstream and slows the heart, what should the nurse do immediately after placing the drop in the lower conjunctival sac?",
+      "options": {
+        "A": "Ask the patient to blink rapidly several times to spread the drug over the eye",
+        "B": "Press gently on the inner corner of the closed eye, over the tear duct, for a minute",
+        "C": "Ask the patient to squeeze the eyelids tightly shut for a full minute to hold the drug in",
+        "D": "Tilt the patient's head forward so that the excess drains away through the nose"
+      },
+      "answer": "B",
+      "explanation": "Gentle pressure over the nasolacrimal duct at the inner canthus, with the eye closed, stops the drop draining into the nose, where it would be absorbed into the circulation; for a beta-blocker such as timolol this lowers the risk of bradycardia and bronchospasm. Rapid blinking pumps the drug into the tear duct and out of the eye, and squeezing the lids tightly shut forces the drop out. Letting the excess drain into the nose increases systemic absorption, the opposite of what is wanted.",
+      "reference": "Open RN, Nursing Skills, 2nd ed. (2023, CC BY 4.0), Chapter 16 'Administration of Medications Via Other Routes' (eye medications)",
+      "verified": true,
+      "verification_note": "Key checked: nasolacrimal (punctal) occlusion reduces systemic absorption of beta-blocker eye drops. Nursing Skills 2e Chapter 16 'Administration of Medications Via Other Routes' confirmed."
+    },
+    {
+      "id": "NUR-PHA-006",
+      "topic": "Enteral tube medications",
+      "difficulty": "medium",
+      "question": "A patient who can take nothing by mouth is fed through a nasogastric tube. One of his prescribed medicines is an extended-release (sustained-release) tablet. What should the nurse do?",
+      "options": {
+        "A": "Crush the tablet finely and mix it into the feed bag so that it is given slowly",
+        "B": "Crush the tablet, dissolve it in warm water and flush it down the tube",
+        "C": "Ask the prescriber or pharmacist to change it to a suitable alternative form",
+        "D": "Push the whole tablet down the tube, followed by a large water flush"
+      },
+      "answer": "C",
+      "explanation": "Extended-release and enteric-coated products must not be crushed: crushing destroys the release mechanism, which can release the whole dose at once (dose dumping), or removes a protective coating, so the prescriber or pharmacist should change to a suitable form such as a liquid or immediate-release preparation. Medicines are not mixed into the feed bag because of drug-feed interactions and uncertain dosing. Dissolving the crushed tablet does not restore the release mechanism, and a whole tablet will block the tube.",
+      "reference": "Open RN, Nursing Skills, 2nd ed. (2023, CC BY 4.0), Chapter 15 'Administration of Enteral Medications'; ISMP list 'Oral Dosage Forms That Should Not Be Crushed'",
+      "verified": true,
+      "verification_note": "Key checked: extended-release tablets must not be crushed (dose dumping); ask prescriber or pharmacist for another form; no drugs in the feed bag (ISMP Do Not Crush list). Nursing Skills 2e Chapter 15 confirmed."
+    },
+    {
+      "id": "NUR-PHA-007",
+      "topic": "Drip-rate calculation",
+      "difficulty": "easy",
+      "question": "A prescription reads 1,000 mL of 0.9% sodium chloride IV over 8 hours. The infusion set delivers 20 drops/mL. What drip rate should the nurse set, to the nearest whole drop?",
+      "options": {
+        "A": "21 drops/min",
+        "B": "125 drops/min",
+        "C": "42 drops/min",
+        "D": "63 drops/min"
+      },
+      "answer": "C",
+      "explanation": "Drops/min = volume (mL) × drop factor (drops/mL) ÷ time (min) = 1,000 × 20 ÷ (8 × 60) = 20,000 ÷ 480 = 41.7, which rounds to 42 drops/min. 125 is the rate in mL per hour (1,000 ÷ 8), not drops per minute. 21 comes from using a drop factor of 10, and 63 from using a drop factor of 30.",
+      "reference": "Open RN, Nursing Skills, 2nd ed. (2023, CC BY 4.0), Chapter 23 'IV Therapy Management' (gravity infusion rates)",
+      "verified": true,
+      "verification_note": "Calculation recomputed: 1,000 × 20 ÷ 480 = 41.7, so 42 drops/min; distractors recomputed (21 at 10 drops/mL, 63 at 30 drops/mL, 125 mL/h). Nursing Skills 2e Chapter 23 'IV Therapy Management' confirmed."
+    },
+    {
+      "id": "NUR-PHA-008",
+      "topic": "Dose calculation: high-alert infusion",
+      "difficulty": "medium",
+      "question": "Heparin, a high-alert medication, is supplied as 25,000 units in 500 mL of 5% dextrose. The prescription is 1,000 units per hour by infusion pump. Which option gives the correct pump rate and the correct safety practice?",
+      "options": {
+        "A": "20 mL/hour, after a second nurse independently double-checks the calculation and pump settings",
+        "B": "50 mL/hour, after a second nurse independently double-checks the calculation and pump settings",
+        "C": "20 mL/hour, with no second check needed because an infusion pump is being used",
+        "D": "40 mL/hour, by gravity drip so that the rate can be adjusted quickly"
+      },
+      "answer": "A",
+      "explanation": "Concentration = 25,000 units ÷ 500 mL = 50 units/mL, so 1,000 units/hour ÷ 50 units/mL = 20 mL/hour. Heparin is on the ISMP list of high-alert medications, whose errors are likely to cause serious harm, so an independent double-check of the calculation and pump programming is standard practice; a pump does not prevent a programming error. 50 mL/hour mistakes the concentration for the rate, 40 mL/hour doubles the dose, and a heparin infusion should run on a pump, not by gravity.",
+      "reference": "ISMP List of High-Alert Medications in Acute Care Settings; Open RN, Nursing Pharmacology, 2nd ed. (2023, CC BY 4.0), Chapter 6 'Cardiovascular & Renal Systems' (blood coagulation modifiers)",
+      "verified": true,
+      "verification_note": "Calculation recomputed: 25,000 ÷ 500 = 50 units/mL; 1,000 ÷ 50 = 20 mL/h. Heparin is on the ISMP high-alert list and an independent double-check is standard. Nursing Pharmacology 2e Chapter 6 title 'Cardiovascular & Renal Systems' confirmed."
+    },
+    {
+      "id": "NUR-PHA-009",
+      "topic": "Dose calculation: paediatric oral dose",
+      "difficulty": "medium",
+      "question": "A child weighing 12 kg is prescribed paracetamol 15 mg/kg per dose for fever. The syrup contains 120 mg in 5 mL. What volume should the nurse give per dose?",
+      "options": {
+        "A": "5 mL",
+        "B": "6 mL",
+        "C": "7.5 mL",
+        "D": "9 mL"
+      },
+      "answer": "C",
+      "explanation": "Dose = 15 mg × 12 kg = 180 mg; volume = 180 mg ÷ 120 mg × 5 mL = 7.5 mL. 5 mL contains only 120 mg (10 mg/kg), 6 mL contains 144 mg (12 mg/kg) and 9 mL contains 216 mg (18 mg/kg). Because paracetamol syrups come in several strengths, the nurse confirms the strength on the bottle and measures the dose with an oral syringe or measuring cup, not a household spoon.",
+      "reference": "WHO, Pocket Book of Hospital Care for Children, 2nd ed. (2013), annex on drug dosages (paracetamol 10–15 mg/kg per dose)",
+      "verified": true,
+      "verification_note": "Calculation recomputed: 15 × 12 = 180 mg; 180 ÷ 120 × 5 = 7.5 mL; distractor doses (10, 12, 18 mg/kg) recomputed. Paracetamol 10–15 mg/kg per dose matches the WHO Pocket Book (2013) dosage annex."
+    },
+    {
+      "id": "NUR-PHA-010",
+      "topic": "Dose calculation: weight-based infusion",
+      "difficulty": "hard",
+      "question": "Dopamine 400 mg in 250 mL of 5% dextrose is prescribed at 5 micrograms/kg/min for a patient who weighs 80 kg. At what rate should the infusion pump be set?",
+      "options": {
+        "A": "7.5 mL/hour",
+        "B": "24 mL/hour",
+        "C": "30 mL/hour",
+        "D": "15 mL/hour"
+      },
+      "answer": "D",
+      "explanation": "Concentration = 400 mg ÷ 250 mL = 1.6 mg/mL = 1,600 micrograms/mL. Dose = 5 micrograms × 80 kg = 400 micrograms/min = 24,000 micrograms/hour, and rate = 24,000 ÷ 1,600 = 15 mL/hour. 24 mL/hour mistakes the hourly dose (24,000 micrograms) for the rate, 30 mL/hour doubles the dose and 7.5 mL/hour halves it.",
+      "reference": "Open RN, Nursing Skills, 2nd ed. (2023, CC BY 4.0), Chapter 23 'IV Therapy Management' (infusion pump rates)",
+      "verified": true,
+      "verification_note": "Calculation recomputed: 400 mg/250 mL = 1,600 µg/mL; 5 × 80 = 400 µg/min = 24,000 µg/h; 24,000 ÷ 1,600 = 15 mL/h; distractors recomputed."
+    },
+    {
+      "id": "NUR-PHA-011",
+      "topic": "Dose calculation: injection volume",
+      "difficulty": "easy",
+      "question": "Furosemide 40 mg IV is prescribed for a patient with acute pulmonary oedema. Each ampoule contains 20 mg in 2 mL. What volume should the nurse draw up?",
+      "options": {
+        "A": "2 mL",
+        "B": "0.4 mL",
+        "C": "8 mL",
+        "D": "4 mL"
+      },
+      "answer": "D",
+      "explanation": "The strength is 20 mg ÷ 2 mL = 10 mg/mL, so 40 mg ÷ 10 mg/mL = 4 mL, which is two ampoules. 2 mL would give only 20 mg, 0.4 mL only 4 mg and 8 mL 80 mg. After a loop diuretic the nurse monitors urine output, blood pressure and serum potassium, because furosemide causes potassium loss.",
+      "reference": "Open RN, Nursing Pharmacology, 2nd ed. (2023, CC BY 4.0), Chapter 6 'Cardiovascular & Renal Systems' (diuretics)",
+      "verified": true,
+      "verification_note": "Calculation recomputed: 20 mg/2 mL = 10 mg/mL, so 40 mg = 4 mL; distractors recomputed; post-diuretic monitoring correct."
+    },
+    {
+      "id": "NUR-PHA-012",
+      "topic": "Antibiotics: aminoglycosides",
+      "difficulty": "medium",
+      "question": "A patient is receiving IV gentamicin for a serious Gram-negative infection. Which assessments address the drug's main toxicities?",
+      "options": {
+        "A": "Liver enzymes, and the skin and sclera for jaundice",
+        "B": "Serum creatinine and urine output, plus hearing and balance",
+        "C": "Blood glucose before meals, and urine for ketones",
+        "D": "Platelet count, and the gums and urine for signs of bleeding"
+      },
+      "answer": "B",
+      "explanation": "Aminoglycosides such as gentamicin and amikacin are nephrotoxic and ototoxic (affecting both hearing and balance), so the nurse follows serum creatinine, urine output and drug levels and asks about hearing loss, tinnitus and dizziness. The risk rises with high trough levels, long courses and other nephrotoxic drugs. Liver injury, high blood glucose and bleeding are not characteristic toxicities of aminoglycosides, so options A, C and D miss the main dangers.",
+      "reference": "StatPearls (NCBI Bookshelf), 'Gentamicin'; Katzung's Basic & Clinical Pharmacology, chapter 'Aminoglycosides & Spectinomycin'",
+      "verified": true,
+      "verification_note": "Key checked: aminoglycoside nephrotoxicity and cochlear/vestibular ototoxicity, monitored by creatinine, urine output and levels (StatPearls 'Gentamicin'; Katzung chapter 'Aminoglycosides & Spectinomycin')."
+    },
+    {
+      "id": "NUR-PHA-013",
+      "topic": "Antibiotics: vancomycin",
+      "difficulty": "medium",
+      "question": "Fifteen minutes into an IV vancomycin infusion, the patient develops flushing and an itchy red rash over the face, neck and upper chest. Blood pressure is normal and there is no wheeze. What should the nurse do?",
+      "options": {
+        "A": "Stop the infusion, inform the prescriber and expect a slower restart later",
+        "B": "Continue at the same rate, because flushing is harmless",
+        "C": "Give the rest of the dose as a quick IV push so that it finishes before the rash spreads",
+        "D": "Stop the drug permanently and record anaphylaxis to vancomycin in the allergy record"
+      },
+      "answer": "A",
+      "explanation": "This is the vancomycin infusion reaction (formerly 'red man syndrome'), a histamine release caused by infusing the drug too fast: the infusion is stopped, an antihistamine may be ordered, and it is restarted at a slower rate once symptoms settle (vancomycin is usually infused over at least 60 minutes). Continuing at the same rate worsens the reaction, and an IV push is far too fast. It is not IgE-mediated anaphylaxis, so it is not recorded as a true allergy and does not rule out future use.",
+      "reference": "Open RN, Nursing Pharmacology, 2nd ed. (2023, CC BY 4.0), Chapter 3 'Antimicrobials', Table 3.20 'Vancomycin Medication Grid'",
+      "verified": true,
+      "verification_note": "Key checked: vancomycin infusion reaction is rate-related histamine release, not IgE allergy; stop, then restart more slowly. Open RN Nursing Pharmacology Table 3.20 'Vancomycin Medication Grid' confirmed (infuse over 60 minutes or more)."
+    },
+    {
+      "id": "NUR-PHA-014",
+      "topic": "Antibiotics: ceftriaxone compatibility",
+      "difficulty": "hard",
+      "question": "A child is receiving IV ceftriaxone and also needs maintenance IV fluid. Which of these fluids forms a precipitate with ceftriaxone, so that the two must never be mixed or run together through the same line?",
+      "options": {
+        "A": "0.9% sodium chloride",
+        "B": "5% dextrose",
+        "C": "0.45% sodium chloride",
+        "D": "Ringer's lactate"
+      },
+      "answer": "D",
+      "explanation": "Ringer's lactate (Hartmann's solution) contains calcium, and ceftriaxone–calcium precipitates can form in the lungs and kidneys; deaths have been reported in neonates. The prescribing information therefore bars calcium-containing diluents and simultaneous infusion through a Y-site, and contraindicates ceftriaxone in neonates up to 28 days old who need IV calcium; in older patients the two may be given one after the other only if the line is flushed well with a compatible fluid. Sodium chloride and dextrose solutions contain no calcium and are compatible.",
+      "reference": "US FDA prescribing information for Rocephin (ceftriaxone sodium), Warnings and Precautions: interaction with calcium-containing products",
+      "verified": true,
+      "verification_note": "Key checked against FDA ceftriaxone labelling: no calcium-containing diluents (Ringer's, Hartmann's) or simultaneous Y-site infusion; contraindicated in neonates up to 28 days needing IV calcium; sequential use with flushing allowed in older patients."
+    },
+    {
+      "id": "NUR-PHA-015",
+      "topic": "Antibiotics: cultures before the first dose",
+      "difficulty": "easy",
+      "question": "A patient with suspected sepsis has new prescriptions for blood cultures and IV piperacillin-tazobactam. Which sequence is correct?",
+      "options": {
+        "A": "Start the antibiotic first and collect blood cultures the next morning",
+        "B": "Collect blood cultures first, then give the first antibiotic dose without delay",
+        "C": "Wait for the culture and sensitivity report before giving any antibiotic",
+        "D": "Collect blood cultures only if the fever continues after the third antibiotic dose"
+      },
+      "answer": "B",
+      "explanation": "Blood cultures are drawn before the first antibiotic dose, because even one dose can sterilise the culture and hide the organism, but collection must not hold up treatment: the 2026 Surviving Sepsis Campaign guidelines advise antimicrobials ideally within one hour when sepsis is probable or definite or shock may be present, and within 3 hours, after rapid assessment, when sepsis is only possible. Collecting cultures the next day or after three doses risks false-negative results. Waiting 24–72 hours for the culture report would dangerously delay treatment.",
+      "reference": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (Critical Care Medicine and Intensive Care Medicine, 2026)",
+      "verified": true,
+      "verification_note": "Fixed: reference updated from SSC 2021 to the SSC 2026 adult guidelines (confirmed on survivingsepsis.org: cultures as soon as possible and ideally before antimicrobials; antimicrobials ideally within 1 h, or within 3 h for possible sepsis without shock); explanation updated to match. Key unchanged."
+    },
+    {
+      "id": "NUR-PHA-016",
+      "topic": "Opioid analgesics: sedation monitoring",
+      "difficulty": "hard",
+      "question": "A post-operative patient is receiving IV morphine through a patient-controlled analgesia pump and has oxygen by nasal prongs. Which finding is the most reliable early warning that opioid-induced respiratory depression may follow?",
+      "options": {
+        "A": "Pinpoint pupils noted during the routine evening assessment",
+        "B": "Itching of the nose, face and chest after each dose",
+        "C": "Increasing sedation, such as dozing off mid-conversation",
+        "D": "Nausea and two episodes of vomiting after the last dose"
+      },
+      "answer": "C",
+      "explanation": "Opioid-induced respiratory depression is usually preceded by increasing sedation, so nurses score sedation with a tool such as the Pasero Opioid-induced Sedation Scale together with respiratory rate and depth; a patient who keeps dozing off mid-conversation needs the dose reduced or stopped and closer monitoring. Pupil constriction occurs with ordinary therapeutic doses and does not warn of danger. Itching and nausea are common adverse effects not linked with respiratory depression. Pulse oximetry can stay normal on supplemental oxygen even while ventilation is failing.",
+      "reference": "American Society for Pain Management Nursing guidelines on monitoring for opioid-induced advancing sedation and respiratory depression: revisions (Pain Management Nursing, 2020)",
+      "verified": true,
+      "verification_note": "Key checked: progressive sedation precedes opioid-induced respiratory depression, monitored with a sedation scale such as POSS (ASPMN 2020 guideline revisions, Pain Management Nursing); oximetry caveat on oxygen correct."
+    },
+    {
+      "id": "NUR-PHA-017",
+      "topic": "Opioid analgesics: adverse effects",
+      "difficulty": "medium",
+      "question": "A patient with cancer pain starts regular oral morphine. Which adverse effect persists for as long as the opioid is taken, so that prevention should start with the first dose?",
+      "options": {
+        "A": "Constipation",
+        "B": "Nausea",
+        "C": "Drowsiness",
+        "D": "Respiratory depression"
+      },
+      "answer": "A",
+      "explanation": "Tolerance to opioid-induced nausea, drowsiness and respiratory depression develops within days of regular dosing, but hardly any tolerance develops to constipation, which continues throughout treatment. A laxative, usually a stimulant with or without a softener, is therefore prescribed from the start, together with fluids and activity as tolerated.",
+      "reference": "WHO guidelines for the pharmacological and radiotherapeutic management of cancer pain in adults and adolescents (2018); Open RN, Nursing Pharmacology, 2nd ed. (2023, CC BY 4.0), Chapter 10 'Analgesics & Musculoskeletal System' (opioid analgesics)",
+      "verified": true,
+      "verification_note": "Key checked: little or no tolerance develops to opioid constipation, so a laxative starts with the first dose (WHO 2018 cancer pain guideline). Nursing Pharmacology 2e Chapter 10 'Analgesics & Musculoskeletal System' confirmed."
+    },
+    {
+      "id": "NUR-PHA-018",
+      "topic": "Antidotes: paracetamol overdose",
+      "difficulty": "easy",
+      "question": "A teenager is brought to the emergency department 3 hours after swallowing a large number of paracetamol (acetaminophen) tablets. Which antidote should the nurse expect to prepare?",
+      "options": {
+        "A": "Naloxone",
+        "B": "Flumazenil",
+        "C": "Atropine",
+        "D": "N-acetylcysteine"
+      },
+      "answer": "D",
+      "explanation": "N-acetylcysteine replenishes glutathione, which detoxifies the reactive paracetamol metabolite NAPQI, and so prevents liver injury; it works best when started within about 8 hours of ingestion. Naloxone reverses opioids, flumazenil reverses benzodiazepines and atropine is used in organophosphate poisoning, so none of them protects the liver in paracetamol overdose.",
+      "reference": "WHO Model List of Essential Medicines, section 4.2, specific antidotes (acetylcysteine); Open RN, Nursing Pharmacology, 2nd ed. (2023, CC BY 4.0), Chapter 10 'Analgesics & Musculoskeletal System' (nonopioid analgesics)",
+      "verified": true,
+      "verification_note": "Key checked: N-acetylcysteine restores glutathione, best within about 8 h; other antidotes correctly matched. Fixed: EML subsection 4.2 is titled 'Specific', so the quoted title 'Specific antidotes' was reworded."
+    },
+    {
+      "id": "NUR-PHA-019",
+      "topic": "Cardiovascular drugs: digoxin",
+      "difficulty": "hard",
+      "question": "A patient with heart failure takes digoxin and furosemide. Before the morning dose, the nurse counts an apical pulse of 54/min over one full minute; the patient reports nausea and yellowish haloes around lights, and today's serum potassium is 3.0 mmol/L. What should the nurse do?",
+      "options": {
+        "A": "Give the digoxin with breakfast to reduce the nausea, then recheck the apical pulse in an hour",
+        "B": "Give the digoxin as usual but hold today's furosemide until the potassium is corrected",
+        "C": "Withhold the digoxin and report promptly, expecting a digoxin level and potassium replacement",
+        "D": "Give an extra dose of furosemide so that the kidneys excrete the digoxin faster"
+      },
+      "answer": "C",
+      "explanation": "A pulse below 60/min with nausea and visual disturbances suggests digoxin toxicity, and hypokalaemia (often caused by loop diuretics) makes the heart more sensitive to digoxin, so the dose is withheld and the prescriber informed at once. Giving the dose with food, or holding only the furosemide, still gives a possibly toxic drug. Extra furosemide would deepen the hypokalaemia instead of removing digoxin.",
+      "reference": "Open RN, Nursing Pharmacology, 2nd ed. (2023, CC BY 4.0), Chapter 6 'Cardiovascular & Renal Systems' (cardiac glycosides)",
+      "verified": true,
+      "verification_note": "Key checked: apical pulse under 60/min with nausea and yellow haloes, plus hypokalaemia from the loop diuretic, suggests digoxin toxicity; withhold and report (standard teaching; Nursing Pharmacology 2e Chapter 6)."
+    },
+    {
+      "id": "NUR-PHA-020",
+      "topic": "Cardiovascular drugs: nitrates",
+      "difficulty": "medium",
+      "question": "A patient being discharged with sublingual glyceryl trinitrate (nitroglycerin) tablets for angina asks how to use them. Which instruction is correct?",
+      "options": {
+        "A": "Swallow one tablet whole with a glass of water as soon as the pain starts",
+        "B": "Sit, put a tablet under the tongue, and call for emergency help if pain persists after 5 minutes",
+        "C": "Wait until the pain has lasted more than 30 minutes before using a tablet, to avoid overuse",
+        "D": "Carry the tablets loose in a clear plastic box in a shirt pocket so that they are always within reach"
+      },
+      "answer": "B",
+      "explanation": "Sublingual glyceryl trinitrate is absorbed through the oral mucosa within minutes; up to three tablets may be taken 5 minutes apart, but emergency help is called if the pain is not relieved, or is worse, 5 minutes after the first tablet, because this may be a heart attack. Sitting down reduces the risk of falling from nitrate-induced hypotension. Swallowing exposes the drug to first-pass metabolism in the liver and delays relief, waiting 30 minutes delays care, and the tablets lose potency with heat, light and moisture, so they are kept in their original dark glass container.",
+      "reference": "Open RN, Nursing Pharmacology, 2nd ed. (2023, CC BY 4.0), Chapter 6 'Cardiovascular & Renal Systems', Table 6.8 'Nitroglycerine Medication Grid'",
+      "verified": true,
+      "verification_note": "Key checked: sit, tablet under the tongue, call emergency help if pain is not better 5 minutes after the first dose (AHA advice, also in Open RN Table 6.8 'Nitroglycerine Medication Grid', confirmed); keep in original glass container."
+    },
+    {
+      "id": "NUR-PHA-021",
+      "topic": "Cardiovascular drugs: ACE inhibitors",
+      "difficulty": "medium",
+      "question": "Which adverse effect of an ACE inhibitor such as enalapril requires the drug to be stopped at once and the airway to be assessed urgently?",
+      "options": {
+        "A": "Dizziness after the first dose",
+        "B": "A persistent dry cough",
+        "C": "A small rise in serum creatinine after starting the drug",
+        "D": "Swelling of the lips, tongue and face (angioedema)"
+      },
+      "answer": "D",
+      "explanation": "Angioedema, caused by accumulation of bradykinin, can obstruct the airway and is an emergency; the ACE inhibitor is stopped and not restarted. First-dose hypotension is managed by starting with a low dose and increasing slowly. Dry cough is common and leads to a planned switch, for example to an angiotensin receptor blocker, rather than emergency action. A small rise in creatinine (up to about 30%) is expected when the drug is started and is monitored.",
+      "reference": "Open RN, Nursing Pharmacology, 2nd ed. (2023, CC BY 4.0), Chapter 6 'Cardiovascular & Renal Systems' (ACE inhibitors)",
+      "verified": true,
+      "verification_note": "Key checked: ACE-inhibitor angioedema (bradykinin) is an airway emergency and the drug is stopped for good; dry cough, first-dose hypotension and a creatinine rise up to about 30% are not emergencies."
+    },
+    {
+      "id": "NUR-PHA-022",
+      "topic": "High-alert medications: potassium chloride",
+      "difficulty": "easy",
+      "question": "A prescription reads 'potassium chloride 20 mEq IV'. The ward stock is concentrated potassium chloride solution. Which action is safe?",
+      "options": {
+        "A": "Give it undiluted as a slow IV push over 2 minutes while watching the monitor",
+        "B": "Inject it into a hanging IV bag that is already running, without mixing, to save time",
+        "C": "Give it diluted (ideally as a premixed bag), well mixed, by infusion pump",
+        "D": "Give it by deep intramuscular injection to avoid irritating the vein"
+      },
+      "answer": "C",
+      "explanation": "Concentrated potassium chloride is a high-alert medication: given as a push or bolus it can cause fatal arrhythmias and cardiac arrest, so it is given only diluted, preferably as a premixed bag, by controlled infusion. A bag must be inverted and mixed after any addition, because unmixed potassium settles and the patient can receive a concentrated dose. Potassium chloride is never given intramuscularly.",
+      "reference": "WHO Collaborating Centre for Patient Safety Solutions, Patient Safety Solutions (2007), Solution 5 'Control of Concentrated Electrolyte Solutions'; ISMP List of High-Alert Medications in Acute Care Settings",
+      "verified": true,
+      "verification_note": "Key checked against WHO Patient Safety Solutions (2007) Solution 5 'Control of Concentrated Electrolyte Solutions' and the ISMP high-alert list: concentrated KCl never by push or IM; diluted (premixed), mixed, by pump."
+    },
+    {
+      "id": "NUR-PHA-023",
+      "topic": "Insulin",
+      "difficulty": "medium",
+      "question": "An adult with diabetic ketoacidosis is to start a continuous IV insulin infusion. Which insulin is used to prepare it?",
+      "options": {
+        "A": "Insulin glargine (long-acting analogue)",
+        "B": "Regular (soluble) human insulin",
+        "C": "NPH (isophane) intermediate-acting insulin",
+        "D": "Premixed 30/70 insulin"
+      },
+      "answer": "B",
+      "explanation": "Regular (soluble) insulin is a clear solution that can be given intravenously and is the standard insulin for IV infusions in DKA. Glargine is a long-acting analogue designed to form a depot under the skin and is not given intravenously. NPH is a cloudy suspension and premixed 30/70 contains NPH, so neither may be given IV. Insulin is a high-alert medication, so the infusion is prepared and double-checked with particular care.",
+      "reference": "Joint British Diabetes Societies for Inpatient Care, 'The Management of Diabetic Ketoacidosis in Adults'; Open RN, Nursing Pharmacology, 2nd ed. (2023, CC BY 4.0), Chapter 9 'Endocrine System' (insulins)",
+      "verified": true,
+      "verification_note": "Key checked: soluble (regular) human insulin is used for the fixed-rate IV infusion in DKA (JBDS DKA guideline); glargine, NPH and premixed insulins are not given IV. Nursing Pharmacology 2e Chapter 9 'Endocrine System' confirmed."
+    },
+    {
+      "id": "NUR-PHA-024",
+      "topic": "Oxytocics: ergometrine",
+      "difficulty": "medium",
+      "question": "Soon after delivery, a woman with pre-eclampsia (BP 160/110 mmHg) has heavy bleeding from an atonic uterus. Which drug should the nurse question if it is prescribed?",
+      "options": {
+        "A": "Oxytocin by IV infusion",
+        "B": "Methylergometrine 0.2 mg IM",
+        "C": "Tranexamic acid 1 g IV",
+        "D": "Misoprostol 800 micrograms sublingually"
+      },
+      "answer": "B",
+      "explanation": "Methylergometrine, an ergot alkaloid, causes intense vasoconstriction and can provoke a hypertensive crisis, stroke or eclampsia, so it is contraindicated in pre-eclampsia, hypertension and heart disease. Oxytocin is the first-line uterotonic for treating postpartum haemorrhage. WHO recommends tranexamic acid 1 g IV within 3 hours of birth in addition to standard care, and sublingual misoprostol 800 micrograms is an option when oxytocin is unavailable, so neither is contraindicated here.",
+      "reference": "WHO recommendations for the prevention and treatment of postpartum haemorrhage (2012); WHO recommendation on tranexamic acid for the treatment of postpartum haemorrhage (2017)",
+      "verified": true,
+      "verification_note": "Key checked: methylergometrine is contraindicated in pre-eclampsia and hypertension; oxytocin first line; TXA 1 g IV within 3 h of birth (WHO 2017); sublingual misoprostol 800 µg as an alternative (WHO 2012)."
+    },
+    {
+      "id": "NUR-PHA-025",
+      "topic": "Oral hypoglycaemics: hypoglycaemia",
+      "difficulty": "medium",
+      "question": "A patient taking glibenclamide is sweaty and shaky before lunch but fully alert and able to swallow. Capillary blood glucose is 60 mg/dL. What should the nurse do first?",
+      "options": {
+        "A": "Give the next glibenclamide dose early, together with a meal",
+        "B": "Give a high-fat snack, such as a handful of nuts or some cheese, and recheck later",
+        "C": "Wait 30 minutes and recheck the glucose before giving anything",
+        "D": "Give 15–20 g of fast-acting glucose and recheck after 15 minutes"
+      },
+      "answer": "D",
+      "explanation": "For a conscious person with glucose below 70 mg/dL, glucose is the preferred treatment (about 15 g for most adults; 15–20 g is the range usually taught), for example glucose tablets or fruit juice, repeated if glucose is still low after 15 minutes; once it recovers, a meal or snack prevents recurrence, and because sulfonylurea hypoglycaemia can be prolonged, monitoring continues. Foods high in fat or protein are avoided for initial treatment, because fat slows and prolongs the glucose response. Another sulfonylurea dose would deepen the hypoglycaemia, and waiting allows it to worsen.",
+      "reference": "American Diabetes Association, Standards of Care in Diabetes—2026, section 6 'Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises' (recommendation 6.15)",
+      "verified": true,
+      "verification_note": "Fixed: reference updated to ADA Standards of Care in Diabetes—2026, whose section 6 is now 'Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises'; explanation aligned with rec. 6.15 (confirmed on PMC: glucose preferred below 70 mg/dL, avoid high-fat/protein foods, repeat after 15 min; text gives 15 g for most). Key unchanged."
+    },
+    {
+      "id": "NUR-PHA-026",
+      "topic": "Oral hypoglycaemics: metformin",
+      "difficulty": "hard",
+      "question": "A 62-year-old who has taken metformin for nine years reports numbness and tingling in both feet. Apart from diabetic neuropathy, which treatable cause linked with long-term metformin use should be checked?",
+      "options": {
+        "A": "Vitamin B12 deficiency",
+        "B": "Lactic acidosis",
+        "C": "Hypoglycaemia caused by metformin alone",
+        "D": "Hyperkalaemia"
+      },
+      "answer": "A",
+      "explanation": "Long-term metformin reduces vitamin B12 absorption, and the resulting deficiency causes a peripheral neuropathy that mimics or worsens diabetic neuropathy; ADA standards advise periodic B12 measurement in people taking metformin, especially those with neuropathy. Lactic acidosis is a rare, acute illness with vomiting, abdominal pain and rapid breathing, not chronic tingling. Metformin alone rarely causes hypoglycaemia, and it does not cause hyperkalaemia.",
+      "reference": "American Diabetes Association, Standards of Care in Diabetes—2026, section 9 'Pharmacologic Approaches to Glycemic Treatment' (vitamin B12 monitoring with metformin)",
+      "verified": true,
+      "verification_note": "Key checked against ADA Standards of Care—2026 section 9 (confirmed on PMC: metformin linked with B12 deficiency and worse neuropathy, periodic B12 testing; Table 9.2 'monitor and replete'). Fixed: reference now names the 2026 edition."
+    },
+    {
+      "id": "NUR-PHA-027",
+      "topic": "Anticoagulants and antidotes: heparin",
+      "difficulty": "easy",
+      "question": "A patient on a continuous IV infusion of unfractionated heparin develops bleeding gums and blood in the urine, and the aPTT is far above the target range. After stopping the infusion, which antidote may be prescribed?",
+      "options": {
+        "A": "Vitamin K (phytomenadione)",
+        "B": "Calcium gluconate",
+        "C": "Protamine sulfate",
+        "D": "Flumazenil"
+      },
+      "answer": "C",
+      "explanation": "Protamine sulfate binds and neutralises heparin; unfractionated heparin is monitored with the aPTT. Vitamin K reverses warfarin, not heparin. Calcium gluconate is the antidote for magnesium toxicity and protects the heart in hyperkalaemia, and flumazenil reverses benzodiazepines.",
+      "reference": "Open RN, Nursing Pharmacology, 2nd ed. (2023, CC BY 4.0), Chapter 6 'Cardiovascular & Renal Systems' (blood coagulation modifiers: heparin)",
+      "verified": true,
+      "verification_note": "Key checked: protamine sulfate neutralises unfractionated heparin (aPTT monitoring); vitamin K reverses warfarin; calcium gluconate and flumazenil roles correctly stated."
+    },
+    {
+      "id": "NUR-PHA-028",
+      "topic": "Anticoagulants and antidotes: warfarin",
+      "difficulty": "medium",
+      "question": "A patient taking warfarin for atrial fibrillation has an INR of 2.5 and no bleeding. How should the nurse interpret this result?",
+      "options": {
+        "A": "It is within the 2.0–3.0 target range, so the dose is given as prescribed",
+        "B": "It is dangerously high, so the dose is held and vitamin K is given now",
+        "C": "It shows too little anticoagulation, so the dose should be doubled today",
+        "D": "It is irrelevant, because warfarin is monitored with the aPTT instead"
+      },
+      "answer": "A",
+      "explanation": "For atrial fibrillation, as for venous thromboembolism, the usual INR target is 2.0–3.0, so 2.5 is therapeutic. Vitamin K, the warfarin antidote, is reserved for a raised INR with bleeding or a high bleeding risk, and doubling the dose would push the INR above range. The aPTT monitors unfractionated heparin; warfarin is monitored with the INR.",
+      "reference": "Open RN, Nursing Pharmacology, 2nd ed. (2023, CC BY 4.0), Chapter 6 'Cardiovascular & Renal Systems' (blood coagulation modifiers: warfarin)",
+      "verified": true,
+      "verification_note": "Key checked: usual INR target for atrial fibrillation is 2.0–3.0, so 2.5 is therapeutic; aPTT monitors unfractionated heparin, INR monitors warfarin."
+    },
+    {
+      "id": "NUR-PHA-029",
+      "topic": "Anticoagulants: enoxaparin injection",
+      "difficulty": "medium",
+      "question": "Which technique is correct when giving subcutaneous enoxaparin from a prefilled syringe?",
+      "options": {
+        "A": "Expel the air bubble first, then massage the site well for a minute after injecting",
+        "B": "Inject it into the deltoid muscle at 90° so that it is absorbed more quickly",
+        "C": "Aspirate before injecting to make sure the needle is not in a blood vessel",
+        "D": "Inject into the abdomen at least 5 cm from the navel, keep the air bubble, do not rub"
+      },
+      "answer": "D",
+      "explanation": "Enoxaparin is given by deep subcutaneous injection into the abdominal wall at least 5 cm (2 inches) from the umbilicus, alternating sides; the manufacturer advises not expelling the air bubble from the prefilled syringe, so that the full dose is delivered, and not rubbing the site, which increases bruising. It is never given intramuscularly because of the risk of haematoma. Aspiration is not done for subcutaneous anticoagulant injections because it increases tissue damage and bruising.",
+      "reference": "Lovenox (enoxaparin sodium injection) US prescribing information and patient instructions for use; Open RN, Nursing Skills, 2nd ed. (2023, CC BY 4.0), Chapter 18 'Administration of Parenteral Medications' (subcutaneous injections)",
+      "verified": true,
+      "verification_note": "Key checked against Lovenox prescribing information and instructions for use: deep SC injection into the abdomen at least 2 inches (5 cm) from the navel, alternating sides, air bubble not expelled from prefilled syringes, site not rubbed; never IM; no aspiration."
+    },
+    {
+      "id": "NUR-PHA-030",
+      "topic": "Emergency drugs: anaphylaxis",
+      "difficulty": "medium",
+      "question": "Minutes after an IV antibiotic is started, an adult patient develops wheeze, a blood pressure of 80/50 mmHg and widespread urticaria. After stopping the infusion and calling for help, which first-line treatment should the nurse prepare?",
+      "options": {
+        "A": "Hydrocortisone 100 mg IV as the only drug, repeated if needed",
+        "B": "Adrenaline 0.5 mg (0.5 mL of 1 mg/mL) IM into the anterolateral thigh",
+        "C": "Adrenaline 1 mg (10 mL of 0.1 mg/mL) by rapid IV push through the cannula",
+        "D": "Chlorphenamine 10 mg IM or slow IV as the only drug, then observe"
+      },
+      "answer": "B",
+      "explanation": "Intramuscular adrenaline 0.5 mg (500 micrograms) into the anterolateral mid-thigh is the first-line adult treatment for anaphylaxis, repeated after 5 minutes if there is no improvement. A 1 mg IV bolus is the cardiac-arrest dose; in a patient with a pulse it can cause severe hypertension and arrhythmias, and IV adrenaline is reserved for experienced specialists, usually as a titrated infusion. Antihistamines and corticosteroids do not treat airway swelling, bronchospasm or shock, so they are never first-line or given alone.",
+      "reference": "Resuscitation Council UK, Emergency treatment of anaphylaxis: guidelines for healthcare providers (2021)",
+      "verified": true,
+      "verification_note": "Key checked against Resuscitation Council UK anaphylaxis guideline (May 2021, confirmed still the current version): adult IM adrenaline 500 µg (0.5 mL of 1 mg/mL) into the anterolateral thigh, repeated after 5 min. Fixed: IV adrenaline sentence softened to 'reserved for experienced specialists, usually as a titrated infusion'."
+    },
+    {
+      "id": "NUR-PHA-031",
+      "topic": "IV fluids",
+      "difficulty": "hard",
+      "question": "A patient with a head injury has signs of raised intracranial pressure. Which IV fluid should the nurse question if it is prescribed, because it acts as free water once its glucose is metabolised and can worsen cerebral oedema?",
+      "options": {
+        "A": "0.9% sodium chloride",
+        "B": "3% sodium chloride",
+        "C": "5% dextrose in water",
+        "D": "20% mannitol"
+      },
+      "answer": "C",
+      "explanation": "5% dextrose is isotonic in the bag, but its glucose is rapidly metabolised, leaving free water that moves into cells, including brain cells, and worsens cerebral oedema. 0.9% sodium chloride is isotonic and stays in the extracellular space. 3% sodium chloride (hypertonic) and 20% mannitol (an osmotic agent) draw water out of the brain and are used to treat raised intracranial pressure.",
+      "reference": "Open RN, Nursing Fundamentals (CC BY 4.0), Chapter 15 'Fluids and Electrolytes', Table 15.3 'Comparison of IV Solutions'",
+      "verified": true,
+      "verification_note": "Key checked: D5W becomes free water once dextrose is metabolised and can worsen cerebral oedema; 3% saline and mannitol treat it. Open RN Nursing Fundamentals Chapter 15 Table 15.3 'Comparison of IV Solutions' confirmed and supports this."
+    },
+    {
+      "id": "NUR-PHA-032",
+      "topic": "Antitubercular drugs (NTEP)",
+      "difficulty": "medium",
+      "question": "An adult with newly diagnosed drug-sensitive pulmonary TB starts NTEP daily fixed-dose combination tablets of isoniazid, rifampicin, pyrazinamide and ethambutol. Which symptom should the nurse teach him to report at once because it suggests ethambutol toxicity?",
+      "options": {
+        "A": "Orange-red discoloration of urine and tears",
+        "B": "Increased appetite and some weight gain",
+        "C": "Mild heartburn for an hour after the morning dose",
+        "D": "Blurred vision or difficulty telling red from green"
+      },
+      "answer": "D",
+      "explanation": "Ethambutol can cause optic neuritis, which first shows as reduced visual acuity or red-green colour confusion; it is usually reversible if the drug is stopped early, so visual symptoms are reported at once. Orange-red urine is a harmless effect of rifampicin, and a better appetite is a sign of recovery. Mild heartburn is a minor gastrointestinal effect that is managed without stopping treatment.",
+      "reference": "Central TB Division, MoHFW, Technical and Operational Guidelines for Tuberculosis Control in India (2016); Katzung's Basic & Clinical Pharmacology, chapter 'Antimycobacterial Drugs'",
+      "verified": true,
+      "verification_note": "Key checked: ethambutol optic neuritis presents as reduced acuity or red-green confusion; rifampicin's orange fluids are harmless (NTEP Technical and Operational Guidelines 2016; Katzung 'Antimycobacterial Drugs')."
+    },
+    {
+      "id": "NUR-PHA-033",
+      "topic": "Antitubercular drugs (NTEP)",
+      "difficulty": "easy",
+      "question": "A patient on first-line anti-TB treatment is alarmed that his urine, sweat and tears have turned orange-red. What should the nurse explain?",
+      "options": {
+        "A": "Rifampicin causes it; it is harmless and treatment should continue",
+        "B": "Isoniazid causes it; it means liver failure and all the drugs must stop",
+        "C": "Ethambutol causes it; it means kidney damage",
+        "D": "Pyrazinamide causes it; it means gout is starting"
+      },
+      "answer": "A",
+      "explanation": "Rifampicin colours urine, sweat and tears orange-red; this is harmless, although it can stain soft contact lenses, and treatment continues. Isoniazid's main risks are hepatitis and peripheral neuropathy, ethambutol affects the optic nerve, and pyrazinamide can raise uric acid and cause joint pain, but none of them colours body fluids. The nurse should also explain that rifampicin reduces the effect of hormonal contraceptives.",
+      "reference": "Katzung's Basic & Clinical Pharmacology, chapter 'Antimycobacterial Drugs'; Central TB Division, MoHFW, Technical and Operational Guidelines for Tuberculosis Control in India (2016)",
+      "verified": true,
+      "verification_note": "Key checked: rifampicin colours urine, sweat and tears orange-red, harmless, stains soft lenses and reduces hormonal contraceptive effect; the other drugs' toxicities are correctly stated."
+    },
+    {
+      "id": "NUR-PHA-034",
+      "topic": "Antimalarials",
+      "difficulty": "medium",
+      "question": "Under India's national malaria treatment guidelines, a patient with P. vivax malaria receives chloroquine for 3 days and primaquine for 14 days. Which adverse effect of primaquine is the reason for checking for G6PD deficiency and teaching the patient to report dark urine?",
+      "options": {
+        "A": "Haemolytic anaemia",
+        "B": "Hypoglycaemia",
+        "C": "Hearing loss",
+        "D": "Orange discoloration of urine"
+      },
+      "answer": "A",
+      "explanation": "Primaquine, given for 14 days to clear the dormant liver stages of P. vivax (radical cure), can cause acute haemolysis in people with G6PD deficiency, shown by dark cola-coloured urine, pallor and jaundice; it is also not given in pregnancy or to infants. Hypoglycaemia is a recognised risk with quinine and in severe malaria, and hearing loss with tinnitus (cinchonism) is linked with quinine, not primaquine. Orange urine is caused by rifampicin.",
+      "reference": "NVBDCP (now NCVBDC), MoHFW, Guidelines for Diagnosis and Treatment of Malaria in India (2014); Open RN, Nursing Pharmacology, 2nd ed. (2023, CC BY 4.0), Chapter 3 'Antimicrobials' (antimalarials)",
+      "verified": true,
+      "verification_note": "Key checked against India's National Drug Policy on Malaria (2013) and 2014 treatment guidelines: P. vivax = chloroquine 3 days + primaquine 0.25 mg/kg for 14 days; primaquine withheld in pregnancy, infants and G6PD deficiency (haemolysis). Open RN Pharmacology Chapter 3 has section 3.16 Antimalarials (confirmed)."
+    },
+    {
+      "id": "NUR-PHA-035",
+      "topic": "Psychotropics: lithium",
+      "difficulty": "medium",
+      "question": "A patient stabilised on lithium carbonate for bipolar disorder asks for advice before the hot summer months. Which advice helps prevent lithium toxicity?",
+      "options": {
+        "A": "Drink enough fluids, keep salt steady and seek early advice for vomiting or diarrhoea",
+        "B": "Cut down on salt as much as possible to protect the kidneys from lithium",
+        "C": "Take ibuprofen rather than paracetamol for any headaches during the hot weather",
+        "D": "Double the next dose whenever a dose is missed, so that the blood level stays steady"
+      },
+      "answer": "A",
+      "explanation": "The kidney handles lithium like sodium, so dehydration or sodium loss from heat, sweating, vomiting, diarrhoea or a low-salt diet increases lithium reabsorption and can push the level above its narrow therapeutic range; cutting salt has the same effect. NSAIDs such as ibuprofen reduce renal lithium clearance and raise levels, and doubling a missed dose risks toxicity. Early signs of toxicity, such as coarse tremor, vomiting, diarrhoea and unsteadiness, need an urgent serum lithium level.",
+      "reference": "Open RN, Nursing Pharmacology, 2nd ed. (2023, CC BY 4.0), Chapter 8 'Central Nervous System', Table 8.8 'Lithium Medication Grid'",
+      "verified": true,
+      "verification_note": "Key checked: dehydration, sodium loss and NSAIDs raise lithium levels; missed doses are not doubled. Open RN Nursing Pharmacology section 8.8, Table 8.8 'Lithium Medication Grid', confirmed."
+    },
+    {
+      "id": "NUR-PHA-036",
+      "topic": "Psychotropics: clozapine",
+      "difficulty": "medium",
+      "question": "A patient started on clozapine for treatment-resistant schizophrenia four weeks ago develops a sore throat and fever. Which test should the nurse expect to be done first?",
+      "options": {
+        "A": "Serum lithium level and serum creatinine for toxicity",
+        "B": "Complete blood count with absolute neutrophil count",
+        "C": "Serum amylase and lipase levels for pancreatitis",
+        "D": "Thyroid function tests (TSH and free T4)"
+      },
+      "answer": "B",
+      "explanation": "Clozapine can cause severe neutropenia or agranulocytosis, which often first shows as an infection such as sore throat and fever, so an urgent blood count with absolute neutrophil count is needed; regular blood counts are a routine part of clozapine treatment. Lithium and creatinine levels are used to monitor lithium therapy, not clozapine. Amylase, lipase and thyroid tests do not assess the neutropenia that makes this presentation dangerous.",
+      "reference": "Open RN, Nursing: Mental Health and Community Concepts (CC BY 4.0), Chapter 11 'Psychosis and Schizophrenia' (clozapine and agranulocytosis)",
+      "verified": true,
+      "verification_note": "Key checked: clozapine can cause severe neutropenia or agranulocytosis presenting as infection, so an urgent CBC with ANC is needed. Open RN Mental Health and Community Concepts Chapter 11 'Psychosis and Schizophrenia' confirmed to cover clozapine blood monitoring.",
+      "duplicate_of": "NUR-MHN-025"
+    },
+    {
+      "id": "NUR-PHA-037",
+      "topic": "Oxytocics: oxytocin",
+      "difficulty": "easy",
+      "question": "Immediately after the birth of a single baby, which uterotonic does WHO recommend for every woman to prevent postpartum haemorrhage?",
+      "options": {
+        "A": "Methylergometrine 0.2 mg IV for every woman, including those with pre-eclampsia",
+        "B": "Carboprost 250 micrograms IM",
+        "C": "Oxytocin 10 IU IM (or IV)",
+        "D": "Misoprostol 600 micrograms vaginally"
+      },
+      "answer": "C",
+      "explanation": "WHO recommends oxytocin 10 IU IM or IV for all births as the uterotonic of choice for preventing postpartum haemorrhage, and Indian skilled-birth-attendance guidelines give it IM within one minute of birth as part of active management of the third stage of labour. Ergometrine or methylergometrine is an option only where hypertensive disorders have been excluded. Carboprost is used to treat postpartum haemorrhage rather than for routine prevention, and misoprostol is an oral alternative for settings without oxytocin, not the first choice.",
+      "reference": "WHO recommendations: Uterotonics for the prevention of postpartum haemorrhage (2018); MoHFW, Guidelines for Antenatal Care and Skilled Attendance at Birth by ANMs/LHVs/SNs (2010)",
+      "verified": true,
+      "verification_note": "Key checked against WHO 2018 uterotonics recommendations (oxytocin 10 IU IM/IV for all births; ergometrine only when hypertension is excluded; oral misoprostol where oxytocin is unavailable) and MoHFW SBA guidelines (oxytocin IM within 1 minute). Fixed: carboprost sentence reworded to 'used for treatment rather than routine prevention'."
+    },
+    {
+      "id": "NUR-PHA-038",
+      "topic": "Magnesium sulfate in pre-eclampsia",
+      "difficulty": "hard",
+      "question": "A woman with severe pre-eclampsia is on a magnesium sulfate regimen. Before the next maintenance dose, the nurse finds absent knee jerks, a respiratory rate of 18/min and a urine output of 150 mL over the last 4 hours. What should the nurse do?",
+      "options": {
+        "A": "Give the dose, because the respiratory rate and urine output are acceptable",
+        "B": "Give half the dose and recheck the reflexes in 4 hours",
+        "C": "Give the dose intravenously instead of intramuscularly",
+        "D": "Withhold the dose, inform the doctor, and keep calcium gluconate ready"
+      },
+      "answer": "D",
+      "explanation": "Before each dose the nurse confirms that the patellar reflexes are present, the respiratory rate is at least 16/min and the urine output is at least 30 mL/hour over 4 hours (here 150 ÷ 4 = 37.5 mL/hour). Loss of the knee jerk is the earliest sign of magnesium toxicity and appears before respiratory depression, so the dose is withheld even though the other two criteria are met. Giving any dose, by any route, would raise the magnesium level further. Calcium gluconate, 1 g (10 mL of a 10% solution) given slowly IV, is the antidote and is kept at the bedside.",
+      "reference": "WHO, Managing Complications in Pregnancy and Childbirth: a guide for midwives and doctors (MCPC), section on severe pre-eclampsia and eclampsia (magnesium sulfate)",
+      "verified": true,
+      "verification_note": "Key checked against WHO MCPC magnesium sulfate rules: withhold if patellar reflexes absent, respirations under 16/min or urine under 30 mL/h over 4 h; antidote calcium gluconate 1 g (10 mL of 10%) slowly IV. Urine rate recomputed: 150 ÷ 4 = 37.5 mL/h."
+    },
+    {
+      "id": "NUR-PHA-039",
+      "topic": "Drug storage: cold chain",
+      "difficulty": "hard",
+      "question": "An ANM finds that vials of pentavalent vaccine were left overnight on the bottom of an ice-lined refrigerator (ILR), and she suspects they froze. How should she decide whether the vaccine can still be used?",
+      "options": {
+        "A": "Check the vaccine vial monitor and use the vaccine if the inner square is lighter than the outer circle",
+        "B": "Do a shake test against a deliberately frozen control vial of the same vaccine and batch",
+        "C": "Warm the vial in her hands and use it once it is liquid",
+        "D": "Use it if the vial is not cracked"
+      },
+      "answer": "B",
+      "explanation": "Pentavalent, DPT, Td, hepatitis B and other aluminium-adsorbed vaccines lose potency if frozen, and the shake test detects this: if the suspect vial's sediment settles as fast as or faster than that of the frozen control, it has been frozen and must be discarded. The VVM records cumulative heat exposure only, so it cannot show freezing. Thawing does not restore a frozen vaccine, and an intact vial can still be freeze-damaged. Freeze-sensitive vaccines are kept in the ILR basket, never on its bottom, which is the coldest part.",
+      "reference": "MoHFW, Handbook for Vaccine & Cold Chain Handlers (2016); WHO, Immunization in Practice (2015), Module 2 'The vaccine cold chain' (shake test)",
+      "verified": true,
+      "verification_note": "Key checked against WHO Immunization in Practice Module 2 and the MoHFW cold chain handlers' handbook: shake test against a frozen control of the same vaccine and batch; VVM shows heat exposure only; freeze-sensitive vaccines kept off the coldest ILR bottom."
+    },
+    {
+      "id": "NUR-PHA-040",
+      "topic": "Drug storage: cold chain",
+      "difficulty": "easy",
+      "question": "Which appearance of a vaccine vial monitor (VVM) shows that a vaccine that is within its expiry date can still be used?",
+      "options": {
+        "A": "The inner square is lighter than the outer circle",
+        "B": "The inner square matches the colour of the outer circle",
+        "C": "The inner square is darker than the outer circle",
+        "D": "The whole label has turned white, showing that the vaccine has been kept cold"
+      },
+      "answer": "A",
+      "explanation": "The VVM's inner square darkens with cumulative heat exposure; while it remains lighter than the outer circle, the vaccine may be used if it is within its expiry date. When the square matches the circle (the discard point) or is darker, the vaccine has had too much heat and must be discarded. A VVM never turns white and cannot show cold storage or freezing.",
+      "reference": "MoHFW, Handbook for Vaccine & Cold Chain Handlers (2016); MoHFW, Immunization Handbook for Medical Officers (2017)",
+      "verified": true,
+      "verification_note": "Key checked: a vaccine within expiry may be used while the VVM inner square is lighter than the outer circle; discard when it matches or is darker (MoHFW Immunization Handbook for Medical Officers 2017; WHO VVM guidance).",
+      "duplicate_of": "NUR-COM-012"
+    }
+  ]
+}

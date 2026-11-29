@@ -1,0 +1,690 @@
+{
+  "bank": "nursing",
+  "subject": {
+    "code": "NUR-CHN",
+    "name": "Child Health Nursing"
+  },
+  "questions": [
+    {
+      "id": "NUR-CHN-001",
+      "topic": "Growth and development",
+      "difficulty": "easy",
+      "question": "At a well-baby visit, a mother asks when her son will first smile back at her when she smiles and talks to him. By about what age does this responsive (social) smile normally appear?",
+      "options": {
+        "A": "6 to 8 weeks",
+        "B": "4 to 5 months",
+        "C": "6 to 7 months",
+        "D": "9 to 10 months"
+      },
+      "answer": "A",
+      "explanation": "A responsive social smile normally appears at about 6 to 8 weeks of age and is one of the earliest social milestones. The other ages belong to later stages of social and motor development (for example, waving bye-bye appears at about 9 to 12 months), so they are too late for the first social smile. A baby who is not smiling socially by about 3 months should be assessed further.",
+      "reference": "CDC, Learn the Signs. Act Early. developmental milestone checklists (2022 revision), 2-month milestones; Ghai Essential Pediatrics, chapter on normal development",
+      "verified": true,
+      "verification_note": "Key checked against the CDC 2022 milestone checklists (2 months: smiles when talked to or smiled at) and Ghai (social smile at about 6 weeks). Changed the example age for waving bye-bye from '9 to 10' to '9 to 12 months', because Indian texts place it at 9 months and the 2022 CDC checklists at 12 months."
+    },
+    {
+      "id": "NUR-CHN-002",
+      "topic": "Growth and development",
+      "difficulty": "medium",
+      "question": "Which skill should a nurse expect a typically developing 3-year-old child to have?",
+      "options": {
+        "A": "Copying a triangle",
+        "B": "Skipping on alternating feet",
+        "C": "Tying shoelaces into a bow",
+        "D": "Copying a circle"
+      },
+      "answer": "D",
+      "explanation": "Copying a circle is expected at about 3 years, at about the same age as riding a tricycle. Copying a triangle and skipping on alternating feet are usually achieved at about 5 years, and tying shoelaces later still, at about 5 to 6 years, so expecting them at 3 years would be wrong.",
+      "reference": "Open RN, Nursing Health Promotion (WisTech Open, 2025, CC BY 4.0), Chapter 13 Nursing Care for Infancy Through Adolescence, section Stages of Child Development; Ghai Essential Pediatrics, chapter on normal development",
+      "verified": true,
+      "verification_note": "Key and explanation checked against standard milestone norms (copies a circle and rides a tricycle at about 3 years; copies a triangle and skips on alternating feet at about 5 years) and Open RN Nursing Health Promotion 13.3 (skipping with alternating feet around age five). Book, chapter and section titles confirmed on the WisTech Open/Pressbooks site."
+    },
+    {
+      "id": "NUR-CHN-003",
+      "topic": "Growth and development",
+      "difficulty": "medium",
+      "question": "Which finding in an 11-month-old infant most needs prompt developmental evaluation?",
+      "options": {
+        "A": "She cannot yet walk without support.",
+        "B": "She cries and clings to her mother when a stranger approaches.",
+        "C": "Her plantar response is still extensor (the toes fan upwards).",
+        "D": "She has stopped babbling and no longer reaches for toys, although she did both two months ago."
+      },
+      "answer": "D",
+      "explanation": "Loss of skills a child once had (regression) is a red flag at any age and needs prompt evaluation for neurological or developmental disorders such as autism. Independent walking usually appears between about 12 and 15 months, so not yet walking at 11 months is normal. Stranger anxiety is a normal sign of attachment from about 6 to 9 months, and an extensor plantar (Babinski) response is normal in infancy until about the time the child starts walking.",
+      "reference": "CDC, Learn the Signs. Act Early. developmental milestone checklists (2022 revision); Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 13 Nursing Care for Infancy Through Adolescence",
+      "verified": true,
+      "verification_note": "Key checked: loss of previously acquired skills is a red flag at any age (CDC Learn the Signs. Act Early.); walking alone at 12-15 months, stranger anxiety from 6-9 months and an extensor plantar response in infancy are normal. Explanation and references correct."
+    },
+    {
+      "id": "NUR-CHN-004",
+      "topic": "Newborn care: Apgar score",
+      "difficulty": "medium",
+      "question": "One minute after birth, a baby has a heart rate of 90 per minute, slow and irregular breathing, some flexion of the arms and legs, a grimace when the nose is suctioned, and a pink body with bluish hands and feet. What is the Apgar score?",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "6",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": "Each of the five signs scores 0 to 2: a heart rate below 100 per minute scores 1, slow or irregular breathing 1, some flexion 1, a grimace 1, and a pink body with blue extremities 1, giving a total of 5. A score of 4 would need one of these signs to score 0, while 6 or 7 would need a heart rate of 100 or more, a good cry, active movement or a completely pink baby. The decision to resuscitate is based on breathing and heart rate straight after birth, not on waiting for the Apgar score.",
+      "reference": "American Academy of Pediatrics and American College of Obstetricians and Gynecologists, The Apgar Score (joint statement, 2015); Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 12 Healthy Newborn Care",
+      "verified": true,
+      "verification_note": "Apgar recomputed: heart rate below 100 (1) + slow, irregular breathing (1) + some flexion (1) + grimace (1) + pink body with blue extremities (1) = 5. Distractor reasoning and the point about not waiting for the Apgar score checked against the AAP/ACOG statement The Apgar Score (2015)."
+    },
+    {
+      "id": "NUR-CHN-005",
+      "topic": "Newborn care: thermal protection",
+      "difficulty": "easy",
+      "question": "Immediately after birth, a newborn is placed on an uncovered metal weighing scale in a cool labour room. By which mechanism does the baby lose heat to the scale?",
+      "options": {
+        "A": "Evaporation",
+        "B": "Convection",
+        "C": "Conduction",
+        "D": "Radiation"
+      },
+      "answer": "C",
+      "explanation": "Heat passing directly from the skin to a colder surface the baby touches is conduction, so the scale should first be covered with a warm cloth. Evaporation is heat lost as amniotic fluid dries on wet skin, convection is loss to moving cooler air such as a fan or draught, and radiation is loss to cooler objects nearby that the baby does not touch, such as a cold wall or window.",
+      "reference": "WHO, Thermal protection of the newborn: a practical guide (1997); Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 12 Healthy Newborn Care",
+      "verified": true,
+      "verification_note": "Heat-loss mechanisms checked against WHO Thermal protection of the newborn (1997) and Open RN Nursing Health Promotion 12.3 (evaporation, conduction, radiation, convection): contact with a cold scale is conduction. Key and explanation correct."
+    },
+    {
+      "id": "NUR-CHN-006",
+      "topic": "Newborn care: kangaroo mother care",
+      "difficulty": "medium",
+      "question": "A nurse is teaching kangaroo mother care to the mother of a 1.8 kg baby. Which position is correct?",
+      "options": {
+        "A": "The baby lies prone across the mother's abdomen with the head flexed onto the chest and the legs straight.",
+        "B": "The baby is fully dressed in woollen clothes and held horizontally on the mother's lap.",
+        "C": "The baby lies on his back beside the mother under a heavy blanket with a hot-water bottle.",
+        "D": "The baby is upright between the mother's breasts, skin to skin, head turned to one side and slightly extended, hips flexed and abducted, wearing a cap and nappy."
+      },
+      "answer": "D",
+      "explanation": "In kangaroo mother care the baby is held upright, skin to skin between the breasts in a frog-like position, with the head turned to one side and slightly extended to keep the airway open, and covered by the mother's clothing and a cap. A flexed head can block the airway, clothes between baby and mother remove the skin-to-skin contact that gives the benefit, and hot-water bottles can burn the baby. WHO (2022) recommends kangaroo mother care as routine care for all preterm or low-birth-weight infants, started as soon as possible after birth and given for as many hours a day as possible (8 to 24 hours).",
+      "reference": "WHO, Kangaroo mother care: a practical guide (2003); WHO recommendations for care of the preterm or low-birth-weight infant (2022)",
+      "verified": true,
+      "verification_note": "Position checked against the WHO Kangaroo mother care practical guide (2003: upright between the breasts, head turned to one side and slightly extended, frog position, cap and nappy) and the WHO 2022 preterm/low-birth-weight recommendations (KMC as routine care, started as soon as possible, 8-24 hours a day). Key correct."
+    },
+    {
+      "id": "NUR-CHN-007",
+      "topic": "Newborn care: cord care",
+      "difficulty": "easy",
+      "question": "A healthy term baby born in a district hospital is going home on day 2. What should the nurse teach the mother about the umbilical cord stump?",
+      "options": {
+        "A": "Apply oil or ghee daily so that the stump stays soft.",
+        "B": "Keep the stump clean and dry, fold the nappy below it, and put nothing on it.",
+        "C": "Cover the stump with a tight bandage until it falls off.",
+        "D": "Dust the stump with talcum powder after every bath."
+      },
+      "answer": "B",
+      "explanation": "For babies born in health facilities, WHO recommends clean, dry cord care, leaving the stump open to the air with nothing applied; daily chlorhexidine is advised only for home births in settings with high neonatal mortality. Oil, ghee and powders can carry infection and keep the stump moist, and a tight bandage hides bleeding or pus and delays drying. The mother should seek care if redness spreads to the skin around the cord or there is pus, bleeding or fever.",
+      "reference": "WHO recommendations on maternal and newborn care for a positive postnatal experience (2022); MoHFW, Home Based Newborn Care operational guidelines (revised 2014)",
+      "verified": true,
+      "verification_note": "Checked against the WHO 2022 postnatal recommendations (clean, dry cord care for facility births; chlorhexidine only for home births in high-neonatal-mortality settings) and Indian HBNC teaching to apply nothing to the cord. The reference title was confirmed on the NHM website ('HBNC Operational Guideline, Revised, 2014')."
+    },
+    {
+      "id": "NUR-CHN-008",
+      "topic": "Newborn care: vitamin K",
+      "difficulty": "medium",
+      "question": "Which vitamin K prophylaxis should the nurse give to a healthy term newborn weighing 3.1 kg?",
+      "options": {
+        "A": "0.5 mg intramuscularly into the deltoid",
+        "B": "1 mg intravenously as a bolus",
+        "C": "5 mg orally as a single dose",
+        "D": "1 mg intramuscularly into the anterolateral thigh"
+      },
+      "answer": "D",
+      "explanation": "Every newborn should receive 1 mg of vitamin K intramuscularly after birth, into the anterolateral thigh, to prevent vitamin K deficiency bleeding; the smaller 0.5 mg dose is used only for very small preterm babies. The deltoid is not used for injections in newborns, the intravenous route is not used for routine prophylaxis, and a single 5 mg oral dose is not a recommended regimen.",
+      "reference": "WHO recommendations on maternal and newborn care for a positive postnatal experience (2022); MoHFW, Operational Guidelines: Injection Vitamin K Prophylaxis at Birth",
+      "verified": true,
+      "verification_note": "Key checked against the WHO 2022 postnatal recommendations (1 mg vitamin K IM for every newborn) and standard practice (anterolateral thigh). Replaced the NSSK training-module reference with MoHFW's 'Operational Guidelines: Injection Vitamin K Prophylaxis at Birth' (title confirmed on the NHM website), and reworded the 0.5 mg statement to 'very small preterm babies' because the exact Indian weight cut-off could not be confirmed from an HTML source."
+    },
+    {
+      "id": "NUR-CHN-009",
+      "topic": "Newborn care: neonatal jaundice",
+      "difficulty": "easy",
+      "question": "A baby born 18 hours ago has yellow discolouration of the face and chest. What is the most appropriate interpretation and action?",
+      "options": {
+        "A": "Physiological jaundice; reassure the mother and review after 3 days.",
+        "B": "Breast-milk jaundice; stop breastfeeding for 48 hours.",
+        "C": "Jaundice in the first 24 hours is pathological; inform the doctor at once so that serum bilirubin can be measured.",
+        "D": "A normal colour change of transition; place the baby in direct sunlight."
+      },
+      "answer": "C",
+      "explanation": "Jaundice that appears within the first 24 hours of life is always pathological, most often due to haemolysis (for example Rh or ABO incompatibility or G6PD deficiency), and needs urgent serum bilirubin measurement; IMNCI classifies it as severe jaundice. Physiological jaundice appears after 24 hours and breast-milk jaundice later in the first weeks, so neither fits, and stopping breastfeeding is not the response. Direct sunlight is neither a reliable nor a safe treatment and delays proper phototherapy.",
+      "reference": "MoHFW, Integrated Management of Neonatal and Childhood Illness (IMNCI) chart booklet, young infant: jaundice; Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 12 Healthy Newborn Care, section Common Complications During the Neonatal Period",
+      "verified": true,
+      "verification_note": "Checked against the IMNCI young-infant chart (any jaundice in the first 24 hours is classified as severe jaundice) and standard neonatal teaching (haemolysis the usual cause; physiological jaundice appears after 24 hours). Key and explanation correct."
+    },
+    {
+      "id": "NUR-CHN-010",
+      "topic": "Newborn care: phototherapy",
+      "difficulty": "medium",
+      "question": "Which plan of care is correct for a term newborn receiving conventional phototherapy for jaundice?",
+      "options": {
+        "A": "Apply baby oil to the skin to prevent drying.",
+        "B": "Keep the baby fully clothed to prevent heat loss.",
+        "C": "Stop breastfeeding and give glucose water to flush out the bilirubin.",
+        "D": "Cover the eyes with opaque shields, expose as much skin as possible, turn the baby regularly, and continue frequent breastfeeding."
+      },
+      "answer": "D",
+      "explanation": "Phototherapy acts on exposed skin, turning bilirubin into water-soluble forms that are excreted in bile and urine, so maximum skin exposure with eye protection, regular turning, temperature checks and frequent feeds (to maintain hydration and stool output) are the key nursing measures. Oils and lotions are not applied because they can cause burns under the lights, and clothing blocks the light. Glucose water does not lower bilirubin and takes the place of breast milk, which the baby needs.",
+      "reference": "Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 12 Healthy Newborn Care, section Common Complications During the Neonatal Period; American Academy of Pediatrics, Clinical Practice Guideline Revision: Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation (2022)",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Health Promotion 12.3 (phototherapy, eye protection, temperature monitoring, feeding continued) and the AAP 2022 hyperbilirubinemia guideline (title confirmed). Key and explanation correct."
+    },
+    {
+      "id": "NUR-CHN-011",
+      "topic": "Breastfeeding",
+      "difficulty": "easy",
+      "question": "While observing a breastfeed, which sign shows that the baby is well attached to the breast?",
+      "options": {
+        "A": "The baby's cheeks are pulled in with each suck.",
+        "B": "More of the dark areola is visible below the baby's lower lip than above the upper lip.",
+        "C": "The chin touches the breast, the mouth is wide open and the lower lip is turned outwards.",
+        "D": "The baby takes quick, shallow sucks with clicking sounds."
+      },
+      "answer": "C",
+      "explanation": "The signs of good attachment are the chin touching the breast, a wide-open mouth, an everted lower lip, and more areola visible above the upper lip than below the lower lip. Indrawn cheeks and clicking sounds with quick, shallow sucks suggest poor attachment and ineffective suckling, and more areola below the lower lip is the reverse of good attachment. Poor attachment causes sore nipples, engorgement and poor milk transfer, so the nurse should help the mother reposition the baby.",
+      "reference": "WHO, Infant and young child feeding: model chapter for textbooks for medical students and allied health professionals (2009)",
+      "verified": true,
+      "verification_note": "Signs of good attachment (chin touching breast, mouth wide open, lower lip turned out, more areola above than below) checked against the WHO Infant and young child feeding model chapter (2009). Key correct."
+    },
+    {
+      "id": "NUR-CHN-012",
+      "topic": "Breastfeeding",
+      "difficulty": "medium",
+      "question": "The mother of a 3-month-old says she breastfeeds exclusively. Which additional item, if given, is still consistent with the WHO definition of exclusive breastfeeding?",
+      "options": {
+        "A": "Oral rehydration solution prescribed during an episode of diarrhoea",
+        "B": "A few spoons of boiled water on hot days",
+        "C": "Diluted cow's milk at night",
+        "D": "Honey or a traditional herbal ghutti placed on the tongue every morning"
+      },
+      "answer": "A",
+      "explanation": "WHO defines exclusive breastfeeding as giving only breast milk, with no other liquids or solids, not even water, except oral rehydration solution and drops or syrups of vitamins, minerals or medicines. Water, animal milk, honey and ghutti all break exclusivity and increase the risk of infection and of reduced breast-milk intake. Honey also carries a risk of infant botulism and should not be given before 1 year of age.",
+      "reference": "WHO and UNICEF, Indicators for assessing infant and young child feeding practices: definitions and measurement methods (2021)",
+      "verified": true,
+      "verification_note": "Checked against the WHO/UNICEF 2021 IYCF indicators definition of exclusive breastfeeding (only breast milk; ORS and drops or syrups of vitamins, minerals or medicines allowed). Key correct."
+    },
+    {
+      "id": "NUR-CHN-013",
+      "topic": "Breastfeeding",
+      "difficulty": "hard",
+      "question": "In which ONE of the following situations should a baby be given a breast-milk substitute instead of breast milk?",
+      "options": {
+        "A": "The mother is HBsAg-positive and the baby received hepatitis B vaccine and hepatitis B immunoglobulin at birth.",
+        "B": "The mother has been on anti-tuberculosis treatment for pulmonary tuberculosis for 3 weeks.",
+        "C": "The mother has mastitis in one breast.",
+        "D": "The baby has classic galactosaemia."
+      },
+      "answer": "D",
+      "explanation": "In classic galactosaemia the baby cannot metabolise the galactose released from lactose in breast milk, so a special galactose-free formula is needed; it is one of the few infant conditions in which breast milk must be avoided. Babies of HBsAg-positive mothers can be breastfed normally; they should receive the birth dose of hepatitis B vaccine (and immunoglobulin where available) as soon as possible after birth, and mothers on tuberculosis treatment should continue breastfeeding while the baby is assessed and given preventive treatment under national TB guidelines. In mastitis, continued breastfeeding or expressing helps to drain the breast and speeds recovery.",
+      "reference": "WHO and UNICEF, Acceptable medical reasons for use of breast-milk substitutes (2009)",
+      "verified": true,
+      "verification_note": "Key checked against WHO/UNICEF Acceptable medical reasons for use of breast-milk substitutes (2009): classic galactosaemia needs a galactose-free formula, while maternal hepatitis B, tuberculosis on treatment and mastitis allow breastfeeding. Reworded the hepatitis B sentence so that it no longer suggests breastfeeding must wait for the vaccine."
+    },
+    {
+      "id": "NUR-CHN-014",
+      "topic": "Immunization",
+      "difficulty": "easy",
+      "question": "A 10-day-old baby born at home is brought for BCG vaccination. Under India's National Immunization Schedule, which dose, route and site are correct?",
+      "options": {
+        "A": "0.1 mL subcutaneously, right upper arm",
+        "B": "0.5 mL intramuscularly, anterolateral thigh",
+        "C": "0.1 mL intradermally, right upper arm",
+        "D": "0.05 mL intradermally, left upper arm"
+      },
+      "answer": "D",
+      "explanation": "The schedule gives BCG intradermally into the left upper arm, 0.05 mL until 1 month of age and 0.1 mL after that, at birth or as early as possible up to 1 year of age. BCG is not given subcutaneously; 0.5 mL intramuscularly into the thigh is the route for hepatitis B, pentavalent and pneumococcal conjugate vaccines; and 0.1 mL intradermally into the right upper arm is the fractional dose of inactivated polio vaccine.",
+      "reference": "MoHFW, National Immunization Schedule (NIS) for infants, children and pregnant women; MoHFW, Immunization Handbook for Medical Officers (2017)",
+      "verified": true,
+      "verification_note": "Checked against India's National Immunization Schedule: BCG intradermal, left upper arm, 0.05 mL until 1 month and 0.1 mL after, up to 1 year; fIPV 0.1 mL intradermal right upper arm; hepatitis B, pentavalent and PCV 0.5 mL IM in the thigh. Immunization Handbook for Medical Officers (2017) confirmed on the NHM website. Key correct."
+    },
+    {
+      "id": "NUR-CHN-015",
+      "topic": "Immunization",
+      "difficulty": "medium",
+      "question": "Which set of vaccines is due at the 14-week visit under India's current Universal Immunization Programme schedule?",
+      "options": {
+        "A": "OPV-3, Pentavalent-3, Rotavirus vaccine-3, fIPV-2 and PCV-2",
+        "B": "OPV-3, Pentavalent-3, Rotavirus vaccine-3 and MR-1",
+        "C": "OPV-2, Pentavalent-2, Rotavirus vaccine-2 and PCV booster",
+        "D": "OPV booster, DPT booster-1, fIPV-2 and JE-1"
+      },
+      "answer": "A",
+      "explanation": "At 14 weeks the schedule gives OPV-3, Pentavalent-3, the third rotavirus vaccine dose, the second fractional dose of inactivated polio vaccine and the second primary dose of pneumococcal conjugate vaccine. MR-1, the PCV booster and JE-1 (endemic districts only) are given at 9 to 12 months, and the 10-week visit has only OPV-2, Pentavalent-2 and rotavirus vaccine-2. The DPT booster-1 and the OPV booster are due at 16 to 24 months.",
+      "reference": "MoHFW, National Immunization Schedule (NIS) for infants, children and pregnant women; MoHFW, National Operational Guidelines on Introduction of Pneumococcal Conjugate Vaccine (PCV)",
+      "verified": true,
+      "verification_note": "Key checked against the current UIP schedule (14 weeks: OPV-3, Pentavalent-3, RVV-3, fIPV-2, PCV-2; 10 weeks: OPV-2, Pentavalent-2, RVV-2 only; MR-1, PCV booster and JE-1 at 9-12 months; DPT and OPV boosters at 16-24 months). The PIB backgrounder 'Celebrating the Power of Vaccines (March 2026)' could not be confirmed, so it was replaced with MoHFW's PCV operational guidelines (title confirmed on the NHM website)."
+    },
+    {
+      "id": "NUR-CHN-016",
+      "topic": "Immunization",
+      "difficulty": "hard",
+      "question": "A 16-month-old child who received MR-1 and the first dose of vitamin A at 9 months comes for MR-2. Which vitamin A dose is due now, and what follows?",
+      "options": {
+        "A": "1 lakh IU (1 mL) now, then once a year until 3 years of age",
+        "B": "2 lakh IU (2 mL) now, then one dose every 6 months until 5 years of age",
+        "C": "No dose; vitamin A is given only once, at 9 months",
+        "D": "2 lakh IU now, then every month until 2 years of age"
+      },
+      "answer": "B",
+      "explanation": "Under the national schedule the first vitamin A dose (1 lakh IU, 1 mL) is given at 9 months with MR-1, and the second to ninth doses of 2 lakh IU (2 mL) are given from 16 to 18 months and then every 6 months up to 5 years, nine doses in all. The 1 lakh IU dose is only for infants, yearly or single-dose schedules leave the child under-protected, and monthly high doses could cause vitamin A toxicity.",
+      "reference": "MoHFW, National Immunization Schedule (NIS) for infants, children and pregnant women",
+      "verified": true,
+      "verification_note": "Checked against the National Immunization Schedule and the NHM vitamin A supplementation page (9 doses up to 5 years: 1 lakh IU, 1 mL at 9 months; 2 lakh IU, 2 mL from 16-18 months and then every 6 months). Key correct."
+    },
+    {
+      "id": "NUR-CHN-017",
+      "topic": "Immunization: cold chain",
+      "difficulty": "medium",
+      "question": "Before opening an OPV vial, the nurse sees that the inner square of the vaccine vial monitor (VVM) is the same colour as the outer circle. The vaccine is still within its expiry date. What should she do?",
+      "options": {
+        "A": "Use the vaccine, because it is within its expiry date.",
+        "B": "Use it for the first child of the session only, then discard it.",
+        "C": "Do not use it, because the vaccine has had too much heat exposure; set it aside and report it as per protocol.",
+        "D": "Shake the vial and use it if no sediment appears."
+      },
+      "answer": "C",
+      "explanation": "A vaccine vial monitor records cumulative heat exposure: while the inner square is lighter than the outer circle the vaccine can be used, but once it matches the circle (the discard point) or is darker, the vaccine must not be used, whatever the expiry date. Giving it to even one child gives an ineffective dose, and the shake test checks for freezing damage of adsorbed vaccines, not for heat damage.",
+      "reference": "MoHFW, Immunization Handbook for Medical Officers (2017)",
+      "verified": true,
+      "verification_note": "VVM rules checked against the MoHFW Immunization Handbook for Medical Officers (2017): once the inner square matches or is darker than the outer circle the vaccine is discarded whatever the expiry date; the shake test detects freeze damage. Key correct."
+    },
+    {
+      "id": "NUR-CHN-018",
+      "topic": "Immunization: open vial policy",
+      "difficulty": "hard",
+      "question": "At an outreach session in India, a vial of MR vaccine was reconstituted at 10:00 a.m. Under the national open vial policy, until when may the remaining doses in the vial be used?",
+      "options": {
+        "A": "Until 2:00 p.m. the same day, or the end of the session if that is earlier",
+        "B": "For 28 days, provided the vial is kept at 2-8 °C",
+        "C": "Until 10:00 a.m. the next day",
+        "D": "Until the vaccine vial monitor changes colour"
+      },
+      "answer": "A",
+      "explanation": "Under India's policy, reconstituted vaccines such as BCG, MR and JE, which contain no preservative, must be discarded 4 hours after reconstitution or at the end of the session, whichever is earlier (WHO's global policy allows up to 6 hours), because a contaminated vial can cause serious adverse events such as toxic shock syndrome. The 28-day open vial policy applies only to certain liquid vaccines (for example OPV, pentavalent and Td) when its conditions are met, and the VVM shows heat exposure, not how long an opened vial stays safe.",
+      "reference": "MoHFW, Immunization Handbook for Medical Officers (2017)",
+      "verified": true,
+      "verification_note": "Checked against the MoHFW Immunization Handbook for Medical Officers (2017): reconstituted BCG, MR and JE are discarded 4 hours after reconstitution or at the end of the session, whichever is earlier (10:00 + 4 h = 2:00 p.m.). Added 'in India' and 'under the national open vial policy' to the stem, because WHO's global limit is 6 hours; key unchanged."
+    },
+    {
+      "id": "NUR-CHN-019",
+      "topic": "IMNCI: danger signs",
+      "difficulty": "easy",
+      "question": "Which finding in a 2-year-old with cough and fever is an IMNCI general danger sign that needs urgent referral?",
+      "options": {
+        "A": "A runny nose for 3 days",
+        "B": "A temperature of 38.5 °C",
+        "C": "Vomiting everything he takes",
+        "D": "A dry cough at night"
+      },
+      "answer": "C",
+      "explanation": "The IMNCI general danger signs in a child aged 2 months to 5 years are inability to drink or breastfeed, vomiting everything, convulsions during this illness, lethargy or unconsciousness, and convulsing now; any one of them means very severe illness needing pre-referral treatment and urgent referral. A runny nose, moderate fever and a night cough are common in minor illnesses and are assessed further, but they are not danger signs.",
+      "reference": "MoHFW, Integrated Management of Neonatal and Childhood Illness (IMNCI) chart booklet; WHO, Integrated Management of Childhood Illness chart booklet (2014)",
+      "verified": true,
+      "verification_note": "General danger signs (not able to drink or breastfeed, vomits everything, convulsions, lethargic or unconscious, convulsing now) checked against the WHO IMCI chart booklet (2014) and India's IMNCI chart booklet. Key correct."
+    },
+    {
+      "id": "NUR-CHN-020",
+      "topic": "IMNCI: sick young infant",
+      "difficulty": "hard",
+      "question": "A 3-week-old infant is brought to the health centre because his mother thinks he is unwell. Which finding, on its own, means the infant has possible serious bacterial infection (very severe disease) under IMNCI and needs urgent referral?",
+      "options": {
+        "A": "A respiratory rate of 52 breaths per minute",
+        "B": "Severe chest indrawing",
+        "C": "An axillary temperature of 37.2 °C",
+        "D": "A few small skin pustules"
+      },
+      "answer": "B",
+      "explanation": "In a young infant, severe chest indrawing is one of the signs of possible serious bacterial infection (very severe disease), together with signs such as not feeding well, convulsions, fever of 37.5 °C or more, a temperature below 35.5 °C, and movement only when stimulated or no movement. A rate of 52 per minute is below the young-infant fast-breathing cut-off of 60, 37.2 °C is a normal temperature, and a few pustules are classified as local bacterial infection treated at home. The infant needs a first dose of antibiotic and urgent referral, kept warm and breastfed on the way if possible.",
+      "reference": "WHO, Integrated Management of Childhood Illness chart booklet (2014), sick young infant; MoHFW, Integrated Management of Neonatal and Childhood Illness (IMNCI) chart booklet",
+      "verified": true,
+      "verification_note": "Key checked against the WHO IMCI chart booklet 2014 (young infant very severe disease: not feeding well, convulsions, severe chest indrawing, 37.5 °C or more, below 35.5 °C, movement only when stimulated) and India's IMNCI PSBI signs. Removed 'with poor feeding' from the stem, because 'not feeding well' is itself a sign of very severe disease and blurred the question."
+    },
+    {
+      "id": "NUR-CHN-021",
+      "topic": "Pneumonia",
+      "difficulty": "medium",
+      "question": "A 6-month-old with cough has a respiratory rate of 52 breaths per minute, counted for a full minute while calm, with no chest indrawing, no stridor and no general danger sign. How does IMNCI classify this child?",
+      "options": {
+        "A": "Cough or cold, because 52 per minute is normal at this age",
+        "B": "Pneumonia, because 50 or more per minute is fast breathing from 2 up to 12 months",
+        "C": "Severe pneumonia or very severe disease, because the rate is above 50 per minute",
+        "D": "Cough or cold, because fast breathing at this age begins at 60 per minute"
+      },
+      "answer": "B",
+      "explanation": "The fast-breathing cut-offs are 60 or more per minute under 2 months, 50 or more from 2 up to 12 months, and 40 or more from 12 months up to 5 years, so 52 at 6 months is fast breathing and the child is classified as pneumonia, treated with oral amoxicillin and followed up. Severe pneumonia or very severe disease needs a general danger sign or another severe sign such as stridor in a calm child, not just a raised rate. The cut-off of 60 applies only to young infants under 2 months.",
+      "reference": "WHO, Integrated Management of Childhood Illness chart booklet (2014); MoHFW, Integrated Management of Neonatal and Childhood Illness (IMNCI) chart booklet",
+      "verified": true,
+      "verification_note": "Fast-breathing cut-offs (60 or more under 2 months, 50 or more at 2-12 months, 40 or more at 12 months to 5 years) and the classification checked against the WHO IMCI chart booklet (2014) and India's IMNCI. Key correct."
+    },
+    {
+      "id": "NUR-CHN-022",
+      "topic": "Paediatric drug calculation",
+      "difficulty": "hard",
+      "question": "A 12.5 kg child with pneumonia is prescribed oral amoxicillin 40 mg/kg per dose twice daily for 5 days. Only 250 mg dispersible tablets are available. How many tablets are needed per dose, and how many for the whole course?",
+      "options": {
+        "A": "2 tablets per dose; 20 tablets in total",
+        "B": "1 tablet per dose; 10 tablets in total",
+        "C": "2 tablets per dose; 10 tablets in total",
+        "D": "4 tablets per dose; 40 tablets in total"
+      },
+      "answer": "A",
+      "explanation": "Each dose is 40 mg × 12.5 kg = 500 mg, which is 2 tablets of 250 mg, and twice daily for 5 days is 10 doses, so 2 × 10 = 20 tablets. One tablet per dose gives only half the prescribed dose, 10 tablets in total would cover only 5 doses, and 4 tablets per dose doubles the dose to 80 mg/kg.",
+      "reference": "WHO, Pocket book of hospital care for children: guidelines for the management of common childhood illnesses, 2nd edition (2013), chapter on cough or difficulty in breathing and annex on drug dosages",
+      "verified": true,
+      "verification_note": "Recomputed: 40 mg × 12.5 kg = 500 mg = 2 tablets of 250 mg per dose; twice daily for 5 days = 10 doses = 20 tablets. Dose matches the WHO Pocket book (2013: at least 40 mg/kg per dose twice daily for 5 days) and the IMCI table (2 tablets for 10 to under 14 kg)."
+    },
+    {
+      "id": "NUR-CHN-023",
+      "topic": "Diarrhoea and dehydration",
+      "difficulty": "medium",
+      "question": "A 14-month-old with diarrhoea for 2 days is restless and irritable, drinks eagerly, has sunken eyes, and the skin pinch goes back slowly. How should the dehydration be classified?",
+      "options": {
+        "A": "No dehydration",
+        "B": "Some dehydration",
+        "C": "Severe dehydration",
+        "D": "Severe persistent diarrhoea"
+      },
+      "answer": "B",
+      "explanation": "Two or more of restlessness or irritability, sunken eyes, drinking eagerly and a slow skin pinch indicate some dehydration, treated with ORS under Plan B in the health facility. Severe dehydration needs two or more of lethargy or unconsciousness, sunken eyes, inability to drink or drinking poorly, and a skin pinch that goes back very slowly (longer than 2 seconds), while 'no dehydration' means there are not enough signs for either class. Persistent diarrhoea lasts 14 days or more, so it does not apply after 2 days.",
+      "reference": "WHO, The treatment of diarrhoea: a manual for physicians and other senior health workers, 4th revision (2005); MoHFW, Integrated Management of Neonatal and Childhood Illness (IMNCI) chart booklet",
+      "verified": true,
+      "verification_note": "Classification checked against WHO The treatment of diarrhoea (2005) and IMNCI; key correct. Changed 'very slowly (2 seconds or more)' to 'longer than 2 seconds' to match the WHO wording."
+    },
+    {
+      "id": "NUR-CHN-024",
+      "topic": "Diarrhoea: ORS",
+      "difficulty": "easy",
+      "question": "A 10 kg child has some dehydration. Using WHO Treatment Plan B, about how much ORS should be given over the first 4 hours?",
+      "options": {
+        "A": "250 mL",
+        "B": "500 mL",
+        "C": "750 mL",
+        "D": "1,000 mL"
+      },
+      "answer": "C",
+      "explanation": "Plan B gives about 75 mL/kg of ORS over 4 hours, so 75 × 10 = 750 mL, with more if the child wants more, while breastfeeding continues. 250 mL and 500 mL would not replace the deficit, and 1,000 mL (100 mL/kg) is the intravenous volume used in Plan C for severe dehydration. The child is reassessed after 4 hours and moved to the plan that fits.",
+      "reference": "WHO, The treatment of diarrhoea: a manual for physicians and other senior health workers, 4th revision (2005), Treatment Plan B",
+      "verified": true,
+      "verification_note": "Recomputed Plan B: 75 mL/kg × 10 kg = 750 mL over 4 hours (inside the WHO table range of 700-900 mL for 10 to under 12 kg); 1,000 mL equals the Plan C total of 100 mL/kg. Checked against WHO The treatment of diarrhoea (2005)."
+    },
+    {
+      "id": "NUR-CHN-025",
+      "topic": "Diarrhoea: zinc",
+      "difficulty": "medium",
+      "question": "A 4-month-old with acute watery diarrhoea is started on ORS. Which zinc supplementation should be given?",
+      "options": {
+        "A": "10 mg once daily for 14 days",
+        "B": "20 mg once daily for 14 days",
+        "C": "10 mg once daily for 3 days",
+        "D": "20 mg twice daily for 5 days"
+      },
+      "answer": "A",
+      "explanation": "Infants under 6 months receive 10 mg of zinc daily and children aged 6 months or more receive 20 mg daily, for 14 days in Indian guidance (10 to 14 days in WHO guidance), continued even after the diarrhoea stops. Zinc shortens the episode, reduces its severity and lowers the risk of further episodes in the next 2 to 3 months. 20 mg daily is the dose for older children, 3 days is too short, and 20 mg twice daily is an overdose.",
+      "reference": "WHO, The treatment of diarrhoea: a manual for physicians and other senior health workers, 4th revision (2005); MoHFW, Integrated Management of Neonatal and Childhood Illness (IMNCI) chart booklet",
+      "verified": true,
+      "verification_note": "Zinc checked against WHO The treatment of diarrhoea (2005: 10 mg a day under 6 months, 20 mg from 6 months, for 10-14 days) and Indian IMNCI/STOP Diarrhoea guidance (14 days). Key correct."
+    },
+    {
+      "id": "NUR-CHN-026",
+      "topic": "Paediatric fluid calculation",
+      "difficulty": "hard",
+      "question": "A well-nourished 8-month-old infant weighing 7 kg has severe dehydration and cannot drink. Ringer's lactate is ordered according to WHO Treatment Plan C. Which infusion schedule is correct?",
+      "options": {
+        "A": "210 mL in the first hour, then 490 mL over the next 5 hours",
+        "B": "210 mL in the first 30 minutes, then 490 mL over the next 2½ hours",
+        "C": "700 mL in the first hour",
+        "D": "140 mL over 4 hours, then maintenance fluid"
+      },
+      "answer": "A",
+      "explanation": "Plan C gives 100 mL/kg of Ringer's lactate; infants under 12 months receive 30 mL/kg in the first hour and 70 mL/kg over the next 5 hours, which for 7 kg is 210 mL and then 490 mL. The faster schedule of 30 mL/kg in 30 minutes and 70 mL/kg in 2½ hours is for children aged 12 months to 5 years. Giving the whole 700 mL in an hour risks fluid overload, and 140 mL over 4 hours is far too little for severe dehydration. The infant is reassessed every 1 to 2 hours and given ORS (about 5 mL/kg per hour) as soon as he can drink.",
+      "reference": "WHO, The treatment of diarrhoea: a manual for physicians and other senior health workers, 4th revision (2005), Treatment Plan C; WHO, Pocket book of hospital care for children, 2nd edition (2013), chapter on diarrhoea",
+      "verified": true,
+      "verification_note": "Recomputed Plan C for a 7 kg infant: 30 mL/kg = 210 mL in the first hour, then 70 mL/kg = 490 mL over 5 hours (the 30-minute and 2½-hour schedule is for 12 months to 5 years); reassessment every 1-2 hours and ORS 5 mL/kg/h as in WHO The treatment of diarrhoea (2005), Plan C. Key correct."
+    },
+    {
+      "id": "NUR-CHN-027",
+      "topic": "Malnutrition: SAM",
+      "difficulty": "easy",
+      "question": "During a village nutrition screening, a 2-year-old has a mid-upper arm circumference (MUAC) of 11.2 cm and no oedema. How should the child be classified?",
+      "options": {
+        "A": "Normal nutritional status",
+        "B": "Moderate acute malnutrition",
+        "C": "Severe acute malnutrition",
+        "D": "Stunting"
+      },
+      "answer": "C",
+      "explanation": "In children aged 6 to 59 months, a MUAC below 11.5 cm indicates severe acute malnutrition; 11.5 cm to below 12.5 cm is moderate acute malnutrition, and 12.5 cm or more is normal. Stunting is defined by low length- or height-for-age and cannot be judged from MUAC. The child next needs an appetite test and a check for medical complications to decide between community-based treatment and admission to a Nutrition Rehabilitation Centre.",
+      "reference": "WHO, Updates on the management of severe acute malnutrition in infants and children (2013); MoHFW, Operational guidelines on facility based management of children with severe acute malnutrition (2011)",
+      "verified": true,
+      "verification_note": "MUAC cut-offs for 6-59 months (below 11.5 cm SAM; 11.5 to below 12.5 cm MAM) checked against the WHO 2013 SAM update and the MoHFW facility-based SAM guidelines (2011). Key correct."
+    },
+    {
+      "id": "NUR-CHN-028",
+      "topic": "Malnutrition: SAM",
+      "difficulty": "medium",
+      "question": "A 3-year-old has a weight-for-height between −2 SD and −1 SD and a MUAC of 12.8 cm. When the nurse presses on the top of both feet for 3 seconds, a pit remains on both feet. How should the child be classified?",
+      "options": {
+        "A": "Normal nutritional status, because weight-for-height and MUAC are normal",
+        "B": "Moderate acute malnutrition",
+        "C": "Severe acute malnutrition",
+        "D": "Overweight"
+      },
+      "answer": "C",
+      "explanation": "Bilateral pitting oedema of nutritional origin defines severe acute malnutrition (oedematous malnutrition, kwashiorkor) whatever the weight-for-height or MUAC, because the fluid hides the loss of tissue; other causes of oedema such as nephrotic syndrome should still be looked for. Normal measurements therefore do not make the child normal, moderate acute malnutrition requires a weight-for-height between −3 and −2 SD or a MUAC of 11.5 to below 12.5 cm without oedema, and oedema does not indicate overweight.",
+      "reference": "WHO, Updates on the management of severe acute malnutrition in infants and children (2013); MoHFW, Operational guidelines on facility based management of children with severe acute malnutrition (2011)",
+      "verified": true,
+      "verification_note": "Checked against the WHO 2013 SAM update: bilateral pitting oedema (pressing the top of both feet for 3 seconds) defines SAM whatever the weight-for-height or MUAC. Key correct."
+    },
+    {
+      "id": "NUR-CHN-029",
+      "topic": "Malnutrition: SAM",
+      "difficulty": "hard",
+      "question": "A 2-year-old admitted with severe acute malnutrition is conscious, not convulsing and able to swallow. His blood glucose is 45 mg/dL. What is the immediate treatment?",
+      "options": {
+        "A": "50 mL of 10% glucose or sucrose solution by mouth or nasogastric tube, then frequent F-75 feeds, while keeping him warm and starting antibiotics",
+        "B": "5 mL/kg of 25% dextrose intravenously, then no feeds for 6 hours",
+        "C": "A large volume of F-100 to correct the energy deficit quickly",
+        "D": "ReSoMal by mouth until the blood glucose rises"
+      },
+      "answer": "A",
+      "explanation": "In severe acute malnutrition a blood glucose below 54 mg/dL (3 mmol/L) is hypoglycaemia; a conscious child is given 50 mL of 10% glucose or sucrose by mouth or nasogastric tube, then F-75 every 30 minutes for 2 hours and 2-hourly after that, with warming and antibiotics because hypoglycaemia often comes with hypothermia and infection. Intravenous glucose (5 mL/kg of 10% glucose) is kept for a child who is lethargic, unconscious or convulsing, and stopping feeds would make hypoglycaemia recur. F-100 is a catch-up feed for the rehabilitation phase and can cause heart failure or refeeding problems if started early, and ReSoMal is a rehydration solution, not a treatment for hypoglycaemia.",
+      "reference": "WHO, Pocket book of hospital care for children, 2nd edition (2013), chapter on severe acute malnutrition; MoHFW, Operational guidelines on facility based management of children with severe acute malnutrition (2011)",
+      "verified": true,
+      "verification_note": "Checked against the WHO Pocket book (2013) and the MoHFW facility-based SAM guidelines (2011): hypoglycaemia below 3 mmol/L (54 mg/dL); a conscious child gets 50 mL of 10% glucose or sucrose by mouth or NG tube, then F-75, warmth and antibiotics; IV 10% glucose 5 mL/kg only if lethargic, unconscious or convulsing. Removed 'drowsy' from the stem because drowsiness can be read as lethargy, which would call for IV glucose."
+    },
+    {
+      "id": "NUR-CHN-030",
+      "topic": "Congenital anomalies",
+      "difficulty": "medium",
+      "question": "A newborn whose mother had polyhydramnios has excessive frothy saliva and coughs, chokes and turns blue during his first feed. A soft catheter cannot be passed further than about 10 cm from the lips. Which nursing action is most appropriate while he awaits surgery?",
+      "options": {
+        "A": "Continue small, frequent breastfeeds with the baby upright.",
+        "B": "Stop all oral feeds, nurse him with the head and chest raised, and keep the upper oesophageal pouch suctioned continuously or frequently.",
+        "C": "Lay him flat and give feeds through a nasogastric tube.",
+        "D": "Offer sips of glucose water every hour to test his swallowing."
+      },
+      "answer": "B",
+      "explanation": "These findings suggest oesophageal atresia, usually with a tracheo-oesophageal fistula, so the priority is to prevent aspiration: nothing by mouth, intravenous fluids, the head and chest raised to reduce reflux of stomach contents through the fistula into the lungs, and continuous or frequent suction of the blind upper pouch. Any oral or test feed, including glucose water, is likely to be aspirated, a nasogastric tube cannot pass the atresia, and lying flat increases reflux into the airway.",
+      "reference": "Nelson Textbook of Pediatrics, chapter on esophageal atresia and tracheoesophageal fistula",
+      "verified": true,
+      "verification_note": "Checked against standard neonatal surgical care for oesophageal atresia with tracheo-oesophageal fistula (Nelson): nil by mouth, head and chest raised, continuous or frequent suction of the upper pouch, IV fluids. Key correct."
+    },
+    {
+      "id": "NUR-CHN-031",
+      "topic": "Congenital anomalies",
+      "difficulty": "medium",
+      "question": "After repair of a cleft lip in a 3-month-old, which nursing measure best protects the suture line?",
+      "options": {
+        "A": "Nursing the infant prone so that saliva drains from the mouth",
+        "B": "Giving the infant a pacifier to suck to reduce crying",
+        "C": "Leaving the hands free so that the infant can comfort himself",
+        "D": "Positioning the infant on the back or side and using soft elbow restraints so the hands cannot reach the face"
+      },
+      "answer": "D",
+      "explanation": "After cleft lip repair the infant is positioned on the back or side (or upright in an infant seat), never prone, so that the face does not rub on the bedding, and soft elbow restraints stop the hands reaching the lip. Sucking on a pacifier puts strain on the repair and should be avoided, and free hands can rub or pull at the sutures. Keeping the infant calm and cleaning the suture line gently as ordered also protect the repair.",
+      "reference": "Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 16 Other Childhood Disorders, section Cleft Lip and Cleft Palate; Wong's Essentials of Pediatric Nursing (Hockenberry et al.), section on cleft lip and cleft palate",
+      "verified": true,
+      "verification_note": "Key checked against standard paediatric nursing care after cleft lip repair (back or side, never prone; soft elbow restraints; avoid sucking on pacifiers). The cited Open RN section exists but does not describe postoperative positioning, so Wong's Essentials of Pediatric Nursing was added as a reference."
+    },
+    {
+      "id": "NUR-CHN-032",
+      "topic": "Congenital anomalies",
+      "difficulty": "hard",
+      "question": "A 5-week-old boy has projectile, non-bile-stained vomiting after every feed and is hungry immediately afterwards. An olive-shaped mass is felt in the right upper abdomen. Which laboratory picture is expected?",
+      "options": {
+        "A": "Hyperchloraemic metabolic acidosis with hyperkalaemia",
+        "B": "Hypochloraemic, hypokalaemic metabolic alkalosis",
+        "C": "Respiratory acidosis with normal electrolytes",
+        "D": "Hypernatraemia with a normal acid-base balance"
+      },
+      "answer": "B",
+      "explanation": "This is hypertrophic pyloric stenosis: repeated vomiting of gastric hydrochloric acid causes hypochloraemic metabolic alkalosis, and the kidneys lose potassium as they retain sodium in the dehydrated infant, causing hypokalaemia. Acidosis with high chloride and potassium, respiratory acidosis and isolated hypernatraemia do not result from losing gastric acid. Fluids and electrolytes must be corrected before pyloromyotomy, the definitive treatment.",
+      "reference": "Nelson Textbook of Pediatrics, chapter on hypertrophic pyloric stenosis",
+      "verified": true,
+      "verification_note": "Checked against standard texts (Nelson, hypertrophic pyloric stenosis): loss of gastric acid gives hypochloraemic, hypokalaemic metabolic alkalosis, corrected before pyloromyotomy. Key correct."
+    },
+    {
+      "id": "NUR-CHN-033",
+      "topic": "Congenital heart disease",
+      "difficulty": "medium",
+      "question": "A 14-month-old with uncorrected tetralogy of Fallot suddenly becomes deeply cyanosed, irritable and breathless after a long bout of crying. What should the nurse do first?",
+      "options": {
+        "A": "Place the child in the knee-chest position, keep him calm and give oxygen.",
+        "B": "Encourage him to walk about to improve his circulation.",
+        "C": "Give him a large feed to settle him.",
+        "D": "Lay him flat on his back with a pillow under his head."
+      },
+      "answer": "A",
+      "explanation": "This is a hypercyanotic ('tet') spell; the knee-chest position raises systemic vascular resistance, which reduces right-to-left shunting across the ventricular septal defect and sends more blood to the lungs, and calming the child and giving oxygen also help, with drugs such as morphine given as ordered if the spell continues. Exertion increases oxygen demand and worsens the spell, a large feed during distress risks aspiration, and lying flat does nothing to raise systemic resistance.",
+      "reference": "Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 17 Congenital Heart Defects",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Health Promotion 17.3 (calm the child, knees-to-chest position raises systemic vascular resistance and reduces right-to-left shunting, blow-by oxygen, morphine as prescribed). Key correct."
+    },
+    {
+      "id": "NUR-CHN-034",
+      "topic": "Childhood infections",
+      "difficulty": "easy",
+      "question": "A 3-year-old has had high fever, a runny nose, red watery eyes and cough for 3 days. Inside the cheeks, opposite the lower molars, the nurse sees tiny bluish-white spots on a red base; there is no skin rash yet. Which disease is most likely?",
+      "options": {
+        "A": "Measles",
+        "B": "Rubella",
+        "C": "Chickenpox",
+        "D": "Scarlet fever"
+      },
+      "answer": "A",
+      "explanation": "Fever with cough, runny nose and conjunctivitis followed by Koplik spots on the inner cheeks is typical of the measles prodrome; the rash follows 1 to 2 days later, starting behind the ears and at the hairline and spreading downwards. Rubella is milder, with enlarged lymph nodes behind the ears and no Koplik spots, chickenpox causes itchy vesicles that appear in crops, and scarlet fever causes a sandpaper-like rash and strawberry tongue after a sore throat. A child with measles needs vitamin A, airborne isolation and close watch for complications such as pneumonia and diarrhoea.",
+      "reference": "CDC, Epidemiology and Prevention of Vaccine-Preventable Diseases (the Pink Book), chapter Measles; Park's Textbook of Preventive and Social Medicine, chapter on epidemiology of communicable diseases",
+      "verified": true,
+      "verification_note": "Measles prodrome, Koplik spots before the rash, rash starting at the hairline and behind the ears, and vitamin A for every case checked against the CDC Pink Book (Measles) and Park. Key correct."
+    },
+    {
+      "id": "NUR-CHN-035",
+      "topic": "Childhood infections",
+      "difficulty": "easy",
+      "question": "The mother of a 6-year-old with chickenpox asks what she can give for his fever. What should the nurse advise?",
+      "options": {
+        "A": "Aspirin, because it also reduces itching",
+        "B": "Paracetamol, and never aspirin, because aspirin can cause Reye syndrome",
+        "C": "Oral prednisolone to shorten the illness",
+        "D": "No medicine; wrap him in thick blankets to sweat the fever out"
+      },
+      "answer": "B",
+      "explanation": "Paracetamol is the antipyretic to use in chickenpox; aspirin given to children with varicella or influenza is linked to Reye syndrome, a dangerous illness of the brain and liver. Corticosteroids can lead to severe, widespread varicella, and heavy wrapping raises body temperature and makes itching worse. Keeping the nails short, using calamine lotion and keeping the child away from others until all the lesions have crusted are also part of care.",
+      "reference": "Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 16 Other Childhood Disorders, section Varicella; CDC, Epidemiology and Prevention of Vaccine-Preventable Diseases (the Pink Book), chapter Varicella",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Health Promotion 16.21 (no aspirin in varicella because of Reye syndrome; acetaminophen for fever; calamine; keep home until lesions crust) and the CDC Pink Book (Varicella). Key correct."
+    },
+    {
+      "id": "NUR-CHN-036",
+      "topic": "Febrile seizures",
+      "difficulty": "easy",
+      "question": "A 2-year-old with fever starts having a generalised seizure on the children's ward. What should the nurse do first?",
+      "options": {
+        "A": "Put a spoon between the teeth to stop tongue biting.",
+        "B": "Hold the arms and legs firmly to stop the jerking.",
+        "C": "Turn the child onto the side on a safe surface, keep the airway clear and note the time the seizure began.",
+        "D": "Put the child in a tub of cold water to bring down the fever."
+      },
+      "answer": "C",
+      "explanation": "During a seizure the nurse protects the airway and prevents injury: the child is turned onto the side, hard objects nearby are moved away, and the seizure is timed so that anticonvulsant treatment can be given as ordered if it lasts about 5 minutes or longer. Nothing should be forced into the mouth, restraining the limbs can cause injury, and putting the child in cold water risks aspiration and drowning without stopping the seizure.",
+      "reference": "Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 16 Other Childhood Disorders, section Febrile Seizures",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Health Promotion 16.10 (place the child on the side, remove nearby objects, do not restrain) and the usual threshold of about 5 minutes for anticonvulsant treatment. Key correct."
+    },
+    {
+      "id": "NUR-CHN-037",
+      "topic": "Paediatric drug calculation",
+      "difficulty": "medium",
+      "question": "A 12 kg child is prescribed paracetamol 15 mg/kg per dose. The syrup contains 120 mg in 5 mL. What volume should be given per dose?",
+      "options": {
+        "A": "5 mL",
+        "B": "6 mL",
+        "C": "7.5 mL",
+        "D": "10 mL"
+      },
+      "answer": "C",
+      "explanation": "The dose is 15 mg × 12 kg = 180 mg, and 180 mg ÷ 120 mg × 5 mL = 7.5 mL. 5 mL contains 120 mg (10 mg/kg) and 6 mL contains 144 mg (12 mg/kg), both less than prescribed, while 10 mL contains 240 mg (20 mg/kg), more than prescribed. The dose should be measured with an oral syringe or measuring cup, not a household spoon.",
+      "reference": "WHO, Pocket book of hospital care for children, 2nd edition (2013), annex on drug dosages (paracetamol)",
+      "verified": true,
+      "verification_note": "Recomputed: 15 mg × 12 kg = 180 mg; 180 ÷ 120 × 5 mL = 7.5 mL; distractor doses (10, 12 and 20 mg/kg) also correct. Dose range checked against the WHO Pocket book (2013), paracetamol 10-15 mg/kg.",
+      "duplicate_of": "NUR-PHA-009"
+    },
+    {
+      "id": "NUR-CHN-038",
+      "topic": "Paediatric fluid calculation",
+      "difficulty": "medium",
+      "question": "Using the Holliday-Segar method (100 mL/kg/day for the first 10 kg, 50 mL/kg/day for the next 10 kg, and 20 mL/kg/day for each kg above 20 kg), what is the daily maintenance fluid requirement of a child weighing 24 kg?",
+      "options": {
+        "A": "1,500 mL",
+        "B": "1,580 mL",
+        "C": "1,700 mL",
+        "D": "2,400 mL"
+      },
+      "answer": "B",
+      "explanation": "The requirement is (10 × 100) + (10 × 50) + (4 × 20) = 1,000 + 500 + 80 = 1,580 mL per day. 1,500 mL leaves out the 4 kg above 20 kg, 1,700 mL wrongly uses 50 mL/kg for those 4 kg, and 2,400 mL applies 100 mL/kg to the whole weight. The prescriber also chooses the type of fluid (current guidance favours isotonic solutions) and adjusts the volume to the child's condition.",
+      "reference": "Holliday MA, Segar WE. The maintenance need for water in parenteral fluid therapy. Pediatrics (1957); American Academy of Pediatrics, Clinical Practice Guideline: Maintenance Intravenous Fluids in Children (2018)",
+      "verified": true,
+      "verification_note": "Recomputed: 1,000 + 500 + 4 × 20 = 1,580 mL a day; distractor arithmetic (1,500; 1,700 with 50 mL/kg; 2,400 with 100 mL/kg) correct. Both references exist as cited (Holliday and Segar, Pediatrics 1957; AAP maintenance IV fluids guideline 2018)."
+    },
+    {
+      "id": "NUR-CHN-039",
+      "topic": "Child protection",
+      "difficulty": "medium",
+      "question": "While caring for a 12-year-old girl, a staff nurse learns from her that a relative has been sexually abusing her. Under the Protection of Children from Sexual Offences (POCSO) Act, 2012, what must the nurse do?",
+      "options": {
+        "A": "Keep the information confidential unless the parents agree to report it.",
+        "B": "Tell only the girl's school principal.",
+        "C": "Wait until the girl is 18 years old and can decide for herself.",
+        "D": "Make sure the information is reported to the Special Juvenile Police Unit or the local police."
+      },
+      "answer": "D",
+      "explanation": "Section 19 of the POCSO Act requires any person, including health professionals, who knows or suspects that a sexual offence against a child has been committed to report it to the Special Juvenile Police Unit or the local police, and Section 21 makes failure to report an offence. Parental consent is not needed, telling a school is not a legal report, and waiting leaves the child at risk. The nurse should also make sure the child receives immediate medical care and support, and record what the child said in her own words.",
+      "reference": "The Protection of Children from Sexual Offences Act, 2012 (India), Sections 19 and 21",
+      "verified": true,
+      "verification_note": "Checked against the POCSO Act 2012: Section 19 requires any person who knows of or apprehends an offence to inform the Special Juvenile Police Unit or local police; Section 21 penalises failure to report. Key correct."
+    },
+    {
+      "id": "NUR-CHN-040",
+      "topic": "Child protection",
+      "difficulty": "medium",
+      "question": "Which finding in a 3-year-old should most raise the nurse's concern about physical abuse?",
+      "options": {
+        "A": "Bruises on both shins and knees after outdoor play",
+        "B": "A bluish-grey patch over the lower back that has been present since birth",
+        "C": "A healing graze on the forehead after a fall from a swing, for which the parents brought him promptly",
+        "D": "Several bruises of different colours on the cheeks, ears and buttocks, with no history of injury"
+      },
+      "answer": "D",
+      "explanation": "Several bruises at different stages of healing on protected areas such as the ears, cheeks and buttocks, with no plausible explanation, are warning signs of inflicted injury that need careful documentation and referral under child-protection procedures. Accidental bruises in active toddlers usually lie over bony areas such as the shins, knees and forehead and come with a consistent history and prompt care. A bluish-grey patch over the lower back present since birth is a birthmark (congenital dermal melanocytosis), not a bruise.",
+      "reference": "NICE clinical guideline CG89, Child maltreatment: when to suspect maltreatment in under 18s",
+      "verified": true,
+      "verification_note": "Checked against NICE CG89 (bruising on soft, non-bony areas such as ears, face and buttocks, multiple or clustered bruises, absent or unsuitable explanation) and congenital dermal melanocytosis as a birthmark. Key correct."
+    }
+  ]
+}

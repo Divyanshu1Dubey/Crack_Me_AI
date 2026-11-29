@@ -1,0 +1,346 @@
+{
+  "bank": "bcbr",
+  "subject": {"code": "BCB-SAM", "name": "Sampling, Sample Size and Power (BCBR)"},
+  "questions": [
+    {
+      "id": "BCB-SAM-001",
+      "topic": "Probability sampling: simple random sampling",
+      "difficulty": "easy",
+      "question": "A researcher wants to select 200 of the 2,400 women on a district's complete antenatal register. She numbers every woman on the register and uses computer-generated random numbers to pick 200 of them. Which sampling method is this?",
+      "options": {
+        "A": "Simple random sampling",
+        "B": "Systematic sampling",
+        "C": "Convenience sampling",
+        "D": "Quota sampling"
+      },
+      "answer": "A",
+      "explanation": "Simple random sampling gives every member of the sampling frame (here, the complete register) an equal and independent chance of selection, which is achieved with random numbers. Systematic sampling takes every kth unit after a random start rather than independent random picks. Convenience sampling takes whoever is easiest to reach, and quota sampling fills preset numbers per group by the interviewer's choice; both are non-probability methods.",
+      "reference": "Levy PS, Lemeshow S. Sampling of Populations: Methods and Applications, chapter on simple random sampling",
+      "verified": true,
+      "verification_note": "Key and explanation checked against standard sampling definitions (Levy & Lemeshow): a numbered complete frame plus random numbers is simple random sampling; systematic, convenience and quota sampling correctly distinguished."
+    },
+    {
+      "id": "BCB-SAM-002",
+      "topic": "Probability sampling: systematic sampling",
+      "difficulty": "easy",
+      "question": "A hospital has 1,200 consecutively numbered case files of children admitted with pneumonia, and an investigator needs 60 of them. She picks a random number between 1 and 20 (it is 7) and then takes files 7, 27, 47 and so on. Which method is this, and what is its main risk?",
+      "options": {
+        "A": "Stratified sampling; some strata may turn out to be empty",
+        "B": "Systematic random sampling; bias if the files follow a periodic pattern that matches the interval of 20",
+        "C": "Cluster sampling; the design effect inflates the variance",
+        "D": "Simple random sampling; it carries no particular risk"
+      },
+      "answer": "B",
+      "explanation": "The sampling interval is k = N/n = 1,200/60 = 20, and taking every 20th file after a random start is systematic random sampling; it is simple and spreads the sample evenly through the list, but if the list has a cycle that coincides with the interval (for example, files stored in batches of 20 by ward), the sample can be biased. It is not stratified sampling because no subgroups are formed, and not cluster sampling because individual files, not groups, are selected. It is not simple random sampling because the selections are not independent: once file 7 is chosen, all the others are fixed.",
+      "reference": "Levy PS, Lemeshow S. Sampling of Populations: Methods and Applications, chapter on systematic sampling",
+      "verified": true,
+      "verification_note": "Recomputed interval k = 1,200/60 = 20 (files 7, 27, ... 1,187 give 60 files). Key and explanation checked: systematic sampling with a random start, vulnerable to periodicity; not simple random sampling because the selections are not independent."
+    },
+    {
+      "id": "BCB-SAM-003",
+      "topic": "Probability sampling: stratified sampling",
+      "difficulty": "easy",
+      "question": "In a district, 70% of adolescent girls live in rural areas and 30% in urban areas. To estimate the prevalence of anaemia with assured representation of both groups, investigators draw 350 girls at random from a list of rural girls and 150 girls at random from a list of urban girls. Which sampling design is this?",
+      "options": {
+        "A": "Cluster sampling",
+        "B": "Quota sampling",
+        "C": "Stratified random sampling with proportional allocation",
+        "D": "Snowball sampling"
+      },
+      "answer": "C",
+      "explanation": "The population is divided into strata (rural and urban), and a random sample is drawn within each stratum in proportion to its size (70:30 of 500), which guarantees representation and improves precision when the strata differ in the outcome. Quota sampling also fixes the number per group but selects people non-randomly. Cluster sampling selects whole groups such as villages, and snowball sampling recruits through participants' referrals.",
+      "reference": "Levy PS, Lemeshow S. Sampling of Populations: Methods and Applications, chapter on stratified random sampling",
+      "verified": true,
+      "verification_note": "Checked: 350 and 150 match the 70:30 rural-urban split of 500, i.e. stratified random sampling with proportional allocation; quota, cluster and snowball sampling correctly distinguished."
+    },
+    {
+      "id": "BCB-SAM-004",
+      "topic": "Probability sampling: cluster sampling",
+      "difficulty": "easy",
+      "question": "Investigators want to estimate immunisation coverage among children aged 12 to 23 months in a large district. No list of these children exists, but a list of all villages with their populations is available. Which sampling approach is most practical and least biased?",
+      "options": {
+        "A": "Simple random sampling of children from the whole district",
+        "B": "Cluster sampling: randomly select villages, for example with probability proportional to size, and then survey children within them",
+        "C": "Snowball sampling, starting with mothers attending an immunisation clinic",
+        "D": "Convenience sampling of children brought to the district hospital"
+      },
+      "answer": "B",
+      "explanation": "Cluster sampling needs a sampling frame only of the clusters (villages), not of individual children; selecting villages with probability proportional to population size and then a fixed number of children in each gives every child a roughly equal chance of selection. Simple random sampling of children is impossible without a list of them. Snowball and convenience samples are non-probability samples, and children reached through clinics or hospitals are in contact with health services and so more likely to be immunised, biasing the coverage estimate upwards.",
+      "reference": "Levy PS, Lemeshow S. Sampling of Populations: Methods and Applications, chapters on cluster sampling",
+      "verified": true,
+      "verification_note": "Key and explanation checked: with only a list of villages, cluster sampling with probability-proportional-to-size selection and a fixed number of children per cluster (as in WHO immunisation coverage surveys) is the practical probability design; clinic and hospital samples overestimate coverage."
+    },
+    {
+      "id": "BCB-SAM-005",
+      "topic": "Design effect",
+      "difficulty": "medium",
+      "question": "A cluster survey of childhood diarrhoea will interview 10 children in each selected cluster. The intracluster correlation coefficient (ICC) for the outcome is 0.05, and the sample size calculated for simple random sampling is 400 children. Using design effect = 1 + (m - 1) x ICC, where m is the number of children per cluster, what are the design effect and the required total sample size?",
+      "options": {
+        "A": "Design effect 1.05; 420 children",
+        "B": "Design effect 0.55; 220 children",
+        "C": "Design effect 1.5; 600 children",
+        "D": "Design effect 1.45; 580 children (58 clusters of 10)"
+      },
+      "answer": "D",
+      "explanation": "Design effect = 1 + (10 - 1) x 0.05 = 1 + 0.45 = 1.45, so the total sample is 400 x 1.45 = 580 children, or 58 clusters of 10. Children in the same cluster resemble each other, so each adds less independent information and the simple random sample size must be inflated. A adds only the ICC, B subtracts instead of adding (a design effect below 1 would make clustering more efficient than simple random sampling, which positively correlated clusters never are), and C uses m instead of m - 1.",
+      "reference": "Bennett S et al. A simplified general method for cluster-sample surveys of health in developing countries. World Health Stat Q, 1991; Kirkwood BR, Sterne JAC. Essential Medical Statistics",
+      "verified": true,
+      "verification_note": "Recomputed: design effect 1 + 9 x 0.05 = 1.45; 400 x 1.45 = 580 (58 clusters of 10); distractors 420, 220 and 600 are as explained. Bennett et al. (1991) give this design-effect formula. Reference shortened to fit the loader's 200-character reference field (book_name), keeping both sources."
+    },
+    {
+      "id": "BCB-SAM-006",
+      "topic": "Non-probability sampling: snowball sampling",
+      "difficulty": "easy",
+      "question": "A study explores barriers to HIV testing among people who inject drugs in a city. No list of this group exists and many members hide their drug use, so the researchers ask each participant to refer others they know who inject drugs. Which sampling method is this?",
+      "options": {
+        "A": "Quota sampling",
+        "B": "Stratified random sampling",
+        "C": "Snowball (chain-referral) sampling",
+        "D": "Systematic sampling"
+      },
+      "answer": "C",
+      "explanation": "In snowball (chain-referral) sampling each participant recruits others from their own network, a practical way to reach hidden or stigmatised groups that have no sampling frame. Because recruits share networks and are not randomly chosen, the sample may not represent the whole group and the usual estimates of sampling error do not apply. Quota sampling fills fixed numbers in predefined categories, and stratified random and systematic sampling both need a list of the population, which does not exist here.",
+      "reference": "Magnani R, Sabin K, Saidel T, Heckathorn D. Review of sampling hard-to-reach and hidden populations for HIV surveillance. AIDS, 2005 (supplement 2)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: recruitment through participants' referrals is snowball (chain-referral) sampling, used for hidden groups with no sampling frame; limitations stated correctly. Magnani et al., AIDS 2005 (supplement 2), is a real review of these methods."
+    },
+    {
+      "id": "BCB-SAM-007",
+      "topic": "Sample size for estimating a proportion",
+      "difficulty": "medium",
+      "question": "A study aims to estimate the prevalence of hypertension among adults in a town, where an earlier survey found it to be about 30%. The investigators want 95% confidence and an absolute precision of 5 percentage points. Using n = Z^2 x p(1 - p) / d^2 with Z = 1.96, what is the minimum sample size?",
+      "options": {
+        "A": "165",
+        "B": "323",
+        "C": "81",
+        "D": "3,586"
+      },
+      "answer": "B",
+      "explanation": "n = 1.96^2 x 0.30 x 0.70 / 0.05^2 = 3.8416 x 0.21 / 0.0025 = 0.8067 / 0.0025 = 322.7, rounded up to 323 (before allowing for non-response). A forgets to square Z (1.96 x 0.21 / 0.0025 = 164.6). C uses a precision of 10 percentage points (d = 0.10, giving 80.7), and D uses a relative precision of 5% of 30% (d = 0.015, giving 3,585.5).",
+      "reference": "Lwanga SK, Lemeshow S. Sample Size Determination in Health Studies: A Practical Manual. World Health Organization, 1991 (estimating a population proportion with specified absolute precision)",
+      "verified": true,
+      "verification_note": "Recomputed: 1.96^2 x 0.30 x 0.70 / 0.05^2 = 322.7, rounded up to 323; distractors 164.6 (Z not squared), 80.7 (d = 0.10) and 3,585.5 (d = 0.015) are as explained. Formula as in Lwanga & Lemeshow (WHO, 1991)."
+    },
+    {
+      "id": "BCB-SAM-008",
+      "topic": "Adjusting sample size for non-response",
+      "difficulty": "easy",
+      "question": "The calculated sample size for a household survey is 360 respondents, and the investigators expect 20% of the selected households not to respond. How many households should be selected so that about 360 respond?",
+      "options": {
+        "A": "432",
+        "B": "380",
+        "C": "720",
+        "D": "450"
+      },
+      "answer": "D",
+      "explanation": "Divide by the expected response rate: 360 / (1 - 0.20) = 360 / 0.80 = 450, and 80% of 450 is 360. Multiplying by 1.2 (A) gives 432 households, of whom only about 346 would respond; adding 20 (B) has no basis; and doubling (C) wastes resources. Inflating the sample keeps the numbers up but does not remove bias if non-responders differ from responders.",
+      "reference": "Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. Designing Clinical Research, chapter on estimating sample size and power: applications and examples",
+      "verified": true,
+      "verification_note": "Recomputed: 360 / 0.80 = 450; 360 x 1.2 = 432 households would give only about 346 responders. Key and explanation correct."
+    },
+    {
+      "id": "BCB-SAM-009",
+      "topic": "Type I error and alpha",
+      "difficulty": "medium",
+      "question": "A well-designed trial, free of bias, reports that a new drug reduces mortality (p = 0.03, significance level 0.05). In truth, the drug has no effect on mortality. What has happened?",
+      "options": {
+        "A": "A type I error, whose probability when the null hypothesis is true is set by the significance level (alpha)",
+        "B": "A type II error, whose probability is beta",
+        "C": "The trial had too little power",
+        "D": "The trial's estimate was confounded"
+      },
+      "answer": "A",
+      "explanation": "Rejecting a null hypothesis that is actually true is a type I error (a false positive), and by choosing alpha = 0.05 the investigators accepted a 5% chance of this whenever the null hypothesis is true. A type II error (B) is the opposite: failing to reject a false null hypothesis. Low power (C) raises the chance of a type II error, not a type I error, and confounding (D) is excluded by the statement that the trial was free of bias, which leaves chance as the explanation.",
+      "reference": "Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. Designing Clinical Research, chapter on hypotheses and underlying principles of sample size estimation",
+      "verified": true,
+      "verification_note": "Key and explanation checked: rejecting a true null hypothesis is a type I error, with probability alpha when the null is true; type II error, power and confounding correctly dismissed (Hulley et al.)."
+    },
+    {
+      "id": "BCB-SAM-010",
+      "topic": "Type II error and power",
+      "difficulty": "medium",
+      "question": "A trial in 40 patients finds no significant difference in pain scores between two analgesics (p = 0.30). Its protocol shows that, with 40 patients, it had only 40% power to detect the smallest clinically important difference. What was the probability of a type II error for that difference, and what does it imply?",
+      "options": {
+        "A": "0.05; the result shows that the two drugs are equivalent",
+        "B": "0.40; there is a 40% chance that the drugs differ",
+        "C": "0.60; a real difference of that size would be missed more often than detected, so the trial cannot show that the drugs are equivalent",
+        "D": "0.30; the p-value is the probability that the null hypothesis is true"
+      },
+      "answer": "C",
+      "explanation": "Beta = 1 - power = 1 - 0.40 = 0.60, so if the important difference truly existed, a trial of this size would fail to detect it 60% of the time; its non-significant result is inconclusive rather than evidence of equivalence. A confuses alpha with beta. B misreads power, which is the probability of detecting a difference that exists, as the probability that the drugs differ. D misreads the p-value, which is the probability of results at least as extreme as those observed if the null hypothesis were true.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on calculation of required sample size (power)",
+      "verified": true,
+      "verification_note": "Recomputed: beta = 1 - 0.40 = 0.60. Key and explanation checked: an underpowered non-significant result is inconclusive, not evidence of equivalence; the misreadings of power and the p-value are correctly identified."
+    },
+    {
+      "id": "BCB-SAM-011",
+      "topic": "Factors affecting sample size",
+      "difficulty": "medium",
+      "question": "Other things being equal, which change in the plan of a two-arm trial increases the required sample size?",
+      "options": {
+        "A": "Raising the power from 80% to 90%",
+        "B": "Relaxing the significance level from 0.01 to 0.05",
+        "C": "Aiming to detect a larger difference between the groups",
+        "D": "Choosing an outcome measure with a smaller standard deviation"
+      },
+      "answer": "A",
+      "explanation": "Sample size is proportional to (Z alpha/2 + Z beta)^2 x SD^2 / difference^2. Raising power from 80% to 90% increases Z beta from 0.84 to 1.28, so the sample grows by about a third: (1.96 + 1.28)^2 / (1.96 + 0.84)^2 = 10.50 / 7.84 = 1.34. Relaxing alpha from 0.01 to 0.05 lowers Z alpha/2 from 2.58 to 1.96, and a larger target difference or a smaller standard deviation also reduces the required sample size.",
+      "reference": "Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. Designing Clinical Research, chapter on hypotheses and underlying principles of sample size estimation",
+      "verified": true,
+      "verification_note": "Recomputed: (1.96 + 1.28)^2 / (1.96 + 0.84)^2 = 10.50 / 7.84 = 1.34. Key correct; relaxing alpha, a larger target difference and a smaller SD all reduce the required sample size."
+    },
+    {
+      "id": "BCB-SAM-012",
+      "topic": "Sample size for comparing two means",
+      "difficulty": "hard",
+      "question": "A trial will compare mean systolic blood pressure between two diets. The standard deviation is 10 mmHg, the smallest important difference is 5 mmHg, and the investigators want a two-sided alpha of 0.05 and 80% power. Using n per group = 2(Z alpha/2 + Z beta)^2 x SD^2 / difference^2, with Z alpha/2 = 1.96 and Z beta = 0.84, how many participants are needed in each group?",
+      "options": {
+        "A": "16",
+        "B": "32",
+        "C": "63",
+        "D": "126"
+      },
+      "answer": "C",
+      "explanation": "n = 2 x (1.96 + 0.84)^2 x 10^2 / 5^2 = 2 x 7.84 x 100 / 25 = 62.7, rounded up to 63 per group (126 in total, before allowing for drop-outs). B omits the factor 2 (7.84 x 4 = 31.4). A uses a difference equal to the standard deviation (difference = 10, giving 15.7), and D is the total for both groups rather than the number per group.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on calculation of required sample size (comparing two means)",
+      "verified": true,
+      "verification_note": "Recomputed: 2 x 2.80^2 x 10^2 / 5^2 = 62.7, rounded up to 63 per group; distractors 31.4 (no factor 2), 15.7 (difference of 10) and 126 (total) are as explained."
+    },
+    {
+      "id": "BCB-SAM-013",
+      "topic": "Sample size for comparing two proportions",
+      "difficulty": "hard",
+      "question": "A trial expects 40% of patients on standard care and 20% on a new discharge programme to be readmitted within 30 days. With a two-sided alpha of 0.05 and 80% power, use n per group = (Z alpha/2 + Z beta)^2 x [p1(1 - p1) + p2(1 - p2)] / (p1 - p2)^2, with Z alpha/2 = 1.96 and Z beta = 0.84. How many patients are needed in each group?",
+      "options": {
+        "A": "39",
+        "B": "79",
+        "C": "158",
+        "D": "16"
+      },
+      "answer": "B",
+      "explanation": "n = 7.84 x (0.40 x 0.60 + 0.20 x 0.80) / 0.20^2 = 7.84 x 0.40 / 0.04 = 78.4, rounded up to 79 per group (158 in total). A leaves out the power term and uses 1.96^2 = 3.84 alone (3.84 x 0.40 / 0.04 = 38.4). C is the total for both groups, not the number per group, and D forgets to square the difference (7.84 x 0.40 / 0.20 = 15.7).",
+      "reference": "Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. Designing Clinical Research, chapter on estimating sample size and power: applications and examples",
+      "verified": true,
+      "verification_note": "Recomputed with the formula given in the stem: 7.84 x 0.40 / 0.04 = 78.4, rounded up to 79 per group; distractors 38.4, 158 and 15.7 are as explained. (A pooled-variance formula would give about 82, but the stem fixes the formula, so the key is unambiguous.)"
+    },
+    {
+      "id": "BCB-SAM-014",
+      "topic": "Precision and sample size",
+      "difficulty": "medium",
+      "question": "A survey of 400 adults estimates the prevalence of tobacco use as 30%, with a 95% confidence interval of 25.5% to 34.5%. Roughly how many adults would be needed to halve the width of this interval, other things being equal?",
+      "options": {
+        "A": "800",
+        "B": "1,600",
+        "C": "566",
+        "D": "3,200"
+      },
+      "answer": "B",
+      "explanation": "The width of the interval is proportional to the standard error, SE = square root of [p(1 - p)/n] (here the square root of 0.21/400 = 0.023, and 1.96 x 0.023 = 4.5 percentage points); because the SE falls with the square root of n, halving the width needs n to rise four-fold, from 400 to 1,600. Doubling the sample to 800 (A) narrows the interval only to about 71% of its width. 566 (C) is 400 x 1.414, and 3,200 (D) is an eight-fold increase, more than needed.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on calculation of required sample size (precision of an estimate)",
+      "verified": true,
+      "verification_note": "Recomputed: SE = sqrt(0.21/400) = 0.0229, half-width 4.5 points (25.5% to 34.5%); halving the width needs 4 x 400 = 1,600, while 800 gives 71% of the width. Key correct."
+    },
+    {
+      "id": "BCB-SAM-015",
+      "topic": "Effect size in sample size calculation",
+      "difficulty": "medium",
+      "question": "While planning a trial of a new physiotherapy regimen for low back pain, investigators must choose the difference in pain score to use in the sample size calculation. How should this value be chosen?",
+      "options": {
+        "A": "As the smallest difference that would be clinically important, informed by previous studies and patients' views",
+        "B": "As the largest difference seen in any previous small study, to keep the sample small",
+        "C": "As whatever difference makes the required sample fit the available budget",
+        "D": "As the difference expected to give a p-value below 0.001"
+      },
+      "answer": "A",
+      "explanation": "The target difference should be the minimal clinically important difference, or a realistic difference supported by evidence, because the trial must be able to detect an effect large enough to change practice. Taking an optimistic difference from a small study (B) or working backwards from the budget (C) produces an underpowered trial that is likely to miss real but smaller effects. The p-value is a result of the analysis, not an input to the design (D).",
+      "reference": "Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. Designing Clinical Research, chapter on hypotheses and underlying principles of sample size estimation (effect size)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: the target difference should be the smallest clinically important (and realistic) difference, not one taken from an optimistic small study, the budget or a desired p-value (Hulley et al.)."
+    },
+    {
+      "id": "BCB-SAM-016",
+      "topic": "Alpha, beta and power",
+      "difficulty": "medium",
+      "question": "Without changing the sample size, an investigator lowers the significance level of a planned trial from 0.05 to 0.01. What happens to the power to detect the same true difference?",
+      "options": {
+        "A": "Power increases",
+        "B": "Power is unchanged, because alpha and beta are unrelated",
+        "C": "The probability of a type I error increases",
+        "D": "Power decreases, because the probability of a type II error increases"
+      },
+      "answer": "D",
+      "explanation": "A stricter significance level raises the critical value (from 1.96 to about 2.58 for a two-sided test), so a real difference of a given size is less often declared significant; with the sample size fixed, alpha and beta trade off against each other, and the only way to lower both is to enlarge the sample. A and B ignore this trade-off. Lowering alpha lowers, not raises, the probability of a type I error, so C is wrong.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on calculation of required sample size (power)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: at a fixed sample size, lowering alpha from 0.05 to 0.01 raises the critical value from 1.96 to 2.58 and reduces power; lowering alpha lowers, not raises, the type I error rate."
+    },
+    {
+      "id": "BCB-SAM-017",
+      "topic": "Design effect and cluster size",
+      "difficulty": "hard",
+      "question": "A district survey can afford a total of 600 children. The intracluster correlation coefficient for the outcome is 0.02, and design effect = 1 + (m - 1) x ICC, where m is the number of children per cluster. Which design gives the most precise estimate?",
+      "options": {
+        "A": "10 clusters of 60 children",
+        "B": "20 clusters of 30 children",
+        "C": "30 clusters of 20 children",
+        "D": "60 clusters of 10 children"
+      },
+      "answer": "D",
+      "explanation": "The design effects are 1 + 59 x 0.02 = 2.18 (A), 1 + 29 x 0.02 = 1.58 (B), 1 + 19 x 0.02 = 1.38 (C) and 1 + 9 x 0.02 = 1.18 (D), giving effective sample sizes of about 600/2.18 = 275, 380, 435 and 508 respectively. For a fixed total, more and smaller clusters lower the design effect and improve precision, so D is best. In practice more clusters cost more in travel, so the final choice balances precision against field cost.",
+      "reference": "Bennett S et al. A simplified general method for cluster-sample surveys of health in developing countries. World Health Stat Q, 1991; Kirkwood BR, Sterne JAC. Essential Medical Statistics",
+      "verified": true,
+      "verification_note": "Recomputed design effects 2.18, 1.58, 1.38 and 1.18 and effective sample sizes 275, 380, 435 and 508; D gives the most precise estimate. Key and explanation correct. Reference shortened to fit the loader's 200-character reference field (book_name), keeping both sources."
+    },
+    {
+      "id": "BCB-SAM-018",
+      "topic": "Random error versus non-response bias",
+      "difficulty": "medium",
+      "question": "A household survey draws a correctly selected random sample, but 40% of the selected households refuse to take part, and refusals are commoner among wealthier households. What will doubling the number of households selected achieve?",
+      "options": {
+        "A": "It will remove the bias caused by non-response",
+        "B": "It will turn the survey into a census",
+        "C": "It will reduce random sampling error but not the bias from non-response",
+        "D": "It will increase both the random error and the bias"
+      },
+      "answer": "C",
+      "explanation": "A larger sample shrinks random error and narrows the confidence interval, but if responders differ systematically from refusers (here by wealth), the estimate stays biased however many households are selected, and a narrower interval around a biased estimate can give false confidence; so A is wrong. Reducing non-response bias needs a better response rate (repeat visits, building trust) or adjustment such as weighting. Doubling the sample does not make it a census (B), and it reduces rather than increases random error (D).",
+      "reference": "Rothman KJ. Epidemiology: An Introduction, 2nd edition (2012), chapters 'Random Error and the Role of Statistics' and 'Dealing with Biases'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: a larger sample reduces random error but not non-response bias. Chapter title 'Random Error and the Role of Statistics' confirmed in Rothman's 2nd edition (2012) table of contents; the bias chapter reference fixed from the 1st-edition (2002) title 'Biases in Study Design' to the 2nd-edition title 'Dealing with Biases'."
+    },
+    {
+      "id": "BCB-SAM-019",
+      "topic": "Non-probability sampling: quota sampling",
+      "difficulty": "medium",
+      "question": "A survey team needs 100 adults at a district bus stand, 50 men and 50 women, to match the district's sex ratio. Interviewers approach whoever seems willing until each target is reached. How does this method differ from stratified random sampling?",
+      "options": {
+        "A": "It is quota sampling: people within each group are chosen by the interviewers rather than at random, so selection bias is possible and sampling error cannot be validly estimated",
+        "B": "There is no real difference, because both methods fix the number of people in each group",
+        "C": "It is cluster sampling, because the bus stand is a cluster",
+        "D": "It is systematic sampling, because people arrive in sequence"
+      },
+      "answer": "A",
+      "explanation": "Quota sampling, like stratified sampling, fixes the number of people in each category, but the individuals are chosen by the interviewers' convenience or judgement rather than at random from a sampling frame, so it is a non-probability method. Willing adults at a bus stand may differ from the district's adults in many ways, which is why B is wrong. C and D are wrong because no clusters are randomly selected and no fixed interval is applied to an ordered list.",
+      "reference": "Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. Designing Clinical Research, chapter on choosing the study subjects: specification, sampling and recruitment",
+      "verified": true,
+      "verification_note": "Key and explanation checked: fixed numbers per group with the interviewers choosing the individuals is quota sampling, a non-probability method, unlike stratified random sampling; cluster and systematic sampling correctly dismissed."
+    },
+    {
+      "id": "BCB-SAM-020",
+      "topic": "Sample size for estimating a mean in a cluster survey",
+      "difficulty": "hard",
+      "question": "A survey will estimate mean haemoglobin in pregnant women so that the 95% confidence interval lies within 0.4 g/dL of the estimate. The standard deviation is 2.0 g/dL, the design effect of the cluster design is 2, and 20% non-response is expected. Using n = (Z x SD / d)^2 with Z = 1.96, and rounding up only at the final step, how many women should be approached?",
+      "options": {
+        "A": "97",
+        "B": "121",
+        "C": "193",
+        "D": "241"
+      },
+      "answer": "D",
+      "explanation": "For simple random sampling n = (1.96 x 2.0 / 0.4)^2 = 9.8^2 = 96.04; multiplying by the design effect gives 96.04 x 2 = 192.08; allowing for 20% non-response gives 192.08 / 0.80 = 240.1, rounded up to 241. A is the simple random sample size alone, B adjusts only for non-response (96.04 / 0.80 = 120.05), and C adjusts only for the design effect (192.08).",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, chapter on calculation of required sample size (estimating a mean; design effect)",
+      "verified": true,
+      "verification_note": "Recomputed: (1.96 x 2.0 / 0.4)^2 = 96.04; x 2 = 192.08; / 0.80 = 240.1, rounded up to 241; distractors 97, 121 and 193 match the stated partial adjustments."
+    }
+  ]
+}

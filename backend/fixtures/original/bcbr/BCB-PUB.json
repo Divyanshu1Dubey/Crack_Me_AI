@@ -1,0 +1,350 @@
+{
+  "bank": "bcbr",
+  "subject": {
+    "code": "BCB-PUB",
+    "name": "Protocol, Publication and Grant Writing (BCBR)"
+  },
+  "questions": [
+    {
+      "id": "BCB-PUB-001",
+      "topic": "IMRaD structure",
+      "difficulty": "easy",
+      "question": "While writing an original research article, a resident is unsure where to describe the sampling method, the sample size calculation and the statistical tests used. In the IMRaD structure, which section should contain them?",
+      "options": {
+        "A": "Introduction",
+        "B": "Methods",
+        "C": "Results",
+        "D": "Discussion"
+      },
+      "answer": "B",
+      "explanation": "The Methods section describes how the study was done in enough detail for others to judge and reproduce it, including the design, setting, participants, sampling, sample size calculation, measurements and statistical analysis. The Introduction gives the background and the study question. The Results report the findings without interpretation, and the Discussion interprets them, compares them with other work and states the limitations.",
+      "reference": "ICMJE Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals, section on preparing a manuscript for submission (IMRAD structure)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the ICMJE Recommendations, 'Preparing a Manuscript for Submission' (IMRAD structure; Methods detailed enough for others to reproduce the results, including the statistical methods). Verified as written."
+    },
+    {
+      "id": "BCB-PUB-002",
+      "topic": "Reporting guidelines: CONSORT",
+      "difficulty": "easy",
+      "question": "A team has completed a two-arm, parallel-group randomised controlled trial and is preparing the manuscript. Which reporting guideline should they follow?",
+      "options": {
+        "A": "STROBE",
+        "B": "PRISMA",
+        "C": "CONSORT",
+        "D": "STARD"
+      },
+      "answer": "C",
+      "explanation": "CONSORT (Consolidated Standards of Reporting Trials) is the reporting guideline for randomised trials, with a checklist and a flow diagram that follows participants through enrolment, allocation, follow-up and analysis. STROBE is for observational studies, PRISMA for systematic reviews and meta-analyses, and STARD for diagnostic accuracy studies.",
+      "reference": "Hopewell S, Chan AW, Collins GS, et al. CONSORT 2025 statement: updated guideline for reporting randomised trials. BMJ, 2025 (EQUATOR Network, equator-network.org)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the EQUATOR CONSORT page and the CONSORT 2025 statement (current version; checklist and participant flow diagram covering enrolment, allocation, follow-up and analysis). Reference updated from a generic CONSORT citation to CONSORT 2025 (Hopewell et al., BMJ 2025)."
+    },
+    {
+      "id": "BCB-PUB-003",
+      "topic": "Reporting guidelines: STROBE",
+      "difficulty": "easy",
+      "question": "Researchers are writing up a hospital-based case-control study of risk factors for stroke in young adults. Which reporting guideline applies?",
+      "options": {
+        "A": "CONSORT",
+        "B": "STARD",
+        "C": "SPIRIT",
+        "D": "STROBE"
+      },
+      "answer": "D",
+      "explanation": "STROBE (Strengthening the Reporting of Observational Studies in Epidemiology) covers the three main observational designs: cohort, case-control and cross-sectional studies. CONSORT is for randomised trials, STARD for diagnostic accuracy studies, and SPIRIT for the protocols of clinical trials.",
+      "reference": "von Elm E, Altman DG, Egger M, Pocock SJ, Gotzsche PC, Vandenbroucke JP. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement, 2007 (EQUATOR Network)",
+      "verified": true,
+      "verification_note": "Key, explanation and citation checked against the EQUATOR STROBE page (von Elm et al., 2007; covers cohort, case-control and cross-sectional studies; no newer core version). Verified as written."
+    },
+    {
+      "id": "BCB-PUB-004",
+      "topic": "Reporting guidelines: PRISMA",
+      "difficulty": "medium",
+      "question": "A systematic review and meta-analysis of 18 randomised trials is being written up. Which reporting guideline applies, and which figure does it ask the authors to include?",
+      "options": {
+        "A": "PRISMA; a flow diagram showing the numbers of records identified, screened, excluded (with reasons) and included",
+        "B": "CONSORT; a flow diagram of participants through each trial",
+        "C": "STROBE; a directed acyclic graph of confounders",
+        "D": "PRISMA; a Kaplan-Meier curve for each included trial"
+      },
+      "answer": "A",
+      "explanation": "The PRISMA statement (current version PRISMA 2020) guides the reporting of systematic reviews and meta-analyses, and its flow diagram shows how the records found by the searches were screened and how many studies were excluded, with reasons, and included. The CONSORT flow diagram (B) belongs to the report of an individual trial, and STROBE (C) is for observational studies and requires no such graph. Kaplan-Meier curves (D) describe survival data and are not a PRISMA requirement.",
+      "reference": "Page MJ, McKenzie JE, Bossuyt PM, et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. BMJ, 2021",
+      "verified": true,
+      "verification_note": "Key, explanation and citation checked against the EQUATOR PRISMA page (Page MJ et al., BMJ 2021;372:n71; PRISMA 2020 replaces PRISMA 2009 and includes a flow diagram). Verified as written."
+    },
+    {
+      "id": "BCB-PUB-005",
+      "topic": "Reporting guidelines: STARD",
+      "difficulty": "medium",
+      "question": "A study compares a new point-of-care haemoglobin meter with laboratory haemoglobin measurement (the reference standard) in 400 pregnant women and reports the meter's sensitivity and specificity for detecting anaemia. Which reporting guideline applies?",
+      "options": {
+        "A": "CONSORT",
+        "B": "STARD",
+        "C": "PRISMA",
+        "D": "SPIRIT"
+      },
+      "answer": "B",
+      "explanation": "STARD (Standards for Reporting of Diagnostic Accuracy Studies) is designed for studies that compare an index test with a reference standard and report measures such as sensitivity and specificity; its items include how participants were recruited, how and by whom the tests were performed and interpreted, and a participant flow diagram. CONSORT is for randomised trials, PRISMA for systematic reviews, and SPIRIT for trial protocols.",
+      "reference": "Bossuyt PM, Reitsma JB, Bruns DE, et al. STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies. BMJ, 2015",
+      "verified": true,
+      "verification_note": "Key, explanation and citation checked against the EQUATOR STARD page (Bossuyt PM et al., BMJ 2015;351:h5527; STARD 2015 is the current version and has a flow diagram). Verified as written."
+    },
+    {
+      "id": "BCB-PUB-006",
+      "topic": "Protocol writing: SPIRIT",
+      "difficulty": "medium",
+      "question": "Before enrolling any participants, a team is writing the full protocol of a randomised trial for submission to the ethics committee and for publication. Which guideline sets out the items such a protocol should contain?",
+      "options": {
+        "A": "CONSORT",
+        "B": "STROBE",
+        "C": "SPIRIT",
+        "D": "PRISMA"
+      },
+      "answer": "C",
+      "explanation": "SPIRIT (Standard Protocol Items: Recommendations for Interventional Trials) lists the minimum content of a clinical trial protocol, such as the objectives, eligibility criteria, interventions, outcomes, sample size, allocation methods, data management, statistical methods, monitoring and ethics. CONSORT guides the report of a completed trial, STROBE the report of an observational study, and PRISMA the report of a systematic review.",
+      "reference": "Chan AW, Boutron I, Hopewell S, et al. SPIRIT 2025 statement: updated guideline for protocols of randomised trials. BMJ, 2025 (consort-spirit.org; EQUATOR Network)",
+      "verified": true,
+      "verification_note": "Key checked; SPIRIT = Standard Protocol Items: Recommendations for Interventional Trials (consort-spirit.org). Reference updated from SPIRIT 2013 to the current SPIRIT 2025 statement (Chan AW, Boutron I, Hopewell S, et al., BMJ 2025;389:e081477); the explanation holds for SPIRIT 2025."
+    },
+    {
+      "id": "BCB-PUB-007",
+      "topic": "Protocol writing: objectives",
+      "difficulty": "easy",
+      "question": "The objective in a thesis protocol reads: 'To study diabetes in the community.' Which revision turns it into a specific, measurable objective?",
+      "options": {
+        "A": "To study all aspects of diabetes in the community",
+        "B": "To prove that diabetes is common in the community",
+        "C": "To learn about diabetes for the thesis",
+        "D": "To estimate the prevalence of diabetes, defined by fasting plasma glucose, among adults aged 30 to 69 years in a defined district during a stated period"
+      },
+      "answer": "D",
+      "explanation": "A good objective states what will be measured (prevalence), in whom (adults aged 30 to 69 years), where (a defined district), when (a stated period) and how the outcome is defined (fasting plasma glucose), so that the design, sample size and analysis follow from it. A and C remain vague. B presupposes the answer: research sets out to estimate or test, not to prove a conclusion decided in advance.",
+      "reference": "Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. Designing Clinical Research, chapter on conceiving the research question and developing the study plan",
+      "verified": true,
+      "verification_note": "Key and explanation checked (a specific objective states what, in whom, where, when and how the outcome is defined). Removed 'type 2' from option D, because a fasting plasma glucose cut-off defines diabetes but not its type. Hulley et al., Designing Clinical Research, has a chapter 'Conceiving the Research Question and Developing the Study Plan'.",
+      "duplicate_of": "BCB-RQH-011"
+    },
+    {
+      "id": "BCB-PUB-008",
+      "topic": "Pre-specified outcomes and selective reporting",
+      "difficulty": "hard",
+      "question": "A trial protocol names the change in HbA1c at 6 months as the primary outcome. After seeing the data, the authors find no difference in HbA1c but a significant difference in body weight, and their paper reports weight as the primary outcome without comment. Why is this a serious problem?",
+      "options": {
+        "A": "Switching the primary outcome after seeing the data inflates the chance of a false-positive finding and misleads readers; the pre-specified outcome must be reported as primary, and any change disclosed and explained",
+        "B": "It is acceptable, because body weight is also clinically important",
+        "C": "It is acceptable as long as the p-value for weight is below 0.01",
+        "D": "It is a problem only if the trial was not registered"
+      },
+      "answer": "A",
+      "explanation": "Pre-specifying the primary outcome and analysis in the protocol and trial registry prevents data-driven choices; picking whichever outcome happens to be significant turns chance findings into apparent effects (selective outcome reporting). CONSORT asks authors to report the pre-specified outcomes and to explain any changes made after the trial began, and the clinical relevance of weight (B) does not change this. A smaller p-value (C) does not correct the selection, and registration makes the switch easier to detect but never makes it acceptable (D).",
+      "reference": "Hopewell S, Chan AW, Collins GS, et al. CONSORT 2025 statement: updated guideline for reporting randomised trials. BMJ, 2025 (items on outcomes and on important changes to the trial after it commenced), EQUATOR Network; ICH E9 Statistical Principles for Clinical Trials",
+      "verified": true,
+      "verification_note": "Key and explanation checked against CONSORT 2025 (outcomes item; item on important changes to the trial after it commenced, with reasons) and the ICMJE registration policy. Reference updated to the CONSORT 2025 citation and its current item wording."
+    },
+    {
+      "id": "BCB-PUB-009",
+      "topic": "Authorship criteria (ICMJE): funding and supervision",
+      "difficulty": "medium",
+      "question": "The head of a department obtained the grant for a study and provides general supervision of the research group, but he did not contribute to the design, data collection, analysis, interpretation or writing of the paper. He asks to be listed as an author. Under the ICMJE recommendations, which statement is correct?",
+      "options": {
+        "A": "He qualifies, because he obtained the funding",
+        "B": "He qualifies as senior author by convention",
+        "C": "He does not meet the authorship criteria and should be acknowledged instead",
+        "D": "He qualifies if all the other authors agree"
+      },
+      "answer": "C",
+      "explanation": "The ICMJE requires every author to meet all four criteria: a substantial contribution to the conception or design, or to the acquisition, analysis or interpretation of data; drafting or critically revising the work; final approval of the version to be published; and agreement to be accountable for all aspects of the work. Acquiring funding or general supervision of a research group alone does not justify authorship, so A and B are wrong, and such contributions are recognised in the acknowledgements. Agreement among the other authors (D) cannot create authorship that the criteria do not support.",
+      "reference": "ICMJE Recommendations, section on defining the role of authors and contributors",
+      "verified": true,
+      "verification_note": "Key and explanation checked against ICMJE 'Defining the Role of Authors and Contributors' (all four criteria required; acquisition of funding and general supervision of a research group alone do not qualify; such contributors are acknowledged). Verified as written."
+    },
+    {
+      "id": "BCB-PUB-010",
+      "topic": "Authorship criteria (ICMJE): opportunity to qualify",
+      "difficulty": "hard",
+      "question": "A statistician designed the analysis and analysed the data for a study, but the clinical authors submitted the manuscript without showing her any draft. Under the ICMJE recommendations, what should have happened?",
+      "options": {
+        "A": "Nothing; statisticians are always placed in the acknowledgements rather than the author list",
+        "B": "Nothing; she already met all the authorship criteria simply by analysing the data",
+        "C": "She could have qualified only by becoming the corresponding author",
+        "D": "She should have been given the opportunity to revise the manuscript critically, approve the final version and agree to be accountable for the work; if she did so, she would qualify as an author"
+      },
+      "answer": "D",
+      "explanation": "Analysing data is a substantial contribution under the first ICMJE criterion, and the ICMJE states that people who meet this criterion should be given the opportunity to take part in reviewing, drafting and final approval of the manuscript. She met the first criterion but not yet the other three, so B is wrong. No rule excludes statisticians from authorship (A), and the corresponding author is simply the person who handles communication with the journal (C).",
+      "reference": "ICMJE Recommendations, section on defining the role of authors and contributors",
+      "verified": true,
+      "verification_note": "Key and explanation checked against ICMJE 'Defining the Role of Authors and Contributors' (everyone who meets the first criterion should have the opportunity to take part in review, drafting and final approval; the corresponding author handles communication with the journal). Verified as written."
+    },
+    {
+      "id": "BCB-PUB-011",
+      "topic": "Ghost and guest authorship",
+      "difficulty": "easy",
+      "question": "A pharmaceutical company's medical writer drafted a manuscript but is neither listed as an author nor acknowledged, while a well-known professor who made no contribution to the work is listed as first author. Which forms of misconduct does this illustrate?",
+      "options": {
+        "A": "Ghost authorship (the writer) and guest or gift authorship (the professor)",
+        "B": "Plagiarism by both people",
+        "C": "Salami slicing",
+        "D": "Duplicate publication"
+      },
+      "answer": "A",
+      "explanation": "A ghost author makes a substantial contribution, here the writing, but is hidden from readers, which can conceal the sponsor's role; a guest or gift author is listed without having contributed, lending false credibility to the paper. Plagiarism (B) is the use of others' words or ideas without credit, salami slicing (C) is the splitting of one study into several minimal papers, and duplicate publication (D) is publishing the same results twice; none of these describes this case.",
+      "reference": "ICMJE Recommendations, section on defining the role of authors and contributors; COPE (Committee on Publication Ethics) guidance on authorship",
+      "verified": true,
+      "verification_note": "Key and explanation checked against ICMJE (writing assistance is acknowledged, not hidden) and the standard COPE definitions of ghost and guest or gift authorship. Verified as written."
+    },
+    {
+      "id": "BCB-PUB-012",
+      "topic": "Duplicate (redundant) publication",
+      "difficulty": "medium",
+      "question": "An author submits a paper whose results and discussion are almost identical to those of his own article already published in another journal, without citing the earlier article or telling the editor. How should this be classified?",
+      "options": {
+        "A": "Acceptable, because the work is his own",
+        "B": "Duplicate (redundant) publication, a form of publication misconduct",
+        "C": "Salami slicing",
+        "D": "Ghost authorship"
+      },
+      "answer": "B",
+      "explanation": "Publishing substantially the same results again without disclosure and cross-reference is duplicate (redundant) publication: it misleads readers, wastes editors' and reviewers' time and can bias meta-analyses that count the same participants twice. Ownership of the work (A) does not make undisclosed re-publication acceptable, although disclosed secondary publication, for example in another language with both editors' agreement, can be legitimate. Salami slicing (C) splits one study into several partial papers rather than repeating the same results, and ghost authorship (D) concerns hidden contributors.",
+      "reference": "ICMJE Recommendations, section on overlapping publications (duplicate and prior publication)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against ICMJE 'Overlapping Publications' (duplicate publication overlaps substantially without clear reference and can double-count data; acceptable secondary publication needs the approval of both editors). Verified as written."
+    },
+    {
+      "id": "BCB-PUB-013",
+      "topic": "Plagiarism",
+      "difficulty": "medium",
+      "question": "For the introduction of his thesis, a resident copies two paragraphs from a published review, changes a few words, and gives no citation. How should this be judged?",
+      "options": {
+        "A": "Acceptable, because he changed some of the words",
+        "B": "Acceptable, because the review is freely available online",
+        "C": "Plagiarism; he should write in his own words and cite the source, using quotation marks for any text reproduced word for word",
+        "D": "Acceptable, because a thesis is not a journal publication"
+      },
+      "answer": "C",
+      "explanation": "Presenting another person's words or ideas as one's own is plagiarism, whether the text is copied exactly or lightly reworded, and it is a form of research misconduct. Changing a few words (A) does not make the text original, free availability (B) does not remove the need for credit, and the same rules apply to theses (D), which are routinely checked with similarity-detection software. Proper practice is genuine paraphrase with a citation, or quotation marks with a citation for text used word for word.",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 3 (Responsible Conduct of Research: research misconduct); COPE (Committee on Publication Ethics) guidance on plagiarism; US Office of Research Integrity, definition of research misconduct (ori.hhs.gov)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the US ORI definition (plagiarism is appropriating another person's ideas or words without appropriate credit) and ICMR 2017 on research misconduct. Added the ORI definition to the reference."
+    },
+    {
+      "id": "BCB-PUB-014",
+      "topic": "Fabrication and falsification",
+      "difficulty": "medium",
+      "question": "In one study, a resident who ran out of time invented examination findings for 30 participants who were never examined. In another study, an investigator quietly removed several genuine data points that weakened the result. How are these acts correctly classified?",
+      "options": {
+        "A": "Both are plagiarism",
+        "B": "The first is falsification and the second is fabrication",
+        "C": "Neither is misconduct if the overall conclusions turn out to be correct",
+        "D": "The first is fabrication and the second is falsification; both are research misconduct"
+      },
+      "answer": "D",
+      "explanation": "Fabrication is making up data or results, and falsification is manipulating materials, procedures or data, including omitting results without justification, so that the research record is inaccurate; together with plagiarism these are the core forms of research misconduct. B reverses the two terms, and plagiarism (A) concerns using others' work without credit. Misconduct is judged by the act itself, not by whether the conclusion happens to be right (C).",
+      "reference": "ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017, Section 3 (Responsible Conduct of Research: research misconduct); US Office of Research Integrity, definition of research misconduct (ori.hhs.gov)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the US ORI definitions (fabrication is making up data; falsification is manipulating or omitting data so that the record is inaccurate). Added the ORI definition to the reference."
+    },
+    {
+      "id": "BCB-PUB-015",
+      "topic": "Predatory journals",
+      "difficulty": "medium",
+      "question": "A resident receives an email inviting him to submit to an 'international journal' that promises peer review within 72 hours and publication within a week after payment of a fee. Its website shows an impact factor issued by an unfamiliar agency, and two people listed on its editorial board say they never agreed to serve. What is the best course of action?",
+      "options": {
+        "A": "Submit, because rapid publication helps career progression",
+        "B": "Treat these as warning signs of a predatory journal, and check the journal independently (indexing in recognised databases, listing in DOAJ for an open-access journal, the publisher's membership of COPE, a genuine peer-review process) before considering it",
+        "C": "Avoid all open-access journals, because any journal that charges a publication fee is predatory",
+        "D": "Submit, because a journal that displays an impact factor must be legitimate"
+      },
+      "answer": "B",
+      "explanation": "Aggressive solicitation, unrealistically fast peer review, fees emphasised over quality, invented metrics and fake editorial boards are typical features of predatory journals, which publish without genuine peer review and may not be indexed or preserved. Speed (A) is no substitute for credible peer review, and many reputable open-access journals charge publication fees (C). A displayed 'impact factor' (D) may be fabricated or issued by a bogus agency, so every claim must be verified at its source.",
+      "reference": "Grudniewicz A, Moher D, Cobey KD, et al. Predatory journals: no definition, no defence. Nature, 2019; Think. Check. Submit. (thinkchecksubmit.org)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against Think. Check. Submit. (is an open-access journal listed in DOAJ; is the publisher a current COPE member; no guaranteed very short peer review) and Grudniewicz et al., Nature 2019. Option B reworded from 'membership of DOAJ or COPE' to DOAJ listing and the publisher's COPE membership."
+    },
+    {
+      "id": "BCB-PUB-016",
+      "topic": "Peer review",
+      "difficulty": "easy",
+      "question": "A journal uses double-blind (double-anonymous) peer review. What does this mean?",
+      "options": {
+        "A": "Neither the authors nor the reviewers are told each other's identities",
+        "B": "The reviewers know the authors' identities, but the authors do not know the reviewers'",
+        "C": "Both identities are known, and the reviews are published with the article",
+        "D": "Two reviewers assess the manuscript without any involvement of the editor"
+      },
+      "answer": "A",
+      "explanation": "In double-blind review the authors' and the reviewers' identities are concealed from each other, which aims to reduce bias related to the authors' reputation, institution or country. B describes single-blind review, and C describes open peer review. The editor manages the process and makes the decision in every model of peer review, so D is wrong.",
+      "reference": "ANSI/NISO Z39.106-2023, Standard Terminology for Peer Review (NISO); COPE (Committee on Publication Ethics) Ethical Guidelines for Peer Reviewers; ICMJE Recommendations, section on peer review",
+      "verified": true,
+      "verification_note": "Key and explanation checked: double-anonymized review hides both identities, single-anonymized hides only the reviewers', open review reveals both. The ICMJE peer-review section mentions open or anonymized review without defining the models, so the NISO peer-review terminology standard (ANSI/NISO Z39.106-2023, confirmed on niso.org) was added to the reference."
+    },
+    {
+      "id": "BCB-PUB-017",
+      "topic": "Writing the abstract: conclusions",
+      "difficulty": "medium",
+      "question": "The draft abstract of a cross-sectional survey of 1,200 adolescents concludes: 'Tobacco use causes hypertension in adolescents (p = 0.01).' What is the main problem with this conclusion?",
+      "options": {
+        "A": "There is no problem, because p < 0.05",
+        "B": "Abstracts should never contain a conclusion",
+        "C": "The abstract should not mention the study design",
+        "D": "It overstates the evidence: a cross-sectional study can show an association but not causation, and the abstract should give the effect estimate with its confidence interval"
+      },
+      "answer": "D",
+      "explanation": "Because exposure and outcome are measured at the same time in a cross-sectional study, it cannot establish that tobacco use preceded the hypertension, so the conclusion should describe an association and report its size and precision rather than a bare p-value. A small p-value (A) says nothing about causation. Structured abstracts normally end with a conclusion (B) and state the design (C), so that readers can judge the strength of the evidence.",
+      "reference": "ICMJE Recommendations, section on preparing a manuscript for submission (abstract); STROBE statement, items on the title and abstract and on interpretation (EQUATOR Network)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against ICMJE 'Preparing a Manuscript for Submission' (the abstract gives effect sizes; avoid conclusions not supported by the data) and STROBE items 1 (design named in the title or abstract; balanced summary) and 20 (cautious interpretation). Verified as written."
+    },
+    {
+      "id": "BCB-PUB-018",
+      "topic": "Spin in abstracts",
+      "difficulty": "hard",
+      "question": "In a randomised trial, the primary outcome, mortality at 90 days, did not differ between the groups (risk ratio 0.97, 95% CI 0.82 to 1.15). The draft abstract leads with a statistically significant benefit in one of eight subgroups and concludes that the drug 'shows promise'. How should the abstract be revised?",
+      "options": {
+        "A": "Keep it, because subgroup findings are the most interesting results",
+        "B": "Remove all mention of the primary outcome to save words",
+        "C": "Report the primary outcome first and base the conclusion on it, presenting the subgroup finding, if at all, as exploratory and hypothesis-generating",
+        "D": "Report the subgroup result as the primary outcome"
+      },
+      "answer": "C",
+      "explanation": "Highlighting a significant subgroup or secondary result when the primary outcome is non-significant is 'spin', which misleads readers who often read only the abstract; with eight subgroups, at least one nominally significant result is quite likely by chance alone (1 - 0.95^8 = 34% if the tests were independent and there were no true effects). The abstract should report the primary outcome with its confidence interval and draw its conclusion from that result. Leading with the subgroup (A), omitting the primary outcome (B) or relabelling the subgroup as primary (D) are all forms of selective reporting.",
+      "reference": "Boutron I, Dutton S, Ravaud P, Altman DG. Reporting and interpretation of randomized controlled trials with statistically nonsignificant results for primary outcomes. JAMA, 2010; CONSORT for Abstracts (EQUATOR Network)",
+      "verified": true,
+      "verification_note": "Key and explanation checked; 1 - 0.95^8 = 0.337 (34%) is correct; Boutron et al., JAMA 2010 on spin is a real paper; CONSORT for Abstracts is listed on EQUATOR and CONSORT 2025 refers to it. Verified as written."
+    },
+    {
+      "id": "BCB-PUB-019",
+      "topic": "Grant proposal: work plan and timeline",
+      "difficulty": "medium",
+      "question": "Reviewers of a research grant proposal comment that it is unclear what will be done when, and by whom, over the three years of the project. Which addition best addresses this comment?",
+      "options": {
+        "A": "A work plan with a timeline (for example, a Gantt chart) showing each activity, its duration, milestones and the person responsible",
+        "B": "A longer review of the literature",
+        "C": "More references in the background section",
+        "D": "The full curriculum vitae of every investigator"
+      },
+      "answer": "A",
+      "explanation": "A work plan or Gantt chart sets out the sequence and duration of activities, such as approvals, recruitment, data collection, analysis and reporting, with milestones and responsibilities, which lets reviewers judge feasibility. A longer literature review (B) or more references (C) strengthen the rationale but say nothing about timing or responsibility. Investigators' CVs (D) show capability, not the schedule.",
+      "reference": "Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. Designing Clinical Research, chapter on writing a proposal for funding research",
+      "verified": true,
+      "verification_note": "Key and explanation checked (a work plan or Gantt chart shows what will be done, when and by whom); Hulley et al., Designing Clinical Research, has a chapter 'Writing a Proposal for Funding Research'. Verified as written."
+    },
+    {
+      "id": "BCB-PUB-020",
+      "topic": "Grant proposal: consistency of objectives, methods and budget",
+      "difficulty": "hard",
+      "question": "A grant reviewer notes that a proposal lists three objectives but describes methods for only two of them, and that the budget includes an ultrasound machine that is not mentioned anywhere in the methods. What is the best way to revise the proposal?",
+      "options": {
+        "A": "Delete objective 3 from the summary page only",
+        "B": "Make the proposal internally consistent: give every objective matching methods, activities in the timeline and outputs, and either justify the ultrasound machine from the methods or remove it from the budget",
+        "C": "Add more references to the background section",
+        "D": "Increase the total budget to cover contingencies"
+      },
+      "answer": "B",
+      "explanation": "Reviewers expect the objectives, methods, work plan and budget to correspond, with every budget line justified by an activity described in the methods; an objective without methods suggests an unfeasible plan, and unexplained equipment suggests padding. Deleting the objective only from the summary (A) leaves the inconsistency in the main text. More references (C) do not address the problem, and inflating the budget without justification (D) weakens the proposal further.",
+      "reference": "Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. Designing Clinical Research, chapter on writing a proposal for funding research",
+      "verified": true,
+      "verification_note": "Key and explanation checked (objectives, methods, work plan and budget must correspond, with every budget line justified by the methods); reference as for BCB-PUB-019. Verified as written."
+    }
+  ]
+}

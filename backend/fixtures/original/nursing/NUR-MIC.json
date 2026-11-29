@@ -1,0 +1,686 @@
+{
+  "bank": "nursing",
+  "subject": {"code": "NUR-MIC", "name": "Microbiology (Nursing)"},
+  "questions": [
+    {
+      "id": "NUR-MIC-001",
+      "topic": "Bacteria: Gram stain",
+      "difficulty": "easy",
+      "question": "In a Gram-stained smear, Gram-positive bacteria appear purple. Which feature of their cell wall explains this?",
+      "options": {
+        "A": "An outer lipid membrane that takes up the safranin counterstain",
+        "B": "A thin peptidoglycan layer that loses the crystal violet during decolourisation",
+        "C": "A thick peptidoglycan layer that traps the crystal violet–iodine complex",
+        "D": "Waxy mycolic acid in the wall that resists decolourisation with acid–alcohol"
+      },
+      "answer": "C",
+      "explanation": "Gram-positive bacteria have a thick peptidoglycan layer that holds the crystal violet–iodine complex when the alcohol decolouriser is applied, so they stay purple. Gram-negative bacteria have a thin peptidoglycan layer and an outer membrane; the decolouriser washes the violet dye out and they take up the pink safranin counterstain, so options A and B describe Gram-negative cells. Waxy mycolic acid is the wall lipid of acid-fast organisms such as Mycobacterium tuberculosis, which are shown by the Ziehl–Neelsen stain rather than the Gram stain.",
+      "reference": "OpenStax, Microbiology (CC BY 4.0), Chapter 2 'How We See the Invisible World', section 2.4 'Staining Microscopic Specimens'",
+      "verified": true,
+      "verification_note": "Key checked: the thick peptidoglycan layer retains the crystal violet–iodine complex; the Gram-negative and acid-fast features in the distractors are correct (OpenStax Microbiology section 2.4)."
+    },
+    {
+      "id": "NUR-MIC-002",
+      "topic": "Bacteria: tetanus",
+      "difficulty": "medium",
+      "question": "A farmer steps on a nail lying in the soil and gets a deep puncture wound. Which feature of Clostridium tetani makes deep, soil-contaminated wounds especially dangerous?",
+      "options": {
+        "A": "Its spores from soil germinate in dead tissue that has little oxygen",
+        "B": "It needs plenty of oxygen, so it multiplies rapidly in open wounds on the skin surface",
+        "C": "It enters the bloodstream from the wound and multiplies inside the brain and spinal cord",
+        "D": "It spreads easily from person to person through coughing and respiratory droplets"
+      },
+      "answer": "A",
+      "explanation": "Clostridium tetani is a spore-forming, obligate anaerobic bacillus found in soil and animal faeces; its spores enter through wounds and germinate in necrotic, low-oxygen tissue, where the bacteria release tetanus toxin, so the danger comes from soil and dead tissue rather than from rust. It cannot grow in well-oxygenated surface tissue, so option B is wrong. The bacteria stay at the wound while the toxin travels along nerves to the central nervous system, and tetanus does not spread from person to person; the nurse makes sure the wound is cleaned and debrided and that tetanus vaccine, with immunoglobulin when indicated, is given according to the immunisation history.",
+      "reference": "OpenStax, Microbiology (CC BY 4.0), Chapter 26 'Nervous System Infections', section 26.2 'Bacterial Diseases of the Nervous System'",
+      "verified": true,
+      "verification_note": "Key checked: C. tetani is a spore-forming obligate anaerobe whose spores germinate in necrotic, low-oxygen tissue; the toxin travels along nerves and there is no person-to-person spread (OpenStax Microbiology section 26.2)."
+    },
+    {
+      "id": "NUR-MIC-003",
+      "topic": "Bacteria: enteric fever diagnosis",
+      "difficulty": "medium",
+      "question": "A patient has had a gradually rising fever for five days, and typhoid (enteric) fever is suspected. Which investigation is most likely to confirm the diagnosis at this stage?",
+      "options": {
+        "A": "Stool culture",
+        "B": "Urine culture",
+        "C": "Widal test",
+        "D": "Blood culture"
+      },
+      "answer": "D",
+      "explanation": "Salmonella Typhi circulates in the blood during the first week of illness, so a blood culture, collected before antibiotics are started, is the investigation of choice. Stool and urine cultures usually become positive only from the second or third week and are less sensitive. Widal antibodies rise only after the first week, and a single result is unreliable in endemic areas such as India because of background antibodies and cross-reactions.",
+      "reference": "World Health Organization, 'The diagnosis, treatment and prevention of typhoid fever' (WHO/V&B/03.07, 2003); OpenStax, Microbiology (CC BY 4.0), section 24.3 'Bacterial Infections of the Gastrointestinal Tract'",
+      "verified": true,
+      "verification_note": "Key checked: blood culture, taken before antibiotics, is the investigation of choice in the first week of enteric fever; stool and urine cultures turn positive later; a single Widal test is unreliable in endemic areas (WHO typhoid document WHO/V&B/03.07, 2003)."
+    },
+    {
+      "id": "NUR-MIC-004",
+      "topic": "Bacteria: cholera",
+      "difficulty": "medium",
+      "question": "A patient in a flood-relief camp has sudden, painless, profuse 'rice-water' stools. How does the toxin of Vibrio cholerae cause this diarrhoea?",
+      "options": {
+        "A": "It invades and destroys the lining of the colon, causing ulcers",
+        "B": "It raises cyclic AMP in gut cells, so chloride and water pour out",
+        "C": "It paralyses the nerves that control movement of the gut",
+        "D": "It blocks the absorption of water from the stomach into the blood"
+      },
+      "answer": "B",
+      "explanation": "Cholera toxin binds to cells of the small intestine and raises their cyclic AMP, which opens chloride channels so that chloride, sodium and water pour into the gut lumen without the lining being invaded. Because glucose-linked sodium absorption still works, oral rehydration solution can replace these losses, and rapid rehydration is the life-saving treatment. Invasion of the colonic lining is how Shigella causes bloody dysentery; cholera toxin does not paralyse the gut nerves, and the stomach is not where the fluid is lost.",
+      "reference": "OpenStax, Microbiology (CC BY 4.0), Chapter 24 'Digestive System Infections', section 24.3 'Bacterial Infections of the Gastrointestinal Tract'",
+      "verified": true,
+      "verification_note": "Key checked: cholera toxin raises cAMP and opens chloride channels without invading the mucosa; glucose-linked sodium absorption stays intact, which is why ORS works (OpenStax Microbiology section 24.3)."
+    },
+    {
+      "id": "NUR-MIC-005",
+      "topic": "Bacteria: leptospirosis",
+      "difficulty": "easy",
+      "question": "After wading through flood water during the monsoon, a sewer worker develops fever, severe calf muscle pain and red eyes, and leptospirosis is suspected. What is the usual source of this infection?",
+      "options": {
+        "A": "Water or soil contaminated with the urine of infected rats",
+        "B": "The bite of an infected female Anopheles mosquito at night",
+        "C": "Respiratory droplets from an infected person nearby",
+        "D": "The bite of an infected sandfly living in mud walls"
+      },
+      "answer": "A",
+      "explanation": "Leptospira bacteria are shed in the urine of infected rodents and of other animals such as cattle and dogs; they survive in water and moist soil and enter through cuts, abraded skin or mucous membranes, which is why outbreaks follow flooding. The nurse teaches high-risk workers to wear boots and gloves and to cover cuts. Anopheles mosquitoes transmit malaria and sandflies transmit kala-azar, and leptospirosis is not spread by respiratory droplets.",
+      "reference": "World Health Organization and International Leptospirosis Society, 'Human leptospirosis: guidance for diagnosis, surveillance and control' (2003)",
+      "verified": true,
+      "verification_note": "Key checked: leptospirosis is acquired from water or soil contaminated with the urine of rodents and other animals, through cuts, abraded skin or mucosa (WHO/ILS 'Human leptospirosis' guidance, 2003)."
+    },
+    {
+      "id": "NUR-MIC-006",
+      "topic": "Viruses: blood-borne viruses and needlestick injury",
+      "difficulty": "medium",
+      "question": "After a needlestick injury with a used needle, which blood-borne virus carries the highest risk of transmission to a nurse who is not immune?",
+      "options": {
+        "A": "Human immunodeficiency virus (HIV)",
+        "B": "Hepatitis C virus",
+        "C": "Hepatitis B virus",
+        "D": "Hepatitis A virus"
+      },
+      "answer": "C",
+      "explanation": "Hepatitis B virus reaches very high concentrations in blood and survives for days in dried blood on surfaces, so after a needlestick from an HBeAg-positive source the risk of infection for a non-immune person can exceed 30% (CDC's 2001 guidance cites 37–62% with serological evidence of infection), compared with about 0.3% for HIV and about 0.2% for hepatitis C virus (CDC's 2020 estimate; older studies gave about 1.8%). Hepatitis A virus spreads by the faecal–oral route and is not a meaningful needlestick risk. This is why every health worker should complete hepatitis B vaccination and have the antibody response checked.",
+      "reference": "CDC, 'Updated U.S. Public Health Service Guidelines for the Management of Occupational Exposures to HBV, HCV, and HIV and Recommendations for Postexposure Prophylaxis', MMWR Recommendations and Reports 2001;50(RR-11); CDC, 'Testing and Clinical Management of Health Care Personnel Potentially Exposed to Hepatitis C Virus — CDC Guidance, United States, 2020', MMWR Recommendations and Reports 2020;69(RR-6)",
+      "verified": true,
+      "verification_note": "Writer's flag checked: HBV carries the highest needlestick risk (HBeAg-positive source 37–62% serological infection in CDC 2001 data; HIV about 0.3%). Changed: the HCV figure is updated to CDC's current estimate of about 0.2% (MMWR 2020;69(RR-6); the older 1.8% figure is kept as historical), and that 2020 guidance is added to the reference. Key unchanged."
+    },
+    {
+      "id": "NUR-MIC-007",
+      "topic": "Viruses: rabies first aid",
+      "difficulty": "easy",
+      "question": "A child has just been bitten on the leg by a stray dog. What is the most important immediate first-aid measure?",
+      "options": {
+        "A": "Apply a tight tourniquet above the bite",
+        "B": "Wash the wound with soap and running water for about 15 minutes",
+        "C": "Close the wound at once with sutures",
+        "D": "Cover the wound with an airtight dressing and watch for symptoms"
+      },
+      "answer": "B",
+      "explanation": "Prompt, thorough washing and flushing of the wound with soap and running water for about 15 minutes removes much of the rabies virus at the site; it is followed by an antiseptic such as povidone-iodine and urgent post-exposure prophylaxis. A tourniquet has no role in managing animal bites. Bite wounds are not sutured straight away; if suturing is unavoidable it is delayed and done loosely after rabies immunoglobulin has been infiltrated. Covering the wound and waiting for symptoms is dangerous, because rabies is almost always fatal once symptoms appear.",
+      "reference": "National Centre for Disease Control (MoHFW, Government of India), National Guidelines for Rabies Prophylaxis (2019); WHO, 'Rabies vaccines: WHO position paper – April 2018' (Weekly Epidemiological Record)",
+      "verified": true,
+      "verification_note": "Key checked: immediate washing and flushing with soap and running water for about 15 minutes; sutures avoided, or loose and only after RIG infiltration (NCDC National Guidelines for Rabies Prophylaxis 2019; WHO rabies position paper, April 2018)."
+    },
+    {
+      "id": "NUR-MIC-008",
+      "topic": "Viruses: rabies post-exposure prophylaxis",
+      "difficulty": "hard",
+      "question": "A man has a single bite on the hand from an unvaccinated stray dog; the bite has broken the skin and drawn blood. According to the WHO exposure categories, which management is correct?",
+      "options": {
+        "A": "Category I: wash the wound; no vaccine or immunoglobulin is needed",
+        "B": "Category II: wash the wound and give rabies vaccine, without immunoglobulin",
+        "C": "Wash the wound and observe the dog, starting vaccine only if the dog dies within 10 days",
+        "D": "Category III: wash the wound, infiltrate rabies immunoglobulin and give a full vaccine course"
+      },
+      "answer": "D",
+      "explanation": "A bite that breaks the skin and draws blood is a WHO category III exposure, which needs immediate wound washing, rabies immunoglobulin infiltrated into and around the wound, and a full course of rabies vaccine. Category I (touching or feeding animals, licks on intact skin) needs no prophylaxis, and category II (nibbling of uncovered skin or minor scratches without bleeding) needs wound care and vaccine but no immunoglobulin. Prophylaxis must never be postponed to watch the dog, because rabies is almost always fatal once symptoms begin; observing a dog for 10 days can only help decide whether a course already started may be stopped.",
+      "reference": "WHO, 'Rabies vaccines: WHO position paper – April 2018' (Weekly Epidemiological Record); National Centre for Disease Control (MoHFW, Government of India), National Guidelines for Rabies Prophylaxis (2019)",
+      "verified": true,
+      "verification_note": "Key checked: a transdermal bite that bleeds is WHO category III (wound washing, RIG infiltration, full vaccine course); category I and II definitions and the rule that 10-day observation never delays PEP checked against the WHO April 2018 position paper."
+    },
+    {
+      "id": "NUR-MIC-009",
+      "topic": "Viruses: dengue vector",
+      "difficulty": "easy",
+      "question": "A nurse is teaching a community group how to prevent dengue. Which statement about the mosquito that spreads dengue is correct?",
+      "options": {
+        "A": "It bites mainly at night and breeds in flooded rice fields and ponds",
+        "B": "It is a Culex mosquito that breeds in dirty, polluted drains and sewers",
+        "C": "It is a sandfly that breeds in cracks in damp mud walls",
+        "D": "It is an Aedes mosquito that bites by day and breeds in clean water"
+      },
+      "answer": "D",
+      "explanation": "Dengue virus is spread mainly by Aedes aegypti, which bites during the day (especially early morning and late afternoon) and breeds in clean water collected in coolers, tanks, tyres, pots and discarded containers, so prevention focuses on emptying or covering stored water every week and on protection from daytime bites. Mosquitoes that bite mainly at night and breed in rice fields or polluted drains, such as the Culex species that carry Japanese encephalitis and lymphatic filariasis, are not the dengue vector, so options A and B are wrong. Sandflies transmit kala-azar, not dengue.",
+      "reference": "WHO fact sheet 'Dengue and severe dengue'",
+      "verified": true,
+      "verification_note": "Key checked: Aedes aegypti bites by day and breeds in clean stored water; the Culex and sandfly descriptions are correct (WHO fact sheet 'Dengue and severe dengue')."
+    },
+    {
+      "id": "NUR-MIC-010",
+      "topic": "Fungi: oral candidiasis",
+      "difficulty": "easy",
+      "question": "A 2-month-old baby has white, curd-like patches on the tongue and inside the cheeks that leave a raw, red surface when wiped off. Which organism is the most likely cause?",
+      "options": {
+        "A": "Candida albicans",
+        "B": "Aspergillus fumigatus",
+        "C": "Streptococcus pyogenes",
+        "D": "Herpes simplex virus"
+      },
+      "answer": "A",
+      "explanation": "Oral thrush is caused by overgrowth of the yeast Candida albicans, which is common in young infants, in immunocompromised people and after antibiotic treatment; the nurse also checks the mother's nipples and teaches cleaning of feeding bottles and teats to prevent re-infection. Aspergillus is an inhaled mould that affects the lungs and sinuses. Streptococcus pyogenes causes sore throat with tonsillar exudate rather than removable plaques on the cheeks, and herpes simplex virus causes painful vesicles and ulcers on the gums and lips.",
+      "reference": "OpenStax, Microbiology (CC BY 4.0), Chapter 24 'Digestive System Infections', section 24.2 'Microbial Diseases of the Mouth and Oral Cavity'",
+      "verified": true,
+      "verification_note": "Key checked: oral thrush (Candida albicans) is common in young infants; OpenStax Microbiology section 24.2 has an oral thrush subsection."
+    },
+    {
+      "id": "NUR-MIC-011",
+      "topic": "Fungi: mucormycosis",
+      "difficulty": "medium",
+      "question": "During the 2021 wave of COVID-19 in India, many patients with poorly controlled diabetes who had received corticosteroids developed facial swelling and black, dead tissue on the nose and palate. Which fungal infection does this describe?",
+      "options": {
+        "A": "Candidiasis",
+        "B": "Cryptococcosis",
+        "C": "Mucormycosis",
+        "D": "Dermatophytosis"
+      },
+      "answer": "C",
+      "explanation": "Mucormycosis ('black fungus') is caused by moulds of the order Mucorales, such as Rhizopus, which thrive with high blood glucose, ketoacidosis and steroid use; they invade blood vessels and cause black necrotic tissue, so treatment is urgent surgical debridement with amphotericin B and strict glucose control. Candidiasis causes white plaques rather than black necrosis. Cryptococcosis is caused by an inhaled encapsulated yeast and mainly causes meningitis in people with advanced HIV, and dermatophytes infect only the skin, hair and nails.",
+      "reference": "ICMR and MoHFW (Government of India), 'Evidence based advisory in the time of COVID-19: Screening, diagnosis and management of mucormycosis' (May 2021)",
+      "verified": true,
+      "verification_note": "Key checked: COVID-associated mucormycosis in people with diabetes given steroids, with black necrotic tissue, treated by debridement, amphotericin B and glucose control (ICMR/MoHFW evidence-based advisory on mucormycosis, May 2021)."
+    },
+    {
+      "id": "NUR-MIC-012",
+      "topic": "Parasites: malaria diagnosis",
+      "difficulty": "medium",
+      "question": "A blood sample is taken from a patient with suspected malaria. Why does the laboratory prepare both a thick and a thin blood smear?",
+      "options": {
+        "A": "The thin smear finds small numbers of parasites better, and the thick smear identifies the species",
+        "B": "The thick smear finds parasites more sensitively, and the thin smear identifies the species",
+        "C": "The thick smear detects bacteria in the blood, and the thin smear detects malaria parasites",
+        "D": "The thin smear is used later, to confirm that treatment has cleared the parasites"
+      },
+      "answer": "B",
+      "explanation": "A thick smear examines many layers of blood in which the red cells are lysed, so it is the more sensitive film for finding parasites; the thin smear spreads intact red cells in a single layer, so the appearance of the parasite and of the infected cell can be used to identify the species and count the parasites. Option A reverses these roles. Malaria smears are not used to look for bacteria, and the thin film is part of the first diagnosis rather than a test kept for after treatment.",
+      "reference": "WHO, 'Basic malaria microscopy: Part I. Learner's guide', second edition (2010)",
+      "verified": true,
+      "verification_note": "Key checked: the thick film is more sensitive for detecting parasites and the thin film identifies the species (WHO 'Basic malaria microscopy' Part I, 2nd edition, 2010)."
+    },
+    {
+      "id": "NUR-MIC-013",
+      "topic": "Parasites: hookworm",
+      "difficulty": "easy",
+      "question": "Children in a village often walk barefoot on soil contaminated with human faeces, and several of them have iron-deficiency anaemia. Which parasite is most likely responsible?",
+      "options": {
+        "A": "Hookworm",
+        "B": "Roundworm (Ascaris)",
+        "C": "Pinworm (Enterobius)",
+        "D": "Pork tapeworm (Taenia solium)"
+      },
+      "answer": "A",
+      "explanation": "Hookworm larvae in faecally contaminated soil penetrate the skin, usually of bare feet, and the adult worms attach to the small intestine and feed on blood, causing chronic blood loss and iron-deficiency anaemia; prevention includes wearing footwear, using toilets and periodic deworming with albendazole. Ascaris and pinworm infections are acquired by swallowing eggs, and neither typically causes significant blood loss. The pork tapeworm is acquired by eating undercooked infected pork (or, for cysticercosis, by swallowing its eggs), not through the skin.",
+      "reference": "OpenStax, Microbiology (CC BY 4.0), Chapter 24 'Digestive System Infections', section 24.6 'Helminthic Infections of the Gastrointestinal Tract'; WHO fact sheet 'Soil-transmitted helminth infections'",
+      "verified": true,
+      "verification_note": "Key checked: hookworm larvae in faecally contaminated soil penetrate the skin and the adults feed on blood, causing anaemia (OpenStax Microbiology section 24.6; WHO soil-transmitted helminth fact sheet)."
+    },
+    {
+      "id": "NUR-MIC-014",
+      "topic": "Parasites: pinworm specimen collection",
+      "difficulty": "medium",
+      "question": "A 6-year-old has perianal itching that is worse at night, and pinworm (Enterobius) infection is suspected. How should the specimen be collected?",
+      "options": {
+        "A": "Collect a stool sample in the evening, after the child's last meal of the day",
+        "B": "Take a blood sample to look for a raised eosinophil count",
+        "C": "Collect a clean-catch midstream urine sample for microscopy",
+        "D": "Press clear adhesive tape on the perianal skin on waking, before washing"
+      },
+      "answer": "D",
+      "explanation": "Female pinworms leave the anus at night to lay eggs on the perianal skin, so the eggs are best picked up with clear adhesive tape pressed there on waking, before bathing or defecation, and the tape is examined under the microscope; repeating it on three mornings improves detection. Pinworm eggs are seldom found in stool, so a stool sample often misses the infection. An eosinophil count is not specific and is usually normal in pinworm infection, and urine has no part in the diagnosis; the family is taught hand washing, short nails and washing of bed linen.",
+      "reference": "OpenStax, Microbiology (CC BY 4.0), Chapter 24 'Digestive System Infections', section 24.6 'Helminthic Infections of the Gastrointestinal Tract'",
+      "verified": true,
+      "verification_note": "Key checked: pinworm eggs are collected with transparent tape on the perianal skin first thing in the morning, on three mornings (OpenStax Microbiology section 24.6 describes this)."
+    },
+    {
+      "id": "NUR-MIC-015",
+      "topic": "Parasites: kala-azar",
+      "difficulty": "medium",
+      "question": "Visceral leishmaniasis (kala-azar) is found mainly in parts of Bihar, Jharkhand, West Bengal and Uttar Pradesh. How is it transmitted?",
+      "options": {
+        "A": "By the bite of the female Anopheles mosquito",
+        "B": "By the bite of the Aedes aegypti mosquito",
+        "C": "By the bite of the sandfly Phlebotomus argentipes",
+        "D": "By the bite of the rat flea"
+      },
+      "answer": "C",
+      "explanation": "Leishmania donovani, the parasite of kala-azar, is transmitted by the bite of the female sandfly Phlebotomus argentipes, which breeds in damp soil rich in organic matter and in cracks in mud walls, so control relies on indoor residual spraying, repair and plastering of walls, and early case detection. Anopheles mosquitoes transmit malaria, and Aedes aegypti transmits dengue, chikungunya and Zika. The rat flea transmits plague.",
+      "reference": "WHO fact sheet 'Leishmaniasis'; National Center for Vector Borne Diseases Control (MoHFW, Government of India), kala-azar elimination programme",
+      "verified": true,
+      "verification_note": "Key checked: kala-azar (Leishmania donovani) is transmitted by the sandfly Phlebotomus argentipes; the four endemic states are correct (WHO 'Leishmaniasis' fact sheet; NCVBDC kala-azar programme)."
+    },
+    {
+      "id": "NUR-MIC-016",
+      "topic": "Sterilisation: autoclave",
+      "difficulty": "easy",
+      "question": "Which are the standard holding conditions quoted for moist-heat sterilisation in an autoclave?",
+      "options": {
+        "A": "100 °C at normal atmospheric pressure for 15 to 30 minutes",
+        "B": "121 °C at 15 lb/in² above atmospheric pressure for 15 minutes",
+        "C": "160 °C for 2 hours",
+        "D": "72 °C for 15 seconds"
+      },
+      "answer": "B",
+      "explanation": "Saturated steam at 121 °C, reached at 15 lb/in² (about 103 kPa) above atmospheric pressure and held for at least 15 minutes once the whole load has reached that temperature, kills all microorganisms including bacterial spores; larger or wrapped loads need longer cycles (CDC gives a minimum of 30 minutes at 121 °C for wrapped supplies in a gravity-displacement steriliser), and higher temperatures such as 132–134 °C allow shorter times. Boiling at 100 °C does not reliably kill spores, so it disinfects but does not sterilise. A cycle of 160 °C for 2 hours is dry-heat sterilisation in a hot air oven, and 72 °C for 15 seconds is pasteurisation, which kills only vegetative pathogens.",
+      "reference": "OpenStax, Microbiology (CC BY 4.0), Chapter 13 'Control of Microbial Growth', section 13.2 'Using Physical Methods to Control Microorganisms'; CDC, 'Guideline for Disinfection and Sterilization in Healthcare Facilities' (2008)",
+      "verified": true,
+      "verification_note": "Key checked: 121 °C at 15 lb/in² for 15 minutes is the standard quoted holding condition (OpenStax Microbiology 13.2 gives 121 °C at 15–20 psi; CDC 2008 guideline). Changed: the explanation now says the 15 minutes is the holding time once the load is at temperature and adds CDC's 30-minute minimum for wrapped supplies. Key unchanged."
+    },
+    {
+      "id": "NUR-MIC-017",
+      "topic": "Sterilisation: dry heat",
+      "difficulty": "medium",
+      "question": "Which item is best sterilised in a hot air oven rather than in an autoclave?",
+      "options": {
+        "A": "Cotton gowns and drapes",
+        "B": "Liquid paraffin and dusting powder",
+        "C": "Rubber catheters",
+        "D": "Plastic intravenous tubing"
+      },
+      "answer": "B",
+      "explanation": "Steam cannot penetrate oils, greases and powders, so these are sterilised by dry heat in a hot air oven, typically 160 °C for 2 hours or 170 °C for 1 hour; glassware and some metal instruments can also be sterilised this way. Fabrics such as gowns and drapes need steam to penetrate them and would scorch at dry-heat temperatures. Rubber and plastics are damaged by such heat, and heat-sensitive plastic items are sterilised by ethylene oxide or radiation instead.",
+      "reference": "CDC, 'Guideline for Disinfection and Sterilization in Healthcare Facilities' (2008), dry-heat sterilization; OpenStax, Microbiology (CC BY 4.0), section 13.2 'Using Physical Methods to Control Microorganisms'",
+      "verified": true,
+      "verification_note": "Key checked: oils and powders need dry heat; CDC 2008 dry-heat times (170 °C for 60 min, 160 °C for 120 min) match; OpenStax Microbiology 13.2 gives dry heat at up to 170 °C for at least 2 hours."
+    },
+    {
+      "id": "NUR-MIC-018",
+      "topic": "Sterilisation: biological indicators",
+      "difficulty": "hard",
+      "question": "Which biological indicator is used to confirm that a steam autoclave cycle has achieved sterilisation?",
+      "options": {
+        "A": "Spores of Geobacillus stearothermophilus",
+        "B": "Spores of Bacillus atrophaeus",
+        "C": "A culture of Escherichia coli",
+        "D": "A culture of Staphylococcus aureus"
+      },
+      "answer": "A",
+      "explanation": "Spores of Geobacillus stearothermophilus (formerly Bacillus stearothermophilus) are highly resistant to moist heat, so if a spore test processed in the load fails to grow afterwards, the cycle reached sterilising conditions; CDC advises testing steam sterilisers at least weekly and with every load that contains an implant. Spores of Bacillus atrophaeus are used to monitor dry-heat and ethylene oxide sterilisation. Escherichia coli and Staphylococcus aureus are vegetative bacteria that are killed easily, so their death would not prove that spores were destroyed.",
+      "reference": "CDC, 'Guideline for Disinfection and Sterilization in Healthcare Facilities' (2008), monitoring of sterilizers; OpenStax, Microbiology (CC BY 4.0), section 13.2 'Using Physical Methods to Control Microorganisms'",
+      "verified": true,
+      "verification_note": "Key checked against the CDC 2008 guideline (sterilizing practices): Geobacillus stearothermophilus spores monitor steam, Bacillus atrophaeus monitors ethylene oxide and dry heat; monitor at least weekly and every load with implants."
+    },
+    {
+      "id": "NUR-MIC-019",
+      "topic": "Disinfection: Spaulding classification",
+      "difficulty": "medium",
+      "question": "Under the Spaulding classification, a flexible gastroscope touches intact mucous membranes but does not enter sterile tissue. What is the minimum level of reprocessing it needs between patients?",
+      "options": {
+        "A": "Sterilisation, because it is a critical item",
+        "B": "Low-level disinfection, because it is a non-critical item",
+        "C": "High-level disinfection, because it is a semicritical item",
+        "D": "Cleaning with detergent and water alone"
+      },
+      "answer": "C",
+      "explanation": "Items that contact mucous membranes or non-intact skin, such as endoscopes and laryngoscope blades, are semicritical and need at least high-level disinfection, which kills all microorganisms except large numbers of bacterial spores. Critical items, such as surgical instruments, implants and urinary catheters, enter sterile tissue or the bloodstream and must be sterile, so option A misclassifies the scope. Non-critical items, such as blood pressure cuffs and stethoscopes, touch only intact skin and need low-level disinfection; thorough cleaning is the essential first step for every item but is never enough on its own for a semicritical one.",
+      "reference": "CDC, 'Guideline for Disinfection and Sterilization in Healthcare Facilities' (2008), 'A Rational Approach to Disinfection and Sterilization'; OpenStax, Microbiology (CC BY 4.0), section 13.1 'Controlling Microbial Growth'",
+      "verified": true,
+      "verification_note": "Key checked: a gastroscope is semicritical and needs at least high-level disinfection (CDC 2008 'A Rational Approach to Disinfection and Sterilization'; OpenStax Microbiology 13.1 classifies critical, semicritical and noncritical items)."
+    },
+    {
+      "id": "NUR-MIC-020",
+      "topic": "Disinfection: alcohols",
+      "difficulty": "hard",
+      "question": "Why is 70% ethyl or isopropyl alcohol a better disinfectant than 95–100% alcohol?",
+      "options": {
+        "A": "Pure alcohol is too toxic and irritant to be used on the skin",
+        "B": "70% alcohol kills bacterial spores, whereas pure alcohol does not",
+        "C": "Diluting alcohol with water turns it into a strong oxidising agent",
+        "D": "Some water is needed for alcohol to denature microbial proteins"
+      },
+      "answer": "D",
+      "explanation": "Alcohols kill by denaturing proteins and damaging membranes, which happens more effectively when water is present; very concentrated alcohol coagulates surface proteins so quickly that it cannot penetrate the cell, and it evaporates faster, so 60–90% solutions work best. Alcohols are not sporicidal at any concentration, which is why soap and water is used for Clostridioides difficile. They act by protein denaturation rather than oxidation, and toxicity is not the reason, since alcohol-based hand rubs are used on the skin many times a day.",
+      "reference": "OpenStax, Microbiology (CC BY 4.0), Chapter 13 'Control of Microbial Growth', section 13.3 'Using Chemicals to Control Microorganisms'; CDC, 'Guideline for Disinfection and Sterilization in Healthcare Facilities' (2008), alcohol",
+      "verified": true,
+      "verification_note": "Key checked: water is needed for alcohol to denature proteins (optimum 60–90%), and alcohols are not sporicidal (OpenStax Microbiology 13.3; CDC 2008 guideline)."
+    },
+    {
+      "id": "NUR-MIC-021",
+      "topic": "Biomedical waste: sharps",
+      "difficulty": "easy",
+      "question": "Under India's Bio-Medical Waste Management Rules, 2016, where should a nurse discard a used hypodermic needle after giving an injection?",
+      "options": {
+        "A": "A white (translucent) puncture-proof container",
+        "B": "A red non-chlorinated plastic bag",
+        "C": "A yellow non-chlorinated plastic bag",
+        "D": "A cardboard box with blue marking"
+      },
+      "answer": "A",
+      "explanation": "Waste sharps including metals, such as needles, syringes with fixed needles, scalpels and blades, go into translucent white puncture-proof, leak-proof, tamper-proof containers, and used needles are not recapped by hand. Red bags are for contaminated recyclable plastics such as tubing, catheters, syringes without needles and gloves. Yellow bags take anatomical waste, soiled waste, expired medicines and chemical waste, and boxes with blue marking take glassware and metallic body implants.",
+      "reference": "Bio-Medical Waste Management Rules, 2016 (Ministry of Environment, Forest and Climate Change, Government of India), Schedule I, as amended",
+      "verified": true,
+      "verification_note": "Key checked against BMWM Rules 2016 Schedule I: needles and syringes with fixed needles go in white translucent puncture-proof, leak-proof, tamper-proof containers; red, yellow and blue categories described correctly; the 2018 amendment did not change the colour categories."
+    },
+    {
+      "id": "NUR-MIC-022",
+      "topic": "Biomedical waste: red category",
+      "difficulty": "medium",
+      "question": "Under the Bio-Medical Waste Management Rules, 2016, which of the following items belongs in the red bag?",
+      "options": {
+        "A": "A cotton dressing soaked with the patient's blood",
+        "B": "A broken glass ampoule of a routine injection",
+        "C": "An expired strip of paracetamol tablets",
+        "D": "A used intravenous infusion set (needle removed)"
+      },
+      "answer": "D",
+      "explanation": "The red category is contaminated recyclable plastic waste, such as tubing, bottles, intravenous sets, catheters, urine bags, syringes without needles and gloves, which is autoclaved or microwaved and then shredded for recycling rather than incinerated. A blood-soaked dressing is soiled waste and an expired medicine is discarded pharmaceutical waste, and both go in the yellow category for incineration. A broken glass ampoule is glassware and goes in the puncture-proof box with blue marking.",
+      "reference": "Bio-Medical Waste Management Rules, 2016 (Ministry of Environment, Forest and Climate Change, Government of India), Schedule I, as amended",
+      "verified": true,
+      "verification_note": "Key checked against BMWM Rules 2016 Schedule I: IV sets with the needle removed are red-category contaminated recyclable waste (autoclave or microwave, then shred); blood-soaked dressings and expired medicines are yellow; glass is blue."
+    },
+    {
+      "id": "NUR-MIC-023",
+      "topic": "Biomedical waste: blue category",
+      "difficulty": "medium",
+      "question": "The empty glass vial of a routine (non-cytotoxic) injection breaks on the medicine trolley. Under the Bio-Medical Waste Management Rules, 2016, where should the pieces go?",
+      "options": {
+        "A": "A yellow non-chlorinated plastic bag",
+        "B": "A box or container with blue marking",
+        "C": "A red non-chlorinated plastic bag",
+        "D": "The general municipal waste bin"
+      },
+      "answer": "B",
+      "explanation": "Broken or discarded contaminated glass, including medicine vials and ampoules, goes into puncture-proof and leak-proof boxes or containers with blue marking, as do metallic body implants. Glass contaminated with cytotoxic drugs is the exception and goes in the yellow category, so yellow is wrong for this routine vial, and red bags are only for recyclable contaminated plastics. Contaminated glass is bio-medical waste and must never go in the general waste, where it can injure waste handlers.",
+      "reference": "Bio-Medical Waste Management Rules, 2016 (Ministry of Environment, Forest and Climate Change, Government of India), Schedule I, as amended",
+      "verified": true,
+      "verification_note": "Key checked against BMWM Rules 2016 Schedule I: broken or discarded contaminated glass, including vials and ampoules, goes in puncture-proof, leak-proof boxes with blue marking; cytotoxic-contaminated glass goes in yellow."
+    },
+    {
+      "id": "NUR-MIC-024",
+      "topic": "Biomedical waste: laboratory waste",
+      "difficulty": "hard",
+      "question": "Under the Bio-Medical Waste Management Rules, 2016, how must a hospital laboratory handle discarded culture plates and used blood bags before they leave the hospital?",
+      "options": {
+        "A": "Send them untreated in red bags to the common treatment facility for recycling",
+        "B": "Place them in the blue-marked puncture-proof box along with discarded glassware",
+        "C": "Pre-treat them on site, then send them as yellow-category waste",
+        "D": "Bury them in a deep pit on the hospital premises, covered with lime"
+      },
+      "answer": "C",
+      "explanation": "The Rules require laboratory and microbiological waste, blood samples and blood bags to be pre-treated on site by disinfection or sterilisation in the manner prescribed by WHO guidance on safe management of wastes from health-care activities (the WHO 'Blue Book', 2014, named by the 2018 amendment in place of the original 'WHO or NACO guidelines'), collected in autoclave-safe yellow-category bags or containers and then sent to the common bio-medical waste treatment facility for incineration. This protects waste handlers from concentrated cultures. Red bags are for recyclable contaminated plastics and blue-marked boxes for glassware and metallic implants, and deep burial on the premises is not an approved route for laboratory cultures.",
+      "reference": "Bio-Medical Waste Management Rules, 2016 (Ministry of Environment, Forest and Climate Change, Government of India), Rule 4 (duties of the occupier) and Schedule I (yellow category: microbiology, biotechnology and other clinical laboratory waste), as amended by the Bio-Medical Waste Management (Amendment) Rules, 2018; WHO, 'Safe management of wastes from health-care activities', second edition (2014)",
+      "verified": true,
+      "verification_note": "Key checked: laboratory cultures and blood bags are pre-treated on site, then sent as yellow-category waste for incineration (BMWM Rules 2016, Rule 4 and Schedule I). Changed: the explanation cited 'WHO or NACO' guidelines for pre-treatment; the 2018 amendment replaced this with WHO's guidance on safe management of wastes from health-care activities (Blue Book, 2014), so the explanation and reference now say so. Key unchanged."
+    },
+    {
+      "id": "NUR-MIC-025",
+      "topic": "Hand hygiene: WHO five moments",
+      "difficulty": "easy",
+      "question": "A nurse has just emptied a patient's urinary drainage bag and removed her gloves. Under WHO's 'My 5 Moments for Hand Hygiene', which moment best describes the hand hygiene needed now?",
+      "options": {
+        "A": "Before touching a patient",
+        "B": "After body fluid exposure risk",
+        "C": "Before a clean or aseptic procedure",
+        "D": "After touching patient surroundings"
+      },
+      "answer": "B",
+      "explanation": "Emptying a drainage bag carries a risk of contact with urine, so hand hygiene is needed straight after the task under the moment 'after body fluid exposure risk', even though gloves were worn, because gloves can have tiny defects and hands are contaminated while gloves are removed. 'Before touching a patient' and 'before a clean or aseptic procedure' protect the patient and apply before contact, not after this task. 'After touching patient surroundings' covers contact with objects near the patient when there is no body fluid risk, so it does not fit this task as well.",
+      "reference": "WHO Guidelines on Hand Hygiene in Health Care (2009), 'My 5 Moments for Hand Hygiene'",
+      "verified": true,
+      "verification_note": "Key checked: emptying a urinary drainage bag is a 'Moment 3: after body fluid exposure risk' task, including after glove removal (WHO Guidelines on Hand Hygiene in Health Care, 2009)."
+    },
+    {
+      "id": "NUR-MIC-026",
+      "topic": "Hand hygiene: technique and duration",
+      "difficulty": "medium",
+      "question": "According to WHO guidance, how long should hand hygiene with an alcohol-based hand rub take?",
+      "options": {
+        "A": "20–30 seconds, rubbing all hand surfaces until the hands are dry",
+        "B": "5–10 seconds, which is enough if the hands look clean",
+        "C": "40–60 seconds, followed by drying with a single-use towel",
+        "D": "2 minutes, followed by rinsing the hands with water"
+      },
+      "answer": "A",
+      "explanation": "WHO recommends applying a palmful of alcohol-based rub and covering all surfaces of the hands, rubbing for 20–30 seconds until they are dry. Five to ten seconds is too short to cover every surface. The 40–60 second procedure with towel drying is handwashing with soap and water, and an alcohol rub is not rinsed off with water.",
+      "reference": "WHO Guidelines on Hand Hygiene in Health Care (2009); WHO, 'Hand Hygiene: Why, How & When?' (2009)",
+      "verified": true,
+      "verification_note": "Key checked: WHO handrub takes 20–30 seconds until the hands are dry, and handwashing with soap and water takes 40–60 seconds (WHO 2009 guidelines; 'Hand Hygiene: Why, How & When?')."
+    },
+    {
+      "id": "NUR-MIC-027",
+      "topic": "Hand hygiene: Clostridioides difficile",
+      "difficulty": "hard",
+      "question": "After removing gloves in the room of a patient with Clostridioides difficile diarrhoea, which method of hand hygiene should the nurse use, and why?",
+      "options": {
+        "A": "Alcohol-based hand rub, because alcohol kills the spores faster than soap",
+        "B": "Alcohol-based hand rub, because handwashing splashes spores around the sink",
+        "C": "No hand hygiene is needed, because gloves were worn throughout the care",
+        "D": "Soap and running water, because alcohol does not kill the spores"
+      },
+      "answer": "D",
+      "explanation": "Clostridioides difficile (formerly Clostridium difficile) forms spores that resist alcohol, so when exposure to spore-forming organisms is suspected or proven, washing with soap and running water is preferred, because rubbing and rinsing physically remove the spores from the skin. Alcohol does not kill these spores at any concentration, so options A and B are wrong. Gloves reduce but do not remove the risk of hand contamination, which can also happen while taking them off, so hand hygiene is always needed after glove removal, alongside contact precautions and cleaning of the environment with a sporicidal agent.",
+      "reference": "WHO Guidelines on Hand Hygiene in Health Care (2009); CDC, '2007 Guideline for Isolation Precautions: Preventing Transmission of Infectious Agents in Healthcare Settings'",
+      "verified": true,
+      "verification_note": "Key checked: C. difficile spores resist alcohol, so soap and running water is preferred when spore-forming pathogens are suspected or proven; hand hygiene is always needed after glove removal (WHO 2009 hand-hygiene guidelines; CDC 2007 isolation guideline)."
+    },
+    {
+      "id": "NUR-MIC-028",
+      "topic": "Transmission-based precautions: airborne",
+      "difficulty": "medium",
+      "question": "A patient with suspected infectious pulmonary tuberculosis is admitted to the ward. Which set of precautions is correct?",
+      "options": {
+        "A": "Standard precautions in a shared ward, with surgical masks for staff",
+        "B": "Contact precautions, with a gown and gloves for all contact",
+        "C": "Airborne precautions, with an isolation room and N95 respirators for staff",
+        "D": "Droplet precautions, with a surgical mask within 1 metre of the patient"
+      },
+      "answer": "C",
+      "explanation": "Mycobacterium tuberculosis spreads in tiny droplet nuclei that stay suspended in the air and can travel across a room, so airborne precautions apply: an airborne infection isolation room (negative pressure) or a well-ventilated single room, a fit-tested N95 or higher respirator for staff, and a surgical mask for the patient during transport. Surgical masks in a shared ward and droplet precautions protect only against larger droplets that fall within a short distance, so they do not stop droplet nuclei from reaching other people. Contact precautions with gown and gloves are for organisms spread by touch, such as MRSA.",
+      "reference": "CDC, '2007 Guideline for Isolation Precautions: Preventing Transmission of Infectious Agents in Healthcare Settings'; WHO, 'WHO consolidated guidelines on tuberculosis: Module 1: Prevention – infection prevention and control' (2022)",
+      "verified": true,
+      "verification_note": "Writer's flag checked: CDC 2007 and WHO's TB infection-control guidance (consolidated guidelines Module 1, 2022) both call for respiratory isolation or separation and particulate (N95) respirators for staff; the national TB programme's guideline list shows no newer airborne-infection guideline that changes this. Changed: WHO 2022 guideline added to the reference. Key and explanation unchanged."
+    },
+    {
+      "id": "NUR-MIC-029",
+      "topic": "Standard precautions: removing PPE",
+      "difficulty": "hard",
+      "question": "After caring for a patient under contact and droplet precautions, in which order should the nurse remove personal protective equipment, following CDC's sequence?",
+      "options": {
+        "A": "Gloves, then goggles, then gown, then mask, followed by hand hygiene",
+        "B": "Mask, then gown, then goggles, then gloves, followed by hand hygiene",
+        "C": "Gown, then mask, then gloves, then goggles, followed by hand hygiene",
+        "D": "Goggles, then mask, then gloves, then gown, followed by hand hygiene"
+      },
+      "answer": "A",
+      "explanation": "CDC's sequence removes the most contaminated items first: gloves, then goggles or face shield handled by the headband or ear pieces, then the gown pulled away from the body and rolled inside out, and finally the mask or respirator by its ties or straps, with hand hygiene at the end and whenever hands become contaminated. Taking off the mask or goggles while still wearing soiled gloves, as in options B and D, brings contaminated hands to the face. Option C also removes the mask before the gloves; CDC allows the gown and gloves to come off together, but face protection always comes after them and the mask last.",
+      "reference": "CDC, 'Sequence for Putting On Personal Protective Equipment (PPE)' and 'How to Safely Remove Personal Protective Equipment (PPE)' (poster); CDC, '2007 Guideline for Isolation Precautions'",
+      "verified": true,
+      "verification_note": "Key checked against CDC's 'How to Safely Remove PPE' poster: Example 1 is gloves, goggles or face shield, gown, mask or respirator, then hand hygiene; Example 2 removes gown and gloves together, and face protection always comes after them."
+    },
+    {
+      "id": "NUR-MIC-030",
+      "topic": "Transmission-based precautions: droplet",
+      "difficulty": "medium",
+      "question": "Which of the following infections requires droplet precautions?",
+      "options": {
+        "A": "Measles",
+        "B": "Meningococcal meningitis",
+        "C": "Chickenpox",
+        "D": "MRSA wound infection"
+      },
+      "answer": "B",
+      "explanation": "Neisseria meningitidis spreads in large respiratory droplets, so a patient with meningococcal disease needs droplet precautions, with a surgical mask for staff working close to the patient and a single room where possible, until 24 hours after effective antibiotics have started. Measles and chickenpox spread through the air as droplet nuclei and need airborne precautions with a negative-pressure room and N95 respirators, plus contact precautions for chickenpox lesions. MRSA spreads by direct and indirect contact and needs contact precautions with gown and gloves.",
+      "reference": "CDC, '2007 Guideline for Isolation Precautions: Preventing Transmission of Infectious Agents in Healthcare Settings', Appendix A",
+      "verified": true,
+      "verification_note": "Key checked against CDC 2007 isolation guideline Appendix A: Neisseria meningitidis needs droplet precautions until 24 hours of effective therapy; measles is airborne, varicella airborne plus contact, MRSA contact."
+    },
+    {
+      "id": "NUR-MIC-031",
+      "topic": "Specimen collection: urine from a catheter",
+      "difficulty": "medium",
+      "question": "A urine culture is ordered for a patient with an indwelling urinary catheter. How should the nurse collect the specimen?",
+      "options": {
+        "A": "Pour urine from the drainage bag into a sterile container",
+        "B": "Disconnect the catheter from the tubing and let urine drip into the container",
+        "C": "Remove the catheter and send the catheter tip for culture",
+        "D": "Clean the sampling port and aspirate urine with a sterile syringe"
+      },
+      "answer": "D",
+      "explanation": "A small culture sample is taken aseptically from the needleless sampling port after cleaning it with a disinfectant, which keeps the drainage system closed and gives fresh urine; it is sent to the laboratory promptly, or refrigerated if there will be a delay. Urine in the bag has stood at room temperature, so organisms multiply in it and the result is unreliable. Disconnecting the catheter breaks the closed system and invites infection, and catheter tips are not suitable specimens for diagnosing urinary infection.",
+      "reference": "CDC/HICPAC, 'Guideline for Prevention of Catheter-Associated Urinary Tract Infections' (2009)",
+      "verified": true,
+      "verification_note": "Key checked against the CDC/HICPAC CAUTI guideline (2009): small culture samples are aspirated from the disinfected needleless sampling port; bag urine and catheter tips are unsuitable."
+    },
+    {
+      "id": "NUR-MIC-032",
+      "topic": "Specimen collection: blood cultures",
+      "difficulty": "hard",
+      "question": "Which practice best reduces contamination of blood cultures?",
+      "options": {
+        "A": "Drawing the blood through an existing intravenous cannula to avoid another venepuncture",
+        "B": "Collecting a single set only, because a second set rarely adds useful information",
+        "C": "Using chlorhexidine–alcohol skin antisepsis, letting it dry, and cleaning bottle tops",
+        "D": "Collecting the blood after the first antibiotic dose, once the patient is more stable"
+      },
+      "answer": "C",
+      "explanation": "Most contaminants are skin bacteria such as coagulase-negative staphylococci, so thorough skin antisepsis (for example, chlorhexidine in alcohol) allowed to dry, a no-touch technique after cleaning and disinfected bottle tops are the key steps. Samples drawn through existing cannulas are contaminated more often. Taking at least two sets from separate venepunctures improves detection and helps tell true infection from contamination, and blood should be drawn before antibiotics, which otherwise reduce the chance of growing the organism.",
+      "reference": "WHO, 'Guidelines on drawing blood: best practices in phlebotomy' (2010)",
+      "verified": true,
+      "verification_note": "Key checked: chlorhexidine–alcohol skin antisepsis allowed to dry and disinfected bottle tops; at least two sets from separate venepunctures, before antibiotics (WHO 'Guidelines on drawing blood', 2010)."
+    },
+    {
+      "id": "NUR-MIC-033",
+      "topic": "Specimen collection: cerebrospinal fluid",
+      "difficulty": "medium",
+      "question": "Cerebrospinal fluid is collected at night from a child with suspected bacterial meningitis. How should the nurse handle the sample for culture?",
+      "options": {
+        "A": "Send it to the laboratory at once, kept at room temperature",
+        "B": "Refrigerate it at 4 °C until the laboratory opens in the morning",
+        "C": "Freeze it so that the bacteria are preserved",
+        "D": "Add formalin to the tube to preserve the cells"
+      },
+      "answer": "A",
+      "explanation": "The common causes of bacterial meningitis, especially Neisseria meningitidis and Haemophilus influenzae, are fragile and die when chilled, so cerebrospinal fluid for culture must reach the laboratory immediately and be kept at room or body temperature (in an incubator at 35–37 °C if a delay cannot be avoided). Refrigeration, which suits urine samples, and freezing both kill these organisms. Formalin is a fixative that kills all microorganisms and makes culture impossible.",
+      "reference": "WHO, 'Laboratory methods for the diagnosis of meningitis caused by Neisseria meningitidis, Streptococcus pneumoniae, and Haemophilus influenzae', WHO manual, second edition (2011)",
+      "verified": true,
+      "verification_note": "Key checked: CSF for culture must not be refrigerated or frozen; it goes to the laboratory at once at room temperature, or into a 35–37 °C incubator if delay is unavoidable (WHO meningitis laboratory manual, 2nd edition, 2011)."
+    },
+    {
+      "id": "NUR-MIC-034",
+      "topic": "Specimen collection: sputum for tuberculosis",
+      "difficulty": "easy",
+      "question": "A patient with a cough for three weeks is asked to provide a sputum sample for tuberculosis testing. Which instruction should the nurse give?",
+      "options": {
+        "A": "Spit saliva into the container; there is no need to cough deeply",
+        "B": "Rinse the mouth with water, then cough deeply and spit sputum from the chest",
+        "C": "Wait until anti-tuberculosis treatment has started, so that the result is clearer",
+        "D": "Add a little tap water to the container to increase the volume of the sample"
+      },
+      "answer": "B",
+      "explanation": "A good specimen is sputum coughed up from deep in the lungs, ideally on waking when secretions have collected overnight, after rinsing the mouth with plain water to remove food particles; it should be produced in an open or well-ventilated place away from others, into a sterile, wide-mouthed, leak-proof container. Saliva does not contain material from the lungs and often gives false-negative results. Samples should be collected before treatment starts, because treatment reduces the number of bacilli, and adding tap water dilutes the specimen and can contaminate it.",
+      "reference": "Open RN, Nursing Skills 2e (CC BY 4.0), Chapter 19 'Specimen Collection', section 19.5 'Sputum Specimen Collection'; Global Laboratory Initiative (Stop TB Partnership), 'Laboratory diagnosis of tuberculosis by sputum microscopy: The Handbook' (2013)",
+      "verified": true,
+      "verification_note": "Key checked: rinse the mouth with water, cough sputum up from deep in the chest, early morning, before treatment, wide-mouthed leak-proof container (GLI sputum microscopy handbook, 2013); Open RN Nursing Skills section 19.5 'Sputum Specimen Collection' confirmed to exist."
+    },
+    {
+      "id": "NUR-MIC-035",
+      "topic": "Immunity: active and passive immunity",
+      "difficulty": "medium",
+      "question": "Which of the following gives immediate but short-lived passive immunity?",
+      "options": {
+        "A": "Measles–rubella (MR) vaccine in infancy",
+        "B": "Recovery from a chickenpox infection",
+        "C": "A course of hepatitis B vaccine",
+        "D": "Rabies immunoglobulin after a dog bite"
+      },
+      "answer": "D",
+      "explanation": "Immunoglobulin supplies ready-made antibodies, so protection starts at once, but it lasts only weeks because the antibodies are broken down and no memory cells are formed; this is why rabies immunoglobulin is combined with rabies vaccine, which induces lasting active immunity. MR and hepatitis B vaccines produce artificially acquired active immunity, and recovery from chickenpox produces naturally acquired active immunity. Active immunity takes one to two weeks or more to develop but leaves immunological memory.",
+      "reference": "OpenStax, Microbiology (CC BY 4.0), Chapter 18 'Adaptive Specific Host Defenses', section 18.5 'Vaccines'",
+      "verified": true,
+      "verification_note": "Key checked: immunoglobulin gives immediate but short-lived artificial passive immunity; OpenStax Microbiology section 18.5 classifies active/passive and natural/artificial immunity and cites rabies prophylaxis."
+    },
+    {
+      "id": "NUR-MIC-036",
+      "topic": "Vaccines: live vaccines and pregnancy",
+      "difficulty": "medium",
+      "question": "Which vaccine in India's Universal Immunization Programme is a live attenuated vaccine and is therefore not given during pregnancy?",
+      "options": {
+        "A": "Tetanus and adult diphtheria (Td) vaccine",
+        "B": "Hepatitis B vaccine",
+        "C": "Measles–rubella (MR) vaccine",
+        "D": "Inactivated poliovirus vaccine (IPV)"
+      },
+      "answer": "C",
+      "explanation": "MR vaccine contains live attenuated measles and rubella viruses, and live vaccines are not given in pregnancy because of a theoretical risk to the fetus. Td is a toxoid vaccine given routinely to pregnant women in India, where it has replaced tetanus toxoid (TT) to add protection against diphtheria. Hepatitis B vaccine is a recombinant subunit vaccine and IPV contains killed virus, so neither is a live vaccine.",
+      "reference": "MoHFW (Government of India), Immunization Handbook for Medical Officers (2017); National Health Mission (MoHFW), 'Immunization' web page on the Universal Immunization Programme, nhm.gov.in (Td in place of TT); CDC, 'General Best Practice Guidelines for Immunization', Special Situations: vaccination during pregnancy",
+      "verified": true,
+      "verification_note": "Writer's flag checked: the National Health Mission UIP page states that Td has replaced TT in the UIP, including for pregnant women; MR is the only live vaccine among the options, and live vaccines are contraindicated in pregnancy (CDC best-practice guidelines, vaccination during pregnancy). Changed: NHM page added to the reference. Key and explanation unchanged."
+    },
+    {
+      "id": "NUR-MIC-037",
+      "topic": "Vaccines: cold chain and freeze damage",
+      "difficulty": "hard",
+      "question": "During a cold-chain check, the nurse finds that the ice-lined refrigerator thermometer has been reading below 0 °C. On which vaccine should the shake test be done to look for freeze damage?",
+      "options": {
+        "A": "BCG vaccine",
+        "B": "Pentavalent vaccine",
+        "C": "Oral polio vaccine (OPV)",
+        "D": "Measles–rubella (MR) vaccine"
+      },
+      "answer": "B",
+      "explanation": "Vaccines that contain an aluminium adjuvant, such as pentavalent, DPT, Td and hepatitis B, lose potency when frozen; freezing makes the adjuvant clump, so in the shake test a damaged vial settles as fast as a control vial of the same vaccine that has been frozen on purpose, and such vials are discarded. OPV is the most heat-sensitive vaccine but is not harmed by freezing, and it is stored frozen at higher levels of the cold chain. Freeze-dried BCG and MR vaccines are not damaged by freezing, although their diluents must not be frozen, so the shake test is not used for them.",
+      "reference": "MoHFW (Government of India), Handbook for Vaccine & Cold Chain Handlers, second edition (2016); WHO, 'Temperature sensitivity of vaccines' (2006)",
+      "verified": true,
+      "verification_note": "Key checked: aluminium-adjuvanted vaccines (pentavalent, DPT, Td, hepatitis B) are freeze-sensitive and shake-tested; OPV tolerates freezing; freeze-dried BCG and MR are not damaged but their diluents must not freeze (MoHFW Handbook for Vaccine & Cold Chain Handlers; WHO 'Temperature sensitivity of vaccines', 2006)."
+    },
+    {
+      "id": "NUR-MIC-038",
+      "topic": "Healthcare-associated infections: urinary catheters",
+      "difficulty": "easy",
+      "question": "Which nursing action helps to prevent catheter-associated urinary tract infection?",
+      "options": {
+        "A": "Disconnect the catheter from the bag once a day to empty it",
+        "B": "Lift the drainage bag above bladder level when moving the patient",
+        "C": "Replace the catheter routinely every three days",
+        "D": "Keep the system closed, with the bag below bladder level"
+      },
+      "answer": "D",
+      "explanation": "A sterile, closed drainage system with unobstructed flow, and a bag kept below the level of the bladder and off the floor, prevents backflow of urine and entry of organisms; the bag is emptied regularly into a separate clean container, and the need for the catheter is reviewed daily so it can be removed as early as possible. Disconnecting the catheter breaks the closed system and lets organisms in. Raising the bag above the bladder lets contaminated urine flow back, and changing catheters at fixed intervals is not recommended.",
+      "reference": "CDC/HICPAC, 'Guideline for Prevention of Catheter-Associated Urinary Tract Infections' (2009)",
+      "verified": true,
+      "verification_note": "Key checked against the CDC/HICPAC CAUTI guideline (2009): closed sterile drainage, bag below bladder level and off the floor, no routine fixed-interval catheter changes."
+    },
+    {
+      "id": "NUR-MIC-039",
+      "topic": "Healthcare-associated infections: surgical site infection",
+      "difficulty": "medium",
+      "question": "A patient is to have abdominal surgery. If hair at the incision site must be removed, which method lowers the risk of surgical site infection?",
+      "options": {
+        "A": "Use electric clippers, and only if the hair would interfere with surgery",
+        "B": "Shave the site with a razor on the night before surgery",
+        "C": "Shave the site with a razor in theatre just before the incision",
+        "D": "Remove all hair from the site routinely, by whatever method is available"
+      },
+      "answer": "A",
+      "explanation": "Hair should not be removed routinely; if it must be removed, clippers are used, because razors cause tiny cuts in the skin that bacteria colonise. Shaving with a razor raises the risk of surgical site infection whether it is done the night before or just before the operation, so options B and C are wrong. Routine removal of all hair is not recommended either, so option D is wrong.",
+      "reference": "WHO, 'Global guidelines for the prevention of surgical site infection' (2016; second edition 2018)",
+      "verified": true,
+      "verification_note": "Key checked against WHO global guidelines for the prevention of surgical site infection (2016; 2nd edition 2018): hair is not removed, or removed only with clippers if necessary; shaving is strongly discouraged at all times."
+    },
+    {
+      "id": "NUR-MIC-040",
+      "topic": "Healthcare-associated infections: ventilator-associated pneumonia",
+      "difficulty": "easy",
+      "question": "Which nursing measure is part of the standard approach to preventing ventilator-associated pneumonia?",
+      "options": {
+        "A": "Keeping the patient lying flat to protect the blood pressure",
+        "B": "Changing the ventilator circuit every 24 hours",
+        "C": "Raising the head of the bed to 30–45 degrees unless contraindicated",
+        "D": "Giving routine prophylactic antibiotics to every ventilated patient"
+      },
+      "answer": "C",
+      "explanation": "Raising the head of the bed to 30–45 degrees reduces aspiration of gastric contents and oropharyngeal secretions into the lungs, and it is part of standard ventilator care bundles together with oral care and daily review of the need for ventilation. Lying flat increases the risk of aspiration. Ventilator circuits are changed only when visibly soiled or malfunctioning, because routine changes do not reduce pneumonia, and routine prophylactic antibiotics are not recommended because they promote resistant organisms.",
+      "reference": "CDC, 'Guidelines for Preventing Health-Care-Associated Pneumonia, 2003' (MMWR Recommendations and Reports 2004;53(RR-3)); SHEA/IDSA/APIC, 'Strategies to prevent ventilator-associated events and ventilator-associated pneumonia in acute-care hospitals: 2022 Update'",
+      "verified": true,
+      "verification_note": "Key checked: head-of-bed elevation to 30–45° is an essential VAP-prevention practice (SHEA/IDSA/APIC 2022 update; CDC 2003 pneumonia guideline); circuits are changed only when soiled or malfunctioning, and routine prophylactic antibiotics are not recommended."
+    }
+  ]
+}

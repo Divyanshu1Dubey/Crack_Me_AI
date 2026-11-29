@@ -1,0 +1,350 @@
+{
+  "bank": "bcbr",
+  "subject": {
+    "code": "BCB-LIT",
+    "name": "Literature Review and Referencing (BCBR)"
+  },
+  "questions": [
+    {
+      "id": "BCB-LIT-001",
+      "topic": "Boolean operators",
+      "difficulty": "easy",
+      "question": "A resident searching PubMed wants records that use either the phrase 'heart attack' or the phrase 'myocardial infarction'. Which Boolean operator should join the two terms?",
+      "options": {
+        "A": "AND",
+        "B": "OR",
+        "C": "NOT",
+        "D": "The truncation symbol (*)"
+      },
+      "answer": "B",
+      "explanation": "OR retrieves records that contain either term (or both), so it is used to join synonyms and it broadens the search. AND retrieves only records containing both terms and narrows the search, NOT excludes records containing the second term, and the asterisk truncates a word stem rather than combining terms.",
+      "reference": "PubMed User Guide (US National Library of Medicine, pubmed.ncbi.nlm.nih.gov/help), section on combining search terms with Boolean operators",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the current PubMed User Guide (Boolean operators: OR joins synonyms and broadens, AND narrows, NOT excludes)."
+    },
+    {
+      "id": "BCB-LIT-002",
+      "topic": "Boolean operators",
+      "difficulty": "medium",
+      "question": "In PubMed, search #1 (anaemia) returns about 50,000 records and search #2 (pregnancy) returns about 400,000 records. Which of the following will return the fewest records?",
+      "options": {
+        "A": "#1 OR #2",
+        "B": "#2 NOT #1",
+        "C": "#1 AND #2",
+        "D": "#2 alone"
+      },
+      "answer": "C",
+      "explanation": "Combining the two searches with AND keeps only the records that contain both concepts, so the result can be no larger than the smaller search (at most about 50,000 records). Combining them with OR returns every record found by either search (at least 400,000), and the pregnancy search on its own returns about 400,000. The NOT combination removes from the pregnancy search only the records it shares with the anaemia search, at most 50,000, so it still leaves at least 350,000.",
+      "reference": "PubMed User Guide (US National Library of Medicine, pubmed.ncbi.nlm.nih.gov/help), section on combining search terms with Boolean operators",
+      "verified": true,
+      "verification_note": "Key checked by set logic (AND at most 50,000; NOT at least 350,000; OR at least 400,000). Changed: explanation rewritten in plain sentences without the '#' search numbers, so it reads well as plain text."
+    },
+    {
+      "id": "BCB-LIT-003",
+      "topic": "Boolean operators and nesting",
+      "difficulty": "hard",
+      "question": "A resident types the following into PubMed: malaria AND chloroquine OR artemisinin. PubMed processes Boolean operators from left to right. What will this search retrieve, and how should it be written to find malaria records that mention either drug?",
+      "options": {
+        "A": "It is read as (malaria AND chloroquine) OR artemisinin, so every artemisinin record is retrieved even if it is not about malaria; it should be written malaria AND (chloroquine OR artemisinin).",
+        "B": "It retrieves only records that mention all three terms; it should be written malaria OR chloroquine OR artemisinin.",
+        "C": "It retrieves malaria records that mention either drug; the search is already correct.",
+        "D": "It retrieves malaria records that mention neither drug; it should be written malaria NOT (chloroquine AND artemisinin)."
+      },
+      "answer": "A",
+      "explanation": "Processed left to right, the search becomes (malaria AND chloroquine) OR artemisinin, which adds every artemisinin record whatever its subject, so the results are no longer limited to malaria. Putting the synonyms in parentheses, malaria AND (chloroquine OR artemisinin), makes PubMed combine the two drugs first and then intersect them with malaria. The search as typed does not require all three terms, is not correct, and contains no NOT, so options B, C and D misread it.",
+      "reference": "PubMed User Guide (US National Library of Medicine, pubmed.ncbi.nlm.nih.gov/help), section on Boolean operators (left-to-right processing and nesting with parentheses)",
+      "verified": true,
+      "verification_note": "Key checked against the current PubMed User Guide: 'PubMed processes searches in a left-to-right sequence', and parentheses nest concepts that should be processed as a unit."
+    },
+    {
+      "id": "BCB-LIT-004",
+      "topic": "MeSH",
+      "difficulty": "easy",
+      "question": "What is MeSH, as used in PubMed?",
+      "options": {
+        "A": "A ranking of journals by impact factor",
+        "B": "A software program for formatting references",
+        "C": "A checklist for appraising randomised trials",
+        "D": "A controlled vocabulary (thesaurus) of subject headings, produced by the US National Library of Medicine, used to index articles in MEDLINE"
+      },
+      "answer": "D",
+      "explanation": "MeSH (Medical Subject Headings) is the National Library of Medicine's controlled vocabulary: each MEDLINE article is indexed with headings, so one heading retrieves articles on a concept whatever words the authors used. Impact factors come from Journal Citation Reports, reference formatting is done by reference managers, and trials are appraised with tools such as the Cochrane risk-of-bias tool.",
+      "reference": "Medical Subject Headings (MeSH) documentation, US National Library of Medicine (www.nlm.nih.gov/mesh)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against NLM's MeSH pages: MeSH is the NLM controlled vocabulary thesaurus used to index articles for MEDLINE/PubMed."
+    },
+    {
+      "id": "BCB-LIT-005",
+      "topic": "MeSH",
+      "difficulty": "medium",
+      "question": "What is the main advantage of searching PubMed with a MeSH heading rather than with a single free-text word?",
+      "options": {
+        "A": "It retrieves indexed articles on the concept regardless of the synonyms, spellings or abbreviations the authors used.",
+        "B": "It retrieves only randomised controlled trials.",
+        "C": "It searches the full text of every article in PubMed.",
+        "D": "It finds the newest records before they have been indexed."
+      },
+      "answer": "A",
+      "explanation": "Because the same heading is assigned to every indexed article on a concept, a MeSH search finds articles that say 'tumour', 'tumor', 'neoplasm' or 'cancer' alike, which a single text word would miss. MeSH does not restrict results by study design (that needs a publication-type filter), PubMed searches citations and abstracts rather than full texts, and records that have not yet been indexed, such as some of the newest citations, are exactly the ones a MeSH-only search misses.",
+      "reference": "PubMed User Guide (US National Library of Medicine, pubmed.ncbi.nlm.nih.gov/help), section on searching with MeSH terms",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the current PubMed User Guide: MeSH terms come from MEDLINE indexing, so publisher-supplied and in-process records are not yet indexed and a MeSH search misses them; MeSH does not filter by study design, and PubMed does not search full text."
+    },
+    {
+      "id": "BCB-LIT-006",
+      "topic": "MeSH and text words",
+      "difficulty": "hard",
+      "question": "A resident builds the search for her thesis literature review from MeSH headings only, with no title or abstract text words. Which records is this search most likely to miss?",
+      "options": {
+        "A": "Articles written in languages other than English",
+        "B": "Review articles",
+        "C": "Recently added citations, and other PubMed records, that have not been indexed with MeSH",
+        "D": "Articles in which the concept is the major topic"
+      },
+      "answer": "C",
+      "explanation": "PubMed records receive MeSH headings only when they are indexed for MEDLINE, which is now done mainly by an automated algorithm, sometimes with review by indexers. Citations recently supplied by publishers (including articles published online ahead of print) and citations still in process carry no MeSH yet, and citations that will not be indexed for MEDLINE, such as preprints and articles in journals not indexed for MEDLINE, never receive them. A MeSH-only search cannot find any of these, whereas combining MeSH with title and abstract text words using OR catches them. Non-English MEDLINE articles and review articles are indexed with MeSH like any others, and articles in which the concept is a major topic are precisely those that MeSH retrieves best.",
+      "reference": "Higgins JPT, Thomas J, et al. (editors). Cochrane Handbook for Systematic Reviews of Interventions, version 6, Chapter 4: Searching for and selecting studies",
+      "verified": true,
+      "verification_note": "Key checked against the current PubMed User Guide: publisher-supplied (including online-ahead-of-print) and in-process citations have no MeSH yet, MEDLINE indexing is now automated (some records curated by indexers), and pubmednotmedline citations such as preprints and articles in non-MEDLINE journals receive no MEDLINE indexing; the Cochrane Handbook ch. 4 advises combining subject headings with text words. Changed: explanation reworded to match the guide's current terms."
+    },
+    {
+      "id": "BCB-LIT-007",
+      "topic": "MeSH explosion",
+      "difficulty": "medium",
+      "question": "A PubMed search for Diabetes Mellitus[mh] also retrieves articles that were indexed only with the narrower heading 'Diabetes Mellitus, Type 2'. Why?",
+      "options": {
+        "A": "Because the [mh] tag searches the titles and abstracts of articles.",
+        "B": "Because PubMed automatically 'explodes' a MeSH heading to include the more specific headings beneath it in the MeSH tree.",
+        "C": "Because 'Type 2' is a MeSH subheading of 'Diabetes Mellitus'.",
+        "D": "Because automatic term mapping turns the heading into a free-text search."
+      },
+      "answer": "B",
+      "explanation": "MeSH is hierarchical, and PubMed by default includes all the narrower headings below the one searched (explosion); the tag [mh:noexp] switches this off. The [mh] tag searches the MeSH field, not titles and abstracts, and an explicit field tag bypasses automatic term mapping. 'Diabetes Mellitus, Type 2' is a narrower heading in the tree, whereas subheadings are qualifiers such as /therapy or /epidemiology.",
+      "reference": "PubMed User Guide (US National Library of Medicine, pubmed.ncbi.nlm.nih.gov/help), section on MeSH terms and search field tags",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the current PubMed User Guide: MeSH terms automatically include the more specific terms below them, [mh:noexp] turns this off, and a search tag bypasses automatic term mapping."
+    },
+    {
+      "id": "BCB-LIT-008",
+      "topic": "Truncation",
+      "difficulty": "easy",
+      "question": "Which PubMed search term will retrieve records containing vaccine, vaccines, vaccination and vaccinated?",
+      "options": {
+        "A": "vaccine NOT vaccination",
+        "B": "vaccine AND vaccinated",
+        "C": "vaccination OR vaccinated",
+        "D": "vaccin*"
+      },
+      "answer": "D",
+      "explanation": "The asterisk is PubMed's truncation symbol, so vaccin* finds every word that begins with the stem 'vaccin' (vaccine, vaccines, vaccination, vaccinated). 'vaccine NOT vaccination' throws away records that mention vaccination, 'vaccine AND vaccinated' keeps only records that contain both words, and 'vaccination OR vaccinated' names only two of the four word forms.",
+      "reference": "PubMed User Guide (US National Library of Medicine, pubmed.ncbi.nlm.nih.gov/help), section on truncation",
+      "verified": true,
+      "verification_note": "Key checked against the current PubMed User Guide: the asterisk wildcard needs at least four characters before it (vaccin* qualifies) and turns off automatic term mapping."
+    },
+    {
+      "id": "BCB-LIT-009",
+      "topic": "Primary and secondary sources",
+      "difficulty": "easy",
+      "question": "Which of the following is a primary source of research evidence?",
+      "options": {
+        "A": "A narrative review of treatments for scrub typhus",
+        "B": "A textbook chapter on rickettsial infections",
+        "C": "A journal article in which the investigators report the randomised trial of scrub typhus treatment that they themselves conducted",
+        "D": "A clinical practice guideline that summarises published trials on scrub typhus"
+      },
+      "answer": "C",
+      "explanation": "A primary source is the original report of a study by the people who did it, with its own data, methods and results. Narrative reviews and guidelines summarise and interpret other people's studies (secondary sources), and textbooks condense established knowledge for teaching (often called tertiary sources).",
+      "reference": "Greenhalgh T. How to Read a Paper: The Basics of Evidence-Based Medicine and Healthcare, 6th edition (Wiley-Blackwell), chapter 'Getting your bearings: what is this paper about?'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: Greenhalgh defines primary studies as research reported first hand and classes reviews and guidelines as secondary research ('Getting your bearings', BMJ 1997;315:243, on which the chapter is based). The chapter 3 title of the 6th edition was confirmed from published tables of contents."
+    },
+    {
+      "id": "BCB-LIT-010",
+      "topic": "Systematic and narrative reviews",
+      "difficulty": "medium",
+      "question": "Which feature most clearly distinguishes a systematic review from a traditional narrative review?",
+      "options": {
+        "A": "It uses explicit, pre-specified and reproducible methods: a focused question, eligibility criteria, a comprehensive search, risk-of-bias assessment and a transparent synthesis.",
+        "B": "It always includes a meta-analysis that pools the results statistically.",
+        "C": "It is written by a recognised expert in the field.",
+        "D": "It includes only randomised controlled trials."
+      },
+      "answer": "A",
+      "explanation": "A systematic review is defined by its methods, set out in advance (often in a registered protocol, for example on PROSPERO) so that another team could repeat them. Meta-analysis is optional and is done only when studies are similar enough to pool. Expert authorship is typical of narrative reviews and does not protect against selective citation, and systematic reviews can include observational, diagnostic or qualitative studies as well as trials.",
+      "reference": "Higgins JPT, Thomas J, et al. (editors). Cochrane Handbook for Systematic Reviews of Interventions, version 6, Chapter 1: Starting a review",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the Cochrane Handbook v6, ch. 1 (systematic reviews use explicit, pre-specified, reproducible methods; meta-analysis is optional)."
+    },
+    {
+      "id": "BCB-LIT-011",
+      "topic": "Vancouver style",
+      "difficulty": "easy",
+      "question": "In the Vancouver referencing style used by most medical journals, how are references numbered in the text and arranged in the reference list?",
+      "options": {
+        "A": "Listed alphabetically by first author's surname, with the author and year shown in the text",
+        "B": "Numbered consecutively in the order in which they are first cited in the text, and listed in that numerical order",
+        "C": "Numbered by year of publication, oldest first",
+        "D": "Listed alphabetically by journal title"
+      },
+      "answer": "B",
+      "explanation": "Vancouver is a numeric, citation-order system: the first source cited is 1, the next new source is 2, and so on, a source cited again keeps its original number, and the reference list follows the same order. Author-date citation with an alphabetical list describes the Harvard system, and neither the year of publication nor the journal title decides the order in Vancouver.",
+      "reference": "ICMJE Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals (icmje.org), section on references; Patrias K. Citing Medicine: The NLM Style Guide for Authors, Editors, and Publishers, 2nd edition (National Library of Medicine)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the ICMJE Recommendations (references numbered consecutively in the order first cited) and Citing Medicine, 2nd ed."
+    },
+    {
+      "id": "BCB-LIT-012",
+      "topic": "Vancouver style",
+      "difficulty": "medium",
+      "question": "Which sequence of elements matches a journal article reference in Vancouver (NLM) style?",
+      "options": {
+        "A": "Authors (Year) 'Title of article', Journal Title, Volume(Issue), pp. pages.",
+        "B": "Title of article. Authors. Journal title. Pages. Year.",
+        "C": "Journal title. Year. Authors. Title of article. Volume.",
+        "D": "Authors. Title of article. Abbreviated journal title. Year;Volume(Issue):Pages."
+      },
+      "answer": "D",
+      "explanation": "In NLM (Vancouver) style the authors (surname and initials, without full stops) come first, then the article title, then the journal title abbreviated as in the NLM Catalog, and finally year;volume(issue):pages. Option A, with the year in brackets after the authors and the title in quotation marks, is a Harvard (author-date) layout, and options B and C put the elements in orders that no standard medical style uses.",
+      "reference": "Patrias K. Citing Medicine: The NLM Style Guide for Authors, Editors, and Publishers, 2nd edition (National Library of Medicine), Chapter 1: Journals",
+      "verified": true,
+      "verification_note": "Key and explanation checked against Citing Medicine, 2nd ed., ch. 1 (journal articles: authors, article title, abbreviated journal title, date;volume(issue):pages)."
+    },
+    {
+      "id": "BCB-LIT-013",
+      "topic": "Reference managers",
+      "difficulty": "easy",
+      "question": "A postgraduate has collected 180 references for her thesis. What does a reference manager such as Zotero, Mendeley or EndNote do that will help her most?",
+      "options": {
+        "A": "It judges the scientific validity of each study.",
+        "B": "It guarantees that the thesis contains no plagiarism.",
+        "C": "It stores the references, inserts citations while she writes, and formats the citations and reference list automatically in a chosen style such as Vancouver.",
+        "D": "It decides which studies meet her eligibility criteria."
+      },
+      "answer": "C",
+      "explanation": "Reference managers keep a library of citations (often with the PDFs), insert citations into a word-processor document through a plug-in, and build and renumber the reference list in the selected style when text is moved. They do not appraise studies or apply eligibility criteria, which need the researcher's judgement, and correct citation is only one part of avoiding plagiarism, so no reference manager can guarantee its absence.",
+      "reference": "Zotero documentation (www.zotero.org/support), sections on the word processor plugins and citation styles",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the Zotero documentation (word processor plugins insert citations and build the bibliography in a chosen citation style)."
+    },
+    {
+      "id": "BCB-LIT-014",
+      "topic": "Grey literature",
+      "difficulty": "medium",
+      "question": "Which of the following is an example of grey literature that a systematic reviewer might search?",
+      "options": {
+        "A": "A peer-reviewed article in a MEDLINE-indexed journal",
+        "B": "An unpublished doctoral thesis deposited in Shodhganga, INFLIBNET's repository of Indian theses",
+        "C": "A chapter in a standard medical textbook",
+        "D": "A letter published in a peer-reviewed journal"
+      },
+      "answer": "B",
+      "explanation": "Grey literature is material produced outside commercial and academic journal publishing, such as theses and dissertations, conference abstracts, government and NGO reports and trial registry records, so a thesis held in a repository such as Shodhganga is grey literature. Searching it helps reduce publication bias, because studies with negative results are less likely to reach journals. Journal articles, including letters, and textbook chapters are conventionally published material.",
+      "reference": "Higgins JPT, Thomas J, et al. (editors). Cochrane Handbook for Systematic Reviews of Interventions, version 6, Chapter 4: Searching for and selecting studies",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the Cochrane Handbook v6, ch. 4 (theses and dissertations are grey literature). Changed: option B said 'an unpublished MD thesis held in a university repository such as Shodhganga', but Shodhganga is INFLIBNET's national repository, set up mainly for PhD and MPhil theses; B now reads 'an unpublished doctoral thesis deposited in Shodhganga' and the explanation was adjusted to match."
+    },
+    {
+      "id": "BCB-LIT-015",
+      "topic": "Publication bias and trial registries",
+      "difficulty": "medium",
+      "question": "Why do systematic reviewers search trial registries such as CTRI, ClinicalTrials.gov and the WHO ICTRP in addition to bibliographic databases?",
+      "options": {
+        "A": "To find trials that were completed but never published, often those with unfavourable results, and to compare the outcomes registered with those reported.",
+        "B": "Because registries contain the full peer-reviewed text of every trial.",
+        "C": "Because PubMed does not index randomised controlled trials.",
+        "D": "To obtain ethics approval for the systematic review."
+      },
+      "answer": "A",
+      "explanation": "Trials with negative or null results are less likely to be published, so relying on journals alone tends to overestimate treatment effects (publication bias); registries list trials whatever their results and record the pre-specified outcomes, which also exposes outcome switching. Registry entries are summary records, not peer-reviewed full texts, PubMed indexes a very large number of trials, and registries play no part in ethics approval.",
+      "reference": "Higgins JPT, Thomas J, et al. (editors). Cochrane Handbook for Systematic Reviews of Interventions, version 6, Chapter 4: Searching for and selecting studies",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the Cochrane Handbook v6, ch. 4 (trials registers find unpublished trials and their registered outcomes, which counters publication and outcome-reporting bias)."
+    },
+    {
+      "id": "BCB-LIT-016",
+      "topic": "Critical appraisal tools",
+      "difficulty": "medium",
+      "question": "A resident wants to judge how far the design and conduct of a single published randomised trial may have biased its results. Which tool is designed for this purpose?",
+      "options": {
+        "A": "The CONSORT 2010 checklist",
+        "B": "The PRISMA 2020 statement",
+        "C": "The STROBE statement",
+        "D": "The Cochrane risk-of-bias tool for randomised trials (RoB 2)"
+      },
+      "answer": "D",
+      "explanation": "RoB 2 assesses the risk of bias in an individual randomised trial across domains such as the randomisation process, deviations from intended interventions, missing outcome data, measurement of the outcome and selection of the reported result. CONSORT, PRISMA and STROBE are reporting guidelines that tell authors what to report for trials, systematic reviews and observational studies respectively; a fully reported trial can still be at high risk of bias.",
+      "reference": "Higgins JPT, Thomas J, et al. (editors). Cochrane Handbook for Systematic Reviews of Interventions, version 6, Chapter 8: Assessing risk of bias in a randomized trial",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the Cochrane Handbook v6, ch. 8 (RoB 2 and its five domains); CONSORT, PRISMA and STROBE are reporting guidelines."
+    },
+    {
+      "id": "BCB-LIT-017",
+      "topic": "Reporting guidelines",
+      "difficulty": "medium",
+      "question": "A team compared a new rapid malaria test with expert microscopy (the reference standard) in 600 febrile patients and is now writing the paper. Which reporting guideline should they follow?",
+      "options": {
+        "A": "CONSORT",
+        "B": "STARD",
+        "C": "STROBE",
+        "D": "PRISMA"
+      },
+      "answer": "B",
+      "explanation": "STARD (Standards for Reporting of Diagnostic Accuracy Studies) is the guideline for studies that compare an index test with a reference standard and report sensitivity, specificity and related measures. CONSORT covers randomised trials, STROBE covers observational cohort, case-control and cross-sectional studies, and PRISMA covers systematic reviews and meta-analyses.",
+      "reference": "Bossuyt PM, Reitsma JB, Bruns DE, et al. STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies. BMJ 2015;351:h5527",
+      "verified": true,
+      "verification_note": "Key and explanation checked against STARD 2015 (BMJ 2015;351:h5527) and the scopes of CONSORT, STROBE and PRISMA.",
+      "duplicate_of": "BCB-PUB-005"
+    },
+    {
+      "id": "BCB-LIT-018",
+      "topic": "Search sensitivity and precision",
+      "difficulty": "hard",
+      "question": "For a systematic review, a resident's PubMed search for the concept 'tuberculosis' seems to be missing relevant records, and she wants to make it more sensitive. Which change will increase its sensitivity?",
+      "options": {
+        "A": "Restricting the MeSH heading to major topic ([majr])",
+        "B": "Adding a third concept to the search with AND",
+        "C": "Combining the MeSH heading with title and abstract synonyms and spelling variants using OR",
+        "D": "Limiting the results to English-language articles from the last five years"
+      },
+      "answer": "C",
+      "explanation": "Sensitivity (recall) is the proportion of all relevant records that a search retrieves; it rises when more ways of expressing the concept are joined with OR, such as the MeSH heading plus text words, synonyms and truncated variants. Restricting to major topics, adding concepts with AND and applying language or date limits all narrow the search, which can improve precision but loses relevant records.",
+      "reference": "Higgins JPT, Thomas J, et al. (editors). Cochrane Handbook for Systematic Reviews of Interventions, version 6, Chapter 4: Searching for and selecting studies",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the Cochrane Handbook v6, ch. 4 (combining subject headings and free-text synonyms with OR raises sensitivity; limits and extra AND concepts lower it)."
+    },
+    {
+      "id": "BCB-LIT-019",
+      "topic": "Automatic term mapping",
+      "difficulty": "hard",
+      "question": "In PubMed, typing the words heart attack without quotation marks retrieves many more records than typing the same words enclosed in double quotation marks. What is the best explanation?",
+      "options": {
+        "A": "Quotation marks make PubMed search the full text of articles.",
+        "B": "Without quotation marks PubMed searches only the titles of articles.",
+        "C": "Quotation marks automatically add all the narrower MeSH headings.",
+        "D": "Without quotation marks, automatic term mapping adds the MeSH heading Myocardial Infarction and related text words; a quoted phrase is searched only as that exact phrase and is not mapped."
+      },
+      "answer": "D",
+      "explanation": "Untagged terms go through automatic term mapping, which matches 'heart attack' to the MeSH heading Myocardial Infarction and searches that heading together with the text words in all fields, so many articles that never use the phrase are found. Enclosing the phrase in quotation marks (like truncating or adding a field tag) bypasses this mapping and retrieves only records containing that exact phrase. PubMed does not search full texts, untagged words are searched in all fields rather than titles only, and quotation marks do not add MeSH headings.",
+      "reference": "PubMed User Guide (US National Library of Medicine, pubmed.ncbi.nlm.nih.gov/help), sections on automatic term mapping and phrase searching",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the current PubMed User Guide: untagged terms go through automatic term mapping (heart attack maps to the MeSH heading Myocardial Infarction), whereas a quoted phrase bypasses it."
+    },
+    {
+      "id": "BCB-LIT-020",
+      "topic": "Critical appraisal",
+      "difficulty": "medium",
+      "question": "While appraising a randomised trial, which question addresses the applicability (external validity) of its results rather than their internal validity?",
+      "options": {
+        "A": "Are the trial participants similar to the patients I treat?",
+        "B": "Was the allocation sequence concealed from those enrolling participants?",
+        "C": "Were the outcome assessors blinded to treatment allocation?",
+        "D": "Were all randomised participants analysed in the groups to which they were assigned?"
+      },
+      "answer": "A",
+      "explanation": "Applicability asks whether results obtained in the trial's setting and participants can be carried over to one's own patients, which depends on how similar they are. Allocation concealment, blinding of outcome assessors and intention-to-treat analysis are all questions about internal validity, that is, whether the trial's result is free from bias in the first place.",
+      "reference": "Critical Appraisal Skills Programme (CASP), Randomised Controlled Trial checklist (casp-uk.net)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the CASP randomised controlled trial checklist: whether the results apply to the local population is a question of applicability, while allocation concealment, blinding and analysis by allocated group concern internal validity."
+    }
+  ]
+}

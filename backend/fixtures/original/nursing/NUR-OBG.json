@@ -1,0 +1,689 @@
+{
+  "bank": "nursing",
+  "subject": {
+    "code": "NUR-OBG",
+    "name": "Obstetric and Gynaecological Nursing"
+  },
+  "questions": [
+    {
+      "id": "NUR-OBG-001",
+      "topic": "Antenatal care",
+      "difficulty": "easy",
+      "question": "A woman's last menstrual period began on 25 January 2026. Her cycles are regular, every 28 days. Using Naegele's rule, what is her expected date of delivery?",
+      "options": {
+        "A": "18 October 2026",
+        "B": "25 October 2026",
+        "C": "1 November 2026",
+        "D": "8 November 2026"
+      },
+      "answer": "C",
+      "explanation": "Naegele's rule adds 7 days and 9 months to the first day of the last menstrual period: 25 January plus 7 days is 1 February, and 9 months later is 1 November 2026. 25 October comes from adding 9 months but forgetting the 7 days, 18 October from subtracting 7 days, and 8 November from adding 14 days. The rule assumes a regular 28-day cycle, and an early ultrasound gives a more accurate date when available.",
+      "reference": "Open RN, Nursing Health Promotion (WisTech Open, 2025, CC BY 4.0), Chapter 9 Antepartum Care, section First Prenatal Visit; DC Dutta's Textbook of Obstetrics, chapter on diagnosis of pregnancy",
+      "verified": true,
+      "verification_note": "Recomputed: 25 January 2026 + 7 days = 1 February; + 9 months = 1 November 2026 (= LMP + 280 days); distractors explained correctly. Reference narrowed to the Open RN section that teaches Naegele's rule (9.7 First Prenatal Visit)."
+    },
+    {
+      "id": "NUR-OBG-002",
+      "topic": "Antenatal care",
+      "difficulty": "medium",
+      "question": "Under the WHO 2016 antenatal care model for a positive pregnancy experience, what is the minimum number of antenatal contacts recommended for a woman with an uncomplicated pregnancy?",
+      "options": {
+        "A": "4",
+        "B": "6",
+        "C": "8",
+        "D": "12"
+      },
+      "answer": "C",
+      "explanation": "WHO (2016) recommends at least eight contacts: the first by 12 weeks, then at 20, 26, 30, 34, 36, 38 and 40 weeks, because more contacts were linked to fewer perinatal deaths and a better experience of care. Four visits was the earlier WHO focused antenatal care model, and six or twelve contacts are not WHO recommendations. Women with complications need extra contacts as their condition requires.",
+      "reference": "WHO recommendations on antenatal care for a positive pregnancy experience (2016)",
+      "verified": true,
+      "verification_note": "Checked against WHO recommendations on antenatal care for a positive pregnancy experience (2016): at least eight contacts, the first by 12 weeks, then 20, 26, 30, 34, 36, 38 and 40 weeks. Key correct."
+    },
+    {
+      "id": "NUR-OBG-003",
+      "topic": "Antenatal care",
+      "difficulty": "easy",
+      "question": "Which finding is a positive sign of pregnancy, that is, one that only a fetus can produce?",
+      "options": {
+        "A": "Bluish discolouration of the vagina and cervix (Chadwick's sign)",
+        "B": "Softening of the lower uterine segment (Hegar's sign)",
+        "C": "The woman feeling fetal movements for the first time (quickening)",
+        "D": "Fetal heart activity seen on ultrasound, or fetal heart sounds heard by the examiner"
+      },
+      "answer": "D",
+      "explanation": "Positive signs are produced only by the fetus: fetal heart activity detected by the examiner, fetal movements felt by the examiner, and the fetus seen on ultrasound. Chadwick's and Hegar's signs are probable signs because pelvic congestion and other conditions can cause similar changes, and quickening is a presumptive (subjective) sign that can be confused with bowel movement.",
+      "reference": "Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 9 Antepartum Care, section Diagnosing Pregnancy",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Health Promotion 9.3 Diagnosing Pregnancy (Chadwick and Hegar signs probable; quickening presumptive; fetal heart heard and fetus seen on ultrasound positive). Key correct."
+    },
+    {
+      "id": "NUR-OBG-004",
+      "topic": "Antenatal care: danger signs",
+      "difficulty": "easy",
+      "question": "At 34 weeks of pregnancy, a primigravida phones the health centre saying she has had a severe headache since the morning and is seeing flashing lights. What should the nurse advise?",
+      "options": {
+        "A": "Rest at home, take paracetamol and come at the next scheduled visit.",
+        "B": "Come to the health facility immediately to have her blood pressure and urine protein checked.",
+        "C": "Drink more water, because the symptoms are due to dehydration.",
+        "D": "These are normal discomforts of late pregnancy and need no action."
+      },
+      "answer": "B",
+      "explanation": "Severe headache and visual disturbance in late pregnancy are danger signs of pre-eclampsia with severe features and possible impending eclampsia, so she needs immediate assessment of blood pressure, urine protein and other signs, followed by treatment or referral. Resting at home with painkillers, drinking extra water or simple reassurance would delay care and risk eclampsia, placental abruption or stroke.",
+      "reference": "WHO, Managing complications in pregnancy and childbirth: a guide for midwives and doctors, 2nd edition (2017)",
+      "verified": true,
+      "verification_note": "Checked against WHO Managing complications in pregnancy and childbirth (2017): severe headache and visual disturbance in late pregnancy are danger signs of severe pre-eclampsia needing immediate assessment. Key correct."
+    },
+    {
+      "id": "NUR-OBG-005",
+      "topic": "Antenatal care: immunization",
+      "difficulty": "medium",
+      "question": "A woman in her second pregnancy received two doses of Td during her first pregnancy 2 years ago. Under India's National Immunization Schedule, what does she need in this pregnancy?",
+      "options": {
+        "A": "Two doses of Td, 4 weeks apart",
+        "B": "No dose, because two doses give lifelong protection",
+        "C": "Three doses at 0, 1 and 6 months",
+        "D": "One booster dose of Td"
+      },
+      "answer": "D",
+      "explanation": "The schedule gives Td-1 early in pregnancy and Td-2 four weeks later, but a woman who received two TT or Td doses in a pregnancy within the last 3 years needs only one Td booster dose. Repeating the two-dose course is unnecessary here, protection is not lifelong without boosters, and a three-dose course at 0, 1 and 6 months is not the schedule used in pregnancy. Td replaced TT in the programme so that the mother is protected against diphtheria as well as tetanus.",
+      "reference": "MoHFW, National Immunization Schedule (NIS) for infants, children and pregnant women",
+      "verified": true,
+      "verification_note": "Checked against India's National Immunization Schedule (Td-1 early in pregnancy, Td-2 four weeks later; a single Td booster if two TT/Td doses were received in a pregnancy within the last 3 years). Key correct."
+    },
+    {
+      "id": "NUR-OBG-006",
+      "topic": "High-risk pregnancy: gestational diabetes",
+      "difficulty": "hard",
+      "question": "According to MoHFW's technical and operational guidelines on gestational diabetes mellitus (2018), how is a pregnant woman tested for GDM at her first antenatal contact?",
+      "options": {
+        "A": "Fasting plasma glucose only, with GDM diagnosed at 92 mg/dL or more",
+        "B": "A 50 g glucose challenge test, followed by a 3-hour 100 g test if it is abnormal",
+        "C": "75 g of oral glucose given whether or not she has eaten, with GDM diagnosed if the 2-hour plasma glucose is 140 mg/dL or more",
+        "D": "A urine dipstick, with GDM diagnosed if glycosuria is 2+ or more"
+      },
+      "answer": "C",
+      "explanation": "India uses a single-step test: 75 g of glucose dissolved in about 300 mL of water is given irrespective of the time of the last meal, and a 2-hour venous plasma glucose of 140 mg/dL or more means GDM; if the first test is negative it is repeated at 24 to 28 weeks. A fasting-only test is not the Indian protocol, the 50 g and 100 g two-step method is an approach used in some other countries, and urine sugar is unreliable in pregnancy because the renal threshold for glucose falls.",
+      "reference": "MoHFW, Diagnosis and Management of Gestational Diabetes Mellitus: Technical and Operational Guidelines (2018)",
+      "verified": true,
+      "verification_note": "Checked against the MoHFW GDM technical and operational guidelines (2018; listed on the NHM maternal health page): single-step 75 g test irrespective of the last meal, 2-hour venous plasma glucose of 140 mg/dL or more, at the first contact and repeated at 24-28 weeks. Key correct."
+    },
+    {
+      "id": "NUR-OBG-007",
+      "topic": "Anaemia in pregnancy",
+      "difficulty": "easy",
+      "question": "A pregnant woman taking daily iron-folic acid tablets asks how to take them for the best effect. Which advice is correct?",
+      "options": {
+        "A": "Take the tablet with a glass of milk to avoid stomach upset.",
+        "B": "Take it together with the calcium tablet so both are remembered at once.",
+        "C": "Take it with tea after meals.",
+        "D": "Take it with a vitamin C-rich food such as lemon, amla or guava, and avoid tea or coffee around that time."
+      },
+      "answer": "D",
+      "explanation": "Vitamin C increases the absorption of non-haem iron, whereas tea and coffee (tannins), milk and calcium tablets reduce it, so the iron and calcium tablets should be taken at different times of the day. She should also be told that black stools are expected with iron and that constipation can be eased with fluids and fibre.",
+      "reference": "MoHFW, Anemia Mukt Bharat: Intensified National Iron Plus Initiative (I-NIPI) operational guidelines (2018)",
+      "verified": true,
+      "verification_note": "Advice checked against standard iron pharmacology and Anemia Mukt Bharat counselling (vitamin C-rich foods help absorption; tea, coffee, milk and calcium reduce it, so calcium is taken at a different time; black stools expected). Key correct."
+    },
+    {
+      "id": "NUR-OBG-008",
+      "topic": "Anaemia in pregnancy",
+      "difficulty": "hard",
+      "question": "Under Anemia Mukt Bharat, which iron-folic acid regimen is recommended as prophylaxis for a pregnant woman whose haemoglobin is normal?",
+      "options": {
+        "A": "One tablet of 60 mg elemental iron and 500 µg folic acid daily from the fourth month of pregnancy, for at least 180 days, continued for 180 days after delivery",
+        "B": "Two tablets of 100 mg elemental iron daily from conception until delivery only",
+        "C": "One tablet of 60 mg elemental iron and 500 µg folic acid once a week throughout pregnancy",
+        "D": "Folic acid 5 mg daily alone from the second trimester"
+      },
+      "answer": "A",
+      "explanation": "Anemia Mukt Bharat gives pregnant women one IFA tablet (60 mg elemental iron and 500 µg folic acid) daily from the fourth month (second trimester) for at least 180 days in pregnancy, and continues it for 180 days after delivery; folic acid 400 µg daily is advised around conception and in the first trimester. Weekly IFA is the regimen for adolescents and non-pregnant women of reproductive age, two tablets a day is a treatment dose for anaemia rather than prophylaxis, and folic acid alone does not prevent iron-deficiency anaemia.",
+      "reference": "MoHFW, Anemia Mukt Bharat: Intensified National Iron Plus Initiative (I-NIPI) operational guidelines (2018)",
+      "verified": true,
+      "verification_note": "Confirmed on the NHM Anaemia Mukt Bharat page (updated November 2026): pregnant women take 1 IFA tablet (60 mg elemental iron + 500 µg folic acid) daily from the fourth month, at least 180 days in pregnancy and 180 days after delivery; weekly IFA is for adolescents and non-pregnant women; folic acid 400 µg daily before conception and in the first trimester. Key correct."
+    },
+    {
+      "id": "NUR-OBG-009",
+      "topic": "Normal labour: third stage",
+      "difficulty": "easy",
+      "question": "Immediately after the birth of a baby, the midwife palpates the abdomen and confirms that there is no second baby. What is the first step of active management of the third stage of labour?",
+      "options": {
+        "A": "Give oxytocin 10 IU intramuscularly within 1 minute of birth.",
+        "B": "Pull firmly on the cord before the uterus contracts.",
+        "C": "Wait for signs of placental separation before giving any uterotonic.",
+        "D": "Give ergometrine intravenously to every woman."
+      },
+      "answer": "A",
+      "explanation": "The key step of active management is a uterotonic straight after birth, and oxytocin 10 IU intramuscularly within 1 minute (once another baby has been ruled out) is the standard choice; the 2025 WHO/FIGO/ICM guidelines accept heat-stable carbetocin as an alternative. Controlled cord traction is applied only during a contraction with counter-pressure above the pubic bone, because pulling without this can invert the uterus, and waiting for separation before giving a uterotonic is expectant management, with greater blood loss. Ergometrine is not the first choice and is contraindicated in hypertension, pre-eclampsia and heart disease.",
+      "reference": "WHO recommendations: uterotonics for the prevention of postpartum haemorrhage (2018); WHO, FIGO and ICM, Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage (2025)",
+      "verified": true,
+      "verification_note": "Checked against WHO 2018 uterotonic recommendations and the WHO/FIGO/ICM launch material for the 2025 PPH guidelines (a quality-assured uterotonic, preferably oxytocin, with heat-stable carbetocin as an alternative). Oxytocin 10 IU IM within 1 minute; key correct."
+    },
+    {
+      "id": "NUR-OBG-010",
+      "topic": "Normal labour: partograph",
+      "difficulty": "medium",
+      "question": "On a WHO modified partograph, the plot of a woman's cervical dilatation crossed the alert line and has now reached the action line. What does this mean?",
+      "options": {
+        "A": "Labour is progressing normally, and routine observation should continue.",
+        "B": "Labour is prolonged, and she needs immediate assessment by a doctor to find the cause and decide on intervention.",
+        "C": "The second stage has begun, and she should start pushing.",
+        "D": "She is in false labour and can be sent home."
+      },
+      "answer": "B",
+      "explanation": "On the WHO modified partograph the alert line starts at 4 cm and represents dilatation of 1 cm per hour, and the action line lies 4 hours to its right; reaching the action line means delay in the active phase, which needs medical evaluation for causes such as obstruction or weak contractions and a decision on augmentation or caesarean section in a facility that can provide them. It is not normal progress, the second stage begins only at full dilatation (10 cm), and a woman whose cervix is 4 cm or more dilated is in active labour, not false labour. WHO's newer Labour Care Guide (2020) uses time limits for each centimetre from 5 cm instead of alert and action lines.",
+      "reference": "WHO, Managing complications in pregnancy and childbirth: a guide for midwives and doctors, 2nd edition (2017), section on the partograph; WHO Labour Care Guide: user's manual (2020)",
+      "verified": true,
+      "verification_note": "Checked against the partograph section of WHO MCPC (2017: alert line from 4 cm at 1 cm an hour, action line 4 hours to the right) and the WHO Labour Care Guide user's manual (2020). Key correct."
+    },
+    {
+      "id": "NUR-OBG-011",
+      "topic": "Normal labour: partograph",
+      "difficulty": "hard",
+      "question": "During a vaginal examination in labour, the nurse finds that the fetal skull bones overlap but can be separated with gentle pressure. How is this moulding recorded on the partograph?",
+      "options": {
+        "A": "0",
+        "B": "+1",
+        "C": "+2",
+        "D": "+3"
+      },
+      "answer": "C",
+      "explanation": "Moulding is graded 0 when the bones are separated and the sutures are easily felt, +1 when the bones are just touching, +2 when they overlap but can be reduced, and +3 when they overlap and cannot be reduced. Severe (+3) moulding together with poor progress suggests cephalopelvic disproportion and needs urgent medical review.",
+      "reference": "WHO, Managing complications in pregnancy and childbirth: a guide for midwives and doctors, 2nd edition (2017), section on the partograph",
+      "verified": true,
+      "verification_note": "Moulding grades (0 separated; +1 touching; +2 overlapping but reducible; +3 overlapping, not reducible) checked against the WHO partograph instructions in MCPC (2017). Key correct."
+    },
+    {
+      "id": "NUR-OBG-012",
+      "topic": "Normal labour: mechanism",
+      "difficulty": "medium",
+      "question": "Which sequence correctly describes the mechanism of labour for a well-flexed vertex presentation in an occipito-anterior position?",
+      "options": {
+        "A": "Engagement, descent, flexion, internal rotation, extension, restitution, external rotation, expulsion",
+        "B": "Descent, engagement, extension, flexion, external rotation, internal rotation, restitution, expulsion",
+        "C": "Engagement, flexion, external rotation, descent, extension, internal rotation, restitution, expulsion",
+        "D": "Engagement, descent, restitution, flexion, internal rotation, extension, external rotation, expulsion"
+      },
+      "answer": "A",
+      "explanation": "The head engages, descends (descent continues throughout labour), flexes further against resistance, rotates internally so that the occiput comes under the symphysis pubis, and is born by extension; it then restitutes to line up with the shoulders, rotates externally as the shoulders rotate, and the body is expelled. The other sequences put steps in an impossible order: for example, the head cannot be born by extension before internal rotation, and restitution and external rotation can happen only after the head is born.",
+      "reference": "Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 10 Labor and Delivery Care; DC Dutta's Textbook of Obstetrics, chapter on normal labour",
+      "verified": true,
+      "verification_note": "Order of the cardinal movements checked against Dutta and Open RN Nursing Health Promotion 10.3 Labor (mechanisms of birth). Key correct."
+    },
+    {
+      "id": "NUR-OBG-013",
+      "topic": "Normal labour: intrapartum care",
+      "difficulty": "medium",
+      "question": "For a healthy woman at low risk in the first stage of labour, which practice does the WHO (2018) intrapartum care guideline recommend?",
+      "options": {
+        "A": "Routine shaving of the pubic or perineal hair",
+        "B": "A routine enema to speed up labour",
+        "C": "Encouraging her to move about and to adopt an upright position of her choice",
+        "D": "Withholding all food and oral fluids until the baby is born"
+      },
+      "answer": "C",
+      "explanation": "WHO recommends encouraging mobility and an upright position of the woman's choice during labour for women at low risk. Routine pubic or perineal shaving and enemas are not recommended because they bring no benefit and cause discomfort, and for women at low risk WHO recommends allowing oral fluids and food during labour rather than restricting them.",
+      "reference": "WHO recommendations: intrapartum care for a positive childbirth experience (2018)",
+      "verified": true,
+      "verification_note": "Checked against WHO intrapartum care recommendations (2018): mobility and an upright position recommended; routine shaving and enema not recommended; oral fluids and food allowed for women at low risk. Key correct."
+    },
+    {
+      "id": "NUR-OBG-014",
+      "topic": "Postpartum care",
+      "difficulty": "easy",
+      "question": "On the sixth day after a normal birth, a mother has a pinkish-brown, watery vaginal discharge with no offensive smell. How should the nurse interpret this?",
+      "options": {
+        "A": "Abnormal persistence of lochia rubra",
+        "B": "Normal lochia serosa",
+        "C": "Early lochia alba, which indicates infection",
+        "D": "Secondary postpartum haemorrhage needing urgent referral"
+      },
+      "answer": "B",
+      "explanation": "Lochia rubra is red for about the first 3 to 4 days, lochia serosa is pinkish-brown and watery from about day 4 to day 10, and lochia alba is yellowish-white from about day 10 and may continue for some weeks, so this is normal lochia serosa. Lochia alba is itself normal; infection is suggested by foul-smelling lochia with fever or a tender uterus, and secondary haemorrhage means heavy fresh bleeding after the first 24 hours.",
+      "reference": "Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 11 Postpartum Care, section Postpartum Physiological Adaptations",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Health Promotion 11.2 (lochia rubra days 1-3, serosa days 4-10, alba from about day 10); a pinkish-brown watery discharge on day 6 is lochia serosa. Key correct."
+    },
+    {
+      "id": "NUR-OBG-015",
+      "topic": "Postpartum care",
+      "difficulty": "medium",
+      "question": "Eight hours after a normal birth with a complete placenta, the nurse finds the uterus firm but 2 cm above the umbilicus and displaced to the right. The lochia is moderate, and the mother last passed urine before the delivery. What should the nurse do first?",
+      "options": {
+        "A": "Give another dose of ergometrine.",
+        "B": "Apply firm fundal pressure to push out clots.",
+        "C": "Prepare her for manual exploration of the uterus.",
+        "D": "Help her empty her bladder, by voiding or by catheterisation if she cannot, and then reassess the uterus."
+      },
+      "answer": "D",
+      "explanation": "A full bladder pushes the uterus up and usually to the right and can stop it contracting well, which increases bleeding, so emptying the bladder comes first, after which the fundus should return to the midline at or below the umbilicus. An extra uterotonic is not needed for a firm uterus, pushing hard on the fundus is painful and can cause uterine inversion, and the placenta was complete, so manual exploration is not indicated.",
+      "reference": "Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 11 Postpartum Care, section Postpartum Physiological Adaptations",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Health Promotion 11.2 (a fundus above the umbilicus or deviated from the midline: the priority is to have the client empty the bladder). Key correct."
+    },
+    {
+      "id": "NUR-OBG-016",
+      "topic": "Postpartum care: mood",
+      "difficulty": "easy",
+      "question": "On the fourth day after delivery, a mother is tearful and irritable, but she is feeding and caring for her baby, sleeps when the baby sleeps, and has no thoughts of harming herself or the baby. She has no fever. What is the most likely explanation?",
+      "options": {
+        "A": "Postpartum psychosis",
+        "B": "Postpartum (baby) blues",
+        "C": "Postpartum depression",
+        "D": "Puerperal sepsis"
+      },
+      "answer": "B",
+      "explanation": "Baby blues are common, begin in the first few days after birth, cause tearfulness, mood swings and irritability without loss of function, and settle within about 2 weeks with support and reassurance. Postpartum depression lasts longer than 2 weeks and interferes with daily life, postpartum psychosis causes confusion, hallucinations or delusions and is an emergency, and puerperal sepsis would cause fever and other signs of infection. The mother and family should seek help if the low mood lasts beyond 2 weeks, gets worse or includes thoughts of harm.",
+      "reference": "Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 11 Postpartum Care; WHO recommendations on maternal and newborn care for a positive postnatal experience (2022)",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Health Promotion 11.4 (baby blues are common, temporary and resolve within about 2 weeks) and the WHO 2022 postnatal recommendations. Key correct."
+    },
+    {
+      "id": "NUR-OBG-017",
+      "topic": "Postpartum haemorrhage",
+      "difficulty": "easy",
+      "question": "Ten minutes after delivery of a complete placenta, a para 4 woman is bleeding heavily. Her uterus feels soft and boggy and lies above the umbilicus. What is the most likely cause of the bleeding?",
+      "options": {
+        "A": "Uterine atony",
+        "B": "A cervical tear",
+        "C": "A coagulation disorder",
+        "D": "Uterine inversion"
+      },
+      "answer": "A",
+      "explanation": "A soft, boggy uterus with heavy bleeding after the placenta is out points to atony, the most common cause of postpartum haemorrhage ('tone' among the four Ts), and high parity is a risk factor. Bleeding from a cervical or vaginal tear continues even though the uterus is well contracted, a coagulation disorder causes oozing from puncture sites and wounds and usually has a cause such as abruption or HELLP syndrome, and in inversion the fundus cannot be felt in its normal place and a mass appears in the vagina.",
+      "reference": "WHO, Managing complications in pregnancy and childbirth: a guide for midwives and doctors, 2nd edition (2017), section on vaginal bleeding after childbirth; Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 11 Postpartum Care, section Postpartum Complications",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Health Promotion 11.4 (four Ts; uterine atony is the most common cause of PPH) and WHO MCPC (2017). Key correct."
+    },
+    {
+      "id": "NUR-OBG-018",
+      "topic": "Postpartum haemorrhage",
+      "difficulty": "hard",
+      "question": "Forty minutes after a vaginal birth, blood collected in a calibrated drape measures 350 mL. The woman's pulse is 112 per minute and her blood pressure 104/68 mmHg. According to the 2025 WHO/FIGO/ICM consolidated guidelines on postpartum haemorrhage, what is the correct interpretation?",
+      "options": {
+        "A": "Not PPH, because the loss is below 500 mL; continue routine observation.",
+        "B": "Not PPH unless the loss reaches 1,000 mL.",
+        "C": "PPH, because the loss is at least 300 mL with an abnormal vital sign, so the treatment bundle should start immediately.",
+        "D": "PPH only if the bleeding continues for more than 2 hours."
+      },
+      "answer": "C",
+      "explanation": "The 2025 guidelines advise measuring blood loss objectively (for example with a calibrated drape) and diagnosing PPH when the loss reaches 300 mL together with any abnormal vital sign, such as a pulse above 100 per minute, or when it reaches 500 mL; here 350 mL with a pulse of 112 per minute meets the criteria. Treatment starts at once with the MOTIVE bundle: uterine massage, oxytocic drugs, tranexamic acid, intravenous fluids, examination of the vagina and genital tract, and escalation of care if bleeding continues. Under the older 500 mL threshold treatment would have started later, and waiting for 1,000 mL or for 2 hours would delay life-saving treatment.",
+      "reference": "WHO, FIGO and ICM, Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage (2025)",
+      "verified": true,
+      "verification_note": "Checked against the WHO, FIGO and ICM releases for the 2025 consolidated guidelines (act when blood loss reaches 300 mL with any abnormal vital sign, as well as at 500 mL; calibrated drapes; MOTIVE = uterine massage, oxytocics, tranexamic acid, IV fluids, vaginal and genital tract examination, escalation). The exact list of vital-sign cut-offs and the 24-hour wording could not be confirmed from HTML sources, so the explanation now names only the pulse above 100 per minute; key unchanged."
+    },
+    {
+      "id": "NUR-OBG-019",
+      "topic": "Postpartum haemorrhage",
+      "difficulty": "medium",
+      "question": "Tranexamic acid is ordered for a woman with postpartum haemorrhage after a vaginal birth. Which statement about its use follows WHO recommendations?",
+      "options": {
+        "A": "Give 1 g intravenously over about 10 minutes as early as possible and within 3 hours of birth, with a second 1 g dose if bleeding continues after 30 minutes or restarts within 24 hours.",
+        "B": "Give it only after all uterotonics have failed and at least 6 hours have passed.",
+        "C": "Give 1 g intramuscularly at any time in the first week.",
+        "D": "Give it instead of oxytocin, because it makes uterotonics unnecessary."
+      },
+      "answer": "A",
+      "explanation": "WHO recommends tranexamic acid for all women with PPH in addition to standard care: 1 g given slowly intravenously over 10 minutes, as soon as possible and within 3 hours of birth, because the benefit falls with delay and was not shown after 3 hours; a second dose may be given if bleeding continues after 30 minutes or restarts within 24 hours of the first. It is not a last-resort drug, it is given intravenously rather than intramuscularly, and it does not replace uterotonics, because it reduces clot breakdown but does not contract the uterus.",
+      "reference": "WHO recommendation on tranexamic acid for the treatment of postpartum haemorrhage (2017); WHO, FIGO and ICM, Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage (2025)",
+      "verified": true,
+      "verification_note": "Checked against the WHO recommendation on tranexamic acid for PPH (2017): 1 g IV over 10 minutes as soon as possible and within 3 hours of birth, a second dose if bleeding continues after 30 minutes or restarts within 24 hours; TXA is part of the 2025 MOTIVE bundle. Key correct."
+    },
+    {
+      "id": "NUR-OBG-020",
+      "topic": "Pre-eclampsia: magnesium sulphate",
+      "difficulty": "medium",
+      "question": "A woman with severe pre-eclampsia is receiving magnesium sulphate by the Pritchard regimen. Before giving the next 4-hourly intramuscular dose, what must the nurse confirm?",
+      "options": {
+        "A": "Blood pressure below 140/90 mmHg and fetal heart rate above 160 per minute",
+        "B": "Pulse below 60 per minute and absent knee jerks",
+        "C": "Urine output of at least 10 mL per hour and respiratory rate of at least 8 per minute",
+        "D": "Respiratory rate of at least 16 per minute, patellar reflexes present, and urine output of at least 30 mL per hour over the previous 4 hours"
+      },
+      "answer": "D",
+      "explanation": "Each maintenance dose is given only if the respiratory rate is at least 16 per minute, the patellar reflexes are present and the urine output is at least 30 mL per hour over the past 4 hours; otherwise the dose is withheld or delayed and the doctor informed. Magnesium is excreted by the kidneys, so low urine output lets toxic levels build up. Blood pressure is controlled separately with antihypertensives and is not a condition for the next dose, absent knee jerks are a sign of toxicity, and a urine output of 10 mL per hour or a respiratory rate of 8 per minute would call for stopping the drug, not giving more.",
+      "reference": "WHO, Managing complications in pregnancy and childbirth: a guide for midwives and doctors, 2nd edition (2017); WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011)",
+      "verified": true,
+      "verification_note": "Checked against the WHO MCPC (2017) magnesium sulfate schedule: before each repeat dose, respiratory rate at least 16 a minute, patellar reflexes present and urine output at least 30 mL an hour over 4 hours; withhold or delay otherwise. Key correct."
+    },
+    {
+      "id": "NUR-OBG-021",
+      "topic": "Pre-eclampsia: magnesium sulphate",
+      "difficulty": "medium",
+      "question": "During magnesium sulphate therapy, a woman's respiratory rate falls to 10 per minute and her patellar reflexes are absent. Besides stopping the drug and supporting her breathing, which medicine should be given?",
+      "options": {
+        "A": "Calcium gluconate 1 g (10 mL of 10% solution) intravenously, slowly",
+        "B": "Naloxone 0.4 mg intravenously",
+        "C": "Diazepam 10 mg intravenously",
+        "D": "A further 2 g of magnesium sulphate intravenously"
+      },
+      "answer": "A",
+      "explanation": "Calcium gluconate 1 g (10 mL of a 10% solution) given slowly intravenously counteracts magnesium at the neuromuscular junction and is the antidote for magnesium toxicity, while breathing is supported with bag-and-mask ventilation if needed. Naloxone reverses opioids, not magnesium, diazepam would deepen the respiratory depression, and more magnesium sulphate would worsen the toxicity.",
+      "reference": "WHO, Managing complications in pregnancy and childbirth: a guide for midwives and doctors, 2nd edition (2017)",
+      "verified": true,
+      "verification_note": "Antidote checked against WHO MCPC (2017): calcium gluconate 1 g (10 mL of 10% solution) IV slowly, with ventilation support. Key correct."
+    },
+    {
+      "id": "NUR-OBG-022",
+      "topic": "Pre-eclampsia: magnesium sulphate",
+      "difficulty": "hard",
+      "question": "What is the loading dose in the Pritchard (intramuscular) regimen of magnesium sulphate for severe pre-eclampsia or eclampsia?",
+      "options": {
+        "A": "2 g intravenously, repeated every hour",
+        "B": "10 g intravenously as a single rapid injection",
+        "C": "5 g of 50% solution intramuscularly into one buttock only, with no intravenous dose",
+        "D": "4 g of 20% solution intravenously over about 5 minutes, followed promptly by 10 g of 50% solution intramuscularly (5 g deep into each buttock)"
+      },
+      "answer": "D",
+      "explanation": "The Pritchard loading dose is 4 g of a 20% solution given slowly intravenously over about 5 minutes, followed by 10 g of a 50% solution as deep intramuscular injections, 5 g into each buttock, with 1 mL of 2% lignocaine in the syringe to reduce pain. The maintenance dose is 5 g of 50% solution intramuscularly every 4 hours into alternate buttocks, continued for 24 hours after birth or after the last convulsion, whichever is later. A rapid 10 g intravenous dose or repeated hourly 2 g boluses could cause dangerous toxicity, and 5 g into one buttock is a maintenance dose, not a loading dose.",
+      "reference": "WHO, Managing complications in pregnancy and childbirth: a guide for midwives and doctors, 2nd edition (2017)",
+      "verified": true,
+      "verification_note": "Pritchard loading dose (4 g of 20% IV over about 5 minutes, then 10 g of 50% IM, 5 g in each buttock, with 1 mL of 2% lignocaine) and maintenance (5 g IM every 4 hours for 24 hours after birth or the last convulsion) checked against WHO MCPC (2017). Key correct."
+    },
+    {
+      "id": "NUR-OBG-023",
+      "topic": "Eclampsia: nursing care",
+      "difficulty": "easy",
+      "question": "A woman at 36 weeks with pre-eclampsia suddenly has a convulsion on the antenatal ward. What should the nurse do first?",
+      "options": {
+        "A": "Leave her briefly to fetch magnesium sulphate from the pharmacy.",
+        "B": "Call for help, turn her onto her left side, protect her from injury and keep her airway clear.",
+        "C": "Hold her arms and legs firmly to stop the jerking.",
+        "D": "Force a mouth gag between her teeth during the fit."
+      },
+      "answer": "B",
+      "explanation": "The nurse stays with the woman, calls for help, protects her from falls and injury, turns her onto her left side to reduce the risk of aspiration and compression of the major vessels by the uterus, clears the airway and gives oxygen; magnesium sulphate is given as soon as possible, brought by another member of staff. Leaving her alone is unsafe, restraining the limbs can cause injury, and forcing objects into the mouth during a fit can damage the teeth and airway.",
+      "reference": "WHO, Managing complications in pregnancy and childbirth: a guide for midwives and doctors, 2nd edition (2017)",
+      "verified": true,
+      "verification_note": "First actions for an eclamptic convulsion (call for help, stay, left lateral position, protect from injury without restraint, airway, oxygen, magnesium sulfate) checked against WHO MCPC (2017). Key correct."
+    },
+    {
+      "id": "NUR-OBG-024",
+      "topic": "Family planning: IUCD",
+      "difficulty": "easy",
+      "question": "A woman who has just had a Copper T 380A inserted under the national family planning programme asks how long it will protect her from pregnancy. What is the correct answer?",
+      "options": {
+        "A": "1 year",
+        "B": "3 years",
+        "C": "5 years",
+        "D": "10 years"
+      },
+      "answer": "D",
+      "explanation": "The Cu-T 380A is effective for 10 years, while the Cu-T 375 (Multiload), the other IUCD in the programme, is effective for 5 years. It can be removed at any time if she wants to conceive, with a prompt return of fertility, and she should come back if she has a missed period, abdominal pain, fever, an abnormal discharge, or cannot feel the threads.",
+      "reference": "WHO and Johns Hopkins CCP, Family Planning: A Global Handbook for Providers, chapter on the copper-bearing intrauterine device; MoHFW, IUCD Reference Manual for Medical Officers and Nursing Personnel (2013)",
+      "verified": true,
+      "verification_note": "Checked: in the national programme Cu-T 380A is used for 10 years and Cu-T 375 (Multiload) for 5 years; return to fertility is prompt. Added the MoHFW IUCD Reference Manual (2013; listed on the NHM family planning page) because the stem refers to the national programme."
+    },
+    {
+      "id": "NUR-OBG-025",
+      "topic": "Family planning: oral pills",
+      "difficulty": "medium",
+      "question": "A woman chooses Centchroman (Chhaya) as her contraceptive. How should she take it?",
+      "options": {
+        "A": "One tablet daily for 21 days, followed by a 7-day break",
+        "B": "One tablet twice a week for the first 3 months, then one tablet once a week",
+        "C": "One tablet within 72 hours after unprotected intercourse",
+        "D": "One tablet once a month on the first day of the period"
+      },
+      "answer": "B",
+      "explanation": "Centchroman (ormeloxifene) is a non-steroidal, non-hormonal weekly pill: the first tablet is taken on the first day of the period, then one tablet twice a week for 3 months and once a week after that, on fixed days. A daily 21-day pack with a 7-day break describes combined oral contraceptive pills, a single dose within 72 hours describes emergency contraception, and there is no monthly Centchroman regimen. It can be used by breastfeeding mothers, and a common side effect is a delayed period.",
+      "reference": "MoHFW Family Planning Division, Reference Manual for Oral Contraceptive Pills (2016), chapter on Centchroman",
+      "verified": true,
+      "verification_note": "Centchroman (Chhaya) regimen checked: first tablet on day 1 of the period, twice a week for 3 months, then once a week; non-hormonal, suitable during breastfeeding, delayed periods common. The MoHFW Reference Manual for Oral Contraceptive Pills is listed on the NHM family planning page. Key correct."
+    },
+    {
+      "id": "NUR-OBG-026",
+      "topic": "Family planning: LAM",
+      "difficulty": "medium",
+      "question": "The mother of a 4-month-old is using the lactational amenorrhoea method (LAM) for contraception. Which change means LAM is NO longer reliable and she should start another method?",
+      "options": {
+        "A": "Her baby is still breastfed day and night and gets no other food.",
+        "B": "Her menstrual periods have returned.",
+        "C": "Her baby is younger than 6 months.",
+        "D": "She has had no menstrual bleeding since the delivery."
+      },
+      "answer": "B",
+      "explanation": "LAM protects against pregnancy only while all three conditions hold: her periods have not returned, she is fully or nearly fully breastfeeding day and night, and the baby is younger than 6 months. The return of her periods means ovulation may have resumed, so she should start another method at once. The other options describe conditions that LAM requires, so they do not end its reliability.",
+      "reference": "WHO and Johns Hopkins CCP, Family Planning: A Global Handbook for Providers, chapter on the lactational amenorrhoea method",
+      "verified": true,
+      "verification_note": "LAM criteria (periods not returned, fully or nearly fully breastfeeding, baby under 6 months) checked against the WHO/CCP Family Planning Global Handbook. Key correct."
+    },
+    {
+      "id": "NUR-OBG-027",
+      "topic": "Family planning: oral pills",
+      "difficulty": "hard",
+      "question": "A woman using combined oral contraceptive pills containing 30 µg ethinyl estradiol forgot to take three active (hormonal) pills in a row during the third week of her pack. What should the nurse advise?",
+      "options": {
+        "A": "Take one hormonal pill now, keep taking one daily, use condoms or avoid sex for the next 7 days, and skip the non-hormonal pills, starting a new pack as soon as the hormonal pills are finished.",
+        "B": "Take all three missed pills together now and continue as usual; no backup method is needed.",
+        "C": "Stop the pack, wait for her period and restart after a 7-day break.",
+        "D": "No action is needed, because missing pills in the third week does not matter."
+      },
+      "answer": "A",
+      "explanation": "When three or more hormonal pills are missed, she should take a hormonal pill as soon as possible, continue one a day, and use condoms or avoid sex for 7 days; because the pills were missed in the third week, she should also skip the hormone-free (or iron) pills and start the next pack straight away, so that a long gap without hormones does not allow ovulation. Taking three pills at once adds side effects without removing the need for a backup method, and stopping the pack or ignoring the missed pills leaves her unprotected.",
+      "reference": "WHO and Johns Hopkins CCP, Family Planning: A Global Handbook for Providers, chapter on combined oral contraceptives",
+      "verified": true,
+      "verification_note": "Checked against the WHO/CCP Global Handbook missed-pill rules for 30-35 µg pills: 3 or more missed in week 3 - take a hormonal pill now, finish the hormonal pills, skip the hormone-free pills, start a new pack, back-up for 7 days. Key correct."
+    },
+    {
+      "id": "NUR-OBG-028",
+      "topic": "Family planning: emergency contraception",
+      "difficulty": "medium",
+      "question": "A woman had unprotected sex 4 days (96 hours) ago and asks for the most effective emergency contraception. Which option is best?",
+      "options": {
+        "A": "A copper-bearing IUD, which can be inserted up to 5 days after the unprotected sex",
+        "B": "Levonorgestrel 1.5 mg, because it works as well at 4 days as on the first day",
+        "C": "Swallowing a whole pack of combined pills at once",
+        "D": "Vaginal douching as soon as possible"
+      },
+      "answer": "A",
+      "explanation": "A copper IUD inserted within 5 days of unprotected sex is the most effective emergency contraceptive, preventing more than 99% of expected pregnancies, and it then continues as ongoing contraception. Levonorgestrel 1.5 mg can be taken up to 120 hours, but it works best when taken early and becomes less effective with delay; swallowing a whole pack of pills is not a recommended regimen and causes severe side effects; and douching does not prevent pregnancy.",
+      "reference": "WHO, Emergency contraception fact sheet; WHO and Johns Hopkins CCP, Family Planning: A Global Handbook for Providers, chapter on emergency contraceptive pills",
+      "verified": true,
+      "verification_note": "Checked against the WHO emergency contraception fact sheet and Global Handbook: a copper IUD inserted within 5 days is the most effective method (over 99%); levonorgestrel works up to 120 hours but less well with delay. Key correct."
+    },
+    {
+      "id": "NUR-OBG-029",
+      "topic": "High-risk pregnancy: antepartum haemorrhage",
+      "difficulty": "medium",
+      "question": "At 32 weeks, a woman has a sudden episode of painless, bright-red vaginal bleeding. Her uterus is soft and non-tender, and the fetal heart rate is 140 per minute. What is the most appropriate nursing action?",
+      "options": {
+        "A": "Perform a digital vaginal examination to assess the cervix.",
+        "B": "Give an enema to prepare her for delivery.",
+        "C": "Encourage her to walk to help the head engage.",
+        "D": "Avoid any digital vaginal examination, monitor her bleeding and vital signs, start an intravenous line and arrange an ultrasound to locate the placenta."
+      },
+      "answer": "D",
+      "explanation": "Painless, bright-red bleeding with a soft, non-tender uterus in late pregnancy suggests placenta praevia, in which a digital vaginal examination can provoke torrential bleeding, so it is avoided until ultrasound has located the placenta (and is done, if at all, only in an operating theatre ready for caesarean section). Monitoring, intravenous access, blood grouping and cross-matching, and ultrasound are the right first steps, and if she stays stable at 32 weeks she may be managed expectantly with antenatal corticosteroids. An enema or walking has no place in the care of antepartum haemorrhage.",
+      "reference": "WHO, Managing complications in pregnancy and childbirth: a guide for midwives and doctors, 2nd edition (2017); Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 19 High-Risk Perinatal Client Care",
+      "verified": true,
+      "verification_note": "Checked against WHO MCPC (2017) and Open RN Nursing Health Promotion 19.3 (avoid digital cervical examination when placenta praevia is possible); expectant management with antenatal corticosteroids at 32 weeks is appropriate. Key correct."
+    },
+    {
+      "id": "NUR-OBG-030",
+      "topic": "High-risk pregnancy: obstetric emergencies",
+      "difficulty": "medium",
+      "question": "After spontaneous rupture of the membranes in a woman at term whose cervix is 6 cm dilated, the nurse sees a loop of umbilical cord at the vulva. What should she do immediately while calling for help?",
+      "options": {
+        "A": "Push the cord back into the uterus and ask the woman to walk about.",
+        "B": "Pull gently on the cord to speed up the delivery.",
+        "C": "Relieve pressure on the cord by raising the presenting part (knee-chest or exaggerated Sims position, or a gloved hand pushing the presenting part up), handle the cord as little as possible, keep it warm and moist, and prepare for urgent delivery.",
+        "D": "Ask the woman to push with each contraction so the baby is born quickly."
+      },
+      "answer": "C",
+      "explanation": "In cord prolapse the presenting part compresses the cord and cuts off the baby's oxygen, so the nurse relieves the compression by raising the presenting part and positioning the woman, avoids handling the cord (which makes its vessels go into spasm), and arranges urgent delivery, usually by caesarean section unless vaginal birth is imminent. Pushing the cord back into the uterus is not recommended, pulling on it is harmful, and pushing at 6 cm dilatation cannot deliver the baby and increases cord compression.",
+      "reference": "RCOG Green-top Guideline No. 50, Umbilical Cord Prolapse; WHO, Managing complications in pregnancy and childbirth: a guide for midwives and doctors, 2nd edition (2017)",
+      "verified": true,
+      "verification_note": "Checked against RCOG Green-top Guideline No. 50 (elevate the presenting part, knee-chest or exaggerated left lateral position, minimal handling of the cord, manual replacement not recommended) and WHO MCPC (2017). Key correct."
+    },
+    {
+      "id": "NUR-OBG-031",
+      "topic": "High-risk pregnancy: heart disease",
+      "difficulty": "hard",
+      "question": "A woman with rheumatic mitral stenosis is pregnant. During which periods is she at the greatest risk of heart failure?",
+      "options": {
+        "A": "Only in the first trimester, at 8 to 12 weeks",
+        "B": "At about 28 to 32 weeks, during labour, and in the period immediately after delivery",
+        "C": "Only during the second stage of labour",
+        "D": "From the sixth week after delivery onwards"
+      },
+      "answer": "B",
+      "explanation": "Blood volume and cardiac output approach their peak at about 28 to 32 weeks; in labour each contraction pushes extra blood into the circulation; and immediately after delivery, blood returning from the contracted uterus and the relief of pressure on the inferior vena cava suddenly increase the load on the heart, so these are the times of greatest risk of pulmonary oedema. The risk is not limited to early pregnancy or to the second stage, and by about 6 weeks after birth the circulation has largely returned to its non-pregnant state. Nursing care includes watching for breathlessness, a rising pulse and basal crepitations, nursing her propped up, and avoiding fluid overload.",
+      "reference": "DC Dutta's Textbook of Obstetrics, chapter on medical and surgical illnesses complicating pregnancy (heart disease in pregnancy); Williams Obstetrics, chapter on cardiovascular disorders",
+      "verified": true,
+      "verification_note": "Critical periods (about 28-32 weeks, labour and immediately after delivery) checked against Dutta and Williams Obstetrics. Changed 'reach their peak' to 'approach their peak' because some texts place the peak of blood volume slightly later (32-34 weeks); key unchanged."
+    },
+    {
+      "id": "NUR-OBG-032",
+      "topic": "High-risk pregnancy: ectopic pregnancy",
+      "difficulty": "easy",
+      "question": "A woman with 7 weeks of amenorrhoea has lower abdominal pain and vaginal spotting. Ultrasound shows an empty uterus and a mass beside the right ovary. If this is a tubal pregnancy, in which part of the tube is it most likely to be implanted?",
+      "options": {
+        "A": "Isthmus",
+        "B": "Interstitial (cornual) part",
+        "C": "Ampulla",
+        "D": "Fimbrial end"
+      },
+      "answer": "C",
+      "explanation": "The ampulla, the widest part of the fallopian tube, is the site of most tubal pregnancies (around 70%), followed by the isthmus and the fimbrial end, with the interstitial part the least common. Interstitial pregnancies are rare but can rupture later with heavy bleeding. Any woman with a suspected ectopic pregnancy who develops shoulder-tip pain, fainting or signs of shock needs emergency care for possible rupture.",
+      "reference": "Williams Obstetrics, chapter on ectopic pregnancy",
+      "verified": true,
+      "verification_note": "Site distribution of tubal pregnancy (ampulla about 70%, then isthmus and fimbria, interstitial least common) checked against Williams Obstetrics. Key correct."
+    },
+    {
+      "id": "NUR-OBG-033",
+      "topic": "Newborn resuscitation",
+      "difficulty": "medium",
+      "question": "A term baby is born through clear amniotic fluid. After drying, warming, positioning the head, clearing the airway as needed and gentle stimulation, the baby still makes no breathing effort. What should the nurse do next?",
+      "options": {
+        "A": "Start bag-and-mask ventilation with room air at about 40 to 60 breaths per minute, within the first minute after birth.",
+        "B": "Hold the baby upside down and slap the soles of the feet.",
+        "C": "Wait for the 1-minute Apgar score before deciding whether to ventilate.",
+        "D": "Start chest compressions immediately at 3 compressions to 1 breath."
+      },
+      "answer": "A",
+      "explanation": "If a baby is not breathing, or is only gasping, after the initial steps, bag-and-mask ventilation should begin within the first minute of birth (the 'golden minute'), with room air for a term baby, checking that the chest rises; India's NSSK programme teaches a rate of 40 to 60 breaths per minute, and the 2025 AHA/AAP guideline considers 30 to 60 reasonable, so 40 to 60 is correct under both. Holding babies upside down or slapping them is harmful, the Apgar score is not used to decide whether to start, and chest compressions begin only if the heart rate stays below 60 per minute despite 30 seconds of effective ventilation.",
+      "reference": "MoHFW, Navjaat Shishu Suraksha Karyakram (NSSK) training package (revised 2020); WHO, Guidelines on basic newborn resuscitation (2012); Part 5: Neonatal Resuscitation, 2025 American Heart Association and American Academy of Pediatrics Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care",
+      "verified": true,
+      "verification_note": "Checked: PPV within the first minute with room air for a term baby (WHO 2012); the 2025 AHA/AAP Part 5 guideline calls 30-60 inflations a minute reasonable (AHA/AAP release, widened from 40-60); Open RN 20.9 and NSSK use 40-60. Removed the unconfirmed claim that WHO specifies 40 to 60, changed the NSSK reference to the revised 2020 NSSK training package listed on the NHM website, and added the AHA/AAP guideline. Key unchanged."
+    },
+    {
+      "id": "NUR-OBG-034",
+      "topic": "Newborn resuscitation",
+      "difficulty": "hard",
+      "question": "A newborn has received 30 seconds of positive-pressure ventilation that moves the chest well, but the heart rate is 50 beats per minute. What is the next step?",
+      "options": {
+        "A": "Continue ventilation alone and recheck the heart rate in 5 minutes.",
+        "B": "Start chest compressions at 30 compressions to 2 breaths, as for adults.",
+        "C": "Stop ventilating and give adrenaline intramuscularly.",
+        "D": "Start chest compressions on the lower third of the sternum, coordinated with ventilation at 3 compressions to 1 breath (90 compressions and 30 breaths per minute), and increase the oxygen to 100%."
+      },
+      "answer": "D",
+      "explanation": "When the heart rate stays below 60 per minute despite 30 seconds of effective ventilation, chest compressions are started on the lower third of the sternum, preferably with the two-thumb technique, to a depth of about one-third of the chest, coordinated with ventilation at 3:1 and with oxygen raised to 100%. Waiting 5 minutes is far too long, the 30:2 ratio belongs to older children and adults, and ventilation must never stop because it is the most important step; adrenaline is given intravenously (by umbilical venous catheter) if the heart rate stays below 60, not intramuscularly.",
+      "reference": "Part 5: Neonatal Resuscitation, 2025 American Heart Association and American Academy of Pediatrics Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care (Circulation and Pediatrics, 2025); Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 20 High-Risk Newborn Care, section Neonatal Resuscitation",
+      "verified": true,
+      "verification_note": "Checked against Open RN Nursing Health Promotion 20.9 (compressions if the heart rate is below 60 after 30 seconds of PPV; two-thumb technique; 3:1, 90 compressions and 30 breaths a minute; epinephrine IV) and AHA/AAP neonatal guidance (lower third of the sternum, one-third depth, 100% oxygen). Corrected the guideline title to 'Part 5: Neonatal Resuscitation' (published in Circulation and Pediatrics) and removed 'rechecked after 60 seconds', on which the two cited sources differ. Key unchanged."
+    },
+    {
+      "id": "NUR-OBG-035",
+      "topic": "Gynaecology: cancer screening",
+      "difficulty": "medium",
+      "question": "Under India's population-based screening for common non-communicable diseases, how is cervical cancer screening offered to women?",
+      "options": {
+        "A": "Visual inspection with acetic acid (VIA) for women aged 30 to 65 years, once every 5 years",
+        "B": "An annual Pap smear for all women from 18 years of age",
+        "C": "Colposcopy every year for all married women",
+        "D": "Serum CA-125 every 3 years after 40 years of age"
+      },
+      "answer": "A",
+      "explanation": "The MoHFW operational framework screens women aged 30 to 65 years with VIA once every 5 years, done by trained health workers at the primary level; a woman with a positive test (a dense acetowhite area near the squamocolumnar junction) is referred for colposcopy and treatment. Yearly Pap smears from 18 years and yearly colposcopy for all women are not the national strategy, and CA-125 is a marker used for ovarian tumours, not a cervical screening test.",
+      "reference": "MoHFW, Operational Framework: Management of Common Cancers (2016)",
+      "verified": true,
+      "verification_note": "Checked against the MoHFW Operational Framework: Management of Common Cancers (2016): VIA for women aged 30-65 years once every 5 years at the primary level, positives referred. Key correct."
+    },
+    {
+      "id": "NUR-OBG-036",
+      "topic": "Gynaecology: vaginal infections",
+      "difficulty": "medium",
+      "question": "A woman has a frothy, greenish-yellow, foul-smelling vaginal discharge with itching, and the cervix shows small red spots ('strawberry cervix'). Which advice should the nurse give?",
+      "options": {
+        "A": "This is a normal discharge, and no treatment is needed.",
+        "B": "Douche with an antiseptic solution twice daily.",
+        "C": "Take the prescribed metronidazole, make sure her sexual partner is treated at the same time, and avoid sex until both have finished treatment.",
+        "D": "Apply an antifungal cream; her partner never needs treatment."
+      },
+      "answer": "C",
+      "explanation": "These are typical features of trichomoniasis, a sexually transmitted infection, so the woman and her partner need treatment (usually with metronidazole) at the same time, and sex should be avoided until both have completed it, to prevent reinfection. It is not a normal discharge, douching disturbs the normal vaginal flora and does not cure the infection, and antifungal creams treat candidiasis, which typically causes a thick, curd-like white discharge.",
+      "reference": "CDC, Sexually Transmitted Infections Treatment Guidelines (2021), Trichomoniasis; Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 8 Reproductive Concepts, section Sexually Transmitted Infections",
+      "verified": true,
+      "verification_note": "Checked against the CDC STI Treatment Guidelines 2021 (trichomoniasis: metronidazole, treat sex partners, abstain until both have completed treatment) and Open RN 8.8. Key correct."
+    },
+    {
+      "id": "NUR-OBG-037",
+      "topic": "Gynaecology: fibroids",
+      "difficulty": "medium",
+      "question": "A 38-year-old woman has heavy, prolonged menstrual bleeding and is anaemic. Ultrasound shows a single small fibroid. Which type of fibroid is most likely to cause such heavy bleeding even when it is small?",
+      "options": {
+        "A": "Subserous fibroid",
+        "B": "Pedunculated subserous fibroid",
+        "C": "Submucous fibroid",
+        "D": "Broad ligament fibroid"
+      },
+      "answer": "C",
+      "explanation": "Submucous fibroids lie just beneath the endometrium and bulge into the uterine cavity, enlarging and distorting the bleeding surface, so even small ones commonly cause heavy menstrual bleeding (and sometimes infertility or miscarriage). Subserous and pedunculated subserous fibroids grow outwards from the uterus and cause pressure symptoms or, if pedunculated, pain from twisting rather than heavy periods, and broad ligament fibroids lie outside the uterine cavity and may press on the ureter or bladder. Intramural fibroids are the most common type overall.",
+      "reference": "Open RN, Nursing Health Promotion (WisTech Open, 2025), Chapter 18 Reproductive System Alterations, section Fibroids; DC Dutta's Textbook of Gynecology, chapter on fibroids (myomas) of the uterus",
+      "verified": true,
+      "verification_note": "Key checked against standard gynaecology teaching (submucous fibroids cause heavy menstrual bleeding even when small; intramural fibroids are the most common type). The cited Open RN section exists but does not describe the fibroid types, so Dutta's Textbook of Gynecology was added."
+    },
+    {
+      "id": "NUR-OBG-038",
+      "topic": "National schemes: JSSK",
+      "difficulty": "medium",
+      "question": "Under Janani Shishu Suraksha Karyakram (JSSK), which entitlements does a pregnant woman delivering in a government health facility receive?",
+      "options": {
+        "A": "A cash payment for delivering in a private hospital of her choice",
+        "B": "Free delivery only if she holds a below-poverty-line card, with transport paid by her family",
+        "C": "Free antenatal check-ups on the 9th of every month only",
+        "D": "Cashless delivery including caesarean section, with free drugs, diagnostics, blood and diet during her stay, and free transport from home to the facility, between facilities and back home"
+      },
+      "answer": "D",
+      "explanation": "JSSK, launched in 2011, entitles every pregnant woman delivering in a public health institution to completely free, cashless delivery including caesarean section, with free drugs, consumables, diagnostics and blood, free diet (up to 3 days after a normal delivery and 7 days after a caesarean section), and free transport both ways and between facilities; sick infants up to 1 year of age also receive free treatment. There is no poverty-line condition. Cash assistance for institutional delivery is the separate Janani Suraksha Yojana, and free fixed-day check-ups on the 9th of every month belong to PMSMA.",
+      "reference": "MoHFW, Guidelines for Janani-Shishu Suraksha Karyakram (JSSK) (2011)",
+      "verified": true,
+      "verification_note": "Entitlements checked against the MoHFW Guidelines for JSSK (2011; listed on the NHM maternal health page) and the 2013 extension to sick infants up to 1 year; the JSY and PMSMA distinctions are correct. Key correct."
+    },
+    {
+      "id": "NUR-OBG-039",
+      "topic": "National schemes: PMSMA",
+      "difficulty": "easy",
+      "question": "Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA) provides free, fixed-day antenatal check-ups by obstetricians or medical officers to pregnant women in the second and third trimesters. On which day of every month is it held?",
+      "options": {
+        "A": "The 1st",
+        "B": "The 9th",
+        "C": "The 15th",
+        "D": "The last Saturday"
+      },
+      "answer": "B",
+      "explanation": "PMSMA, launched in 2016, offers assured, comprehensive antenatal care free of cost on the 9th of every month at government health facilities, with private-sector doctors volunteering, so that high-risk pregnancies are identified and followed up. The 1st, the 15th and the last Saturday are not PMSMA days.",
+      "reference": "MoHFW, Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA): Operational Framework (2016)",
+      "verified": true,
+      "verification_note": "Checked: PMSMA (launched 2016) gives free antenatal check-ups on the 9th of every month to women in the second and third trimesters, with volunteer private doctors. Corrected the reference to the PMSMA Operational Framework, the document title listed on the NHM maternal health page. Key correct."
+    },
+    {
+      "id": "NUR-OBG-040",
+      "topic": "National schemes: LaQshya",
+      "difficulty": "medium",
+      "question": "Which statement correctly describes LaQshya?",
+      "options": {
+        "A": "A cash-transfer scheme that pays mothers who deliver in a health facility",
+        "B": "A quality-improvement initiative for labour rooms and maternity operation theatres in public health facilities, aimed at reducing preventable maternal and newborn deaths, stillbirths and complications around birth and at ensuring respectful maternity care",
+        "C": "A fixed-day antenatal check-up campaign held on the 9th of each month",
+        "D": "A scheme providing free drugs, diet and transport to all pregnant women and sick infants"
+      },
+      "answer": "B",
+      "explanation": "LaQshya, the Labour Room Quality Improvement Initiative launched by MoHFW in December 2017, improves the quality of care in labour rooms and maternity operation theatres of public facilities, with certification against the National Quality Assurance Standards, to reduce preventable maternal and newborn deaths, stillbirths and illness around delivery and to ensure respectful maternity care. The cash transfer describes Janani Suraksha Yojana, the 9th-of-the-month check-up describes PMSMA, and free drugs, diet and transport describe JSSK.",
+      "reference": "MoHFW, LaQshya: Labour Room Quality Improvement Initiative guidelines (2017)",
+      "verified": true,
+      "verification_note": "Checked: LaQshya, launched by MoHFW in December 2017, improves quality of care in labour rooms and maternity OTs with NQAS certification and respectful maternity care. Reference title confirmed on the NHM maternal health page ('LaQshya - Labour Room Quality Improvement Initiative'); distractors correctly matched to JSY, PMSMA and JSSK. Key correct."
+    }
+  ]
+}

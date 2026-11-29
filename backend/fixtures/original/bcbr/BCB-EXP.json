@@ -1,0 +1,350 @@
+{
+  "bank": "bcbr",
+  "subject": {
+    "code": "BCB-EXP",
+    "name": "Experimental Studies and Clinical Trials (BCBR)"
+  },
+  "questions": [
+    {
+      "id": "BCB-EXP-001",
+      "topic": "Randomisation",
+      "difficulty": "easy",
+      "question": "What is the main purpose of random allocation in a clinical trial?",
+      "options": {
+        "A": "To ensure that the participants are representative of the whole population",
+        "B": "To make the groups comparable in both known and unknown prognostic factors, so that differences in outcome can be attributed to the intervention",
+        "C": "To keep participants unaware of which treatment they receive",
+        "D": "To increase the number of people who agree to take part"
+      },
+      "answer": "B",
+      "explanation": "Random allocation gives every participant the same chance of receiving each intervention, so prognostic factors, measured or not, are distributed between the groups by chance alone and the investigator's choices cannot influence who gets what. Representativeness depends on how participants are sampled, not on how they are allocated; keeping participants unaware of their treatment is blinding; and randomisation does not improve recruitment.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'Assessing Preventive and Therapeutic Measures: Randomized Trials'",
+      "verified": true,
+      "verification_note": "Key and explanation checked (CONSORT 2010 E&E: randomisation balances known and unknown prognostic variables). Gordis 5th-edition chapter 'Assessing Preventive and Therapeutic Measures: Randomized Trials' confirmed."
+    },
+    {
+      "id": "BCB-EXP-002",
+      "topic": "Allocation concealment",
+      "difficulty": "medium",
+      "question": "In a surgical trial, the random allocation list is pinned on the wall of the ward, and the surgeon who decides whether each patient is eligible can see which treatment the next patient will receive. What is the main problem?",
+      "options": {
+        "A": "Lack of blinding of outcome assessors, causing detection bias",
+        "B": "Lack of an intention-to-treat analysis",
+        "C": "Lack of allocation concealment, allowing selection bias in which patients enter each group",
+        "D": "Contamination between the treatment groups"
+      },
+      "answer": "C",
+      "explanation": "If the person enrolling patients knows the next assignment, they can, consciously or not, enrol or defer patients according to their prognosis, so the groups differ systematically despite a random sequence; concealing the allocation until the patient is irreversibly enrolled prevents this selection bias. Detection bias concerns those assessing outcomes, intention-to-treat concerns the analysis, and contamination means the control group receiving the intervention; none of these is described.",
+      "reference": "Schulz KF, Grimes DA. Allocation concealment in randomised trials: defending against deciphering. Lancet 2002;359:614-8",
+      "verified": true,
+      "verification_note": "Key and explanation checked against Schulz & Grimes, Lancet 2002;359:614-8 (PubMed abstract: concealment keeps upcoming assignments unknown; without it random sequences can be subverted)."
+    },
+    {
+      "id": "BCB-EXP-003",
+      "topic": "Methods of allocation concealment",
+      "difficulty": "medium",
+      "question": "Which method of assigning participants to the groups of a trial provides adequate allocation concealment?",
+      "options": {
+        "A": "Allocating by alternate days of the week",
+        "B": "Allocating by odd or even hospital registration numbers",
+        "C": "Using a random number table kept open on the recruiter's desk",
+        "D": "Telephoning or logging in to a central randomisation service after the participant has been enrolled"
+      },
+      "answer": "D",
+      "explanation": "Central (telephone or web-based) randomisation reveals each assignment only after the participant's details have been recorded, so the recruiter can neither foresee nor change it; sequentially numbered, opaque, sealed envelopes are a weaker alternative. Alternate days and odd or even registration numbers are not random and are fully predictable, and an open random number table is random but not concealed.",
+      "reference": "Schulz KF, Grimes DA. Allocation concealment in randomised trials: defending against deciphering. Lancet 2002;359:614-8",
+      "verified": true,
+      "verification_note": "Key and explanation checked: CONSORT 2010 E&E item 9 (full text) calls centralised or third-party assignment especially desirable; alternation and odd/even numbers are predictable, and an open table is not concealed."
+    },
+    {
+      "id": "BCB-EXP-004",
+      "topic": "Blinding",
+      "difficulty": "easy",
+      "question": "In a trial whose primary outcome is a patient-reported pain score, why is it important to blind the participants and the outcome assessors to the treatment received?",
+      "options": {
+        "A": "To prevent knowledge of the treatment from influencing how the outcome is reported or assessed (performance and detection bias)",
+        "B": "To prevent selection bias at enrolment",
+        "C": "To prevent participants from dropping out",
+        "D": "To make the groups comparable at baseline"
+      },
+      "answer": "A",
+      "explanation": "Subjective outcomes such as pain are easily influenced by expectations: participants who know their allocation may behave differently, seek other treatment or report their pain differently (for a self-reported outcome the participant is the outcome assessor), and assessors who know it may record or rate the outcome differently; blinding protects against these performance and detection biases. Selection bias at enrolment is prevented by allocation concealment, and baseline comparability comes from randomisation. Blinding may also help keep participants in the trial, but it cannot prevent drop-out, and that is not why it matters for a subjective outcome.",
+      "reference": "Schulz KF, Grimes DA. Blinding in randomised trials: hiding who got what. Lancet 2002;359:696-700",
+      "verified": true,
+      "verification_note": "Key correct. Explanation adjusted: Schulz & Grimes (Lancet 2002;359:696-700 abstract) note blinding can also improve retention, so the drop-out distractor is now explained as a secondary benefit; clarified that for a self-reported outcome the participant is the assessor."
+    },
+    {
+      "id": "BCB-EXP-005",
+      "topic": "Allocation concealment and blinding",
+      "difficulty": "medium",
+      "question": "Which statement correctly distinguishes allocation concealment from blinding?",
+      "options": {
+        "A": "They are two names for the same procedure.",
+        "B": "Allocation concealment hides the upcoming assignment until a participant is enrolled and is possible in every trial, whereas blinding hides the assigned treatment afterwards and is not always possible.",
+        "C": "Blinding prevents selection bias, whereas allocation concealment prevents detection bias.",
+        "D": "Allocation concealment is needed only in drug trials, whereas blinding is needed only in surgical trials."
+      },
+      "answer": "B",
+      "explanation": "Concealment protects the randomisation sequence before and at assignment and so prevents selection bias; it can always be achieved, for example by central randomisation. Blinding keeps participants, carers or outcome assessors unaware of the treatment after assignment and prevents performance and detection bias, but it may be impossible, for example when surgery is compared with physiotherapy. Option C reverses their roles, and both safeguards matter in every kind of trial.",
+      "reference": "Schulz KF, Grimes DA. Allocation concealment in randomised trials: defending against deciphering. Lancet 2002;359:614-8; Moher D, Hopewell S, Schulz KF, et al. CONSORT 2010 Explanation and Elaboration: updated guidelines for reporting parallel group randomised trials. BMJ 2010;340:c869 (item 9, allocation concealment mechanism)",
+      "verified": true,
+      "verification_note": "Key correct: CONSORT 2010 E&E item 9 states that concealment 'can always be successfully implemented' whereas blinding 'cannot always be implemented' (checked in the full text); that source was added to the reference."
+    },
+    {
+      "id": "BCB-EXP-006",
+      "topic": "Intention-to-treat analysis",
+      "difficulty": "medium",
+      "question": "In a randomised trial, 20 of the 200 patients allocated to a new drug stop taking it within a month and switch to standard care. In an intention-to-treat analysis, how are these 20 patients analysed?",
+      "options": {
+        "A": "In the new-drug group, the group to which they were randomised",
+        "B": "In the standard-care group, because that is the treatment they actually received",
+        "C": "They are excluded from the analysis",
+        "D": "As a separate third group"
+      },
+      "answer": "A",
+      "explanation": "Intention-to-treat analyses every participant in the group to which they were randomised, whatever treatment they actually received, which preserves the comparability created by randomisation and estimates the effect of a policy of offering the drug. Moving them to the standard-care group (an 'as-treated' analysis) or excluding them (a per-protocol analysis) breaks randomisation, because people who stop a drug often differ in prognosis from those who continue, and a separate third group has no randomised comparison.",
+      "reference": "Moher D, Hopewell S, Schulz KF, et al. CONSORT 2010 Explanation and Elaboration: updated guidelines for reporting parallel group randomised trials. BMJ 2010;340:c869 (item 16, numbers analysed)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: CONSORT 2010 E&E item 16 and box 6 (analysis in the originally allocated groups), checked in the full text."
+    },
+    {
+      "id": "BCB-EXP-007",
+      "topic": "Non-inferiority trials",
+      "difficulty": "hard",
+      "question": "In a non-inferiority trial comparing a new oral regimen with a standard injectable regimen, many participants in both groups do not adhere to their assigned treatment. Why is relying only on an intention-to-treat analysis a concern here, and what is recommended?",
+      "options": {
+        "A": "Intention-to-treat analysis tends to exaggerate differences between groups, so only the per-protocol analysis should be reported.",
+        "B": "Intention-to-treat analysis is not permitted in non-inferiority trials.",
+        "C": "Non-adherence makes the groups look more alike, so an intention-to-treat analysis can favour a false conclusion of non-inferiority; both intention-to-treat and per-protocol results should be reported and should lead to the same conclusion.",
+        "D": "A per-protocol analysis preserves randomisation better than an intention-to-treat analysis."
+      },
+      "answer": "C",
+      "explanation": "In a superiority trial, dilution of the difference by non-adherence makes intention-to-treat conservative, but in a non-inferiority trial the same dilution pushes the result towards the conclusion the investigators hope for; the CONSORT extension for non-inferiority trials therefore asks for both analyses, and the conclusion is more credible when they agree. Intention-to-treat tends to shrink, not exaggerate, differences and is still required, and a per-protocol analysis excludes participants after randomisation, so it preserves randomisation less well, not better.",
+      "reference": "Piaggio G, Elbourne DR, Pocock SJ, Evans SJW, Altman DG, for the CONSORT Group. Reporting of noninferiority and equivalence randomized trials: extension of the CONSORT 2010 statement. JAMA 2012;308:2594-604",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the CONSORT non-inferiority extension (Piaggio et al., JAMA 2012;308:2594-604, citation confirmed): ITT can favour non-inferiority; report ITT and per-protocol results, with more confidence when they agree."
+    },
+    {
+      "id": "BCB-EXP-008",
+      "topic": "Intention-to-treat and per-protocol analysis",
+      "difficulty": "hard",
+      "question": "In a placebo-controlled trial, 200 patients are randomised to each group, and 40 of the 200 placebo patients have the event. In the drug group, 160 patients take the drug as planned and 16 of them have the event; the other 40 stop the drug early and 12 of them have the event. What is the relative risk of the event for drug versus placebo by intention-to-treat analysis?",
+      "options": {
+        "A": "0.50",
+        "B": "0.70",
+        "C": "0.40",
+        "D": "1.43"
+      },
+      "answer": "B",
+      "explanation": "Intention-to-treat counts every randomised patient in the assigned group: drug risk = (16 + 12) ÷ 200 = 14%, placebo risk = 40 ÷ 200 = 20%, relative risk = 0.14 ÷ 0.20 = 0.70. 0.50 is the per-protocol estimate (16 ÷ 160 = 10% versus 20%), which looks better because the patients who stopped early, whose risk was higher (12 ÷ 40 = 30%), are left out. 0.40 counts only the adherent patients' events but keeps all 200 in the denominator, and 1.43 is the inverse ratio (placebo versus drug).",
+      "reference": "Moher D, Hopewell S, Schulz KF, et al. CONSORT 2010 Explanation and Elaboration: updated guidelines for reporting parallel group randomised trials. BMJ 2010;340:c869 (item 16, numbers analysed)",
+      "verified": true,
+      "verification_note": "Recomputed: ITT 28/200 = 14% vs 40/200 = 20%, RR 0.70; per-protocol 16/160 = 10%, RR 0.50; 16/200 = 8%, RR 0.40; inverse 1.43."
+    },
+    {
+      "id": "BCB-EXP-009",
+      "topic": "Phases of clinical trials",
+      "difficulty": "easy",
+      "question": "A new molecule is given for the first time to a small group of healthy volunteers to study its safety, tolerability and pharmacokinetics at increasing doses. Which phase of clinical trial is this?",
+      "options": {
+        "A": "Phase I",
+        "B": "Phase II",
+        "C": "Phase III",
+        "D": "Phase IV"
+      },
+      "answer": "A",
+      "explanation": "Phase I (human pharmacology) trials are the first studies in humans, usually in small numbers of healthy volunteers (or in patients, for toxic drugs such as anticancer agents), and they assess safety, tolerability, pharmacokinetics and dose. Phase II trials explore efficacy and dosing in patients, phase III trials confirm efficacy and safety in large numbers of patients, and phase IV studies follow the drug after marketing approval.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 8 'Randomized Trials: Some Further Issues' (phases of testing new drugs); US Food and Drug Administration. The Drug Development Process, Step 3: Clinical Research (fda.gov)",
+      "verified": true,
+      "verification_note": "Key correct. Gordis chapter confirmed: 'Randomized Trials: Some Further Issues' is chapter 8 of the 5th edition (Elsevier contents) and covers the phases of drug testing; added FDA 'Step 3: Clinical Research' (checked: Phase 1, 20-100 healthy volunteers or patients, safety and dosage)."
+    },
+    {
+      "id": "BCB-EXP-010",
+      "topic": "Phases of clinical trials",
+      "difficulty": "medium",
+      "question": "Before seeking marketing approval, a sponsor runs a multicentre randomised trial in 3,000 patients comparing a new antihypertensive with the current standard drug, to confirm its efficacy and safety. Which phase of clinical trial is this?",
+      "options": {
+        "A": "Phase I",
+        "B": "Phase II",
+        "C": "Phase III",
+        "D": "Phase IV"
+      },
+      "answer": "C",
+      "explanation": "Phase III (therapeutic confirmatory) trials test the drug in large numbers of patients, usually against standard treatment or placebo, to confirm efficacy and collect the safety data needed for regulatory approval. Phase I trials are first-in-human safety and pharmacology studies, phase II trials explore efficacy and dose in smaller groups of patients, and phase IV studies take place after the drug has been marketed.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 8 'Randomized Trials: Some Further Issues' (phases of testing new drugs); US Food and Drug Administration. The Drug Development Process, Step 3: Clinical Research (fda.gov)",
+      "verified": true,
+      "verification_note": "Key correct. Gordis 5th-edition chapter 8 'Randomized Trials: Some Further Issues' confirmed; added the FDA 'Step 3: Clinical Research' page (checked: Phase 3, 300 to 3,000 patients, efficacy and adverse reactions)."
+    },
+    {
+      "id": "BCB-EXP-011",
+      "topic": "CTRI registration",
+      "difficulty": "easy",
+      "question": "Under the rules of the Clinical Trials Registry-India (CTRI), when must a clinical trial conducted in India be registered?",
+      "options": {
+        "A": "After the trial is completed, before the results are submitted for publication",
+        "B": "Within one year after the first participant is enrolled",
+        "C": "Only when a pharmaceutical company funds the trial",
+        "D": "Before the first participant is enrolled"
+      },
+      "answer": "D",
+      "explanation": "CTRI accepts only prospective registration, completed before the first participant is enrolled: it has registered trials only prospectively since 1 April 2018, and a trial whose enrolment has already begun can no longer be registered. Registering after completion or after enrolment has started defeats the purpose of putting the trial and its pre-specified outcomes on record in advance. The requirement does not depend on funding: registration in CTRI has been mandatory for regulatory trials since 2009, the ICMR National Ethical Guidelines (2017) require all clinical trials to be registered in CTRI, and CTRI expects academic studies such as postgraduate thesis trials to register too.",
+      "reference": "Clinical Trials Registry-India (ctri.nic.in, ICMR), home page and FAQs; Vardhana Rao MV, Maulik M, Gupta J, et al. Clinical Trials Registry-India: an overview and new developments. Indian Journal of Pharmacology 2018;50:208-11; ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants (2017), Section 7, 7.1.10 (registration)",
+      "verified": true,
+      "verification_note": "Key correct: CTRI's FAQ (ctri.nic.in) says it has registered trials only prospectively, before the first patient is enrolled, since 1 April 2018 (also Vardhana Rao et al., Indian J Pharmacol 2018). Stem now cites CTRI only (ICMR 2017 timing wording not checkable online); explanation and reference updated.",
+      "duplicate_of": "BCB-ETH-013"
+    },
+    {
+      "id": "BCB-EXP-012",
+      "topic": "Purpose of trial registration",
+      "difficulty": "medium",
+      "question": "What is the main purpose of registering a clinical trial publicly before it begins?",
+      "options": {
+        "A": "It replaces the need for ethics committee approval.",
+        "B": "It reduces publication bias and selective outcome reporting, because the trial's existence and pre-specified outcomes are on record before the results are known.",
+        "C": "It guarantees that the trial will be published.",
+        "D": "It allows the investigators to change the primary outcome after seeing the data."
+      },
+      "answer": "B",
+      "explanation": "A public record made in advance means that unpublished trials can be traced and reported outcomes can be checked against those planned, which discourages both non-publication of unfavourable results and outcome switching; journals following the ICMJE policy consider a trial for publication only if it was registered at or before the onset of participant enrolment. Registration is in addition to, not instead of, ethics approval; it cannot force publication; and it is designed to expose changes to the primary outcome, not to permit them.",
+      "reference": "De Angelis C, Drazen JM, Frizelle FA, et al. Clinical trial registration: a statement from the International Committee of Medical Journal Editors. New England Journal of Medicine 2004;351:1250-1",
+      "verified": true,
+      "verification_note": "Key correct (De Angelis et al., NEJM 2004;351:1250-1, citation confirmed). Explanation corrected to the ICMJE wording: registration at or before the onset of participant enrolment."
+    },
+    {
+      "id": "BCB-EXP-013",
+      "topic": "CONSORT",
+      "difficulty": "easy",
+      "question": "The CONSORT flow diagram in a trial report shows the number of participants at each of four stages. Which are these stages?",
+      "options": {
+        "A": "Literature search, screening, eligibility and inclusion",
+        "B": "Recruitment, interview, coding and theme development",
+        "C": "Exposure, latency, outcome and publication",
+        "D": "Enrolment, allocation, follow-up and analysis"
+      },
+      "answer": "D",
+      "explanation": "The CONSORT flow diagram tracks participants through enrolment (assessed for eligibility, excluded, randomised), allocation, follow-up (losses and discontinuations) and analysis (numbers analysed and excluded), so readers can judge attrition and whether the analysis kept to the randomised groups. Option A resembles the flow of studies through a systematic review (the PRISMA diagram), and options B and C do not describe the reporting of a trial.",
+      "reference": "Schulz KF, Altman DG, Moher D, for the CONSORT Group. CONSORT 2010 Statement: updated guidelines for reporting parallel group randomised trials. BMJ 2010;340:c332 (flow diagram); Hopewell S, Chan AW, Collins GS, et al. CONSORT 2025 statement: updated guideline for reporting randomised trials. BMJ 2025;389:e081123 (figure 1, flow diagram)",
+      "verified": true,
+      "verification_note": "Key correct and unchanged by CONSORT 2025: its figure 1 still lists enrolment, intervention allocation, follow-up and data analysis (checked in the full text). Reference now gives the CONSORT 2025 citation (Hopewell et al., BMJ 2025;389:e081123)."
+    },
+    {
+      "id": "BCB-EXP-014",
+      "topic": "Block randomisation",
+      "difficulty": "medium",
+      "question": "Why might a small two-arm trial use block randomisation (for example, in blocks of four) rather than simple randomisation?",
+      "options": {
+        "A": "To keep the numbers of participants in the two groups balanced throughout recruitment",
+        "B": "To balance participants' sex between the groups within each centre",
+        "C": "To make blinding unnecessary",
+        "D": "To let participants choose their group"
+      },
+      "answer": "A",
+      "explanation": "With simple randomisation a small trial can, by chance, end up with unequal group sizes, especially if it stops early; blocks guarantee equal numbers after every completed block (two of each arm in every four). Balancing a specific factor such as sex needs stratified randomisation (a separate sequence within each stratum, usually in blocks), blinding is a separate safeguard, and letting participants choose their group would abolish randomisation.",
+      "reference": "Moher D, Hopewell S, Schulz KF, et al. CONSORT 2010 Explanation and Elaboration: updated guidelines for reporting parallel group randomised trials. BMJ 2010;340:c869 (item 8b, type of randomisation)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: CONSORT 2010 E&E item 8b (full text): restricted randomisation balances group sizes in smaller trials or trials that may stop early; stratification is a separate restriction."
+    },
+    {
+      "id": "BCB-EXP-015",
+      "topic": "Block randomisation and concealment",
+      "difficulty": "hard",
+      "question": "In an open-label trial using fixed blocks of four (two A and two B in each block), a recruiter who has worked out the block size sees that the first three assignments in the current block were A, A and B. What problem does this create, and how is it best guarded against?",
+      "options": {
+        "A": "No problem arises, because the sequence was generated randomly.",
+        "B": "Detection bias; it is prevented by blinding the outcome assessors.",
+        "C": "The next assignment (B) can be predicted, which undermines allocation concealment; randomly varying block sizes that are not disclosed to recruiters make the sequence much harder to predict.",
+        "D": "Attrition bias; it is prevented by an intention-to-treat analysis."
+      },
+      "answer": "C",
+      "explanation": "In a fixed block of four with two of each treatment, after A, A and B the last assignment must be B, so a recruiter who knows the block size can foresee some assignments and steer patients towards or away from them, reintroducing selection bias. Randomly varying block sizes (for example 4 and 6) that recruiters are not told, larger blocks and central randomisation make the sequence much harder to predict. A random sequence does not help if it can be deciphered, and detection and attrition bias are different problems that arise after allocation.",
+      "reference": "Schulz KF, Grimes DA. Generation of allocation sequences in randomised trials: chance, not choice. Lancet 2002;359:515-9; Schulz KF, Grimes DA. Allocation concealment in randomised trials: defending against deciphering. Lancet 2002;359:614-8",
+      "verified": true,
+      "verification_note": "Key correct. Stem, option C and explanation softened from 'prevented' to 'guarded against' (random block sizes make prediction much harder, not impossible). Added Schulz & Grimes, Lancet 2002;359:515-9 (abstract: randomly vary block sizes, especially when unblinded)."
+    },
+    {
+      "id": "BCB-EXP-016",
+      "topic": "Stratified randomisation",
+      "difficulty": "medium",
+      "question": "In a multicentre trial of a new antihypertensive, the investigators want the treatment groups to be balanced within each centre and within patients with and without diabetes, a strong predictor of the outcome. Which allocation method should they use?",
+      "options": {
+        "A": "Simple randomisation",
+        "B": "Stratified randomisation by centre and diabetes status, using blocks within each stratum",
+        "C": "Cluster randomisation of the centres",
+        "D": "Alternate allocation in order of arrival"
+      },
+      "answer": "B",
+      "explanation": "Stratified randomisation creates a separate, usually blocked, random sequence for each combination of strata, here centre and diabetes status, so each stratum contains similar numbers in each arm. Simple randomisation may leave imbalances in small strata, cluster randomisation would put whole centres into one arm and need a different analysis, and alternation is predictable and not random.",
+      "reference": "Moher D, Hopewell S, Schulz KF, et al. CONSORT 2010 Explanation and Elaboration: updated guidelines for reporting parallel group randomised trials. BMJ 2010;340:c869 (item 8b, type of randomisation)",
+      "verified": true,
+      "verification_note": "Key and explanation checked: CONSORT 2010 E&E item 8b (stratification by factors such as site) and Schulz & Grimes 2002 (stratification needs restricted randomisation within each stratum)."
+    },
+    {
+      "id": "BCB-EXP-017",
+      "topic": "Cluster randomised trials",
+      "difficulty": "hard",
+      "question": "An individually randomised trial would need 1,000 participants. The investigators instead plan a cluster randomised trial of villages, with 51 participants per village and an expected intracluster correlation coefficient (ICC) of 0.02. How many participants will the cluster trial need for the same power?",
+      "options": {
+        "A": "1,020",
+        "B": "1,000",
+        "C": "51,000",
+        "D": "2,000"
+      },
+      "answer": "D",
+      "explanation": "Outcomes of people in the same village are correlated, so each extra person in a cluster adds less information than an independent participant would; the design effect is 1 + (m − 1) × ICC = 1 + (51 − 1) × 0.02 = 2.0, and the required sample becomes 1,000 × 2.0 = 2,000 participants (about 40 villages). 1,000 ignores the clustering, 1,020 merely adds the ICC as a percentage, and 51,000 multiplies by the cluster size instead of by the design effect.",
+      "reference": "Campbell MK, Piaggio G, Elbourne DR, Altman DG, for the CONSORT Group. Consort 2010 statement: extension to cluster randomised trials. BMJ 2012;345:e5661",
+      "verified": true,
+      "verification_note": "Recomputed: design effect = 1 + (51 − 1) × 0.02 = 2.0; 1,000 × 2.0 = 2,000 (about 40 villages); 1,020, 1,000 and 51,000 are the stated errors. Campbell et al., BMJ 2012;345:e5661, citation confirmed."
+    },
+    {
+      "id": "BCB-EXP-018",
+      "topic": "Placebo controls",
+      "difficulty": "easy",
+      "question": "In which situation is the use of a placebo control group most clearly ethically acceptable in a clinical trial?",
+      "options": {
+        "A": "Whenever it makes the trial cheaper to run",
+        "B": "Whenever the participants cannot afford the standard treatment",
+        "C": "When no proven effective intervention exists for the condition being studied",
+        "D": "Whenever the sponsor requests a placebo comparison"
+      },
+      "answer": "C",
+      "explanation": "The Declaration of Helsinki (paragraph 33, kept in the 2024 revision) accepts a placebo control when no proven intervention exists, or when there are compelling and scientifically sound methodological reasons and the participants given placebo will not be exposed to additional risks of serious or irreversible harm; otherwise a new treatment must be tested against the best proven one, and the ICMR National Ethical Guidelines (2017) take the same position for trials in India. The cost of the trial, the participants' poverty or a sponsor's preference never justify withholding effective treatment.",
+      "reference": "World Medical Association. Declaration of Helsinki: Ethical Principles for Medical Research Involving Human Participants (2024 revision), paragraph 33 (use of placebo); ICMR National Ethical Guidelines for Biomedical and Health Research Involving Human Participants (2017), Section 7: Clinical trials of drugs and other interventions",
+      "verified": true,
+      "verification_note": "Key correct: Declaration of Helsinki 2024 revision, paragraph 33 (wma.net), checked. Explanation now rests on that paragraph and the reference gives the 2024 revision; the ICMR 2017 placebo text could not be read online (PDF only), and the key does not depend on it."
+    },
+    {
+      "id": "BCB-EXP-019",
+      "topic": "New Drugs and Clinical Trials Rules, 2019",
+      "difficulty": "medium",
+      "question": "Under the New Drugs and Clinical Trials Rules, 2019, an ethics committee that reviews and approves clinical trials of new drugs must be registered with which authority?",
+      "options": {
+        "A": "The Central Licencing Authority (the Drugs Controller General of India, in CDSCO)",
+        "B": "The National Medical Commission",
+        "C": "The Clinical Trials Registry-India",
+        "D": "The Indian Council of Medical Research"
+      },
+      "answer": "A",
+      "explanation": "The 2019 Rules require every ethics committee that oversees clinical trials, or bioavailability and bioequivalence studies, of drugs to be registered with the Central Licencing Authority, the Drugs Controller General of India in the Central Drugs Standard Control Organisation. The National Medical Commission regulates medical education and practice, CTRI registers trials rather than ethics committees, and ICMR issues the national ethical guidelines, while registration of clinical-trial ethics committees lies with the Central Licencing Authority.",
+      "reference": "New Drugs and Clinical Trials Rules, 2019 (Ministry of Health and Family Welfare, Government of India, G.S.R. 227(E)), Chapter III on ethics committees for clinical trials, bioavailability and bioequivalence studies",
+      "verified": true,
+      "verification_note": "Key and explanation checked: CDSCO's ethics-committee page (cdsco.gov.in) states that committees for clinical trials and BA/BE studies are registered with CDSCO under Chapter III of the NDCT Rules 2019 (prior registration with the Central Licencing Authority)."
+    },
+    {
+      "id": "BCB-EXP-020",
+      "topic": "Crossover trials",
+      "difficulty": "medium",
+      "question": "For which of the following research questions is a two-period crossover trial most suitable?",
+      "options": {
+        "A": "Does a single dose of a new antibiotic cure acute bacterial meningitis?",
+        "B": "Does a new vaccine prevent typhoid over five years?",
+        "C": "Does a new surgical technique reduce the recurrence of inguinal hernia?",
+        "D": "Does a new short-acting inhaler relieve symptoms more than the standard inhaler in adults with stable chronic asthma?"
+      },
+      "answer": "D",
+      "explanation": "In a crossover trial each participant receives both treatments in random order, separated by a washout period, so the condition must be chronic and stable and the treatment effect short-lived and reversible, as with symptom relief in stable asthma. Curing an acute infection, preventing a disease over years and a one-off surgical repair produce permanent or long-lasting changes, so the second period would not start from the same baseline (carry-over); these questions need parallel-group designs.",
+      "reference": "Sibbald B, Roberts C. Understanding controlled trials: crossover trials. BMJ 1998;316:1719",
+      "verified": true,
+      "verification_note": "Key and explanation checked (a crossover needs a chronic, stable condition and a short-acting, reversible effect). Sibbald & Roberts, BMJ 1998;316:1719, citation confirmed on PubMed."
+    }
+  ]
+}

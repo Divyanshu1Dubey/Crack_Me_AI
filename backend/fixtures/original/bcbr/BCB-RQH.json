@@ -1,0 +1,357 @@
+{
+  "bank": "bcbr",
+  "subject": {
+    "code": "BCB-RQH",
+    "name": "Research Question and Hypothesis (BCBR)"
+  },
+  "questions": [
+    {
+      "id": "BCB-RQH-001",
+      "topic": "FINER criteria",
+      "difficulty": "easy",
+      "question": "A first-year MD resident plans to enrol 150 patients with a disease that her hospital sees about five times a year, and to finish the study within her three-year residency. Which FINER criterion does this plan most clearly fail?",
+      "options": {
+        "A": "Feasible",
+        "B": "Interesting",
+        "C": "Novel",
+        "D": "Ethical"
+      },
+      "answer": "A",
+      "explanation": "At about five cases a year she would see roughly 15 eligible patients in three years, a tenth of the 150 she needs, so the study is not feasible in the time available; feasibility covers adequate numbers of participants, time, funds, skills and a manageable scope. Nothing in the plan shows that the question is uninteresting, already answered (not novel) or unethical, so those criteria cannot be judged failed from the facts given.",
+      "reference": "Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. Designing Clinical Research, 4th edition (Lippincott Williams & Wilkins), chapter 'Conceiving the Research Question and Developing the Study Plan'",
+      "verified": true,
+      "verification_note": "Key recomputed (about 5 cases a year for 3 years gives roughly 15 of the 150 patients needed, so the plan is not feasible); FINER criteria checked against Hulley, Designing Clinical Research, 4th ed., ch. 2."
+    },
+    {
+      "id": "BCB-RQH-002",
+      "topic": "PICO",
+      "difficulty": "easy",
+      "question": "A researcher asks: 'In adults with type 2 diabetes attending a district hospital, does a weekly SMS reminder, compared with usual care, lower HbA1c at six months?' In the PICO format, what is the 'C' of this question?",
+      "options": {
+        "A": "Adults with type 2 diabetes attending a district hospital",
+        "B": "A weekly SMS reminder",
+        "C": "Usual care",
+        "D": "HbA1c at six months"
+      },
+      "answer": "C",
+      "explanation": "C stands for the comparison (control) condition against which the intervention is judged, here usual care. Adults with type 2 diabetes attending the district hospital are the population (P), the weekly SMS reminder is the intervention (I), and HbA1c at six months is the outcome (O).",
+      "reference": "Higgins JPT, Thomas J, et al. (editors). Cochrane Handbook for Systematic Reviews of Interventions, version 6, Chapter 2: Determining the scope of the review and the questions it will address",
+      "verified": true,
+      "verification_note": "Key and the P, I, C and O assignments checked against the Cochrane Handbook v6, ch. 2 (PICO elements of a review question)."
+    },
+    {
+      "id": "BCB-RQH-003",
+      "topic": "Null and alternative hypotheses",
+      "difficulty": "medium",
+      "question": "A trial compares the mean fall in systolic blood pressure after 12 weeks of drug X with that after 12 weeks of drug Y. Which statement is the null hypothesis?",
+      "options": {
+        "A": "Drug X lowers systolic blood pressure more than drug Y.",
+        "B": "The mean fall in systolic blood pressure differs between drug X and drug Y.",
+        "C": "The difference between the two drugs will be statistically significant at p < 0.05.",
+        "D": "There is no difference in the mean fall in systolic blood pressure between drug X and drug Y."
+      },
+      "answer": "D",
+      "explanation": "The null hypothesis states that there is no difference (or no association) in the population, and it is the statement that the significance test tries to reject. 'Drug X lowers it more than drug Y' is a one-sided alternative hypothesis and 'the means differ' is the two-sided alternative hypothesis. A predicted p-value is not a statement about the population at all, so it is not a hypothesis.",
+      "reference": "Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. Designing Clinical Research, 4th edition (Lippincott Williams & Wilkins), chapter 'Getting Ready to Estimate Sample Size: Hypotheses and Underlying Principles'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: the null hypothesis states no difference; A is a one-sided and B a two-sided alternative, and C is not a hypothesis (Hulley 4th ed., ch. 5)."
+    },
+    {
+      "id": "BCB-RQH-004",
+      "topic": "Hypotheses and study aims",
+      "difficulty": "medium",
+      "question": "For which of the following research questions is it unnecessary to state a null hypothesis, because the aim is to estimate a value rather than to test a comparison or an association?",
+      "options": {
+        "A": "What proportion of adolescent girls in District X are anaemic?",
+        "B": "Is anaemia less common among adolescent girls who receive weekly iron-folic acid than among girls who do not?",
+        "C": "Is maternal education associated with anaemia in adolescent girls?",
+        "D": "Does cooking in iron pots raise the haemoglobin of adolescent girls more than cooking in aluminium pots?"
+      },
+      "answer": "A",
+      "explanation": "A purely descriptive question that estimates a prevalence is answered by the estimate and its confidence interval; there is nothing to compare, so no null hypothesis is needed. Options B, C and D each compare groups or look for an association, so each needs a null hypothesis (no difference or no association) and an alternative hypothesis, which also drive the sample size calculation.",
+      "reference": "Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. Designing Clinical Research, 4th edition (Lippincott Williams & Wilkins), chapter 'Getting Ready to Estimate Sample Size: Hypotheses and Underlying Principles'",
+      "verified": true,
+      "verification_note": "Key checked against Hulley 4th ed., ch. 5: a descriptive question that estimates a prevalence needs no hypothesis, whereas B, C and D compare groups or test an association."
+    },
+    {
+      "id": "BCB-RQH-005",
+      "topic": "Scales of measurement",
+      "difficulty": "easy",
+      "question": "In a study of children with acute diarrhoea, dehydration is recorded as 'no dehydration', 'some dehydration' or 'severe dehydration'. On which scale of measurement is this variable?",
+      "options": {
+        "A": "Nominal",
+        "B": "Ordinal",
+        "C": "Interval",
+        "D": "Ratio"
+      },
+      "answer": "B",
+      "explanation": "The categories have a natural order (none < some < severe), but the gaps between them are neither equal nor measurable, which defines an ordinal scale. A nominal scale has categories with no order (for example blood group), whereas interval and ratio scales are numerical with equal intervals, a ratio scale also having a true zero.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, 2nd edition (Blackwell Science), chapter 'Defining the data'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: ordered categories with unequal, unmeasurable gaps form an ordinal scale (ordered categorical variable in Kirkwood & Sterne, 2nd ed., ch. 2).",
+      "duplicate_of": "BCB-STA-001"
+    },
+    {
+      "id": "BCB-RQH-006",
+      "topic": "Scales of measurement",
+      "difficulty": "medium",
+      "question": "Which of the following variables is measured on a ratio scale?",
+      "options": {
+        "A": "Body temperature in degrees Celsius",
+        "B": "ABO blood group",
+        "C": "Haemoglobin concentration in g/dL",
+        "D": "NYHA functional class of heart failure"
+      },
+      "answer": "C",
+      "explanation": "Haemoglobin concentration has equal intervals and a true zero (0 g/dL means no haemoglobin), so ratios are meaningful (10 g/dL is twice 5 g/dL); that defines a ratio scale. Temperature in degrees Celsius has equal intervals but an arbitrary zero, so it is an interval scale (20 °C is not 'twice as hot' as 10 °C). ABO blood group is nominal and NYHA class is ordinal.",
+      "reference": "Stevens SS. On the theory of scales of measurement. Science 1946;103(2684):677-680; Kirkwood BR, Sterne JAC. Essential Medical Statistics, 2nd edition (Blackwell Science), chapter 'Defining the data'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: haemoglobin concentration has a true zero (ratio), °C is interval, ABO group nominal and NYHA class ordinal. Changed: added Stevens (Science 1946), the original source of the nominal/ordinal/interval/ratio classification, before Kirkwood & Sterne, whose chapter classifies variables as numerical or categorical; I could not confirm that it uses the interval and ratio terms.",
+      "duplicate_of": "BCB-STA-002"
+    },
+    {
+      "id": "BCB-RQH-007",
+      "topic": "Types of variables",
+      "difficulty": "medium",
+      "question": "A study asks whether daily screen time (recorded in hours) is associated with myopia (recorded as present or absent) in schoolchildren aged 10 to 14 years. Which statement correctly describes the study variables?",
+      "options": {
+        "A": "Screen time is the dependent variable and is a continuous variable.",
+        "B": "Myopia is the independent variable and is an ordinal variable.",
+        "C": "Screen time is the independent variable and is a nominal variable.",
+        "D": "Myopia is the dependent (outcome) variable and is a dichotomous categorical variable."
+      },
+      "answer": "D",
+      "explanation": "Myopia is the outcome the study tries to explain, so it is the dependent variable, and with only two categories (present or absent) it is dichotomous (binary). Screen time is the exposure, that is the independent variable, and hours are a continuous measurement, not nominal categories. Options A and B reverse the roles of the two variables, and myopia recorded as present or absent has no ordered levels.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, 2nd edition (Blackwell Science), chapter 'Defining the data'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: myopia (present/absent) is the binary outcome (dependent) variable and screen time in hours the continuous exposure (independent) variable (Kirkwood & Sterne, 2nd ed., ch. 2)."
+    },
+    {
+      "id": "BCB-RQH-008",
+      "topic": "Confounding variables",
+      "difficulty": "medium",
+      "question": "In a study of kerosene use for cooking and pneumonia in children under five years, household crowding is more common in kerosene-using homes and raises the risk of pneumonia whether or not kerosene is used. Crowding is not caused by the choice of cooking fuel. What is household crowding in this study?",
+      "options": {
+        "A": "A confounder",
+        "B": "A mediator (intermediate variable)",
+        "C": "An effect modifier",
+        "D": "The outcome variable"
+      },
+      "answer": "A",
+      "explanation": "Crowding is associated with the exposure, is a risk factor for the outcome in its own right, and does not lie on the causal path from exposure to outcome: the three conditions for a confounder, so it must be measured and adjusted for. A mediator would be caused by the exposure and lie on the path to pneumonia. An effect modifier changes the size of the exposure effect across its levels, which the stem does not describe, and pneumonia, not crowding, is the outcome.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'More on Causal Inference: Bias, Confounding, and Interaction'",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the standard criteria for a confounder (associated with the exposure, a risk factor for the outcome in its own right, not on the causal path); Gordis 5th ed., ch. 15 covers confounding.",
+      "duplicate_of": "BCB-VAL-003"
+    },
+    {
+      "id": "BCB-RQH-009",
+      "topic": "Mediators",
+      "difficulty": "hard",
+      "question": "A cohort study asks whether a high-salt diet increases the risk of stroke. High salt intake raises blood pressure, and raised blood pressure causes stroke. If the investigator adjusts the salt-stroke association for blood pressure measured during follow-up, what is the most likely effect on the estimate of the total effect of salt?",
+      "options": {
+        "A": "It will remove confounding by blood pressure and give an unbiased estimate of the total effect of salt.",
+        "B": "It will bias the estimate of the total effect towards the null, because blood pressure is a mediator on the causal pathway.",
+        "C": "It will make no difference, because adjusting for an additional variable can never introduce bias.",
+        "D": "It will exaggerate the effect of salt, because blood pressure is an effect modifier."
+      },
+      "answer": "B",
+      "explanation": "Blood pressure lies on the causal pathway from salt to stroke (a mediator), so adjusting for it removes the part of the effect that works through blood pressure and pulls the estimated total effect towards the null. It is not a confounder, because it is a consequence of the exposure rather than a common cause of exposure and outcome. Adjusting for an inappropriate variable can introduce bias, and nothing in the scenario describes effect modification.",
+      "reference": "Schisterman EF, Cole SR, Platt RW. Overadjustment bias and unnecessary adjustment in epidemiologic studies. Epidemiology 2009;20(4):488-495",
+      "verified": true,
+      "verification_note": "Key and explanation checked against Schisterman, Cole & Platt (Epidemiology 2009;20:488-495): adjusting for an intermediate variable typically gives a null-biased estimate of the total effect. Changed: reference replaced, because the cited Gordis chapter covers confounding and interaction and I could not confirm that it deals with mediators.",
+      "duplicate_of": "BCB-VAL-020"
+    },
+    {
+      "id": "BCB-RQH-010",
+      "topic": "Effect modification",
+      "difficulty": "medium",
+      "question": "In a cohort study, the crude relative risk of an outcome for an exposure is 2.0. When the data are stratified by sex, the relative risk is 4.0 in men and 1.0 in women. How should this result be interpreted?",
+      "options": {
+        "A": "Sex is a confounder, so the crude relative risk should be replaced by a single sex-adjusted relative risk.",
+        "B": "Sex modifies the effect of the exposure, so the sex-specific relative risks should be reported separately.",
+        "C": "The stratified results show that the exposure has no effect in either sex.",
+        "D": "The crude relative risk of 2.0 is the best summary because it uses all the participants."
+      },
+      "answer": "B",
+      "explanation": "When the stratum-specific estimates differ markedly from each other (4.0 versus 1.0), the effect of the exposure depends on sex: this is effect modification (interaction), and the stratum-specific estimates should be reported rather than one pooled figure. Confounding is suggested when the stratum-specific estimates are similar to each other but differ from the crude estimate, which is not the pattern here. The exposure clearly has an effect in men, and the crude relative risk of 2.0 hides the difference between the sexes.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'More on Causal Inference: Bias, Confounding, and Interaction'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: markedly different stratum-specific relative risks (4.0 vs 1.0) indicate effect modification and should be reported separately; similar stratum estimates that differ from the crude would indicate confounding (Gordis 5th ed., ch. 15).",
+      "duplicate_of": "BCB-VAL-006"
+    },
+    {
+      "id": "BCB-RQH-011",
+      "topic": "Research objectives",
+      "difficulty": "easy",
+      "question": "Which of the following is the best-written primary objective for a research protocol?",
+      "options": {
+        "A": "To study hypertension in adults of Block X.",
+        "B": "To know about hypertension and its causes in the community.",
+        "C": "To estimate the prevalence of hypertension (blood pressure ≥140/90 mm Hg or current antihypertensive treatment) among adults aged 30 to 69 years in Block X between January and June 2027.",
+        "D": "To understand why adults develop hypertension and to eliminate it from Block X."
+      },
+      "answer": "C",
+      "explanation": "A good objective is specific, measurable, achievable, relevant and time-bound: option C names the measure (prevalence), its operational definition, the population, the place and the period, and uses an action verb ('to estimate'). 'To study' and 'to know about' do not say what will be measured or how. Option D combines a vague aim ('to understand') with one that no research study can achieve (eliminating hypertension).",
+      "reference": "Varkevisser CM, Pathmanathan I, Brownlee A. Designing and Conducting Health Systems Research Projects, Volume 1: Proposal Development and Fieldwork (KIT Publishers and IDRC, in association with the WHO Regional Office for Africa, 2003), Module 6: Formulation of research objectives",
+      "verified": true,
+      "verification_note": "Key and explanation checked against Varkevisser et al. (2003), Module 6, which asks for objectives phrased in operational terms with action verbs and warns against vague verbs such as 'to understand' and 'to study'. Changed: the reference now gives the exact module number and title, confirmed in the IDRC open-access edition."
+    },
+    {
+      "id": "BCB-RQH-012",
+      "topic": "Primary and secondary outcomes",
+      "difficulty": "medium",
+      "question": "Why should a randomised trial name a single primary outcome in its protocol before recruitment begins?",
+      "options": {
+        "A": "Because the primary outcome must be the outcome that is cheapest to measure.",
+        "B": "Because it lets the investigators choose, after the analysis, the outcome that shows the largest benefit.",
+        "C": "Because secondary outcomes cannot be reported in the final publication.",
+        "D": "Because the sample size is calculated for it and the main conclusion rests on it, which limits false-positive findings from testing many outcomes and selective reporting."
+      },
+      "answer": "D",
+      "explanation": "The pre-specified primary outcome is the one on which the sample size and power are based and from which the main conclusion is drawn; fixing it in advance (and in the trial registry) guards against multiple testing and outcome switching. Choosing the outcome after seeing the results is exactly the selective reporting that pre-specification prevents. Secondary outcomes may and should be reported, labelled as secondary, and the primary outcome is chosen for its clinical importance, not its cost.",
+      "reference": "Moher D, Hopewell S, Schulz KF, et al. CONSORT 2010 Explanation and Elaboration: updated guidelines for reporting parallel group randomised trials. BMJ 2010;340:c869 (item 6, outcomes)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the CONSORT 2010 Explanation and Elaboration, item 6 (pre-specified primary outcome, normally the basis of the sample size; changes must be reported). CONSORT 2025 has since been published; the 2010 paper remains a valid source for this point."
+    },
+    {
+      "id": "BCB-RQH-013",
+      "topic": "FINER criteria",
+      "difficulty": "easy",
+      "question": "A resident wants to know whether her research question is novel before she writes the protocol. What should she do first?",
+      "options": {
+        "A": "Search the published literature and trial registries for studies that have already addressed the question.",
+        "B": "Calculate the sample size.",
+        "C": "Apply to the institutional ethics committee.",
+        "D": "Pilot-test the data collection form."
+      },
+      "answer": "A",
+      "explanation": "Novelty can only be judged against what is already known, so the first step is a structured search of databases such as PubMed and of trial registries such as CTRI and the WHO ICTRP; a question that has been answered may still be worth asking only if the new study adds something, such as a different population or a stronger design. Sample size, ethics review and piloting all come later, once the question and design are settled.",
+      "reference": "Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. Designing Clinical Research, 4th edition (Lippincott Williams & Wilkins), chapter 'Conceiving the Research Question and Developing the Study Plan'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: novelty is judged by first reviewing the published literature and trial registries (Hulley 4th ed., ch. 2); sample size, ethics review and piloting come later."
+    },
+    {
+      "id": "BCB-RQH-014",
+      "topic": "Type II error and power",
+      "difficulty": "hard",
+      "question": "A trial planned to enrol 400 patients to detect a clinically important difference in cure rates but recruited only 90. The difference favoured the new drug but was not statistically significant (two-sided p = 0.21), and the 95% confidence interval was wide, including both no effect and a large benefit. The authors conclude that 'the new drug is no better than the standard drug'. What is the main problem with this conclusion?",
+      "options": {
+        "A": "The trial has committed a type I error.",
+        "B": "A p-value of 0.21 means there is a 21% probability that the null hypothesis is true.",
+        "C": "The authors should have used a one-tailed test, which would have made the result significant.",
+        "D": "The trial was underpowered, so the non-significant result may be a type II error; the wide confidence interval shows that a clinically important benefit has not been ruled out."
+      },
+      "answer": "D",
+      "explanation": "With less than a quarter of the planned sample the trial had low power, so failing to reject the null hypothesis may be a type II error (missing a real difference): absence of evidence is not evidence of absence, and the confidence interval shows that a large benefit is still possible. A type I error is a false-positive rejection of a true null hypothesis, which did not happen here. A p-value is not the probability that the null hypothesis is true, and a one-tailed test chosen after seeing the data is not acceptable (it would give p of about 0.105, still not significant).",
+      "reference": "Altman DG, Bland JM. Absence of evidence is not evidence of absence. BMJ 1995;311:485",
+      "verified": true,
+      "verification_note": "Key and explanation checked against Altman & Bland, BMJ 1995;311:485; the one-sided p-value was recomputed (0.21 / 2 = 0.105)."
+    },
+    {
+      "id": "BCB-RQH-015",
+      "topic": "P-values",
+      "difficulty": "medium",
+      "question": "A trial reports that the mean birth weight of babies born to mothers who received a nutritional supplement was 120 g higher than in the control group (two-sided p = 0.03). Which interpretation of the p-value is correct?",
+      "options": {
+        "A": "There is a 3% probability that the null hypothesis is true.",
+        "B": "If the supplement truly had no effect, a difference of 120 g or more in either direction would arise by chance in about 3% of studies like this one.",
+        "C": "There is a 97% probability that the supplement increases birth weight.",
+        "D": "The 120 g difference is clinically important."
+      },
+      "answer": "B",
+      "explanation": "The p-value is calculated assuming the null hypothesis is true: it is the probability of obtaining a difference at least as extreme as the one observed by chance alone. It is not the probability that the null hypothesis (or the alternative) is true, so A and C are common misreadings. Statistical significance says nothing about clinical importance, which must be judged from the size of the effect and its confidence interval.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, 2nd edition (Blackwell Science), chapter 'Using P-values and confidence intervals to interpret the results of statistical analyses'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: a two-sided p-value is the probability, if the null hypothesis is true, of a difference at least as extreme in either direction; it is not the probability that a hypothesis is true and says nothing about clinical importance (Kirkwood & Sterne, 2nd ed., ch. 8).",
+      "duplicate_of": "BCB-STA-011"
+    },
+    {
+      "id": "BCB-RQH-016",
+      "topic": "Statistical power",
+      "difficulty": "medium",
+      "question": "A protocol states: 'With 150 participants per group the study has 80% power to detect a 10-percentage-point difference in recovery at a two-sided significance level of 0.05.' What does '80% power' mean?",
+      "options": {
+        "A": "If the true difference is 10 percentage points, the study has an 80% chance of obtaining a statistically significant result.",
+        "B": "There is an 80% probability that the study's conclusion will be correct.",
+        "C": "The probability of a type I error is 20%.",
+        "D": "80% of the participants are expected to complete follow-up."
+      },
+      "answer": "A",
+      "explanation": "Power (1 − β) is the probability of rejecting the null hypothesis when a true effect of the specified size exists: here an 80% chance of detecting a real 10-point difference, leaving a 20% chance of a type II error. The type I error rate is α, set at 5%, not 20%. Power is not an overall probability that the conclusion is right, and it has nothing to do with the expected follow-up rate, which is handled by enlarging the sample for expected losses.",
+      "reference": "Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. Designing Clinical Research, 4th edition (Lippincott Williams & Wilkins), chapter 'Getting Ready to Estimate Sample Size: Hypotheses and Underlying Principles'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: power (1 − β) is the chance of a significant result when the specified true difference exists, and α is the type I error rate (Hulley 4th ed., ch. 5)."
+    },
+    {
+      "id": "BCB-RQH-017",
+      "topic": "One- and two-sided hypotheses",
+      "difficulty": "hard",
+      "question": "Under which circumstance is a one-sided (directional) alternative hypothesis acceptable in a clinical study?",
+      "options": {
+        "A": "When a two-sided test gives p = 0.08 and a one-sided test would give p = 0.04.",
+        "B": "When the sample size is too small to reach significance with a two-sided test.",
+        "C": "When it is specified before the study, and an effect in the opposite direction, however large, would lead to the same decision as no effect.",
+        "D": "Whenever the outcome is a continuous variable."
+      },
+      "answer": "C",
+      "explanation": "A one-sided hypothesis is defensible only if it is fixed in advance and a difference in the other direction, however large, would lead to the same action as no difference at all; merely expecting the effect to go one way is not enough. Switching to a one-sided test after seeing the data, or to make up for a small sample, halves the p-value and inflates the false-positive rate. Whether the outcome is continuous or categorical has no bearing on whether the hypothesis should be one- or two-sided.",
+      "reference": "Bland JM, Altman DG. One and two sided tests of significance. BMJ 1994;309:248",
+      "verified": true,
+      "verification_note": "Changed: option C and the explanation said a one-sided test is acceptable when an opposite effect is 'implausible', but the cited Bland & Altman note (BMJ 1994;309:248) says that expecting a direction is not adequate justification and that a one-sided test fits only when a large difference in the other direction would lead to the same action as no difference. Option C and the explanation now say this; the key is unchanged."
+    },
+    {
+      "id": "BCB-RQH-018",
+      "topic": "Operational definitions",
+      "difficulty": "easy",
+      "question": "A survey of tobacco use needs an operational definition of 'current smoker'. Which of the following is an operational definition?",
+      "options": {
+        "A": "A person who is addicted to cigarettes.",
+        "B": "A person with a strong smoking habit.",
+        "C": "A person who enjoys smoking.",
+        "D": "A person who has smoked any cigarette or bidi on at least one day in the 30 days before the interview."
+      },
+      "answer": "D",
+      "explanation": "An operational definition states exactly how a variable will be measured, so that different interviewers classify the same person in the same way; option D specifies the products, the behaviour and the recall period. 'Addicted', 'a strong habit' and 'enjoys smoking' are vague concepts that interviewers would interpret differently, so they cannot be measured reliably as written.",
+      "reference": "Varkevisser CM, Pathmanathan I, Brownlee A. Designing and Conducting Health Systems Research Projects, Volume 1: Proposal Development and Fieldwork (KIT Publishers and IDRC, in association with the WHO Regional Office for Africa, 2003), Module 8: Variables",
+      "verified": true,
+      "verification_note": "Key and explanation checked against Varkevisser et al. (2003), Module 8 (operationalising a variable makes it measurable; variables and their indicators must be defined clearly). Changed: the reference now gives the exact module number and title, confirmed in the IDRC open-access edition."
+    },
+    {
+      "id": "BCB-RQH-019",
+      "topic": "Confounding variables",
+      "difficulty": "hard",
+      "question": "In a cohort study of quarry workers and office workers, the crude relative risk of chronic cough for quarry work is 3.0. Smoking habits were established before employment. Stratified by smoking, the relative risk is 1.5 among smokers and 1.5 among non-smokers. What is the best interpretation?",
+      "options": {
+        "A": "Smoking is an effect modifier, so separate estimates must be reported for smokers and non-smokers.",
+        "B": "Smoking confounds the crude association; the smoking-adjusted relative risk is about 1.5, half the crude estimate.",
+        "C": "Quarry work has no effect on chronic cough, because the relative risk falls after stratification.",
+        "D": "Smoking is a mediator, so the crude relative risk of 3.0 is the correct estimate."
+      },
+      "answer": "B",
+      "explanation": "The stratum-specific relative risks are equal to each other (1.5 and 1.5) but differ from the crude value (3.0), which is the pattern of confounding: smoking distorted the crude estimate, and a summary adjusted estimate (for example Mantel-Haenszel) is about 1.5. Effect modification would show different stratum-specific estimates. A relative risk of 1.5 in both strata still means a 50% higher risk, not no effect, and smoking cannot be a mediator because it was established before, and not caused by, quarry work.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'More on Causal Inference: Bias, Confounding, and Interaction'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: equal stratum-specific relative risks (1.5 and 1.5) that differ from the crude 3.0 show confounding, and the adjusted estimate is about 1.5; smoking preceded employment, so it is not a mediator (Gordis 5th ed., ch. 15).",
+      "duplicate_of": "BCB-VAL-005"
+    },
+    {
+      "id": "BCB-RQH-020",
+      "topic": "Type I error",
+      "difficulty": "medium",
+      "question": "A small trial concludes that a new cough syrup shortens illness (p = 0.04). A later, much larger and well-conducted trial shows convincingly that the syrup has no effect. If the later trial is right, which error did the first trial most likely make?",
+      "options": {
+        "A": "Type II error (a false-negative result)",
+        "B": "Confounding by indication",
+        "C": "Type I error (a false-positive result)",
+        "D": "Recall bias"
+      },
+      "answer": "C",
+      "explanation": "Rejecting a null hypothesis that is actually true is a type I (α) error, a false positive; with α = 0.05, about 1 in 20 tests of a truly ineffective treatment will be 'significant' by chance. A type II error is the opposite, failing to detect a real effect. Confounding by indication arises in observational studies when the reason for treatment is linked to the outcome, and recall bias is differential misreporting of past exposures; neither is described here.",
+      "reference": "Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. Designing Clinical Research, 4th edition (Lippincott Williams & Wilkins), chapter 'Getting Ready to Estimate Sample Size: Hypotheses and Underlying Principles'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: rejecting a true null hypothesis is a type I (false-positive) error, whose probability when the null is true is α (Hulley 4th ed., ch. 5).",
+      "duplicate_of": "BCB-SAM-009"
+    }
+  ]
+}

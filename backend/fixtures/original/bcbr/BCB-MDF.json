@@ -1,0 +1,350 @@
+{
+  "bank": "bcbr",
+  "subject": {
+    "code": "BCB-MDF",
+    "name": "Measures of Disease Frequency and Association (BCBR)"
+  },
+  "questions": [
+    {
+      "id": "BCB-MDF-001",
+      "topic": "Prevalence",
+      "difficulty": "easy",
+      "question": "On 1 March, a survey of 2,000 adults in a village finds 160 people with hypertension, counting both long-standing and newly detected cases. What is the point prevalence of hypertension?",
+      "options": {
+        "A": "4%",
+        "B": "8%",
+        "C": "16%",
+        "D": "0.8%"
+      },
+      "answer": "B",
+      "explanation": "Point prevalence = all existing cases at a point in time ÷ population examined at that time = 160 ÷ 2,000 = 0.08, or 8%. Prevalence counts old and new cases alike. 4%, 16% and 0.8% come from halving, doubling or misplacing the decimal point of the correct figure.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'The Occurrence of Disease: I. Disease Surveillance and Measures of Morbidity'",
+      "verified": true,
+      "verification_note": "Key recomputed (160 / 2,000 = 8%) and the definition of point prevalence checked (Gordis 5th ed., ch. 3); the distractors are 4%, 16% and 0.8% as explained."
+    },
+    {
+      "id": "BCB-MDF-002",
+      "topic": "Incidence and prevalence",
+      "difficulty": "easy",
+      "question": "Which measure counts only the new cases of a disease arising in a population at risk during a specified period?",
+      "options": {
+        "A": "Point prevalence",
+        "B": "Period prevalence",
+        "C": "Incidence",
+        "D": "Case fatality rate"
+      },
+      "answer": "C",
+      "explanation": "Incidence measures the occurrence of new cases among people who were free of the disease (at risk) at the start of the period, so it reflects the risk or rate of developing the disease. Point and period prevalence count all existing cases, old and new, at a point in time or during a period, and the case fatality rate is the proportion of cases who die of the disease.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'The Occurrence of Disease: I. Disease Surveillance and Measures of Morbidity'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: incidence counts only new cases among people at risk, prevalence all existing cases (Gordis 5th ed., ch. 3)."
+    },
+    {
+      "id": "BCB-MDF-003",
+      "topic": "Incidence proportion",
+      "difficulty": "medium",
+      "question": "At baseline, 1,200 schoolchildren are examined and 200 already have the condition under study. The other 1,000 are followed for one year with no losses, and 50 of them develop the condition. What is the one-year incidence proportion (cumulative incidence)?",
+      "options": {
+        "A": "4.2%",
+        "B": "16.7%",
+        "C": "20.8%",
+        "D": "5.0%"
+      },
+      "answer": "D",
+      "explanation": "The denominator for incidence is the population at risk, so the 200 children who already had the condition are excluded: 50 new cases ÷ 1,000 children at risk = 5.0% in one year. Dividing by all 1,200 children gives 4.2%, 200 ÷ 1,200 (16.7%) is the baseline prevalence, and 250 ÷ 1,200 (20.8%) mixes prevalent and incident cases.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'The Occurrence of Disease: I. Disease Surveillance and Measures of Morbidity'",
+      "verified": true,
+      "verification_note": "Key and distractors recomputed (50 / 1,000 = 5.0%; 50 / 1,200 = 4.2%; 200 / 1,200 = 16.7%; 250 / 1,200 = 20.8%)."
+    },
+    {
+      "id": "BCB-MDF-004",
+      "topic": "Incidence rate and person-time",
+      "difficulty": "hard",
+      "question": "A cohort of 500 initially disease-free adults is followed for up to 3 years. Of these, 350 complete 3 years without the disease, 100 are lost to follow-up after 1.5 years each, and 50 develop the disease after an average of 1 year (they stop contributing time at diagnosis). What is the incidence rate?",
+      "options": {
+        "A": "3.3 per 100 person-years",
+        "B": "4.0 per 100 person-years",
+        "C": "4.8 per 100 person-years",
+        "D": "10 per 100 person-years"
+      },
+      "answer": "B",
+      "explanation": "Person-time = (350 × 3) + (100 × 1.5) + (50 × 1) = 1,050 + 150 + 50 = 1,250 person-years, and incidence rate = 50 ÷ 1,250 = 0.04 per person-year, or 4.0 per 100 person-years. Assuming everyone was followed for 3 years (1,500 person-years) gives 3.3, and counting only the completers' 1,050 person-years gives 4.8. 50 ÷ 500 = 10% is a proportion of people rather than a rate per person-time, and it ignores the losses.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'The Occurrence of Disease: I. Disease Surveillance and Measures of Morbidity'",
+      "verified": true,
+      "verification_note": "Key and distractors recomputed (1,050 + 150 + 50 = 1,250 person-years; 50 / 1,250 = 4.0 per 100 person-years; 50 / 1,500 = 3.3; 50 / 1,050 = 4.8)."
+    },
+    {
+      "id": "BCB-MDF-005",
+      "topic": "Prevalence, incidence and duration",
+      "difficulty": "medium",
+      "question": "In a stable population, the incidence of a chronic disease is 2 per 1,000 per year and the average duration of the disease is 10 years. Assuming that the prevalence is low and steady, what is the approximate prevalence?",
+      "options": {
+        "A": "2%",
+        "B": "0.2%",
+        "C": "20%",
+        "D": "0.02%"
+      },
+      "answer": "A",
+      "explanation": "When incidence and duration are stable and the disease is uncommon, prevalence ≈ incidence × average duration = 0.002 per year × 10 years = 0.02, or 2% (20 per 1,000). 0.2% is the incidence alone, ignoring duration, 20% misplaces the decimal point, and 0.02% divides the incidence by the duration instead of multiplying.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'The Occurrence of Disease: I. Disease Surveillance and Measures of Morbidity'",
+      "verified": true,
+      "verification_note": "Key and distractors recomputed (prevalence ≈ incidence × duration = 0.002 × 10 = 2%; 0.2% and 0.02% as explained); the relation is as in Gordis 5th ed., ch. 3."
+    },
+    {
+      "id": "BCB-MDF-006",
+      "topic": "Relative risk",
+      "difficulty": "easy",
+      "question": "In a cohort study, 30 of 1,000 smokers and 20 of 2,000 non-smokers develop a disease during follow-up. What is the relative risk of the disease for smokers compared with non-smokers?",
+      "options": {
+        "A": "1.5",
+        "B": "2.0",
+        "C": "3.0",
+        "D": "0.33"
+      },
+      "answer": "C",
+      "explanation": "Risk in smokers = 30 ÷ 1,000 = 3%; risk in non-smokers = 20 ÷ 2,000 = 1%; relative risk = 3% ÷ 1% = 3.0. Comparing the raw numbers of cases (30 ÷ 20 = 1.5) is wrong because the groups differ in size, 2.0 is the risk difference in percentage points rather than a ratio, and 0.33 is the inverse ratio (non-smokers compared with smokers).",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'Estimating Risk: Is There an Association?'",
+      "verified": true,
+      "verification_note": "Key and distractors recomputed (3% / 1% = 3.0; 30 / 20 = 1.5; risk difference 2 percentage points; inverse 0.33)."
+    },
+    {
+      "id": "BCB-MDF-007",
+      "topic": "Attributable risk",
+      "difficulty": "medium",
+      "question": "In a cohort study, the incidence of a disease is 40 per 1,000 among exposed people and 10 per 1,000 among unexposed people. What are the attributable risk (risk difference) and the attributable risk per cent among the exposed?",
+      "options": {
+        "A": "30 per 1,000; 75%",
+        "B": "30 per 1,000; 25%",
+        "C": "4.0; 75%",
+        "D": "40 per 1,000; 300%"
+      },
+      "answer": "A",
+      "explanation": "Attributable risk = risk in exposed − risk in unexposed = 40 − 10 = 30 per 1,000, and attributable risk per cent = 30 ÷ 40 = 75% of the disease among the exposed, the share that removing the exposure could prevent if the association is causal. 25% is 10 ÷ 40, the part of the exposed group's risk that is not due to the exposure; 4.0 is the relative risk, not a risk difference; and 300% wrongly divides the risk difference by the risk in the unexposed.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'More on Risk: Estimating the Potential for Prevention'",
+      "verified": true,
+      "verification_note": "Key and distractors recomputed (40 − 10 = 30 per 1,000; 30 / 40 = 75%; 10 / 40 = 25%; relative risk 4.0; 30 / 10 = 300%); definitions as in Gordis 5th ed., ch. 12."
+    },
+    {
+      "id": "BCB-MDF-008",
+      "topic": "Population attributable risk",
+      "difficulty": "hard",
+      "question": "In a district, 20% of adults are exposed to a risk factor. The incidence of a disease is 40 per 1,000 among the exposed and 10 per 1,000 among the unexposed. Assuming the association is causal, what percentage of all cases in the district is attributable to the exposure (population attributable risk per cent)?",
+      "options": {
+        "A": "75%",
+        "B": "60%",
+        "C": "20%",
+        "D": "37.5%"
+      },
+      "answer": "D",
+      "explanation": "Incidence in the whole population = (0.2 × 40) + (0.8 × 10) = 8 + 8 = 16 per 1,000; the population attributable risk = 16 − 10 = 6 per 1,000, and PAR% = 6 ÷ 16 = 37.5%. Levin's formula gives the same result with a relative risk of 4: 0.2 × (4 − 1) ÷ [1 + 0.2 × (4 − 1)] = 0.6 ÷ 1.6 = 37.5%. 75% is the attributable risk per cent among the exposed only, 60% is the numerator of Levin's formula without its denominator, and 20% is simply the proportion exposed.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'More on Risk: Estimating the Potential for Prevention'",
+      "verified": true,
+      "verification_note": "Key and distractors recomputed (population incidence 16 per 1,000; PAR% = 6 / 16 = 37.5%, the same by Levin's formula, 0.6 / 1.6)."
+    },
+    {
+      "id": "BCB-MDF-009",
+      "topic": "Odds ratio",
+      "difficulty": "medium",
+      "question": "A case-control study of oral cancer enrols 100 cases and 200 controls. Sixty cases and 50 controls report chewing tobacco. What is the odds ratio for tobacco chewing?",
+      "options": {
+        "A": "0.22",
+        "B": "1.2",
+        "C": "2.4",
+        "D": "4.5"
+      },
+      "answer": "D",
+      "explanation": "Odds of exposure in cases = 60 ÷ 40 = 1.5; odds of exposure in controls = 50 ÷ 150 = 0.33; odds ratio = 1.5 ÷ 0.33 = 4.5, or equivalently (60 × 150) ÷ (40 × 50) = 9,000 ÷ 2,000 = 4.5. 1.2 compares the raw numbers of exposed cases and controls, 2.4 is the ratio of the proportions exposed (0.60 ÷ 0.25), and 0.22 is the cross-product ratio inverted.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'Estimating Risk: Is There an Association?'",
+      "verified": true,
+      "verification_note": "Key and distractors recomputed ((60 × 150) / (40 × 50) = 4.5; 60 / 50 = 1.2; 0.60 / 0.25 = 2.4; 1 / 4.5 = 0.22)."
+    },
+    {
+      "id": "BCB-MDF-010",
+      "topic": "Odds ratio and relative risk",
+      "difficulty": "medium",
+      "question": "Under which condition does the odds ratio from a case-control study closely approximate the relative risk?",
+      "options": {
+        "A": "When the exposure is common among the controls",
+        "B": "When the disease is rare in the population from which the cases and controls come",
+        "C": "When the study includes more than 1,000 participants",
+        "D": "When prevalent rather than incident cases are used"
+      },
+      "answer": "B",
+      "explanation": "When the outcome is rare, the odds of disease in each group are almost equal to the risk, so the odds ratio approximates the relative risk; this is the 'rare disease assumption', which also requires controls that represent the source population. How common the exposure is and how large the study is do not change the relation between odds and risk. Using prevalent cases mixes the determinants of developing the disease with those of surviving with it, which makes the odds ratio a worse, not a better, estimate of the relative risk.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'Estimating Risk: Is There an Association?'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: the odds ratio approximates the relative risk when the disease is rare in the source population (Gordis 5th ed., ch. 11)."
+    },
+    {
+      "id": "BCB-MDF-011",
+      "topic": "Interpreting relative risk",
+      "difficulty": "easy",
+      "question": "A cohort study reports a relative risk of 0.6 for hip fracture among older women who took part in a balance-training programme, compared with women who did not. What does this mean?",
+      "options": {
+        "A": "Participants had a 60% lower risk of hip fracture.",
+        "B": "Participants had a 60% higher risk of hip fracture.",
+        "C": "Participants had a 40% lower risk of hip fracture.",
+        "D": "Participants had a 0.6 percentage-point lower risk of hip fracture."
+      },
+      "answer": "C",
+      "explanation": "A relative risk of 0.6 means that the risk among participants was 0.6 times (60% of) the risk among non-participants, a relative reduction of 1 − 0.6 = 0.4, or 40%. A 60% reduction would be a relative risk of 0.4 and a 60% increase a relative risk of 1.6. A relative risk says nothing about the absolute difference in percentage points unless the baseline risk is known.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'Estimating Risk: Is There an Association?'",
+      "verified": true,
+      "verification_note": "Key checked: a relative risk of 0.6 is a 40% relative reduction; 0.4 would be a 60% reduction and 1.6 a 60% increase."
+    },
+    {
+      "id": "BCB-MDF-012",
+      "topic": "Number needed to treat",
+      "difficulty": "medium",
+      "question": "In a randomised trial, 20% of patients in the control group and 15% in the treatment group have a stroke within two years. How many patients need to be treated for two years to prevent one stroke?",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "20",
+        "D": "7"
+      },
+      "answer": "C",
+      "explanation": "Absolute risk reduction = 20% − 15% = 5% (0.05), and number needed to treat = 1 ÷ 0.05 = 20 patients treated for two years to prevent one stroke. 4 is 1 ÷ the relative risk reduction (5 ÷ 20 = 25%), 5 is 1 ÷ the control-group risk (0.20), and 7 is 1 ÷ the treatment-group risk (0.15), rounded up.",
+      "reference": "Higgins JPT, Thomas J, et al. (editors). Cochrane Handbook for Systematic Reviews of Interventions, version 6, Chapter 15: Interpreting results and drawing conclusions (number needed to treat)",
+      "verified": true,
+      "verification_note": "Key and distractors recomputed (ARR 20% − 15% = 5%, NNT = 1 / 0.05 = 20; 1 / 0.25 = 4; 1 / 0.20 = 5; 1 / 0.15 ≈ 7); NNT method as in the Cochrane Handbook v6, ch. 15."
+    },
+    {
+      "id": "BCB-MDF-013",
+      "topic": "Number needed to treat and confidence intervals",
+      "difficulty": "hard",
+      "question": "A trial reports an absolute risk reduction of 4% (95% confidence interval 1% to 7%) for a new treatment. What are the number needed to treat and its 95% confidence interval, rounded up to whole patients?",
+      "options": {
+        "A": "25 (95% CI 15 to 100)",
+        "B": "25 (95% CI 1 to 7)",
+        "C": "4 (95% CI 1 to 7)",
+        "D": "100 (95% CI 15 to 25)"
+      },
+      "answer": "A",
+      "explanation": "NNT = 1 ÷ ARR = 1 ÷ 0.04 = 25, and its confidence limits are the reciprocals of the ARR limits: 1 ÷ 0.07 = 14.3 (rounded up to 15) and 1 ÷ 0.01 = 100; the larger ARR gives the smaller NNT, so the limits swap places. Options B and C reuse the ARR limits (and C also the ARR itself) without inverting them, and option D wrongly takes the reciprocal of the lower ARR limit (100) as the point estimate.",
+      "reference": "Altman DG. Confidence intervals for the number needed to treat. BMJ 1998;317:1309",
+      "verified": true,
+      "verification_note": "Key recomputed (1 / 0.04 = 25; limits 1 / 0.07 = 14.3, rounded up to 15, and 1 / 0.01 = 100) and checked against Altman, BMJ 1998;317:1309."
+    },
+    {
+      "id": "BCB-MDF-014",
+      "topic": "Case fatality",
+      "difficulty": "easy",
+      "question": "During an outbreak of a febrile illness in a town of 50,000 people, 400 cases occur and 12 of the cases die of the illness. What is the case fatality rate?",
+      "options": {
+        "A": "0.024%",
+        "B": "3%",
+        "C": "0.8%",
+        "D": "30%"
+      },
+      "answer": "B",
+      "explanation": "Case fatality rate = deaths from the disease ÷ number of cases = 12 ÷ 400 = 0.03, or 3%; it measures how severe the disease is among those who have it. 12 ÷ 50,000 = 0.024% is the disease-specific mortality rate for the whole town, 400 ÷ 50,000 = 0.8% is the attack rate, and 30% misplaces the decimal point.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'The Occurrence of Disease: II. Mortality and Other Measures of Disease Impact'",
+      "verified": true,
+      "verification_note": "Key and distractors recomputed (12 / 400 = 3%; 12 / 50,000 = 0.024%; 400 / 50,000 = 0.8%); case fatality as in Gordis 5th ed., ch. 4."
+    },
+    {
+      "id": "BCB-MDF-015",
+      "topic": "Secondary attack rate",
+      "difficulty": "medium",
+      "question": "In 50 households, each with one primary case of a respiratory infection, there are 250 people in total, including the primary cases. Twenty of the household contacts were already immune. Within one incubation period, 30 contacts develop the infection. What is the secondary attack rate?",
+      "options": {
+        "A": "12%",
+        "B": "15%",
+        "C": "60%",
+        "D": "16.7%"
+      },
+      "answer": "D",
+      "explanation": "Secondary attack rate = secondary cases within one incubation period ÷ susceptible contacts of the primary cases. Susceptible contacts = 250 − 50 primary cases − 20 immune contacts = 180, so the rate is 30 ÷ 180 = 16.7%. Dividing by all 250 people (12%) wrongly includes the primary cases and the immune, dividing by the 200 contacts (15%) still includes the immune, and 30 ÷ 50 (60%) counts households instead of people.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'The Dynamics of Disease Transmission'",
+      "verified": true,
+      "verification_note": "Key and distractors recomputed (250 − 50 primary cases − 20 immune = 180 susceptible contacts; 30 / 180 = 16.7%; 30 / 250 = 12%; 30 / 200 = 15%; 30 / 50 = 60%)."
+    },
+    {
+      "id": "BCB-MDF-016",
+      "topic": "Confidence intervals for ratio measures",
+      "difficulty": "medium",
+      "question": "A cohort study reports a relative risk of 1.8 (95% confidence interval 0.9 to 3.6) for the association between an exposure and a disease. Which interpretation is correct?",
+      "options": {
+        "A": "The exposure significantly increases the risk 1.8-fold.",
+        "B": "The study has shown that the exposure has no effect.",
+        "C": "The data are compatible with effects ranging from a 10% lower risk to a 3.6-fold higher risk, and the result is not statistically significant at the 5% level.",
+        "D": "95% of exposed people have a risk between 0.9 and 3.6 times that of unexposed people."
+      },
+      "answer": "C",
+      "explanation": "Because the interval includes 1 (no effect), p > 0.05 and the null hypothesis is not rejected; but the interval is wide and also includes a substantial increase in risk, so the study is inconclusive rather than negative. It has therefore neither shown a significant increase nor demonstrated that there is no effect. A confidence interval describes uncertainty about the single population relative risk, not the spread of risks among individuals.",
+      "reference": "Kirkwood BR, Sterne JAC. Essential Medical Statistics, 2nd edition (Blackwell Science), chapter 'Using P-values and confidence intervals to interpret the results of statistical analyses'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: a 95% confidence interval of 0.9 to 3.6 includes 1, so p > 0.05 and the result is inconclusive rather than evidence of no effect (Kirkwood & Sterne, 2nd ed., ch. 8).",
+      "duplicate_of": "BCB-STA-010"
+    },
+    {
+      "id": "BCB-MDF-017",
+      "topic": "Risk and odds",
+      "difficulty": "easy",
+      "question": "In a group of 100 exposed people, 20 develop the disease. What are the odds of the disease in this group?",
+      "options": {
+        "A": "0.25",
+        "B": "0.20",
+        "C": "0.80",
+        "D": "4.0"
+      },
+      "answer": "A",
+      "explanation": "Odds = people with the disease ÷ people without it = 20 ÷ 80 = 0.25, whereas the risk (probability) is 20 ÷ 100 = 0.20. 0.80 is the proportion without the disease, and 4.0 is the odds of not having the disease (80 ÷ 20).",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'Estimating Risk: Is There an Association?'",
+      "verified": true,
+      "verification_note": "Key and distractors recomputed (odds 20 / 80 = 0.25; risk 20 / 100 = 0.20; 80 / 20 = 4.0)."
+    },
+    {
+      "id": "BCB-MDF-018",
+      "topic": "Age standardisation",
+      "difficulty": "hard",
+      "question": "Town A has 9,000 adults aged under 50 years and 1,000 aged 50 years or more. Its annual death rates are 2 per 1,000 in the younger group and 20 per 1,000 in the older group. Using a standard population of 1,000 younger and 1,000 older adults, what is town A's directly age-standardised death rate?",
+      "options": {
+        "A": "3.8 per 1,000",
+        "B": "11 per 1,000",
+        "C": "22 per 1,000",
+        "D": "20 per 1,000"
+      },
+      "answer": "B",
+      "explanation": "Applying town A's age-specific rates to the standard population gives expected deaths of (1,000 × 2/1,000) + (1,000 × 20/1,000) = 2 + 20 = 22 deaths in 2,000 people, an age-standardised rate of 11 per 1,000. Town A's crude rate is (18 + 20) ÷ 10,000 = 3.8 per 1,000, lower because its population is young. 22 is the number of expected deaths rather than a rate, and 20 per 1,000 is the rate in the older group alone.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'The Occurrence of Disease: II. Mortality and Other Measures of Disease Impact'",
+      "verified": true,
+      "verification_note": "Key and distractors recomputed (expected deaths 2 + 20 = 22 in 2,000, i.e. 11 per 1,000; crude rate (18 + 20) / 10,000 = 3.8 per 1,000); direct standardisation as in Gordis 5th ed., ch. 4."
+    },
+    {
+      "id": "BCB-MDF-019",
+      "topic": "Prevalence and incidence",
+      "difficulty": "medium",
+      "question": "A new drug prolongs the survival of patients with a chronic disease but neither cures it nor prevents new cases. If nothing else changes, what will happen to the incidence and the prevalence of the disease?",
+      "options": {
+        "A": "Prevalence will rise; incidence will not change.",
+        "B": "Both incidence and prevalence will rise.",
+        "C": "Prevalence will fall; incidence will not change.",
+        "D": "Incidence will fall; prevalence will not change."
+      },
+      "answer": "A",
+      "explanation": "Incidence depends only on the occurrence of new cases, which the drug does not affect. Prevalence is approximately incidence × duration, and the drug lengthens the duration of the disease, so more people are living with it at any time. Prevalence would fall only if cases recovered or died sooner, and incidence would fall only if new cases were prevented.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'The Occurrence of Disease: I. Disease Surveillance and Measures of Morbidity'",
+      "verified": true,
+      "verification_note": "Key and explanation checked: prevalence ≈ incidence × duration, so longer survival without cure raises prevalence while incidence is unchanged (Gordis 5th ed., ch. 3)."
+    },
+    {
+      "id": "BCB-MDF-020",
+      "topic": "Relative and attributable measures",
+      "difficulty": "medium",
+      "question": "Exposure X affects 1% of a population and carries a relative risk of 10 for a disease. Exposure Y affects 40% of the same population and carries a relative risk of 2. Assuming that both associations are causal and independent of each other, which statement is correct?",
+      "options": {
+        "A": "Y has the stronger association, and removing Y would prevent more cases in the population.",
+        "B": "X has the stronger association, and removing X would prevent more cases in the population.",
+        "C": "Because X has the higher relative risk, the relative risks alone show which exposure causes more cases in the population.",
+        "D": "X has the stronger association, but removing Y would prevent more cases in the population."
+      },
+      "answer": "D",
+      "explanation": "The relative risk measures the strength of an association, so X (relative risk 10) is the stronger risk factor. The share of all cases that each exposure causes also depends on how common it is: by Levin's formula X accounts for 0.01 × 9 ÷ (1 + 0.09), about 8% of cases, and Y for 0.4 × 1 ÷ (1 + 0.4), about 29%. A common exposure with a modest relative risk can therefore matter more for public health than a rare one with a large relative risk, so relative risks alone cannot rank population impact.",
+      "reference": "Gordis L. Epidemiology, 5th edition (Elsevier Saunders), chapter 'More on Risk: Estimating the Potential for Prevention'",
+      "verified": true,
+      "verification_note": "Key recomputed with Levin's formula (X: 0.01 × 9 / 1.09 ≈ 8%; Y: 0.4 × 1 / 1.4 ≈ 29%); strength of association versus population impact as in Gordis 5th ed., ch. 12."
+    }
+  ]
+}

@@ -1,0 +1,1030 @@
+{
+  "bank": "nursing",
+  "subject": {
+    "code": "NUR-MSN",
+    "name": "Medical-Surgical Nursing"
+  },
+  "questions": [
+    {
+      "id": "NUR-MSN-001",
+      "topic": "Acute coronary syndrome",
+      "difficulty": "medium",
+      "question": "A 58-year-old man arrives with 40 minutes of central chest pain. His ECG shows ST elevation in the anterior leads and his oxygen saturation is 97% on room air. Which statement about supplemental oxygen is correct for this patient?",
+      "options": {
+        "A": "Give high-flow oxygen by non-rebreather mask, as every patient with chest pain needs it to limit infarct size.",
+        "B": "Do not give routine oxygen while his saturation is normal; start it if SpO2 falls below 90%.",
+        "C": "Give oxygen only after a troponin result has confirmed myocardial infarction.",
+        "D": "Give oxygen at 1 L/min whatever the saturation, to avoid oxygen toxicity."
+      },
+      "answer": "B",
+      "explanation": "Current ACS guidelines recommend supplemental oxygen only when SpO2 is below 90% (or the patient is in respiratory distress), because routine oxygen in patients with normal saturation brings no benefit and hyperoxia may be harmful. High-flow oxygen for everyone with chest pain (A) is the outdated 'MONA' habit. Waiting for troponin (C) is wrong because the oxygen decision rests on saturation, and STEMI is diagnosed from the ECG without waiting for biomarkers. A fixed low flow regardless of saturation (D) is not a recommended strategy.",
+      "reference": "Byrne RA et al. 2023 ESC Guidelines for the management of acute coronary syndromes (European Heart Journal, 2023), section on initial management: oxygen",
+      "verified": true,
+      "verification_note": "Key and explanation checked against the 2023 ESC ACS guideline, section 4.2.2.1 (oxygen recommended when saturation is <90%; no routine oxygen when >90%). Reference exists as cited."
+    },
+    {
+      "id": "NUR-MSN-002",
+      "topic": "Angina and nitrates",
+      "difficulty": "hard",
+      "question": "A 62-year-old man with chest pain is prescribed sublingual glyceryl trinitrate (nitroglycerin). Before giving the first dose, the nurse learns that he took sildenafil for erectile dysfunction 6 hours ago. His blood pressure is 128/80 mmHg. What is the most appropriate nursing action?",
+      "options": {
+        "A": "Give the dose, because his systolic blood pressure is above 90 mmHg.",
+        "B": "Give half the usual dose and recheck the blood pressure after 5 minutes.",
+        "C": "Give the dose with the patient lying flat to prevent postural hypotension.",
+        "D": "Withhold the nitrate and inform the physician at once about the recent sildenafil."
+      },
+      "answer": "D",
+      "explanation": "A nitrate given within 24 hours of sildenafil or vardenafil (48 hours of tadalafil) can cause profound, refractory hypotension, so the nitrate is withheld and the prescriber informed so that another anti-ischaemic and analgesic plan can be chosen. A normal blood pressure now (A) does not protect against the interaction, which develops once the nitrate is absorbed. Halving the dose (B) or lying the patient flat (C) does not make the combination safe.",
+      "reference": "Byrne RA et al. 2023 ESC Guidelines for the management of acute coronary syndromes (European Heart Journal, 2023), section on nitrates (contraindicated after recent phosphodiesterase-5 inhibitor use); Open RN Nursing Pharmacology (CC BY 4.0), chapter 'Cardiovascular and Renal System' (Antianginal - Nitrates)",
+      "verified": true,
+      "verification_note": "Key checked against the 2023 ESC ACS guideline, section 4.2.2.2 (no nitrates after PDE-5 inhibitor use within the previous 24-48 h) and Open RN Nursing Pharmacology 6.8 Antianginal - Nitrates (no nitroglycerin within 24 h of sildenafil); the 24 h/48 h intervals match AHA/ACC guidance. Open RN reference made exact (chapter 'Cardiovascular and Renal System')."
+    },
+    {
+      "id": "NUR-MSN-003",
+      "topic": "Heart failure",
+      "difficulty": "easy",
+      "question": "A patient going home with chronic heart failure asks why he must weigh himself every day. Which instruction gives the correct method and reason?",
+      "options": {
+        "A": "Weigh each morning after passing urine, before breakfast, on the same scale, and report a rapid gain, which usually means fluid retention.",
+        "B": "Weigh once a week after the main meal, because day-to-day changes in weight are caused only by food and can be ignored.",
+        "C": "Weigh only on days when the ankles look swollen, because a weight change before swelling appears is not significant.",
+        "D": "Weigh every day mainly to track the loss of muscle mass that the diuretic tablets are expected to cause."
+      },
+      "answer": "A",
+      "explanation": "Daily weights taken under the same conditions are the most sensitive home measure of fluid status; a gain of more than about 1 kg in a day or 2 kg in a week (or the threshold the team sets) should be reported, because fluid builds up before oedema is visible. Weekly weights after meals (B) miss rapid changes and add food-related variation. Waiting for ankle swelling (C) delays treatment, and diuretics remove fluid, not muscle (D).",
+      "reference": "Heidenreich PA et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure (Circulation, 2022), self-care section; Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on heart failure (patient education)",
+      "verified": true,
+      "verification_note": "Key and explanation checked against standard heart-failure self-care teaching (daily weights under the same conditions, report a rapid gain) in the AHA/ACC/HFSA 2022 guideline and Brunner & Suddarth. Weight thresholds are suitably hedged. References exist."
+    },
+    {
+      "id": "NUR-MSN-004",
+      "topic": "Hypertension: blood pressure measurement",
+      "difficulty": "easy",
+      "question": "A nurse measures the blood pressure of an adult with a large upper arm using a standard adult cuff whose bladder does not encircle enough of the arm. What effect is this likely to have on the reading?",
+      "options": {
+        "A": "The reading will be falsely low.",
+        "B": "There is no effect as long as the cuff is deflated slowly.",
+        "C": "The reading will be falsely high.",
+        "D": "Only the diastolic value is affected, never the systolic value."
+      },
+      "answer": "C",
+      "explanation": "A cuff that is too small needs extra pressure to compress the brachial artery, so it overestimates blood pressure and can lead to a wrong diagnosis of hypertension; the bladder length should be 80-100% of the arm circumference. A cuff that is too large tends to underestimate the pressure (A). Slow deflation (B) prevents a different error and does not correct the wrong cuff size, and the error affects both systolic and diastolic readings (D).",
+      "reference": "Open RN Nursing Skills (CC BY 4.0), chapter 'Blood Pressure'; Muntner P et al. Measurement of Blood Pressure in Humans: A Scientific Statement From the American Heart Association (Hypertension, 2019)",
+      "verified": true,
+      "verification_note": "Key checked against Open RN Nursing Skills ch. 3 'Blood Pressure' (3.2: an undersized cuff gives an artificially high reading, an oversized one a low reading) and the AHA 2019 statement; chapter title confirmed. Changed the explanation's cuff rule from 'about 80%' to 'bladder length 80-100% of arm circumference', as in the cited chapter."
+    },
+    {
+      "id": "NUR-MSN-005",
+      "topic": "Hypertensive emergency",
+      "difficulty": "hard",
+      "question": "A 55-year-old woman has a blood pressure of 220/130 mmHg with new confusion and papilloedema (hypertensive emergency). She has no aortic dissection, severe pre-eclampsia or phaeochromocytoma crisis. An IV antihypertensive infusion is started. What is the usual target during the first hour?",
+      "options": {
+        "A": "Bring the blood pressure down to 120/80 mmHg within 15 minutes.",
+        "B": "Lower the blood pressure by no more than about 25% within the first hour.",
+        "C": "Make no reduction at all until the confusion has resolved.",
+        "D": "Reduce the systolic pressure by at least 50% within the first hour."
+      },
+      "answer": "B",
+      "explanation": "For a hypertensive emergency without a compelling condition, guidelines advise lowering blood pressure by no more than 25% in the first hour, then to about 160/100 mmHg over the next 2-6 hours, and towards normal over 24-48 hours, because autoregulation of cerebral, coronary and renal blood flow has shifted and a rapid fall can cause ischaemia. Normalising the pressure within minutes (A) or halving it (D) risks stroke, myocardial infarction or kidney injury. Withholding treatment (C) allows organ damage to continue.",
+      "reference": "Whelton PK et al. 2017 ACC/AHA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults, section on hypertensive crises",
+      "verified": true,
+      "verification_note": "Key checked against the 2017 ACC/AHA guideline, hypertensive crises (no compelling condition: lower SBP by no more than 25% in the first hour, then to 160/100 mmHg over 2-6 h, then to normal over 24-48 h); consistent with ESC advice. Changed '160/100-110 mmHg' to 'about 160/100 mmHg' to match the cited guideline."
+    },
+    {
+      "id": "NUR-MSN-006",
+      "topic": "Shock",
+      "difficulty": "medium",
+      "question": "A 30-year-old man has lost a large volume of blood from a deep forearm laceration, which is now controlled with direct pressure. His pulse is 124/min, blood pressure 92/74 mmHg, skin cool and clammy, and capillary refill 4 seconds. He has no other injuries. While fluids and blood are being prepared, which position is most appropriate?",
+      "options": {
+        "A": "Lying flat on his back with both legs raised, keeping the head flat",
+        "B": "High Fowler's position to make breathing easier",
+        "C": "Head-down (Trendelenburg) tilt of the whole bed",
+        "D": "Sitting upright with the legs hanging over the side of the bed"
+      },
+      "answer": "A",
+      "explanation": "Lying the patient flat and raising the legs (when there is no spinal, pelvic or leg injury) shifts venous blood towards the heart while volume replacement is prepared; it supports, but does not replace, fluid and blood. The head-down Trendelenburg tilt (C) is no longer recommended because it pushes the abdominal contents against the diaphragm and gives little lasting benefit. High Fowler's (B) and sitting with the legs hanging down (D) pool blood in the lower body and reduce blood flow to the brain.",
+      "reference": "Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on shock, sepsis and multiple organ dysfunction syndrome (hypovolaemic shock); European Resuscitation Council Guidelines 2021: First Aid (shock)",
+      "verified": true,
+      "verification_note": "Key checked against Brunner & Suddarth (hypovolaemic shock: flat with legs raised; full Trendelenburg not recommended) and ERC 2021 First Aid (supine, passive leg raising when no trauma contraindicates it). With an isolated forearm wound and no other injury, A is the only defensible option. References exist."
+    },
+    {
+      "id": "NUR-MSN-007",
+      "topic": "Sepsis and septic shock",
+      "difficulty": "medium",
+      "question": "A patient with pneumonia has a blood pressure of 82/48 mmHg after a 30 mL/kg crystalloid bolus, a lactate of 4.6 mmol/L and new confusion. According to the Surviving Sepsis Campaign 2021 guidelines, which step is recommended next?",
+      "options": {
+        "A": "Keep repeating 30 mL/kg boluses until the blood pressure is normal, without reassessment.",
+        "B": "Hold antibiotics until blood culture results identify the organism.",
+        "C": "Start dopamine as the first-line vasopressor.",
+        "D": "Start noradrenaline (norepinephrine) to target a mean arterial pressure of 65 mmHg."
+      },
+      "answer": "D",
+      "explanation": "The 2021 Surviving Sepsis Campaign guidelines recommend noradrenaline as the first-line vasopressor and an initial mean arterial pressure target of 65 mmHg for septic shock that persists after initial fluids. Further fluid should be guided by repeated assessment of perfusion and fluid responsiveness rather than given blindly (A). Antibiotics should be given within one hour when septic shock is likely, after cultures are taken but without waiting for the results (B). Dopamine (C) is not first-line because it causes more arrhythmias.",
+      "reference": "Evans L et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021 (Critical Care Medicine and Intensive Care Medicine, 2021)",
+      "verified": true,
+      "verification_note": "Key checked against Surviving Sepsis Campaign 2021 (noradrenaline first-line, initial MAP target 65 mmHg, antimicrobials ideally within 1 h for possible septic shock, further fluid guided by reassessment, dopamine not first-line). Reference exists."
+    },
+    {
+      "id": "NUR-MSN-008",
+      "topic": "Anaphylaxis",
+      "difficulty": "medium",
+      "question": "Ten minutes after the first dose of an IV antibiotic, a patient develops wheeze, swollen lips, widespread urticaria and a blood pressure of 84/50 mmHg. The nurse has stopped the infusion and called for help. Which drug and route should be given first?",
+      "options": {
+        "A": "IV chlorphenamine (an antihistamine) by slow injection over a minute",
+        "B": "IV hydrocortisone, repeated every 15 minutes until the rash fades",
+        "C": "IM adrenaline (epinephrine) 1 mg/mL into the anterolateral mid-thigh",
+        "D": "IV adrenaline 1 mg given undiluted as a rapid push"
+      },
+      "answer": "C",
+      "explanation": "Intramuscular adrenaline into the anterolateral thigh is the first-line, life-saving treatment for anaphylaxis and is repeated after 5 minutes if there is no improvement (the adult dose in UK guidance is 0.5 mg, that is 0.5 mL of 1 mg/mL). Antihistamines (A) relieve only skin symptoms and corticosteroids (B) act too slowly; neither treats airway swelling or shock, so neither should delay adrenaline. A 1 mg IV push (D) is the cardiac-arrest dose and in a patient with a pulse can cause dangerous hypertension and arrhythmias; IV adrenaline for anaphylaxis is reserved for experienced specialists, as small titrated doses or an infusion with continuous monitoring.",
+      "reference": "Resuscitation Council UK, Emergency treatment of anaphylaxis: Guidelines for healthcare providers (2021)",
+      "verified": true,
+      "verification_note": "Key checked against Resuscitation Council UK 2021 (IM adrenaline 0.5 mg = 0.5 mL of 1 mg/mL into the anterolateral thigh, repeat after 5 min; antihistamines and steroids are not first-line). Changed the last sentence: IV adrenaline is reserved for experienced specialists, as small titrated doses or an infusion (was 'only as a titrated infusion')."
+    },
+    {
+      "id": "NUR-MSN-009",
+      "topic": "Basic life support",
+      "difficulty": "easy",
+      "question": "During adult cardiopulmonary resuscitation, which rate and depth of chest compressions do current resuscitation guidelines recommend?",
+      "options": {
+        "A": "60-80 per minute, 2-3 cm deep",
+        "B": "100-120 per minute, 5-6 cm deep",
+        "C": "130-150 per minute, 7-8 cm deep",
+        "D": "80-100 per minute, 3-4 cm deep"
+      },
+      "answer": "B",
+      "explanation": "Adult chest compressions should be given at 100-120 per minute to a depth of at least 5 cm but not more than 6 cm, allowing full chest recoil and keeping interruptions to a minimum. Slower or shallower compressions (A, D) produce too little blood flow. Faster and deeper compressions (C) shorten the time for the heart to fill and cause more injuries without improving perfusion.",
+      "reference": "American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care (2025), adult basic life support; European Resuscitation Council Guidelines 2025: Adult Basic Life Support",
+      "verified": true,
+      "verification_note": "Key checked: adult compressions 100-120/min, 5-6 cm deep, full recoil, unchanged in the 2025 AHA and ERC guidelines. Reference updated from ERC 2021 to 'European Resuscitation Council Guidelines 2025: Adult Basic Life Support' and the AHA 2025 guidelines."
+    },
+    {
+      "id": "NUR-MSN-010",
+      "topic": "Triage in mass casualty incidents",
+      "difficulty": "medium",
+      "question": "At a bus accident with many casualties, a nurse uses START (Simple Triage and Rapid Treatment). A man cannot walk, is breathing at 34 breaths per minute, has a palpable radial pulse and follows simple commands. Which category should he be given?",
+      "options": {
+        "A": "Immediate (red)",
+        "B": "Delayed (yellow)",
+        "C": "Minor (green)",
+        "D": "Expectant or dead (black)"
+      },
+      "answer": "A",
+      "explanation": "In START, a casualty who cannot walk and is breathing faster than 30 breaths per minute is tagged immediate (red) whatever the other findings, because this signals respiratory compromise or shock that needs early treatment. Delayed (yellow, B) is for non-walking casualties breathing 30 or fewer times a minute, with a radial pulse (or capillary refill of 2 seconds or less) and able to follow commands. Minor (green, C) is for the walking wounded, and black (D) is for those who do not breathe even after the airway is repositioned.",
+      "reference": "Chemical Hazards Emergency Medical Management (CHEMM), US Department of Health and Human Services, START Adult Triage Algorithm; National Disaster Management Authority, National Disaster Management Guidelines: Medical Preparedness and Mass Casualty Management (2007)",
+      "verified": true,
+      "verification_note": "Key checked against the CHEMM START adult triage algorithm (a non-walking casualty with RR >30/min is Immediate/red); the yellow, green and black criteria in the explanation are correct. References exist."
+    },
+    {
+      "id": "NUR-MSN-011",
+      "topic": "Asthma",
+      "difficulty": "hard",
+      "question": "A 24-year-old woman with mild asthma uses a salbutamol inhaler on its own about three times a week and takes no other asthma medicine. According to the current GINA strategy, which change is preferred?",
+      "options": {
+        "A": "Continue salbutamol alone, because her symptoms occur less than daily.",
+        "B": "Add a long-acting beta-agonist such as salmeterol on its own.",
+        "C": "Switch to as-needed low-dose inhaled corticosteroid-formoterol as her reliever.",
+        "D": "Replace her inhalers with a daily oral theophylline tablet."
+      },
+      "answer": "C",
+      "explanation": "Since 2019, GINA has not recommended SABA-only treatment for adults and adolescents, because it leaves airway inflammation untreated and raises the risk of severe exacerbations; the preferred approach is as-needed low-dose ICS-formoterol, which acts as both reliever and anti-inflammatory treatment. Continuing salbutamol alone (A) is the practice GINA moved away from. A long-acting beta-agonist without an inhaled corticosteroid (B) increases the risk of asthma-related death, and theophylline (D) is less effective and has more side effects.",
+      "reference": "Global Initiative for Asthma (GINA), Global Strategy for Asthma Management and Prevention (2026 update), treatment of adults and adolescents: Track 1 (preferred), as-needed low-dose ICS-formoterol; 2026 Global Initiative for Asthma (GINA) Strategy Report: Executive Summary and Key Changes (American Journal of Respiratory and Critical Care Medicine, 2026)",
+      "verified": true,
+      "verification_note": "Close check done: the 2026 GINA report (Executive Summary and Key Changes, AJRCCM, October 2026) keeps Track 1 low-dose ICS-formoterol as the preferred treatment for adults/adolescents and recommends against SABA-only treatment. Key and explanation correct. Reference updated from the 2024 to the 2026 GINA report."
+    },
+    {
+      "id": "NUR-MSN-012",
+      "topic": "Inhaler use",
+      "difficulty": "easy",
+      "question": "A patient starts an inhaled corticosteroid (budesonide) for asthma. Which instruction helps prevent a common local side effect of this drug?",
+      "options": {
+        "A": "Hold the breath for 30 seconds after every puff.",
+        "B": "Use the inhaler only at bedtime.",
+        "C": "Shake the inhaler for a full minute before each dose.",
+        "D": "Rinse the mouth with water and spit it out after each use."
+      },
+      "answer": "D",
+      "explanation": "Inhaled corticosteroids deposit in the mouth and throat and can cause oral candidiasis (thrush) and hoarseness; rinsing with water and spitting it out, and using a spacer with a metered-dose inhaler, reduce this. A breath-hold of up to about 10 seconds improves deposition in the lungs but does not prevent thrush, and 30 seconds is not advised (A). Bedtime-only use (B) does not prevent side effects, and shaking (C) applies to suspension inhalers and has no effect on oral side effects.",
+      "reference": "Open RN Nursing Pharmacology (CC BY 4.0), chapter 'Respiratory' (section on corticosteroids)",
+      "verified": true,
+      "verification_note": "Key checked against Open RN Nursing Pharmacology ch. 5 'Respiratory', corticosteroids section ('rinse mouth after use to prevent candidiasis'). Explanation correct. Open RN reference made exact."
+    },
+    {
+      "id": "NUR-MSN-013",
+      "topic": "COPD: oxygen therapy",
+      "difficulty": "medium",
+      "question": "A 68-year-old man with severe COPD and known chronic carbon dioxide retention is admitted with an exacerbation. Which target oxygen saturation should guide his oxygen therapy until blood gas results are available?",
+      "options": {
+        "A": "88-92%",
+        "B": "94-98%",
+        "C": "98-100%",
+        "D": "80-84%"
+      },
+      "answer": "A",
+      "explanation": "For patients at risk of hypercapnic respiratory failure, such as those with severe COPD, the target is 88-92%, usually with controlled oxygen through a Venturi mask, because excess oxygen can worsen carbon dioxide retention and acidosis. 94-98% (B) is the target for most acutely ill patients without this risk, and aiming for 98-100% (C) risks hyperoxia. Saturations of 80-84% (D) are too low and cause tissue hypoxia.",
+      "reference": "O'Driscoll BR et al. BTS guideline for oxygen use in adults in healthcare and emergency settings (Thorax, 2017); Global Initiative for Chronic Obstructive Lung Disease (GOLD) report, management of exacerbations",
+      "verified": true,
+      "verification_note": "Key checked against the BTS 2017 oxygen guideline (88-92% for patients at risk of hypercapnic respiratory failure, pending blood gases; 94-98% for most others) and GOLD exacerbation guidance. References exist."
+    },
+    {
+      "id": "NUR-MSN-014",
+      "topic": "COPD: breathing techniques",
+      "difficulty": "easy",
+      "question": "A nurse teaches pursed-lip breathing to a patient with emphysema. What is the main purpose of this technique?",
+      "options": {
+        "A": "To deepen each breath in by using the neck and shoulder muscles",
+        "B": "To slow breathing out and keep small airways open, so less air is trapped",
+        "C": "To loosen secretions so that they can be coughed up more easily",
+        "D": "To raise the blood carbon dioxide level so that breathing is stimulated"
+      },
+      "answer": "B",
+      "explanation": "Breathing out slowly through pursed lips creates a back-pressure that keeps the small airways open, lengthens expiration, reduces air trapping and eases breathlessness. It aims to reduce, not increase, the use of accessory muscles (A). Loosening secretions (C) is the purpose of huffing and airway-clearance techniques, and raising carbon dioxide (D) is not a therapeutic goal.",
+      "reference": "Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on chronic pulmonary disease (breathing exercises in COPD)",
+      "verified": true,
+      "verification_note": "Key checked against standard COPD teaching (pursed-lip breathing lengthens expiration, keeps small airways open and reduces air trapping). Explanation and reference correct."
+    },
+    {
+      "id": "NUR-MSN-015",
+      "topic": "Tuberculosis treatment (NTEP)",
+      "difficulty": "medium",
+      "question": "A patient on first-line anti-TB treatment under the National TB Elimination Programme tells the nurse that colours look faded and his vision has become blurred. Which drug in his regimen is the most likely cause?",
+      "options": {
+        "A": "Isoniazid",
+        "B": "Rifampicin",
+        "C": "Pyrazinamide",
+        "D": "Ethambutol"
+      },
+      "answer": "D",
+      "explanation": "Ethambutol can cause optic neuritis, with reduced visual acuity and loss of red-green colour vision, so the symptom is reported promptly for the drug to be reviewed, and vision is checked at baseline and during treatment. Isoniazid (A) mainly causes peripheral neuropathy (prevented with pyridoxine) and hepatitis. Rifampicin (B) turns body fluids orange-red and interacts with many drugs, and pyrazinamide (C) causes joint pain from raised uric acid and liver toxicity.",
+      "reference": "Central TB Division, MoHFW, NTEP Training Modules for Programme Managers and Medical Officers (2020), adverse drug reactions to first-line drugs; WHO consolidated guidelines on tuberculosis, Module 4: Treatment",
+      "verified": true,
+      "verification_note": "Key checked against NTEP and WHO adverse-reaction guidance (ethambutol optic neuritis with reduced acuity and red-green colour loss; isoniazid, rifampicin and pyrazinamide effects described correctly). References exist."
+    },
+    {
+      "id": "NUR-MSN-016",
+      "topic": "Tuberculosis treatment (NTEP)",
+      "difficulty": "medium",
+      "question": "Under India's National TB Elimination Programme (NTEP), what is the standard regimen for an adult with newly diagnosed drug-sensitive pulmonary TB?",
+      "options": {
+        "A": "2 months of isoniazid and rifampicin (HR), then 4 months of isoniazid (H) alone",
+        "B": "2 months of daily streptomycin injections with HRZE, then 5 months of HRE three times a week",
+        "C": "2 months of daily HRZE (isoniazid, rifampicin, pyrazinamide, ethambutol), then 4 months of daily HRE",
+        "D": "Isoniazid, rifampicin and pyrazinamide three times a week for a total of 12 months"
+      },
+      "answer": "C",
+      "explanation": "NTEP treats drug-sensitive TB with the daily regimen 2HRZE/4HRE, using fixed-dose combinations by weight band, with ethambutol kept in the continuation phase. A two-drug start or an isoniazid-only continuation phase (A) is inadequate and encourages resistance. Streptomycin-based treatment (B) belonged to the old retreatment regimen, which has been withdrawn, and thrice-weekly intermittent regimens (D) were replaced by daily treatment.",
+      "reference": "Central TB Division, MoHFW, NTEP Training Modules for Programme Managers and Medical Officers (2020), treatment of drug-sensitive TB; Technical and Operational Guidelines for TB Control in India (Central TB Division, 2016)",
+      "verified": true,
+      "verification_note": "Key checked against NTEP guidance (Training Modules 2020; Technical and Operational Guidelines 2016): daily 2HRZE/4HRE with weight-band FDCs; the streptomycin retreatment regimen and intermittent regimens were withdrawn. References exist."
+    },
+    {
+      "id": "NUR-MSN-017",
+      "topic": "TB infection control",
+      "difficulty": "easy",
+      "question": "A patient with sputum-positive pulmonary TB is admitted before treatment has started. Which protective equipment should the nurse wear when entering the room?",
+      "options": {
+        "A": "A fit-tested N95 (or equivalent) particulate respirator",
+        "B": "A surgical mask only",
+        "C": "Sterile gloves only",
+        "D": "Nothing, as long as the patient coughs into a tissue"
+      },
+      "answer": "A",
+      "explanation": "Pulmonary TB spreads through airborne droplet nuclei, so health workers wear a particulate respirator (N95 or equivalent) and the patient is placed in a well-ventilated or airborne-isolation room. A surgical mask (B) is worn by the patient to reduce the release of droplets but does not protect the wearer from inhaling droplet nuclei. Gloves (C) do nothing against airborne spread, and cough etiquette (D) lowers but does not remove the risk.",
+      "reference": "WHO consolidated guidelines on tuberculosis, Module 1: Prevention - Infection prevention and control (2022); MoHFW, Guidelines on Airborne Infection Control in Healthcare and Other Settings (2010)",
+      "verified": true,
+      "verification_note": "Key checked against the WHO TB infection prevention guidelines 2022 (particulate respirators for health workers, surgical masks for patients) and the MoHFW airborne infection control guidelines 2010. References exist."
+    },
+    {
+      "id": "NUR-MSN-018",
+      "topic": "Chest drainage",
+      "difficulty": "medium",
+      "question": "A patient has an underwater-seal chest drain after a pneumothorax. The nurse notices continuous bubbling in the water-seal chamber during both inspiration and expiration. What does this most likely indicate?",
+      "options": {
+        "A": "The drain is working normally as the lung expands, and no action is needed.",
+        "B": "There is an air leak, either from the lung or in the tubing and connections.",
+        "C": "The lung has fully re-expanded and the drain is ready to be removed.",
+        "D": "The tubing is blocked by a clot, so air cannot leave the chest."
+      },
+      "answer": "B",
+      "explanation": "Continuous bubbling in the water-seal chamber means air is entering the system, either from a persistent leak in the lung or from a loose connection or a drain eyelet that has slipped outside the chest wall, so the nurse checks the system from the patient to the drain and reports it. Intermittent bubbling on expiration or coughing is expected while a pneumothorax drains, but continuous bubbling is not normal (A). A re-expanded lung (C) or a blocked tube (D) reduces bubbling and stops the fluid level from swinging with breathing.",
+      "reference": "Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on respiratory care modalities (chest drainage systems)",
+      "verified": true,
+      "verification_note": "Key checked against standard chest-drain care (continuous water-seal bubbling = air leak from the lung or the system; intermittent bubbling on expiration or cough is expected). Explanation correct."
+    },
+    {
+      "id": "NUR-MSN-019",
+      "topic": "Arterial blood gas interpretation",
+      "difficulty": "medium",
+      "question": "A patient who received a large dose of opioid analgesia is drowsy, with a respiratory rate of 8 breaths per minute. His arterial blood gas shows pH 7.28, PaCO2 58 mmHg and HCO3- 25 mmol/L. How should this be interpreted?",
+      "options": {
+        "A": "Metabolic acidosis with respiratory compensation",
+        "B": "Respiratory alkalosis",
+        "C": "Uncompensated (acute) respiratory acidosis",
+        "D": "Fully compensated metabolic alkalosis"
+      },
+      "answer": "C",
+      "explanation": "The pH is low (acidosis) and the PaCO2 is high, which points to a respiratory cause, while the bicarbonate is still within the normal range (22-26 mmol/L), so the kidneys have not yet compensated, as expected in sudden hypoventilation from opioids. Metabolic acidosis (A) needs a low bicarbonate. Respiratory alkalosis (B) needs a high pH with a low PaCO2, and fully compensated metabolic alkalosis (D) needs a normal pH with a high bicarbonate.",
+      "reference": "Open RN Nursing Fundamentals (CC BY 4.0), chapter 'Fluids and Electrolytes' (acid-base balance and interpreting arterial blood gases)",
+      "verified": true,
+      "verification_note": "ABG recomputed: pH 7.28 (acidaemia), PaCO2 58 (respiratory cause), HCO3- 25 (normal) = uncompensated acute respiratory acidosis. Checked against Open RN Nursing Fundamentals ch. 15 'Fluids and Electrolytes', 15.5 Acid-Base Balance (ranges 7.35-7.45, 35-45 mmHg, 22-26); chapter title confirmed."
+    },
+    {
+      "id": "NUR-MSN-020",
+      "topic": "Arterial blood gas interpretation",
+      "difficulty": "hard",
+      "question": "A patient with diabetic ketoacidosis has these arterial results: pH 7.21, PaCO2 24 mmHg, HCO3- 10 mmol/L. Which interpretation is correct?",
+      "options": {
+        "A": "Respiratory acidosis with metabolic compensation",
+        "B": "Mixed respiratory and metabolic acidosis",
+        "C": "Fully compensated metabolic acidosis",
+        "D": "Metabolic acidosis with partial respiratory compensation"
+      },
+      "answer": "D",
+      "explanation": "The low pH and low bicarbonate show a primary metabolic acidosis, and the low PaCO2 shows that the lungs are compensating by deep, rapid (Kussmaul) breathing; because the pH is still below 7.35, the compensation is partial. Respiratory acidosis (A) and a mixed acidosis (B) would both need a raised PaCO2. A fully compensated disorder (C) would have a pH back within 7.35-7.45.",
+      "reference": "Open RN Nursing Fundamentals (CC BY 4.0), chapter 'Fluids and Electrolytes' (acid-base balance and interpreting arterial blood gases)",
+      "verified": true,
+      "verification_note": "ABG recomputed: low pH and HCO3- with low PaCO2 = metabolic acidosis; pH not normalised, so partial compensation (Winter's formula predicts PaCO2 21-25, so compensation is appropriate). Checked against Open RN Nursing Fundamentals 15.5 definitions; chapter title confirmed.",
+      "duplicate_of": "NUR-ANP-040"
+    },
+    {
+      "id": "NUR-MSN-021",
+      "topic": "Mechanical ventilation",
+      "difficulty": "medium",
+      "question": "The high-pressure (peak airway pressure) alarm sounds on the ventilator of an intubated patient. Which is the most likely group of causes for the nurse to check first?",
+      "options": {
+        "A": "Secretions in the airway, the patient biting the tube, coughing, or a kinked circuit",
+        "B": "Disconnection of the ventilator tubing from the endotracheal tube",
+        "C": "A leak around an under-inflated endotracheal tube cuff or a damaged pilot balloon",
+        "D": "Failure of the wall oxygen supply that feeds the ventilator"
+      },
+      "answer": "A",
+      "explanation": "A high-pressure alarm means resistance to gas flow has risen, commonly from secretions needing suction, coughing or fighting the ventilator, biting or kinking of the tube, water in the circuit, or bronchospasm. Disconnection (B) and a cuff leak (C) lower the pressure and set off the low-pressure or low-volume alarm. Oxygen supply failure (D) sets off a gas-supply alarm rather than a high-pressure alarm. If the cause cannot be found quickly and the patient is distressed, the nurse disconnects the ventilator and ventilates manually with a bag-valve device while calling for help.",
+      "reference": "Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on respiratory care modalities (mechanical ventilation: responding to ventilator alarms)",
+      "verified": true,
+      "verification_note": "Key checked against standard ventilator-alarm teaching (high pressure: secretions, biting, coughing, kinks, bronchospasm; low pressure: disconnection or cuff leak). Explanation correct."
+    },
+    {
+      "id": "NUR-MSN-022",
+      "topic": "Ventilator-associated pneumonia prevention",
+      "difficulty": "easy",
+      "question": "Which position is recommended for an intubated, mechanically ventilated adult without contraindications, to reduce the risk of ventilator-associated pneumonia?",
+      "options": {
+        "A": "Flat on the back at 0 degrees",
+        "B": "Prone at all times",
+        "C": "Head of the bed raised 30-45 degrees",
+        "D": "Head-down (Trendelenburg) position"
+      },
+      "answer": "C",
+      "explanation": "Raising the head of the bed to 30-45 degrees reduces reflux and aspiration of gastric and oropharyngeal secretions, a main route to VAP, and is part of prevention bundles together with minimising sedation and daily assessment of readiness to breathe without the ventilator. Lying flat (A) or head-down (D) increases aspiration. Prone positioning (B) is used for selected patients with severe ARDS to improve oxygenation, not as a routine VAP measure.",
+      "reference": "Klompas M et al. Strategies to prevent ventilator-associated pneumonia, ventilator-associated events, and nonventilator hospital-acquired pneumonia in acute-care hospitals: 2022 update (SHEA/IDSA/APIC, Infection Control & Hospital Epidemiology, 2022)",
+      "verified": true,
+      "verification_note": "Key checked against the SHEA/IDSA/APIC 2022 VAP prevention update (head of bed 30-45 degrees among the essential practices, with sedation minimisation and breathing trials). Reference exists."
+    },
+    {
+      "id": "NUR-MSN-023",
+      "topic": "Acute kidney injury: hyperkalaemia",
+      "difficulty": "hard",
+      "question": "A patient with acute kidney injury has a serum potassium of 7.1 mmol/L, and the cardiac monitor shows tall, peaked T waves and widening QRS complexes. Which drug is given first to protect the heart while other treatment is arranged?",
+      "options": {
+        "A": "An oral potassium-binding resin such as sodium polystyrene sulfonate",
+        "B": "IV calcium gluconate (or calcium chloride)",
+        "C": "IV furosemide",
+        "D": "A bolus of IV 0.9% sodium chloride"
+      },
+      "answer": "B",
+      "explanation": "When hyperkalaemia causes ECG changes, IV calcium is given first because it stabilises the heart muscle cell membrane within minutes, although it does not lower the potassium level; insulin with glucose (and nebulised salbutamol) then shift potassium into the cells, and binders, diuretics or dialysis remove it from the body. Resins (A) act over hours and are too slow for an emergency. Furosemide (C) depends on working kidneys and acts slowly, and a saline bolus (D) does not protect the heart.",
+      "reference": "UK Kidney Association Clinical Practice Guideline: Treatment of Acute Hyperkalaemia in Adults (2020, updated 2026), hospital treatment, step 1: protect the heart with IV calcium",
+      "verified": true,
+      "verification_note": "Key checked against the UK Kidney Association guideline (updated July 2026): 5-step approach, step 1 IV calcium (30 mL 10% gluconate or 10 mL 10% chloride) when the ECG shows hyperkalaemia; insulin-glucose and salbutamol shift potassium; calcium resonium no longer routine. Reference updated to name the 2026 update."
+    },
+    {
+      "id": "NUR-MSN-024",
+      "topic": "Haemodialysis: vascular access",
+      "difficulty": "easy",
+      "question": "A patient on haemodialysis has an arteriovenous fistula in the left forearm. Which nursing action is correct?",
+      "options": {
+        "A": "Measure blood pressure on the left arm to monitor the fistula.",
+        "B": "Take routine blood samples from the fistula arm to save the veins of the other arm.",
+        "C": "Apply a tight bandage over the fistula every night.",
+        "D": "Feel for a thrill and listen for a bruit over the fistula every shift."
+      },
+      "answer": "D",
+      "explanation": "A palpable thrill and an audible bruit show that blood is flowing through the fistula, and their loss suggests clotting that must be reported urgently. Blood pressure cuffs, venepuncture and IV cannulation on the fistula arm (A, B) can damage the access or cause thrombosis, so they are avoided. Tight bandages, watches or jewellery (C) compress the fistula and are also avoided.",
+      "reference": "Lok CE et al. KDOQI Clinical Practice Guideline for Vascular Access: 2019 Update (National Kidney Foundation, American Journal of Kidney Diseases, 2020); Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on kidney disorders (care of vascular access for dialysis)",
+      "verified": true,
+      "verification_note": "Key checked against KDOQI 2019 vascular access guidance and standard fistula care (check thrill and bruit; no cuff, venepuncture or constriction on the access arm). References exist."
+    },
+    {
+      "id": "NUR-MSN-025",
+      "topic": "Peritoneal dialysis",
+      "difficulty": "medium",
+      "question": "A patient on continuous ambulatory peritoneal dialysis reports abdominal pain, and the drained dialysate is cloudy. What does this most likely indicate, and what should be done?",
+      "options": {
+        "A": "Peritonitis; send a sample of the effluent for cell count and culture and inform the team promptly.",
+        "B": "Normal effluent after a heavy meal; no action is needed apart from reassurance.",
+        "C": "Fluid overload; change to a higher-glucose dialysate and take no other action.",
+        "D": "Catheter malposition; ask the patient to change position and continue the exchange."
+      },
+      "answer": "A",
+      "explanation": "Cloudy effluent with abdominal pain is the classic presentation of PD peritonitis; the effluent is sent for cell count, Gram stain and culture, and antibiotics (often given into the peritoneum) are started promptly. Effluent should normally be clear, so cloudy fluid is never assumed to be normal (B). Fluid overload (C) and catheter malposition (D) cause poor fluid removal or slow drainage, not cloudy, painful effluent.",
+      "reference": "Li PKT et al. ISPD peritonitis guideline recommendations: 2022 update on prevention and treatment (Peritoneal Dialysis International, 2022)",
+      "verified": true,
+      "verification_note": "Key checked against the ISPD 2022 peritonitis guideline (cloudy effluent is presumed peritonitis; effluent cell count, Gram stain and culture; prompt, usually intraperitoneal, antibiotics). Reference exists."
+    },
+    {
+      "id": "NUR-MSN-026",
+      "topic": "Hypoglycaemia",
+      "difficulty": "easy",
+      "question": "A conscious patient with type 2 diabetes on insulin feels shaky and sweaty. Her capillary blood glucose is 58 mg/dL (3.2 mmol/L) and she can swallow safely. What should the nurse do first?",
+      "options": {
+        "A": "Give her usual dose of rapid-acting insulin with breakfast and recheck the glucose in one hour.",
+        "B": "Give a bar of chocolate, whose fat keeps the glucose up, and recheck the next morning.",
+        "C": "Give 15-20 g of fast-acting glucose, such as glucose tablets or fruit juice, and recheck after 15 minutes.",
+        "D": "Give IV 50% dextrose immediately, because oral treatment is unsafe."
+      },
+      "answer": "C",
+      "explanation": "For a conscious patient who can swallow, 15-20 g of fast-acting glucose is the treatment of choice, repeated if the glucose is still below 70 mg/dL after 15 minutes, followed by a snack or meal once it has risen. Insulin (A) would lower the glucose further. Chocolate (B) contains fat that slows absorption, and waiting until morning is unsafe. IV dextrose (D) is for patients who cannot take oral glucose safely.",
+      "reference": "American Diabetes Association, Standards of Care in Diabetes (2025 and 2026 editions), section 6: glycemic goals and hypoglycemia (treatment of hypoglycemia)",
+      "verified": true,
+      "verification_note": "Key and conversion (58 mg/dL = 3.2 mmol/L) checked against ADA Standards of Care section 6 (15-20 g glucose if conscious and <70 mg/dL, recheck at 15 min, then a meal or snack). Reference reworded to name the editions, because section 6 was retitled in 2026 to include hyperglycaemic crises."
+    },
+    {
+      "id": "NUR-MSN-027",
+      "topic": "Severe hypoglycaemia",
+      "difficulty": "medium",
+      "question": "A patient with diabetes is found unresponsive. His capillary glucose is 38 mg/dL (2.1 mmol/L) and there is no IV access yet. Which action is appropriate?",
+      "options": {
+        "A": "Pour glucose syrup into his mouth while he lies flat on his back.",
+        "B": "Give glucagon IM or subcutaneously (or nasal glucagon) and turn him on to his side.",
+        "C": "Give nothing until the doctor arrives, because the cause is not yet known.",
+        "D": "Give his scheduled insulin dose to prevent ketoacidosis."
+      },
+      "answer": "B",
+      "explanation": "Severe hypoglycaemia in someone who cannot swallow is treated with glucagon (intramuscular, subcutaneous or intranasal) or, once IV access is obtained, IV dextrose; the patient is placed on his side because glucagon can cause vomiting. Giving anything by mouth to an unresponsive patient (A) risks aspiration. Delaying treatment (C) risks brain injury, and insulin (D) would deepen the hypoglycaemia.",
+      "reference": "American Diabetes Association, Standards of Care in Diabetes (2025 and 2026 editions), section 6: glycemic goals and hypoglycemia (treatment of level 3 hypoglycaemia)",
+      "verified": true,
+      "verification_note": "Key checked against ADA Standards of Care section 6 (glucagon IM, SC or intranasal when oral treatment is unsafe; 38 mg/dL = 2.1 mmol/L). Explanation correct. Reference reworded to name the editions (section 6 retitled in 2026)."
+    },
+    {
+      "id": "NUR-MSN-028",
+      "topic": "Diabetic ketoacidosis",
+      "difficulty": "hard",
+      "question": "An adult with diabetic ketoacidosis has received the first litre of IV 0.9% sodium chloride. His glucose is 420 mg/dL and his serum potassium is 2.9 mmol/L. A fixed-rate insulin infusion has been prescribed. Which nursing action is most appropriate?",
+      "options": {
+        "A": "Start the insulin infusion at once, because the glucose level is the main problem.",
+        "B": "Give IV sodium bicarbonate before any other treatment.",
+        "C": "Stop all IV fluids until the potassium test has been repeated.",
+        "D": "Hold the insulin and ask the prescriber about starting IV potassium replacement first."
+      },
+      "answer": "D",
+      "explanation": "Insulin moves potassium into cells, so starting it when potassium is already low can cause dangerous hypokalaemia and arrhythmias; the 2024 consensus advises replacing potassium and delaying insulin until potassium is above 3.5 mmol/L (older guidance used 3.3 mmol/L), while fluid replacement continues. Starting insulin now (A) is therefore unsafe. Bicarbonate (B) is not routine and also lowers potassium, and stopping fluids (C) worsens the dehydration that is the first priority in DKA.",
+      "reference": "Umpierrez GE et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report (ADA, EASD, JBDS, AACE, DTS; Diabetes Care, 2024)",
+      "verified": true,
+      "verification_note": "Close check done: the 2024 hyperglycaemic crises consensus (Diabetes Care 2024;47:1257-1275) delays insulin until K+ is above 3.5 mmol/L while potassium is replaced; K+ 2.9 is below this, so D is correct. Changed the explanation's threshold from 'about 3.3-3.5' to 'above 3.5 mmol/L (older guidance 3.3)'."
+    },
+    {
+      "id": "NUR-MSN-029",
+      "topic": "Diabetic ketoacidosis",
+      "difficulty": "medium",
+      "question": "During treatment of DKA with an IV insulin infusion, the patient's blood glucose falls to 240 mg/dL (13.3 mmol/L), but the blood ketones are still high and the pH is 7.26. What change is expected?",
+      "options": {
+        "A": "Stop the insulin infusion, because the glucose target of 250 mg/dL has now been reached.",
+        "B": "Switch to subcutaneous insulin at once and stop the IV fluids.",
+        "C": "Add dextrose to the IV fluids and continue the insulin infusion until the ketoacidosis resolves.",
+        "D": "Double the insulin rate to bring the glucose to normal quickly."
+      },
+      "answer": "C",
+      "explanation": "In DKA, insulin is needed to switch off ketone production, not just to lower glucose, so once the glucose falls below 250 mg/dL (13.9 mmol/L), 5-10% dextrose is added to the fluids, allowing the insulin to continue until the ketoacidosis resolves (ketones <0.6 mmol/L, and venous pH ≥7.3 or bicarbonate ≥18 mmol/L). Stopping insulin (A) or switching too early (B) lets the ketoacidosis persist or return; the IV insulin is stopped only after DKA has resolved and a subcutaneous basal dose has been given at least 1-2 hours earlier. Doubling the rate (D) risks hypoglycaemia and hypokalaemia.",
+      "reference": "Umpierrez GE et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report (ADA, EASD, JBDS, AACE, DTS; Diabetes Care, 2024)",
+      "verified": true,
+      "verification_note": "Key checked against the 2024 consensus (add 5-10% dextrose once glucose <250 mg/dL [13.9 mmol/L]; continue insulin until ketones <0.6 mmol/L and pH ≥7.3 or bicarbonate ≥18; basal insulin at least 1-2 h before stopping IV insulin); 240 mg/dL = 13.3 mmol/L. Explanation aligned to these figures."
+    },
+    {
+      "id": "NUR-MSN-030",
+      "topic": "Insulin administration",
+      "difficulty": "easy",
+      "question": "A nurse must draw up regular (soluble) insulin and NPH (isophane) insulin in the same syringe. Which sequence is correct?",
+      "options": {
+        "A": "Inject air into the NPH vial, then into the regular vial, draw up the regular insulin, and then draw up the NPH insulin.",
+        "B": "Inject air into both vials, draw up the NPH (cloudy) insulin first, and then draw up the regular insulin.",
+        "C": "Shake both vials vigorously to mix them, then draw up either insulin first, as the order does not matter.",
+        "D": "Draw both insulins into one vial to mix them, and then withdraw the total combined dose."
+      },
+      "answer": "A",
+      "explanation": "The clear regular insulin is drawn up before the cloudy NPH so that the regular vial is not contaminated with NPH, which would change its rapid action; air is injected into both vials first, NPH before regular, without touching the insulin. Drawing up NPH first (B) risks contaminating the regular vial. NPH is mixed by gently rolling the vial, not shaking it (C), and insulins are never mixed inside a vial (D).",
+      "reference": "Open RN Nursing Skills (CC BY 4.0), chapter 'Administration of Parenteral Medications' (mixing insulins in one syringe)",
+      "verified": true,
+      "verification_note": "Key checked against Open RN Nursing Skills ch. 18 'Administration of Parenteral Medications', 18.5 'Mixing Two Types of Insulin' (air into NPH first, draw short-acting first, roll NPH); chapter title confirmed."
+    },
+    {
+      "id": "NUR-MSN-031",
+      "topic": "Thyroid surgery",
+      "difficulty": "medium",
+      "question": "On the day after a total thyroidectomy, a patient reports tingling around the mouth and in the fingertips, and the corner of her mouth twitches when the nurse taps over the facial nerve. What is the most likely cause?",
+      "options": {
+        "A": "Thyroid storm from release of thyroid hormone during surgery",
+        "B": "Hypocalcaemia from injury to, or removal of, the parathyroid glands",
+        "C": "Injury to the recurrent laryngeal nerve",
+        "D": "Hyperkalaemia from a blood transfusion"
+      },
+      "answer": "B",
+      "explanation": "Tingling around the mouth and in the fingertips with a positive Chvostek sign indicate hypocalcaemia, which follows accidental removal, bruising or loss of blood supply of the parathyroid glands; serum calcium is checked and IV calcium gluconate is kept ready for severe symptoms. Thyroid storm (A) causes fever, tachycardia and agitation. Recurrent laryngeal nerve injury (C) causes hoarseness or stridor rather than tingling, and hyperkalaemia (D) does not produce a Chvostek sign.",
+      "reference": "Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on endocrine disorders (nursing care after thyroidectomy)",
+      "verified": true,
+      "verification_note": "Key checked against standard post-thyroidectomy care (perioral and fingertip tingling with a positive Chvostek sign = hypocalcaemia from parathyroid injury). Explanation correct."
+    },
+    {
+      "id": "NUR-MSN-032",
+      "topic": "Diabetes insipidus (arginine vasopressin deficiency)",
+      "difficulty": "hard",
+      "question": "Two days after a severe head injury, a patient is passing about 450 mL of pale urine every hour. The urine specific gravity is 1.002 and the serum sodium is 152 mmol/L. Which condition is most likely?",
+      "options": {
+        "A": "Syndrome of inappropriate antidiuretic hormone secretion (SIADH)",
+        "B": "Acute tubular necrosis in its oliguric phase",
+        "C": "Hyperosmolar hyperglycaemic state",
+        "D": "Central diabetes insipidus, now called arginine vasopressin deficiency"
+      },
+      "answer": "D",
+      "explanation": "Lack of antidiuretic hormone (vasopressin) after head injury or pituitary surgery causes large volumes of dilute urine with a low specific gravity and a rising serum sodium; it is treated with fluid replacement and desmopressin, with close monitoring of intake, output and sodium. In 2022 an international working group proposed renaming central diabetes insipidus 'arginine vasopressin deficiency' (and nephrogenic diabetes insipidus 'arginine vasopressin resistance') to avoid confusion with diabetes mellitus, a change endorsed by the major endocrine societies. SIADH (A) causes concentrated urine and a low sodium, oliguric acute tubular necrosis (B) causes a low urine output, and the hyperosmolar hyperglycaemic state (C) requires marked hyperglycaemia.",
+      "reference": "Arima H et al. Changing the name of diabetes insipidus: a position statement of the Working Group for Renaming Diabetes Insipidus (2022); Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on endocrine disorders (diabetes insipidus)",
+      "verified": true,
+      "verification_note": "Close check done: dilute polyuria (SG 1.002) with Na 152 after head injury = central DI. The 2022 Working Group position statement (e.g. Endocrine Connections 2022) proposed AVP deficiency/resistance, endorsed by major endocrine societies. Changed 'renamed' to 'proposed renaming' and added AVP resistance for nephrogenic DI."
+    },
+    {
+      "id": "NUR-MSN-033",
+      "topic": "Glasgow Coma Scale",
+      "difficulty": "medium",
+      "question": "After a fall, a patient opens his eyes only when spoken to, says random inappropriate words that do not form a conversation, and moves his hand to the site of a painful stimulus to push it away. What is his Glasgow Coma Scale score?",
+      "options": {
+        "A": "11",
+        "B": "9",
+        "C": "13",
+        "D": "10"
+      },
+      "answer": "A",
+      "explanation": "Eye opening to sound scores 3, inappropriate words score 3 for the verbal response, and localising to a painful stimulus scores 5 for the motor response, so the total is E3 V3 M5 = 11, in the moderate head-injury range of 9-12. A score of 9 or 10 (B, D) would need lower ratings, such as normal flexion (withdrawal) for M4 or incomprehensible sounds for V2. A score of 13 (C) would need, for example, spontaneous eye opening (E4) and confused speech (V4).",
+      "reference": "Teasdale G et al. The Glasgow Coma Scale at 40 years: standing the test of time (Lancet Neurology, 2014); Glasgow Coma Scale structured assessment aid (glasgowcomascale.org)",
+      "verified": true,
+      "verification_note": "GCS recomputed: E3 (to sound) + V3 (inappropriate words) + M5 (localising) = 11, moderate range 9-12; distractor explanations correct. References exist."
+    },
+    {
+      "id": "NUR-MSN-034",
+      "topic": "Raised intracranial pressure",
+      "difficulty": "medium",
+      "question": "A patient with a head injury is becoming less responsive. His blood pressure has risen from 130/80 to 180/70 mmHg, his pulse has fallen from 88 to 52 per minute, and his breathing has become irregular. What do these changes indicate?",
+      "options": {
+        "A": "Hypovolaemic shock from bleeding inside the abdomen or chest",
+        "B": "A normal response to pain from his scalp and limb injuries",
+        "C": "Rising intracranial pressure (Cushing's response), a late sign",
+        "D": "Neurogenic shock from an associated cervical spinal cord injury"
+      },
+      "answer": "C",
+      "explanation": "A rising systolic pressure with a widening pulse pressure, bradycardia and irregular respirations (Cushing's triad) signal severely raised intracranial pressure with brainstem compression and need immediate medical review. Hypovolaemic shock (A) causes hypotension and tachycardia. Pain (B) speeds the pulse rather than slowing it, and neurogenic shock (D) causes hypotension with bradycardia, not hypertension.",
+      "reference": "Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on neurologic dysfunction (increased intracranial pressure)",
+      "verified": true,
+      "verification_note": "Key checked against standard neurological teaching (Cushing's triad: rising systolic pressure with a wide pulse pressure, bradycardia and irregular breathing = late sign of raised ICP). Explanation correct."
+    },
+    {
+      "id": "NUR-MSN-035",
+      "topic": "Acute stroke",
+      "difficulty": "medium",
+      "question": "A 66-year-old woman develops sudden weakness of the right arm and slurred speech; she was last known to be well 90 minutes ago. Which step must be completed before thrombolytic therapy can be given?",
+      "options": {
+        "A": "An MRI scan of the cervical spine",
+        "B": "Urgent brain imaging, usually a non-contrast CT, to exclude haemorrhage",
+        "C": "A lumbar puncture to look for blood in the cerebrospinal fluid",
+        "D": "A 24-hour Holter ECG to look for atrial fibrillation"
+      },
+      "answer": "B",
+      "explanation": "Thrombolysis is contraindicated in intracranial haemorrhage, which cannot be told apart from ischaemic stroke at the bedside, so urgent brain imaging (usually non-contrast CT) is done as soon as possible after arrival; eligible patients can then be treated within 4.5 hours of when they were last known to be well. Cervical spine MRI (A) is not part of stroke assessment, and a lumbar puncture (C) is not routine and would delay treatment. Holter monitoring (D) looks for the cause later and must not delay thrombolysis.",
+      "reference": "Powers WJ et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update (AHA/ASA, Stroke, 2019)",
+      "verified": true,
+      "verification_note": "Key checked against AHA/ASA acute ischaemic stroke guidance (2019 update): brain imaging, usually non-contrast CT, before IV thrombolysis; 4.5 h from last known well. Reference exists."
+    },
+    {
+      "id": "NUR-MSN-036",
+      "topic": "Seizures",
+      "difficulty": "easy",
+      "question": "A patient on the ward has a generalised tonic-clonic seizure while sitting in a chair. Which action is correct?",
+      "options": {
+        "A": "Hold the arms and legs down firmly so that the jerking stops sooner and no injury occurs.",
+        "B": "Put a padded spoon between the teeth so that the tongue is not bitten.",
+        "C": "Give sips of water as soon as the jerking stops to prevent dehydration.",
+        "D": "Lower the patient to the floor, cushion the head, time the seizure, then turn on to the side."
+      },
+      "answer": "D",
+      "explanation": "Care during a seizure aims to prevent injury: lower the patient to a safe surface, cushion the head, loosen tight clothing, time the seizure, and place the patient on the side once the movements stop to keep the airway clear; a seizure lasting 5 minutes or more is treated as status epilepticus. Restraining the limbs (A) can cause fractures or soft-tissue injury, and objects in the mouth (B) can break teeth or block the airway. Oral fluids (C) are withheld until the patient is fully awake and can swallow safely.",
+      "reference": "Brunner & Suddarth's Textbook of Medical-Surgical Nursing, section on seizure disorders (nursing care during a seizure); Trinka E et al. A definition and classification of status epilepticus: Report of the ILAE Task Force on Classification of Status Epilepticus (Epilepsia, 2015)",
+      "verified": true,
+      "verification_note": "Key checked against standard seizure first aid and the ILAE 2015 status epilepticus definition (5 min for tonic-clonic seizures). Explanation correct."
+    },
+    {
+      "id": "NUR-MSN-037",
+      "topic": "Liver cirrhosis: hepatic encephalopathy",
+      "difficulty": "medium",
+      "question": "A patient with alcohol-related cirrhosis has become confused and has a flapping tremor of the outstretched hands. Lactulose is prescribed. Which outcome shows that the lactulose dose is right?",
+      "options": {
+        "A": "Two to three soft stools a day with an improving mental state",
+        "B": "No bowel movement for 48 hours, showing that the bowel is resting",
+        "C": "Six or more watery stools a day, showing maximal ammonia removal",
+        "D": "A steadily rising serum ammonia level over the next two days"
+      },
+      "answer": "A",
+      "explanation": "Lactulose acidifies the colon and speeds transit, reducing the production and absorption of ammonia; the dose is adjusted to produce two to three soft stools a day with an improving mental state. Constipation (B) increases ammonia absorption and can bring on encephalopathy. Excessive diarrhoea (C) causes dehydration and electrolyte loss, which also worsen encephalopathy, and a rising ammonia level (D) suggests the treatment is not working.",
+      "reference": "Vilstrup H et al. Hepatic Encephalopathy in Chronic Liver Disease: 2014 Practice Guideline by the American Association for the Study of Liver Diseases and the European Association for the Study of the Liver (Hepatology, 2014)",
+      "verified": true,
+      "verification_note": "Key checked against the AASLD/EASL 2014 hepatic encephalopathy guideline (lactulose titrated to 2-3 soft stools a day; overuse causes dehydration). Reference exists."
+    },
+    {
+      "id": "NUR-MSN-038",
+      "topic": "Peptic ulcer disease",
+      "difficulty": "medium",
+      "question": "A man with a history of peptic ulcer suddenly develops severe upper abdominal pain that spreads over the whole abdomen. His abdomen is rigid and board-like, and he lies very still. Which complication is most likely?",
+      "options": {
+        "A": "Pyloric obstruction",
+        "B": "Perforation of the ulcer",
+        "C": "Gastro-oesophageal reflux",
+        "D": "Healing of the ulcer"
+      },
+      "answer": "B",
+      "explanation": "Sudden severe pain with a rigid, board-like abdomen, in a patient who lies still to avoid movement, indicates peritonitis from a perforated ulcer, a surgical emergency: the patient is kept nil by mouth, IV access and analgesia are given, and the surgeon is informed, and an erect chest X-ray or CT may show free air. Pyloric obstruction (A) causes vomiting of undigested food and distension that develop more slowly. Reflux (C) causes heartburn without peritonism, and a healing ulcer (D) does not cause a sudden acute abdomen.",
+      "reference": "Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on gastric and duodenal disorders (complications of peptic ulcer disease)",
+      "verified": true,
+      "verification_note": "Key checked against standard surgical teaching (sudden severe pain, board-like rigidity and a patient lying still = perforated ulcer with peritonitis). Explanation correct."
+    },
+    {
+      "id": "NUR-MSN-039",
+      "topic": "Stoma care",
+      "difficulty": "medium",
+      "question": "On the first day after a colostomy is formed, which finding should the nurse report to the surgeon immediately?",
+      "options": {
+        "A": "A moist, pink-red stoma",
+        "B": "Mild swelling of the stoma",
+        "C": "A dark purple to black stoma",
+        "D": "No faecal output from the colostomy yet"
+      },
+      "answer": "C",
+      "explanation": "A dusky purple or black stoma means a poor blood supply (ischaemia or necrosis) and needs urgent surgical review. A healthy stoma is moist and pink to red (A), and mild swelling in the first days (B) is expected and settles gradually. A colostomy often takes a few days to start working after surgery (D), so early absence of output is not an emergency on its own.",
+      "reference": "Wound, Ostomy and Continence Nurses Society, Clinical Guideline: Management of the Adult Patient With a Fecal or Urinary Ostomy (2017); Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on intestinal and rectal disorders (ostomy care)",
+      "verified": true,
+      "verification_note": "Key checked against the WOCN 2017 ostomy guideline and standard stoma assessment (dusky or black stoma = ischaemia; early oedema expected; colostomy output begins after a few days). References exist."
+    },
+    {
+      "id": "NUR-MSN-040",
+      "topic": "Upper gastrointestinal bleeding",
+      "difficulty": "easy",
+      "question": "A patient with known oesophageal varices vomits a large amount of bright red blood. His pulse is 118 per minute and blood pressure 94/60 mmHg. Which nursing action is the first priority?",
+      "options": {
+        "A": "Give oral fluids to replace the blood that has been lost.",
+        "B": "Book an outpatient endoscopy for next week and check his pulse every four hours.",
+        "C": "Lie him flat on his back without a pillow so that he can rest quietly.",
+        "D": "Protect the airway, give oxygen and insert two large-bore IV cannulae, calling for help."
+      },
+      "answer": "D",
+      "explanation": "Major upper GI bleeding is an emergency: the priorities are protecting the airway (positioning to prevent aspiration of blood), oxygen, two large-bore IV cannulae for fluids and blood, blood samples for grouping and cross-matching, and urgent medical review for vasoactive drugs and endoscopy. Oral fluids (A) risk aspiration and delay endoscopy. A routine endoscopy next week (B) ignores an emergency, and lying a vomiting patient flat on his back (C) increases the risk of aspiration.",
+      "reference": "de Franchis R et al. Baveno VII - Renewing consensus in portal hypertension (Journal of Hepatology, 2022); Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on hepatic disorders (bleeding oesophageal varices)",
+      "verified": true,
+      "verification_note": "Key checked against Baveno VII and standard upper-GI bleed priorities (airway, oxygen, two large-bore cannulae, cross-match, urgent review for vasoactive drugs and endoscopy). References exist."
+    },
+    {
+      "id": "NUR-MSN-041",
+      "topic": "Blood transfusion: reactions",
+      "difficulty": "medium",
+      "question": "Fifteen minutes after a unit of packed red cells is started, the patient develops fever with chills, back pain, a feeling of impending doom and a fall in blood pressure. What should the nurse do first?",
+      "options": {
+        "A": "Slow the transfusion to half the rate and give paracetamol for the fever.",
+        "B": "Stop the transfusion, keep the line open with saline via a new set, and call the doctor urgently.",
+        "C": "Speed up the transfusion so that the full unit is in before the reaction worsens.",
+        "D": "Remove the cannula at once and throw away the blood bag and giving set."
+      },
+      "answer": "B",
+      "explanation": "These signs suggest an acute haemolytic (often ABO-incompatible) reaction, so the transfusion is stopped at once, venous access is kept open with saline through a new giving set, observations are monitored, the doctor and blood bank are informed, and the bag and giving set are kept and returned for investigation. Slowing the transfusion (A) or finishing the unit (C) gives the patient more incompatible blood. Removing the cannula loses the IV access needed for treatment, and discarding the bag destroys the evidence (D).",
+      "reference": "WHO, The Clinical Use of Blood: Handbook (2001), adverse effects of transfusion; Tinegate H et al. Guideline on the investigation and management of acute transfusion reactions (British Committee for Standards in Haematology, British Journal of Haematology, 2012)",
+      "verified": true,
+      "verification_note": "Key checked against the BCSH 2012 acute transfusion reaction guideline and WHO Clinical Use of Blood (stop, keep the line open with saline via a new set, return bag and set, urgent review). References exist."
+    },
+    {
+      "id": "NUR-MSN-042",
+      "topic": "Blood transfusion: administration",
+      "difficulty": "easy",
+      "question": "Which IV solution may be run through the same line as a unit of packed red blood cells?",
+      "options": {
+        "A": "0.9% sodium chloride",
+        "B": "5% dextrose",
+        "C": "Ringer's lactate",
+        "D": "Whatever IV fluid is already running in the line"
+      },
+      "answer": "A",
+      "explanation": "0.9% sodium chloride is the solution that is compatible with red cells. 5% dextrose (B) can make red cells swell and haemolyse, and calcium-containing solutions such as Ringer's lactate (C) can cause clotting in citrated blood. Other fluids and medicines (D) must never be added to blood or given through the transfusion line.",
+      "reference": "WHO, The Clinical Use of Blood: Handbook (2001); Robinson S et al. The administration of blood components: a British Society for Haematology Guideline (Transfusion Medicine, 2018)",
+      "verified": true,
+      "verification_note": "Key checked against the BSH 2018 blood administration guideline (only 0.9% sodium chloride is compatible; dextrose causes haemolysis, calcium-containing fluids cause clotting). References exist."
+    },
+    {
+      "id": "NUR-MSN-043",
+      "topic": "Chemotherapy: extravasation",
+      "difficulty": "medium",
+      "question": "During a peripheral infusion of a vesicant chemotherapy drug, the patient reports burning at the cannula site, which looks swollen. What should the nurse do first?",
+      "options": {
+        "A": "Flush the cannula with 0.9% sodium chloride to clear the drug from the vein.",
+        "B": "Slow the infusion and watch the site for 30 minutes.",
+        "C": "Apply a tight pressure bandage over the site and continue the infusion.",
+        "D": "Stop the infusion immediately and then follow the extravasation protocol."
+      },
+      "answer": "D",
+      "explanation": "Extravasation of a vesicant can cause severe tissue necrosis, so the infusion is stopped at once; the protocol then usually involves disconnecting the line, aspirating any remaining drug through the cannula before removing it, marking the area, applying a cold or warm compress depending on the drug, raising the limb, giving any specific antidote and informing the doctor. Flushing (A) pushes more drug into the tissues. Slowing the infusion (B) or continuing it under a bandage (C) adds to the damage.",
+      "reference": "Perez Fidalgo JA et al. Management of chemotherapy extravasation: ESMO-EONS Clinical Practice Guidelines (Annals of Oncology, 2012)",
+      "verified": true,
+      "verification_note": "Key checked against the ESMO-EONS 2012 extravasation guideline (stop the infusion, aspirate, remove the cannula, mark, elevate, drug-specific compress or antidote). Reference exists."
+    },
+    {
+      "id": "NUR-MSN-044",
+      "topic": "Safe handling of cytotoxic drugs",
+      "difficulty": "medium",
+      "question": "A nurse is preparing to give an IV cytotoxic drug. Which personal protective equipment is appropriate?",
+      "options": {
+        "A": "A cotton apron and one pair of standard examination gloves, changed after each patient",
+        "B": "No protective equipment, as long as the drug comes from pharmacy in a sealed bag",
+        "C": "Two pairs of chemotherapy-tested gloves and a disposable low-permeability gown with closed back and cuffs",
+        "D": "A surgical mask and one pair of sterile surgical gloves for the whole procedure"
+      },
+      "answer": "C",
+      "explanation": "Hazardous-drug guidance advises two pairs of gloves tested for use with chemotherapy and a disposable, low-permeability gown with long sleeves, a closed back and tight cuffs when giving IV cytotoxic drugs, with eye and face protection if splashing is possible. A cotton apron and a single pair of standard gloves (A) let the drug through. Sealed packaging reduces but does not remove exposure at the bedside (B), and a surgical mask with sterile gloves (D) is not chemotherapy-tested protection.",
+      "reference": "United States Pharmacopeia General Chapter <800> Hazardous Drugs - Handling in Healthcare Settings (personal protective equipment); NIOSH List of Hazardous Drugs in Healthcare Settings, 2024 (which drugs are hazardous)",
+      "verified": true,
+      "verification_note": "Key checked against USP <800> (two pairs of chemotherapy gloves and a low-permeability gown with closed back and cuffs for administering antineoplastic drugs; eye and face protection if splashing is possible). Reference reworded: PPE credited to USP <800>, the NIOSH 2024 List only for identifying hazardous drugs."
+    },
+    {
+      "id": "NUR-MSN-045",
+      "topic": "Oncology emergencies: febrile neutropenia",
+      "difficulty": "hard",
+      "question": "Eight days after chemotherapy, a patient has a temperature of 38.6 °C, and her absolute neutrophil count is 300 cells/mm³. Apart from tiredness, she looks well. What is the priority?",
+      "options": {
+        "A": "Take blood cultures and start empirical broad-spectrum IV antibiotics within one hour.",
+        "B": "Give paracetamol and recheck the temperature after four hours before deciding.",
+        "C": "Wait for the culture results so that the right antibiotic can be chosen.",
+        "D": "Encourage visitors and fresh flowers to lift her mood."
+      },
+      "answer": "A",
+      "explanation": "Fever with an absolute neutrophil count below 500 cells/mm³ is febrile neutropenia, a medical emergency, because infection can progress rapidly to sepsis and the usual signs of infection may be absent; cultures are taken and empirical broad-spectrum antibiotics are started within an hour. Treating the fever and waiting (B), or waiting for culture results (C), delays life-saving treatment. Fresh flowers and visitors with infections (D) are avoided because they are sources of infection.",
+      "reference": "Klastersky J et al. Management of febrile neutropaenia: ESMO Clinical Practice Guidelines (Annals of Oncology, 2016); Freifeld AG et al. Clinical Practice Guideline for the Use of Antimicrobial Agents in Neutropenic Patients with Cancer: 2010 Update by the Infectious Diseases Society of America (Clinical Infectious Diseases, 2011)",
+      "verified": true,
+      "verification_note": "Key checked against the ESMO 2016 and IDSA 2010 febrile neutropenia guidelines (fever with ANC <500/mm³ is an emergency; cultures, then empirical broad-spectrum antibiotics within 1 h). References exist."
+    },
+    {
+      "id": "NUR-MSN-046",
+      "topic": "Oncology emergencies: tumour lysis syndrome",
+      "difficulty": "hard",
+      "question": "Two days after starting chemotherapy for a high-grade lymphoma, a patient's urine output falls. Which set of laboratory results is typical of tumour lysis syndrome?",
+      "options": {
+        "A": "Low potassium, low phosphate, high calcium, low uric acid",
+        "B": "High potassium, high phosphate, low calcium, high uric acid",
+        "C": "Low sodium, low potassium, high glucose, normal uric acid",
+        "D": "High sodium, low phosphate, high calcium, normal uric acid"
+      },
+      "answer": "B",
+      "explanation": "Rapid breakdown of tumour cells releases potassium, phosphate and nucleic acids (which are converted to uric acid); the phosphate binds calcium, causing hypocalcaemia, and uric acid and calcium phosphate crystals can cause acute kidney injury. Nursing care includes vigorous hydration, strict intake and output records, cardiac monitoring for hyperkalaemia, and giving the prescribed allopurinol or rasburicase. The other patterns (A, C, D) do not match this release of the contents of cells.",
+      "reference": "Cairo MS, Bishop M. Tumour lysis syndrome: new therapeutic strategies and classification (British Journal of Haematology, 2004); Howard SC et al. The tumor lysis syndrome (New England Journal of Medicine, 2011)",
+      "verified": true,
+      "verification_note": "Key checked against Cairo-Bishop 2004 and Howard 2011 (tumour lysis: high potassium, phosphate and uric acid, low calcium, AKI). References exist."
+    },
+    {
+      "id": "NUR-MSN-047",
+      "topic": "Burns: extent",
+      "difficulty": "medium",
+      "question": "Using the adult rule of nines, what percentage of total body surface area is burned in an adult with partial-thickness burns of the whole front of the trunk and the whole right arm (front and back)?",
+      "options": {
+        "A": "18%",
+        "B": "36%",
+        "C": "27%",
+        "D": "45%"
+      },
+      "answer": "C",
+      "explanation": "In the adult rule of nines, the front of the trunk is 18% and each whole upper limb is 9%, giving 27%. 18% (A) counts only the trunk, and 36% (B) would add a second arm or the back of the trunk, neither of which is burned. 45% (D) adds further regions that are not involved, and areas of simple erythema are not counted when estimating the burned area.",
+      "reference": "American College of Surgeons, ATLS Advanced Trauma Life Support Student Course Manual (10th edition, 2018), chapter on thermal injuries; Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on burn injury (estimating the extent of a burn)",
+      "verified": true,
+      "verification_note": "Rule of nines recomputed: front of trunk 18% + whole arm 9% = 27%. Reference (ATLS 10th edition, 2018) exists; ATLS 11 (2025) is now current, and the rule of nines is unchanged."
+    },
+    {
+      "id": "NUR-MSN-048",
+      "topic": "Burns: fluid resuscitation",
+      "difficulty": "hard",
+      "question": "A 60-kg adult has 30% TBSA partial- and full-thickness burns from a fire at 08:00 and reaches hospital at 10:00 having received no fluid. Using the Parkland formula (4 mL x body weight in kg x %TBSA of Ringer's lactate over 24 hours, half of it in the first 8 hours from the time of the burn), how much fluid should he receive between 10:00 and 16:00?",
+      "options": {
+        "A": "1800 mL",
+        "B": "2700 mL",
+        "C": "7200 mL",
+        "D": "3600 mL"
+      },
+      "answer": "D",
+      "explanation": "The 24-hour estimate is 4 x 60 x 30 = 7200 mL; half of it (3600 mL) is due within the first 8 hours from the time of injury, not from arrival, so the whole 3600 mL must be given between 10:00 and 16:00 (about 600 mL per hour), with the other 3600 mL over the next 16 hours. 1800 mL (A) and 2700 mL (B) wrongly reduce the volume because of the delay, and 7200 mL (C) is the full 24-hour estimate. The formula is only a starting point: the rate is then adjusted to urine output (about 0.5 mL/kg/h in adults), and the ATLS 10th edition (2018) starts adults with thermal burns at 2 mL/kg/%TBSA.",
+      "reference": "American College of Surgeons, ATLS Advanced Trauma Life Support Student Course Manual (10th edition, 2018), chapter on thermal injuries (fluid resuscitation); Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on burn injury (fluid resuscitation)",
+      "verified": true,
+      "verification_note": "Close check done: Parkland recomputed, 4 x 60 x 30 = 7200 mL; the first half (3600 mL) is due by 16:00, so all 3600 mL over 10:00-16:00 (600 mL/h). The 2 mL/kg/%TBSA start is from ATLS 10th edition; ATLS 11 (2025) is current and was not checked, so 'current ATLS teaching' became 'the ATLS 10th edition (2018)'."
+    },
+    {
+      "id": "NUR-MSN-049",
+      "topic": "Burns: inhalation injury",
+      "difficulty": "medium",
+      "question": "A man rescued from a burning room has burns to the face, singed nasal hairs, a hoarse voice and soot in his sputum. His SpO2 is 96%. Why is early assessment of his airway by an experienced clinician the priority?",
+      "options": {
+        "A": "Airway swelling from inhalation injury can progress quickly and make later intubation very difficult.",
+        "B": "Hoarseness after a fire is usually caused by anxiety and settles without treatment.",
+        "C": "A normal SpO2 rules out carbon monoxide poisoning and airway injury.",
+        "D": "Burns of the face affect only the skin and do not involve the airway."
+      },
+      "answer": "A",
+      "explanation": "Facial burns, singed nasal hair, hoarseness, stridor and carbon-stained sputum suggest inhalation injury, and swelling of the upper airway can worsen over hours (especially during fluid resuscitation), so early assessment and, if needed, early intubation are safer than waiting. Hoarseness (B) is a warning sign, not anxiety. Pulse oximetry cannot tell carboxyhaemoglobin from oxyhaemoglobin, so a normal SpO2 (C) does not exclude carbon monoxide poisoning, and high-flow oxygen is given. Option D ignores the signs of airway involvement described.",
+      "reference": "American College of Surgeons, ATLS Advanced Trauma Life Support Student Course Manual (10th edition, 2018), chapter on thermal injuries (airway and inhalation injury)",
+      "verified": true,
+      "verification_note": "Key checked against ATLS 10th edition thermal injury teaching (signs of inhalation injury, early airway assessment or intubation, pulse oximetry cannot detect carboxyhaemoglobin). Reference exists."
+    },
+    {
+      "id": "NUR-MSN-050",
+      "topic": "Preoperative care: fasting",
+      "difficulty": "medium",
+      "question": "A healthy adult is scheduled for elective surgery under general anaesthesia at 14:00. Following ASA fasting guidance, until what time may she drink clear fluids such as water or pulp-free apple juice?",
+      "options": {
+        "A": "Midnight the night before",
+        "B": "06:00, eight hours before surgery",
+        "C": "12:00, two hours before surgery",
+        "D": "13:45, fifteen minutes before surgery"
+      },
+      "answer": "C",
+      "explanation": "ASA practice guidelines allow clear fluids up to 2 hours before procedures that need anaesthesia in healthy patients, a light meal up to 6 hours before, and fried or fatty food up to 8 hours before. Fasting from midnight (A) or stopping clear fluids 8 hours before (B) is unnecessary and causes thirst, discomfort and dehydration. Drinking 15 minutes before (D) leaves too little time for the stomach to empty and raises the risk of aspiration. The anaesthetist's or department's own instructions should still be followed.",
+      "reference": "American Society of Anesthesiologists, Practice Guidelines for Preoperative Fasting and the Use of Pharmacologic Agents to Reduce the Risk of Pulmonary Aspiration (2017; updated 2023)",
+      "verified": true,
+      "verification_note": "Key checked against the ASA fasting guidelines 2017 and the 2023 update (clear liquids up to 2 h, light meal 6 h, fried or fatty food 8 h); 14:00 minus 2 h = 12:00. Reference exists."
+    },
+    {
+      "id": "NUR-MSN-051",
+      "topic": "WHO Surgical Safety Checklist",
+      "difficulty": "easy",
+      "question": "In the WHO Surgical Safety Checklist, when is the 'Time Out' carried out?",
+      "options": {
+        "A": "Before induction of anaesthesia",
+        "B": "Before the skin incision",
+        "C": "Before the patient leaves the operating room",
+        "D": "On the ward on the evening before surgery"
+      },
+      "answer": "B",
+      "explanation": "The checklist has three phases: Sign In before induction of anaesthesia (A), Time Out before the skin incision, and Sign Out before the patient leaves the operating room (C). At Time Out, team members introduce themselves by name and role and confirm the patient, site and procedure, the anticipated critical events, antibiotic prophylaxis within the last 60 minutes and display of essential imaging. Ward preparation on the evening before (D) is not one of the checklist phases.",
+      "reference": "World Health Organization, WHO Surgical Safety Checklist (2009) and WHO Guidelines for Safe Surgery 2009",
+      "verified": true,
+      "verification_note": "Key checked against the WHO Surgical Safety Checklist 2009 (Sign In before induction, Time Out before incision, Sign Out before leaving theatre; Time Out items correct). References exist."
+    },
+    {
+      "id": "NUR-MSN-052",
+      "topic": "WHO Surgical Safety Checklist",
+      "difficulty": "medium",
+      "question": "During the Sign Out phase of the WHO Surgical Safety Checklist, which item does the nurse confirm aloud with the team?",
+      "options": {
+        "A": "That the pulse oximeter is on the patient and functioning correctly",
+        "B": "That the surgical site has been marked and matches the consent form",
+        "C": "That all team members have introduced themselves by name and role",
+        "D": "That instrument, sponge and needle counts are correct and specimens labelled"
+      },
+      "answer": "D",
+      "explanation": "At Sign Out, before the patient leaves the operating room, the nurse confirms the name of the procedure performed, that the instrument, sponge and needle counts are complete, that specimens are labelled with the patient's name, and whether any equipment problems need attention, and the team reviews key concerns for recovery. A working pulse oximeter (A) and site marking (B) are checked at Sign In, before induction. Team introductions (C) take place at Time Out.",
+      "reference": "World Health Organization, WHO Surgical Safety Checklist (2009) and Implementation Manual: WHO Surgical Safety Checklist (2009)",
+      "verified": true,
+      "verification_note": "Key checked against the WHO Surgical Safety Checklist and Implementation Manual 2009 (Sign Out: nurse confirms procedure, counts, specimen labels and equipment problems; oximeter and site marking at Sign In; introductions at Time Out)."
+    },
+    {
+      "id": "NUR-MSN-053",
+      "topic": "Postoperative complications",
+      "difficulty": "medium",
+      "question": "On the sixth day after a laparotomy, a patient coughs and feels something 'give'. The nurse finds loops of bowel protruding through the opened wound. What is the most appropriate immediate action?",
+      "options": {
+        "A": "Cover the bowel with sterile saline-soaked dressings, position in low Fowler's with knees bent, and call the surgeon.",
+        "B": "Gently push the bowel back into the abdomen with sterile gloves and apply a dry dressing.",
+        "C": "Cover the wound with dry sterile gauze and help the patient walk to relieve abdominal pressure.",
+        "D": "Fasten an abdominal binder tightly over the wound and reassess the patient after four hours."
+      },
+      "answer": "A",
+      "explanation": "Evisceration is a surgical emergency: the exposed bowel is kept moist and protected with sterile saline-soaked dressings, the patient lies with the head slightly raised and knees flexed to reduce tension on the abdominal wall, nothing is given by mouth, vital signs are monitored and the surgeon is called for a return to theatre. Pushing the bowel back (B) risks injury and contamination. Dry gauze sticks to and dries the bowel, and walking raises abdominal pressure (C), while a tight binder over exposed bowel and a four-hour delay (D) are unsafe.",
+      "reference": "Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on postoperative nursing management (wound dehiscence and evisceration)",
+      "verified": true,
+      "verification_note": "Key checked against standard postoperative care (evisceration: sterile saline-moistened dressings, low Fowler's with knees flexed, nil by mouth, call the surgeon; never replace the bowel). Explanation correct."
+    },
+    {
+      "id": "NUR-MSN-054",
+      "topic": "Perioperative emergencies: malignant hyperthermia",
+      "difficulty": "hard",
+      "question": "Soon after induction of anaesthesia with sevoflurane and succinylcholine, a patient develops jaw muscle rigidity, tachycardia and a rapidly rising end-tidal carbon dioxide despite increased ventilation, and then the temperature starts to climb. Which drug is the specific treatment?",
+      "options": {
+        "A": "IV paracetamol",
+        "B": "Naloxone",
+        "C": "Dantrolene",
+        "D": "Neostigmine"
+      },
+      "answer": "C",
+      "explanation": "These are signs of malignant hyperthermia, an inherited hypermetabolic reaction of skeletal muscle to volatile anaesthetics and succinylcholine; the trigger is stopped, the patient is ventilated with 100% oxygen at a high minute volume, and dantrolene, which reduces calcium release inside muscle cells, is given urgently with active cooling. Paracetamol (A) does not treat the cause of this fever, and naloxone (B) reverses opioids. Neostigmine (D) reverses non-depolarising muscle relaxants and would not help.",
+      "reference": "Hopkins PM et al. Malignant hyperthermia 2020: Guideline from the Association of Anaesthetists (Anaesthesia, 2021)",
+      "verified": true,
+      "verification_note": "Key checked against the Association of Anaesthetists 2020 malignant hyperthermia guideline (stop triggers, 100% oxygen at high flow, dantrolene, cooling). Reference exists."
+    },
+    {
+      "id": "NUR-MSN-055",
+      "topic": "Fractures: compartment syndrome",
+      "difficulty": "hard",
+      "question": "Six hours after a plaster cast is applied for a fractured tibia, the patient has severe pain that is not relieved by opioids and that worsens when the nurse gently moves his toes passively. The pedal pulses are still palpable. What should the nurse do?",
+      "options": {
+        "A": "Raise the leg on pillows well above heart level and give another dose of analgesia.",
+        "B": "Keep the limb at heart level, inform the doctor urgently, and prepare to split or loosen the cast.",
+        "C": "Reassure the patient, because palpable pulses rule out compartment syndrome in the leg.",
+        "D": "Place ice packs over the cast and reassess the leg on the next morning's round."
+      },
+      "answer": "B",
+      "explanation": "Pain out of proportion to the injury and pain on passive stretching of the muscles are early signs of acute compartment syndrome; the limb is kept at heart level (raising it above the heart reduces arterial inflow), constricting casts and dressings are split or loosened, and the surgeon is called urgently because fasciotomy may be needed. Raising the limb high (A) further reduces perfusion. Pulses often remain palpable until late (C), and delaying assessment (D) risks permanent muscle and nerve damage.",
+      "reference": "British Orthopaedic Association, BOAST: Diagnosis and Management of Compartment Syndrome of the Limbs (2014); Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on musculoskeletal trauma (compartment syndrome)",
+      "verified": true,
+      "verification_note": "Key checked against BOAST compartment syndrome (2014) and standard care (limb at heart level, release cast or dressings, urgent surgical review; pulses persist until late). References exist."
+    },
+    {
+      "id": "NUR-MSN-056",
+      "topic": "Traction",
+      "difficulty": "easy",
+      "question": "A patient is in skin traction with weights attached. Which observation shows that the traction is being maintained correctly?",
+      "options": {
+        "A": "The weights are resting on the floor so that they stay steady.",
+        "B": "The weights are taken off during bed-making and put back afterwards.",
+        "C": "The patient's feet are pressing against the foot of the bed.",
+        "D": "The weights hang freely and the ropes run straight through the pulleys."
+      },
+      "answer": "D",
+      "explanation": "Traction works only while the pull is continuous, so the weights must hang freely without touching the floor or the bed, the ropes must move freely in the pulleys, and the patient must not slide down until the feet press on the foot of the bed. Weights on the floor (A) and feet against the bed end (C) cancel the pull. Weights are not removed (B) without a prescriber's order, because this interrupts treatment and can cause pain or displacement.",
+      "reference": "Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on musculoskeletal care modalities (care of the patient in traction)",
+      "verified": true,
+      "verification_note": "Key checked against standard traction care (weights hang freely, ropes run in the pulleys, weights not removed without an order, feet clear of the bed end). Explanation correct."
+    },
+    {
+      "id": "NUR-MSN-057",
+      "topic": "Fractures: fat embolism syndrome",
+      "difficulty": "medium",
+      "question": "Thirty-six hours after a fracture of the femoral shaft, a young man becomes confused and breathless with an SpO2 of 86%, and a pinpoint (petechial) rash appears over his chest and in his armpits. Which complication is most likely?",
+      "options": {
+        "A": "Fat embolism syndrome",
+        "B": "Compartment syndrome",
+        "C": "Osteomyelitis",
+        "D": "Delayed union of the fracture"
+      },
+      "answer": "A",
+      "explanation": "Respiratory distress, neurological change and a petechial rash over the chest, axillae or conjunctivae, typically 24-72 hours after a long-bone or pelvic fracture, are the classic features of fat embolism syndrome; treatment is supportive, with oxygen and early fixation of the fracture. Compartment syndrome (B) causes pain and swelling in the limb, not hypoxia and a rash. Osteomyelitis (C) develops over days to weeks with fever and local signs, and delayed union (D) is a late problem of bone healing.",
+      "reference": "Brunner & Suddarth's Textbook of Medical-Surgical Nursing, chapter on musculoskeletal trauma (fat embolism syndrome)",
+      "verified": true,
+      "verification_note": "Key checked against standard orthopaedic teaching (fat embolism syndrome: hypoxia, neurological change and petechiae 24-72 h after a long-bone fracture). Explanation correct."
+    },
+    {
+      "id": "NUR-MSN-058",
+      "topic": "ENT: epistaxis",
+      "difficulty": "easy",
+      "question": "An adult with an anterior nosebleed is sitting in the clinic. Which first-aid advice is correct?",
+      "options": {
+        "A": "Lie flat with the head tilted back so the blood drains down the throat.",
+        "B": "Pinch the bony upper bridge of the nose firmly for about one minute.",
+        "C": "Sit up, lean forward, and pinch the soft part of the nose firmly for 10-15 minutes.",
+        "D": "Blow the nose hard every few minutes to clear the clots from the nostril."
+      },
+      "answer": "C",
+      "explanation": "Leaning forward lets blood run out of the mouth instead of being swallowed or inhaled, and continuous firm pressure on the soft, cartilaginous part of the nose compresses Little's area, the usual bleeding site; medical help is needed if the bleeding continues despite this. Tilting the head back or lying flat (A) leads to swallowed blood, nausea and a risk of aspiration. Pressure on the bony bridge, or for only a minute (B), does not compress the bleeding point, and blowing the nose (D) dislodges clots.",
+      "reference": "Dhingra PL, Dhingra S. Diseases of Ear, Nose and Throat & Head and Neck Surgery, chapter on epistaxis",
+      "verified": true,
+      "verification_note": "Key checked against standard epistaxis first aid (sit up, lean forward, pinch the soft part for 10-15 min; Little's area). Reference exists."
+    },
+    {
+      "id": "NUR-MSN-059",
+      "topic": "Eye emergencies: chemical injury",
+      "difficulty": "easy",
+      "question": "A worker splashes an alkaline cleaning liquid into one eye and comes to the emergency department in pain. What is the nurse's first action?",
+      "options": {
+        "A": "Test visual acuity on a Snellen chart before giving any treatment.",
+        "B": "Start immediate, copious irrigation of the eye with water or 0.9% sodium chloride.",
+        "C": "Apply an eye pad and arrange an ophthalmology appointment for the next day.",
+        "D": "Instil an acidic solution to neutralise the alkali."
+      },
+      "answer": "B",
+      "explanation": "Chemicals, especially alkalis, penetrate the eye quickly, so irrigation starts immediately and continues (often for at least 15-30 minutes, checking that the pH of the tears has returned to neutral) before any other assessment. Testing acuity first (A) delays the one treatment that limits damage, so it is done after irrigation. Padding the eye and delaying review (C) allows the injury to continue, and neutralising with an acid (D) produces heat and further damage.",
+      "reference": "Khurana AK. Comprehensive Ophthalmology, chapter on ocular injuries (chemical injuries)",
+      "verified": true,
+      "verification_note": "Key checked against standard ocular chemical injury care (immediate copious irrigation before acuity testing, check pH; never neutralise). Reference exists."
+    },
+    {
+      "id": "NUR-MSN-060",
+      "topic": "ENT: instilling ear drops",
+      "difficulty": "easy",
+      "question": "To instil ear drops in an adult, how should the nurse hold the outer ear to straighten the ear canal?",
+      "options": {
+        "A": "Pull the pinna downward and backward.",
+        "B": "Press the tragus firmly inward before instilling the drops.",
+        "C": "Pull the earlobe forward.",
+        "D": "Pull the pinna upward and backward."
+      },
+      "answer": "D",
+      "explanation": "In adults the ear canal curves upward, so gently pulling the pinna upward and backward straightens it and lets the drops reach the canal, after which the patient keeps the treated ear uppermost for a few minutes. Pulling downward and backward (A) is the technique for young children (under about 3 years). Pressing the tragus before instilling (B) blocks the canal, although gentle pressure afterwards helps the drops move in, and pulling the earlobe forward (C) does not straighten the adult canal.",
+      "reference": "Potter PA, Perry AG, Stockert PA, Hall AM. Fundamentals of Nursing, chapter on medication administration (ear instillations)",
+      "verified": true,
+      "verification_note": "Key checked against Potter & Perry medication administration (adults: pinna up and back; under 3 years: down and back). Reference exists."
+    }
+  ]
+}
