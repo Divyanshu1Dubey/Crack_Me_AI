@@ -5,7 +5,7 @@ import { authAPI, analyticsAPI } from '@/lib/api';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import useSWR from 'swr';
-import { Zap, Bell, Search, CheckCheck, X, Clock, AlertTriangle, Info, Megaphone, Smartphone } from 'lucide-react';
+import { Zap, Bell, Search, CheckCheck, X, Clock, AlertTriangle, Info, Megaphone } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
@@ -13,7 +13,7 @@ import SearchDialog from '@/components/SearchDialog';
 import BrandMark from '@/components/BrandMark';
 import ExamSwitcher from '@/components/ExamSwitcher';
 import { Button } from '@/components/ui/button';
-import { usePWA } from '@/components/PWAProvider';
+import InstallAppButton from '@/components/InstallAppButton';
 import { useSidebar } from '@/context/SidebarContext';
 import { getPageTitle } from '@/lib/appShellRoutes';
 import { isUnmeteredAi, type TokenWallet } from '@/hooks/useTokenWallet';
@@ -63,13 +63,6 @@ export default function Header() {
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
   }, []);
-
-  // PWA Install Prompt Logic
-  const { promptInstall } = usePWA();
-
-  const handleInstallClick = () => {
-    promptInstall();
-  };
 
   // Fetch data
   const fetchNotifications = useCallback(async () => {
@@ -357,19 +350,11 @@ export default function Header() {
         </div>
         )}
 
-        {/* Download App button: icon-only until xl, where the label fits
-            next to the page title and the sidebar. */}
+        {/* Download App (install the website as an app, components/InstallAppButton.tsx): icon-only until xl,
+            where the label fits next to the page title and the sidebar. On phones it is in the menu drawer
+            (Sidebar), and the dashboard suggests it once. Hidden when the app is installed. */}
         <div className="hidden shrink-0 sm:block">
-          <Button
-            variant="outline"
-            size="sm"
-            className="gap-2 rounded-full border-primary/20 text-primary hover:bg-primary/10"
-            onClick={handleInstallClick}
-            aria-label="Download mobile app"
-          >
-            <Smartphone className="w-4 h-4" />
-            <span className="hidden xl:inline">Download App</span>
-          </Button>
+          <InstallAppButton variant="header" placement="header" />
         </div>
 
         {/* Exam switcher: the exam name (UPSC CMS / NEET PG / INI-CET) from

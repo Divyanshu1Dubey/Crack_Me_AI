@@ -21,6 +21,7 @@ import BrandMark from '@/components/BrandMark';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth';
 import { isPublicNavPath } from '@/components/publicNavRoutes';
+import InstallAppButton from '@/components/InstallAppButton';
 
 const ThemeToggle = dynamic(() => import('@/components/ThemeToggle'), {
     ssr: false,
@@ -44,6 +45,11 @@ export function PublicNavBar() {
                         className="hidden h-9 w-9 items-center justify-center rounded-xl border border-border/70 text-muted-foreground hover:text-foreground min-[360px]:inline-flex">
                         <Search className="h-4 w-4" aria-hidden="true" />
                     </Link>
+                    {/* Install the website as an app (one tap where the browser can; else the steps). Phones have
+                        no room here: the homepage and the footer link /download. */}
+                    <span className="max-sm:hidden">
+                        <InstallAppButton variant="icon" placement="public_nav" />
+                    </span>
                     <ThemeToggle />
                     {isAuthenticated ? (
                         <Button asChild className="rounded-xl font-semibold shadow-sm shadow-primary/10">

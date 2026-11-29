@@ -21,6 +21,7 @@ export const PUBLIC_NAV_PREFIXES = [
     '/mbbs',
     '/interns',
     '/institutions',
+    '/download',
     '/guides',
     '/tools',
     '/blog',

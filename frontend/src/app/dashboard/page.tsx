@@ -24,6 +24,7 @@ import { usePaywall } from '@/lib/paywall/paywallContext';
 import { upcomingExamDates } from '@/lib/examPatterns';
 import { BANK_SOURCE, DEFAULT_EXAM, EXAMS, isExamKey, practiceHref } from '@/lib/examCatalog';
 import { useExamTrack } from '@/components/ExamTrackProvider';
+import InstallAppSuggestion from '@/components/InstallAppSuggestion';
 import { dashboardBlocks, hiddenDashboardWidgets, type DashboardWidgetId } from '@/lib/preferences';
 import { useUiPreferences } from '@/components/customize/usePreferences';
 import { useLandingRedirect } from '@/components/customize/useLandingRedirect';
@@ -860,6 +861,8 @@ export default function DashboardPage() {
                 <Header />
                 <div className="page-container space-y-6 pb-8">
                     {!showsWelcome && <h1 className="sr-only">Dashboard</h1>}
+                    {/* Phones: install the website as an app (hidden once installed or dismissed). */}
+                    <InstallAppSuggestion />
 
                     {blocks.map((block) => block.kind === 'single' ? (
                         <Fragment key={block.id}>{widgets[block.id]()}</Fragment>

@@ -47,7 +47,7 @@ const PUBLIC_SOURCES = [
         'ui/MagicBento.tsx'].map((f) => path.join(FRONTEND, 'src/components', f)),
     ...walk(path.join(FRONTEND, 'src/lib')),
     ...walk(path.join(FRONTEND, 'src/content')),
-    ...['llms.txt', 'llms-full.txt', 'manifest.json', 'site.webmanifest'].map((f) => path.join(FRONTEND, 'public', f)),
+    ...['llms.txt', 'llms-full.txt', 'manifest.json'].map((f) => path.join(FRONTEND, 'public', f)),
 ].filter((f) => /\.(tsx?|txt|json|webmanifest)$/.test(f));
 
 // Bank claims the data does not support (prod: 1,880 active dated CMS PYQs,
@@ -89,7 +89,8 @@ test('no public page, data file or static text repeats an inflated bank size', (
     }
     assert.deepEqual(offenders, []);
     // Static files carry the same figure as the constant.
-    for (const f of ['public/llms.txt', 'public/manifest.json', 'public/site.webmanifest']) {
+    // (public/site.webmanifest, an unlinked duplicate of manifest.json, was removed 2026-11-29.)
+    for (const f of ['public/llms.txt', 'public/manifest.json']) {
         assert.ok(read(f).includes(bank.CMS_PYQ_COUNT), `${f} states ${bank.CMS_PYQ_COUNT}`);
     }
 });

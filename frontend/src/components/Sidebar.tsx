@@ -16,6 +16,7 @@
  */
 'use client';
 import { useState, useEffect, useMemo, useRef } from 'react';
+import InstallAppButton from '@/components/InstallAppButton';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { usePathname, useRouter } from 'next/navigation';
@@ -305,7 +306,8 @@ export default function Sidebar() {
                         <BrandMark href="/dashboard" compact className="min-w-0" />
                     </div>
                     <div className="flex shrink-0 items-center gap-1.5">
-                        {/* The phone header has no room for the theme toggle. */}
+                        {/* The phone header has no room for the theme toggle or the install button. */}
+                        <InstallAppButton variant="icon" placement="mobile_menu" />
                         <ThemeToggle />
                         <button
                             type="button"

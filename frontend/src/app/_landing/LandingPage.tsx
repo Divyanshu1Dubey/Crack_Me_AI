@@ -24,7 +24,8 @@ import {
   Award,
   ArrowRight,
   Crown,
-  Loader2
+  Loader2,
+  Smartphone
 } from 'lucide-react';
 import { PublicNavBar } from '@/components/PublicNav';
 import { Button } from '@/components/ui/button';
@@ -325,6 +326,13 @@ export default function LandingPage() {
                       </Link>
                     </Button>
                   </div>
+                  {/* Install the website as an app, no app store (app/download/page.tsx). */}
+                  <p className="text-sm text-muted-foreground">
+                    <Smartphone className="mr-1 inline h-4 w-4 align-[-3px] text-primary" aria-hidden="true" />
+                    On your phone or computer?{' '}
+                    <Link href="/download" className="font-semibold text-primary hover:underline">Install the app</Link>
+                    {' '}from your browser: no Play Store needed.
+                  </p>
                 </div>
               </div>
             </div>

@@ -180,6 +180,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { path: '/mbbs', priority: 0.9, changeFrequency: 'weekly' as const },
         { path: '/interns', priority: 0.85, changeFrequency: 'monthly' as const },
         { path: '/institutions', priority: 0.7, changeFrequency: 'monthly' as const },
+        // Install the website as an app (no app store)
+        { path: '/download', priority: 0.6, changeFrequency: 'monthly' as const },
 
         // Guides hub + canonical guides
         { path: '/guides', priority: 0.9, changeFrequency: 'weekly' as const },

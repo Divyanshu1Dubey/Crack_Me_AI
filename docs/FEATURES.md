@@ -719,6 +719,25 @@ merged cells cannot be written in GFM (the editor offers no merge).
 
 ---
 
+## 27. Install the website as an app (`/download`, 2026-11-29)
+
+A progressive web app: no Play Store, App Store or APK.
+
+- `public/manifest.json` (the only manifest; `id: "/"` keeps earlier installs the same app; opens on `/dashboard`;
+  shortcuts to the bank, mock tests, AI tutor and simulator).
+- `public/sw.js`, registered in production by `components/PWAProvider.tsx`: shows `public/offline.html` when a
+  page cannot load. It caches nothing else: pages, API answers and account data always come from the network.
+- `components/InstallAppButton.tsx`: opens the browser's install prompt where there is one (Chrome, Edge, Samsung
+  Internet keep it in `beforeinstallprompt`); otherwise, or after a dismissed prompt, a dialog with the steps for the
+  visitor's device (`lib/installApp.ts`: iPhone/iPad Share → Add to Home Screen, Android menu, Edge Apps, Safari
+  Add to Dock; Firefox on computers cannot install). Hidden once installed. The old button showed an `alert()`
+  and was hidden on phones.
+- Where it is offered: the app header (from 640px), the phone menu drawer, the public bar (from 640px), a line under
+  the homepage buttons, the footer, a dismissible card on the dashboard on phones (14 days after "Not now"), and the
+  `/download` page with the steps for every device. Clicks are counted as `cta_click` (`cta: install_app`).
+
+---
+
 ## Cross-Cutting Capabilities
 
 | Capability | Implementation |

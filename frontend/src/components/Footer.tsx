@@ -60,6 +60,8 @@ export default function Footer() {
                 { label: 'Question Bank', href: '/questions' },
                 { label: 'Mock Tests', href: '/tests' },
                 { label: 'Exam Simulator', href: '/simulator' },
+                // Install the website as an app (no app store): app/download/page.tsx.
+                { label: 'Download the App', href: '/download' },
                 { label: 'AI Tutor', href: '/ai-tutor' },
                 { label: 'AI Question Generator', href: '/generate' },
                 { label: 'AI Study Plan', href: '/roadmap' },
