@@ -1174,6 +1174,8 @@ class TopicNote(models.Model):
         ('ini_cet', 'INICET'),
         ('usmle', 'USMLE'),
         ('fmge', 'FMGE'),
+        ('nursing', 'Nursing officer exams'),
+        ('bcbr', 'ICMR BCBR'),
         ('other', 'Other'),
         ('all', 'All exams (combined)'),
     ]

@@ -1093,7 +1093,8 @@ class NoteSpec:
 
 def _existing_note(exam_type, is_combined, subject_id, topic_id):
     from questions.models import TopicNote
-    qs = TopicNote.objects.select_related('subject', 'topic')
+    # The bundled study notes (load_study_notes, fingerprint "study:...") are separate drafts: never rebuild over one.
+    qs = TopicNote.objects.select_related('subject', 'topic').exclude(source_fingerprint__startswith='study:')
     if topic_id:
         return qs.filter(topic_id=topic_id, exam_type=exam_type, is_combined=is_combined).first()
     return qs.filter(subject_id=subject_id, topic__isnull=True, exam_type=exam_type,

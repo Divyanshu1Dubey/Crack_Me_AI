@@ -10,7 +10,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { AlertTriangle, ArrowLeft, BookOpen } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, BookOpen, Printer } from 'lucide-react';
 import { useRequireAuth } from '@/lib/hooks/useRequireAuth';
 import { usePaywall } from '@/lib/paywall/paywallContext';
 import { loadPublishedNote } from '@/lib/notesAPI';
@@ -93,7 +93,12 @@ export default function TopicNoteReaderPage() {
           <div className="flex flex-wrap items-center gap-1.5">
             <Badge variant="outline">{examLabel(note.exam_type, note.is_combined)}</Badge>
             {isBuiltNote(note) && <Badge variant="secondary">Built from PYQs</Badge>}
+            {note.ai_generated && !isBuiltNote(note) && <Badge variant="outline">AI-assisted</Badge>}
             {!note.is_published && isAdmin && <Badge variant="warning">Draft (admin preview)</Badge>}
+            {/* The browser's print dialog saves the note as a PDF (print styles hide the app around it). */}
+            <Button type="button" variant="outline" size="sm" onClick={() => window.print()} className="ml-auto print:hidden">
+              <Printer className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" /> Save as PDF
+            </Button>
           </div>
           <h1 id="note-title" className="break-words text-2xl font-bold text-foreground">{note.title}</h1>
           {where && <p className="break-words text-sm text-muted-foreground">{where}</p>}

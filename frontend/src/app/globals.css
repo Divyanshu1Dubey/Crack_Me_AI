@@ -2666,3 +2666,39 @@ html { scroll-behavior: smooth; }
 html[data-play-app-sales="off"] [data-sale] {
   display: none !important;
 }
+
+/* Element rules belong in @layer base (tests/unit: globals.css layering). */
+@layer base {
+  /* Printing ("Save as PDF" on topic notes, or the browser's print on any page): the page's own content only, black
+     on white. The app shell's sidebar and top bar, the site nav and footer, and anything marked print:hidden go. */
+  @media print {
+    aside,
+    footer,
+    .main-content > header,
+    [data-print="hide"] {
+      display: none !important;
+    }
+    .main-content {
+      margin-left: 0 !important;
+      padding: 0 !important;
+    }
+    .page-container {
+      max-width: none !important;
+      padding: 0 !important;
+    }
+    html,
+    body {
+      background: #fff !important;
+      color: #000 !important;
+    }
+    pre,
+    table,
+    blockquote {
+      break-inside: avoid;
+    }
+    h2,
+    h3 {
+      break-after: avoid;
+    }
+  }
+}
