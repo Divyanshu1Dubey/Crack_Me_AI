@@ -7,18 +7,23 @@
  * lib/examPatterns.ts for the public pattern pages). Keep this file free of imports so Node can test it directly.
  */
 
-export type ExamKey = 'cms' | 'neet_pg' | 'ini_cet' | 'fmge' | 'mbbs' | 'usmle';
+export type ExamKey = 'cms' | 'neet_pg' | 'ini_cet' | 'fmge' | 'mbbs' | 'state_mo' | 'nursing' | 'bcbr' | 'usmle';
 
 /** Display order everywhere (switcher, settings, onboarding). */
-export const EXAM_KEYS: readonly ExamKey[] = ['cms', 'neet_pg', 'ini_cet', 'fmge', 'mbbs', 'usmle'];
+export const EXAM_KEYS: readonly ExamKey[] = ['cms', 'neet_pg', 'ini_cet', 'fmge', 'mbbs', 'state_mo', 'nursing', 'bcbr', 'usmle'];
 
 export const DEFAULT_EXAM: ExamKey = 'cms';
 
-/** The question banks (Question.exam_type). */
-export type Bank = 'cms' | 'neet_pg' | 'ini_cet';
+/** The question banks (Question.exam_type). Nursing and BCBR are original questions written for the platform. */
+export type Bank = 'cms' | 'neet_pg' | 'ini_cet' | 'nursing' | 'bcbr';
 
 /** Each bank's Question.exam_source label, as the stats and years endpoints take it (`exam_source=`). */
-export const BANK_SOURCE: Readonly<Record<Bank, string>> = { cms: 'UPSC CMS', neet_pg: 'NEET PG', ini_cet: 'INI-CET' };
+export const BANK_SOURCE: Readonly<Record<Bank, string>> = {
+    cms: 'UPSC CMS', neet_pg: 'NEET PG', ini_cet: 'INI-CET', nursing: 'Nursing', bcbr: 'BCBR',
+};
+
+/** Banks of past-paper (or recall) questions; the others are original practice questions with no exam year. */
+export const PYQ_BANKS: readonly Bank[] = ['cms', 'neet_pg', 'ini_cet'];
 
 export interface MockPattern {
     questions: number;
@@ -79,6 +84,24 @@ export const EXAMS: Readonly<Record<ExamKey, ExamInfo>> = {
         bank: 'neet_pg', bankHref: '/questions/neet-pg/practice', landing: '/mbbs',
         mock: null,
     },
+    state_mo: {
+        key: 'state_mo', name: 'State Medical Officer', code: 'SMO', profileLabel: 'State Medical Officer',
+        audience: 'State government medical officer exams: Rajasthan, Tamil Nadu, Kerala and more',
+        bank: 'neet_pg', bankHref: '/questions/neet-pg/practice', landing: '/medical-officer',
+        mock: null,
+    },
+    nursing: {
+        key: 'nursing', name: 'Nursing Officer', code: 'NURSE', profileLabel: 'Nursing Officer',
+        audience: 'AIIMS NORCET, state staff-nurse and CHO exams, M.Sc Nursing entrances',
+        bank: 'nursing', bankHref: '/questions?exam=nursing', landing: '/nursing',
+        mock: null,
+    },
+    bcbr: {
+        key: 'bcbr', name: 'BCBR', code: 'BCBR', profileLabel: 'BCBR',
+        audience: 'The research-methods course every MD, MS and DNB student must pass',
+        bank: 'bcbr', bankHref: '/questions?exam=bcbr', landing: '/bcbr',
+        mock: null,
+    },
     usmle: {
         key: 'usmle', name: 'USMLE', code: 'USMLE', profileLabel: 'USMLE',
         audience: 'The United States licensing exams (question bank in development)',
@@ -92,6 +115,10 @@ const ALIASES: Readonly<Record<string, ExamKey>> = {
     neet_pg: 'neet_pg', 'neet pg': 'neet_pg', 'neet-pg': 'neet_pg', neetpg: 'neet_pg',
     ini_cet: 'ini_cet', 'ini-cet': 'ini_cet', inicet: 'ini_cet', 'ini cet': 'ini_cet',
     fmge: 'fmge', mbbs: 'mbbs', usmle: 'usmle',
+    state_mo: 'state_mo', 'state medical officer': 'state_mo', 'state mo': 'state_mo', 'state-mo': 'state_mo',
+    nursing: 'nursing', 'nursing officer': 'nursing', norcet: 'nursing', 'aiims norcet': 'nursing',
+    'staff nurse': 'nursing', cho: 'nursing',
+    bcbr: 'bcbr', 'basic course in biomedical research': 'bcbr',
 };
 
 export function isExamKey(value: unknown): value is ExamKey {

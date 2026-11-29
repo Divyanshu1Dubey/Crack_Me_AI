@@ -10,7 +10,7 @@ import { extractApiErrorMessage } from '@/lib/api';
 import { useExamTrack } from '@/components/ExamTrackProvider';
 import { usePaywall } from '@/lib/paywall/paywallContext';
 import {
-    BANK_SOURCE, DEFAULT_EXAM, EXAMS, isExamKey, mockCardsFor, negativeMarkingLabel, type ExamKey,
+    BANK_SOURCE, DEFAULT_EXAM, EXAMS, PYQ_BANKS, isExamKey, mockCardsFor, negativeMarkingLabel, type ExamKey,
 } from '@/lib/examCatalog';
 import { GraduationCap, Play, Clock, FileText, Target, AlertTriangle, Calendar } from 'lucide-react';
 
@@ -41,10 +41,14 @@ export default function SimulatorPage() {
     const { activeTrack, hydrated: trackHydrated } = useExamTrack();
     const examType: ExamKey = isExamKey(activeTrack) ? activeTrack : DEFAULT_EXAM;
     const exam = EXAMS[examType];
-    // MBBS has no national pattern of its own: it gets NEET PG mocks, the exam that follows it.
-    const mockExam: ExamKey = exam.mock ? examType : exam.bank === 'neet_pg' ? 'neet_pg' : examType;
+    // MBBS has no national pattern of its own: it gets NEET PG mocks, the exam that follows it. State MO, nursing and
+    // BCBR have no verified pattern either: they get a timed practice test of their own bank instead.
+    const mockExam: ExamKey = exam.mock ? examType : examType === 'mbbs' ? 'neet_pg' : examType;
     const mockPattern = EXAMS[mockExam].mock;
     const bank = exam.bank;
+    // Original banks (nursing, BCBR) have no past papers to simulate.
+    const hasPapers = Boolean(bank && PYQ_BANKS.includes(bank));
+    const practiceCount = examType === 'bcbr' ? 50 : 100;
     const [years, setYears] = useState<number[]>([]);
     const [generating, setGenerating] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -113,6 +117,24 @@ export default function SimulatorPage() {
         }
     };
 
+    // A practice test for an exam without a verified pattern (mixed, 1.5 minutes a question on the server).
+    const startPracticeTest = async () => {
+        if (!isPremium) {
+            showPaywall('Mock Tests');
+            return;
+        }
+        setGenerating(true);
+        setError(null);
+        try {
+            const res = await testsAPI.generate({ test_type: 'mixed', num_questions: practiceCount, exam_type: examType });
+            router.push(`/tests/${res.data.id}`);
+        } catch (err: unknown) {
+            if (!isUpgradeRequired(err)) setError(failMessage(err, 'Failed to generate the practice test. Please try again.'));
+        } finally {
+            setGenerating(false);
+        }
+    };
+
     const startPyqSimulation = async () => {
         if (!pyqYear || !bank) return;
         setGenerating(true);
@@ -145,7 +167,11 @@ export default function SimulatorPage() {
                         {trackHydrated ? `${exam.name} Exam Simulator` : 'Exam Simulator'}
                     </h1>
                     <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-                        {trackHydrated ? `Full mocks in the ${EXAMS[mockExam].name} pattern and year papers, under timed conditions` : 'Full mocks and year papers, under timed conditions'}
+                        {!trackHydrated
+                            ? 'Full mocks and year papers, under timed conditions'
+                            : mockPattern
+                                ? `Full mocks in the ${EXAMS[mockExam].name} pattern${hasPapers ? ' and year papers' : ''}, under timed conditions`
+                                : `Timed ${exam.name} practice tests, under exam conditions`}
                         {trackHydrated && (
                             <>
                                 {' · '}
@@ -184,7 +210,7 @@ export default function SimulatorPage() {
                 <div className="glass-card p-6 mb-8">
                     <h2 className="font-bold mb-3 flex items-center gap-2">
                         <AlertTriangle className="w-5 h-5" style={{ color: '#f59e0b' }} />
-                        About the {EXAMS[mockExam].name} pattern
+                        {mockPattern || examType === 'cms' ? `About the ${EXAMS[mockExam].name} pattern` : `About ${exam.name} practice`}
                     </h2>
                     {examType === 'cms' ? (
                         <div className="grid md:grid-cols-3 gap-4 text-sm" style={{ color: 'var(--text-secondary)' }}>
@@ -204,7 +230,12 @@ export default function SimulatorPage() {
                             </div>
                             <div><strong style={{ color: 'var(--text-primary)' }}>Marking:</strong> {negativeMarkingLabel(mockPattern.negativeFraction)}</div>
                         </div>
-                    ) : null}
+                    ) : (
+                        <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                            We have not verified an official pattern for {exam.name} exams, so these are practice tests: {practiceCount} questions
+                            timed at 1.5 minutes a question, with no negative marking. Check your exam&apos;s official notice for its pattern.
+                        </p>
+                    )}
                     {mockExam !== examType && (
                         <p className="mt-3 text-xs" style={{ color: 'var(--text-secondary)' }}>
                             {exam.name} has no national exam pattern of its own, so these are NEET PG mocks: the postgraduate entrance exam that follows MBBS.
@@ -220,16 +251,18 @@ export default function SimulatorPage() {
                 {/* Tabs */}
                 <div className="flex gap-2 mb-6">
                     <button onClick={() => setActiveTab('mock')}
-                        className={`px-5 py-2 rounded-lg font-semibold text-sm transition-all flex items-center gap-2 ${activeTab === 'mock' ? 'btn-primary' : 'btn-secondary'}`}>
-                        <FileText className="w-4 h-4" /> Full Mock Exams
+                        className={`px-5 py-2 rounded-lg font-semibold text-sm transition-all flex items-center gap-2 ${activeTab === 'mock' || !hasPapers ? 'btn-primary' : 'btn-secondary'}`}>
+                        <FileText className="w-4 h-4" /> {mockPattern || examType === 'cms' ? 'Full Mock Exams' : 'Practice Tests'}
                     </button>
-                    <button onClick={() => setActiveTab('pyq')}
-                        className={`px-5 py-2 rounded-lg font-semibold text-sm transition-all flex items-center gap-2 ${activeTab === 'pyq' ? 'btn-primary' : 'btn-secondary'}`}>
-                        <Calendar className="w-4 h-4" /> PYQ Year Simulation
-                    </button>
+                    {hasPapers && (
+                        <button onClick={() => setActiveTab('pyq')}
+                            className={`px-5 py-2 rounded-lg font-semibold text-sm transition-all flex items-center gap-2 ${activeTab === 'pyq' ? 'btn-primary' : 'btn-secondary'}`}>
+                            <Calendar className="w-4 h-4" /> PYQ Year Simulation
+                        </button>
+                    )}
                 </div>
 
-                {activeTab === 'mock' ? (
+                {activeTab === 'mock' || !hasPapers ? (
                     <div className="grid md:grid-cols-2 gap-6">
                         {examType === 'cms' ? CMS_PAPERS.map((paper, i) => (
                             <div key={paper.key} className="glass-card p-8 animate-pulse-glow">
@@ -256,7 +289,27 @@ export default function SimulatorPage() {
                                     <Play className="w-5 h-5" /> {generating ? 'Generating...' : 'Start Simulation'}
                                 </button>
                             </div>
-                        )) : cards.map((card, i) => (
+                        )) : cards.length === 0 ? (
+                            <div className="glass-card p-8">
+                                <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
+                                    style={{ background: `${MOCK_COLORS[0]}15`, color: MOCK_COLORS[0] }}>
+                                    <FileText className="w-7 h-7" />
+                                </div>
+                                <h3 className="text-xl font-bold mb-2">{exam.name} practice test</h3>
+                                <p className="text-sm mb-4" style={{ color: 'var(--text-secondary)' }}>
+                                    {practiceCount} questions from every subject of the {bank ? BANK_SOURCE[bank] : exam.name} bank. A practice test, not an official pattern.
+                                </p>
+                                <div className="flex flex-wrap items-center gap-4 mb-6 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                                    <span className="flex items-center gap-1"><Target className="w-4 h-4" /> {practiceCount} Qs</span>
+                                    <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {Math.round(practiceCount * 1.5)} min</span>
+                                    <span>No negative marking</span>
+                                </div>
+                                <button onClick={startPracticeTest} disabled={generating || !trackHydrated}
+                                    className="btn-primary w-full justify-center py-3 text-base">
+                                    <Play className="w-5 h-5" /> {generating ? 'Generating...' : 'Start Practice Test'}
+                                </button>
+                            </div>
+                        ) : cards.map((card, i) => (
                             <div key={card.label} className="glass-card p-8 animate-pulse-glow">
                                 <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
                                     style={{ background: `${MOCK_COLORS[i % 2]}15`, color: MOCK_COLORS[i % 2] }}>

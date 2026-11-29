@@ -17,6 +17,12 @@ python manage.py reconcile_legacy_subscriptions || true
 
 # Seeds an EMPTY question bank only; a live bank is never touched.
 python manage.py seed_question_bank
+# The original nursing and BCBR banks (backend/fixtures/original/): verified questions only, each added once, never
+# changed afterwards (editors may edit them in the admin). Then their free showcase questions (10 per bank) and the
+# practice sets of the state MO, nursing and BCBR tracks (each created once).
+python manage.py load_original_bank --apply || true
+python manage.py seed_free_showcase || true
+python manage.py create_practice_sets --apply || true
 python manage.py seed_blogs || true
 # Unpublished blog drafts from the question bank (paper analyses, topic-wise PYQs), each slug created once; editors
 # review and publish them at /admin/blog (blog_engine/pyq_drafts.py).

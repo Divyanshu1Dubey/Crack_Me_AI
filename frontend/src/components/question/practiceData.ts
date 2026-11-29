@@ -614,6 +614,11 @@ const EXAM_PARAM_TO_TYPE: Record<string, string> = {
     'usmle': 'usmle',
     // No Medical Officer rows yet: the CMS bank stands in.
     'medical-officer': 'cms',
+    // Original banks written for the platform (backend/fixtures/original/).
+    'nursing': 'nursing',
+    'nursing-officer': 'nursing',
+    'norcet': 'nursing',
+    'bcbr': 'bcbr',
 };
 
 const EXAM_TYPE_LABEL: Record<string, string> = {
@@ -622,6 +627,8 @@ const EXAM_TYPE_LABEL: Record<string, string> = {
     ini_cet: 'INI-CET',
     fmge: 'FMGE',
     usmle: 'USMLE',
+    nursing: 'Nursing',
+    bcbr: 'BCBR',
 };
 
 function normaliseExamParam(raw: string | null | undefined): string {

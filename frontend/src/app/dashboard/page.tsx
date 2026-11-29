@@ -720,7 +720,7 @@ export default function DashboardPage() {
                                     </CardDescription>
                                 </div>
                                 {/* Exam Stats Toggle */}
-                                <div className="flex rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-border shrink-0">
+                                <div className="flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-border shrink-0">
                                     {Object.values(BANK_SOURCE).map((source) => (
                                         <button
                                             key={source}

@@ -18,7 +18,8 @@ class TargetExamProfileTests(TestCase):
 
     def test_any_label_or_slug_is_stored_as_the_exams_profile_label(self):
         for sent, stored in (('neet-pg', 'NEET PG'), ('NEET PG', 'NEET PG'), ('ini_cet', 'INI-CET'), ('fmge', 'FMGE'),
-                             ('MBBS', 'MBBS'), ('usmle', 'USMLE'), ('UPSC CMS', 'UPSC CMS')):
+                             ('MBBS', 'MBBS'), ('usmle', 'USMLE'), ('NORCET', 'Nursing Officer'), ('bcbr', 'BCBR'),
+                             ('state medical officer', 'State Medical Officer'), ('UPSC CMS', 'UPSC CMS')):
             r = self.client.patch(PROFILE, {'target_exam': sent}, format='json')
             self.assertEqual(r.status_code, 200, r.data)
             self.user.refresh_from_db()
@@ -40,6 +41,9 @@ class ExamCatalogTests(SimpleTestCase):
         self.assertEqual(bank_for('MBBS'), 'neet_pg')
         self.assertIsNone(bank_for('USMLE'))
         self.assertEqual(bank_for('UPSC CMS'), 'cms')
+        self.assertEqual(bank_for('Nursing Officer'), 'nursing')
+        self.assertEqual(bank_for('BCBR'), 'bcbr')
+        self.assertEqual(bank_for('State Medical Officer'), 'neet_pg')
 
     def test_labels_and_unknown_values(self):
         self.assertEqual(exam_key('NEET PG'), 'neet_pg')

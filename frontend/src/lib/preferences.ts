@@ -76,7 +76,7 @@ export const SIDEBAR_SECTIONS: readonly NavSectionDef[] = [
             { id: 'resources', href: '/resources', iconName: 'resources-folder', label: 'Resources' },
             { id: 'textbooks', href: '/textbooks', iconName: 'textbooks-open-book', label: 'Textbooks' },
             // Government doctor jobs concern every MBBS graduate, whatever the exam (not USMLE candidates).
-            { id: 'jobs', href: '/jobs', iconName: 'briefcase', label: 'Jobs Portal', requireTrack: ['cms', 'neet_pg', 'ini_cet', 'fmge', 'mbbs'] },
+            { id: 'jobs', href: '/jobs', iconName: 'briefcase', label: 'Jobs Portal', requireTrack: ['cms', 'neet_pg', 'ini_cet', 'fmge', 'mbbs', 'state_mo'] },
             { id: 'trends', href: '/trends', iconName: 'trends-graph', label: 'Exam Trends' },
             { id: 'upload', href: '/upload', iconName: 'upload-train', label: 'Upload & Train', adminOnly: true },
         ],

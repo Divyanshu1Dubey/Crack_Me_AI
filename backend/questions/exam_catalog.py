@@ -12,13 +12,18 @@ Patterns are the official ones, as checked:
   answered in 210 minutes"); +4 / -1 marking.
 - INI-CET: 200 questions in 180 minutes, one third of a mark off for a wrong answer (frontend INI_CET_PATTERN).
 - FMGE: 300 questions in two parts of 150, 150 minutes each, no negative marking (frontend FMGE_PATTERN).
+
+State medical-officer exams, nursing-officer exams (AIIMS NORCET, state staff-nurse, CHO) and BCBR have no mock
+pattern here: their official patterns were not verified (docs/strategy/crack-cms-8/expansion_exams_and_fields.md),
+so they get practice tests, never an "official pattern" mock. The nursing and BCBR banks are original questions
+written for the platform (backend/fixtures/original/).
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Optional
 
-EXAM_KEYS = ('cms', 'neet_pg', 'ini_cet', 'fmge', 'mbbs', 'usmle')
+EXAM_KEYS = ('cms', 'neet_pg', 'ini_cet', 'fmge', 'mbbs', 'state_mo', 'nursing', 'bcbr', 'usmle')
 DEFAULT_EXAM = 'cms'
 
 
@@ -82,6 +87,24 @@ EXAMS: dict[str, Exam] = {
         prompt_context='an MBBS student in India preparing for university (professional) examinations, who needs clear '
                        'concepts, standard textbook facts and answers that also help later with NEET PG',
     ),
+    'state_mo': Exam(
+        key='state_mo', name='State Medical Officer', profile_label='State Medical Officer', bank='neet_pg',
+        prompt_context='a candidate for a state government medical officer recruitment exam in India (for example the '
+                       'Rajasthan, Tamil Nadu or Kerala medical officer exams), which test MBBS-level knowledge across '
+                       'the clinical and pre-clinical subjects',
+    ),
+    'nursing': Exam(
+        key='nursing', name='Nursing Officer', profile_label='Nursing Officer', bank='nursing',
+        prompt_context='a nursing officer aspirant in India (AIIMS NORCET, state staff-nurse and Community Health Officer '
+                       'exams, M.Sc Nursing entrances), who needs nursing-focused answers: assessment, nursing care, '
+                       'patient safety, Indian national health programmes and the Indian Nursing Council syllabus',
+    ),
+    'bcbr': Exam(
+        key='bcbr', name='BCBR', profile_label='BCBR', bank='bcbr',
+        prompt_context='a medical postgraduate in India preparing for the ICMR-NIE Basic Course in Biomedical Research '
+                       '(BCBR): research questions, study designs, bias, sampling and sample size, biostatistics, '
+                       'research ethics (ICMR guidelines 2017) and scientific writing',
+    ),
     'usmle': Exam(
         key='usmle', name='USMLE', profile_label='USMLE', bank=None,
         prompt_context='a USMLE Step 1 or Step 2 CK candidate preparing for the United States licensing exams',
@@ -94,6 +117,10 @@ _ALIASES = {
     'neet_pg': 'neet_pg', 'neet pg': 'neet_pg', 'neet-pg': 'neet_pg', 'neetpg': 'neet_pg',
     'ini_cet': 'ini_cet', 'ini-cet': 'ini_cet', 'inicet': 'ini_cet', 'ini cet': 'ini_cet',
     'fmge': 'fmge', 'mbbs': 'mbbs', 'usmle': 'usmle',
+    'state_mo': 'state_mo', 'state medical officer': 'state_mo', 'state mo': 'state_mo', 'state-mo': 'state_mo',
+    'nursing': 'nursing', 'nursing officer': 'nursing', 'norcet': 'nursing', 'aiims norcet': 'nursing',
+    'staff nurse': 'nursing', 'cho': 'nursing',
+    'bcbr': 'bcbr', 'basic course in biomedical research': 'bcbr',
 }
 
 

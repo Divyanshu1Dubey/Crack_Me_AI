@@ -90,7 +90,8 @@ class ShowcasePerBankTests(_BankData):
         self.assertEqual([row.position for row in rows], list(range(count)), (exam_type, year))
 
     def test_a_neet_pg_year_and_a_cms_year_each_get_their_own_free_questions(self):
-        self.assertEqual(SHOWCASE_BANKS, ('cms', 'neet_pg', 'ini_cet'))
+        # The original nursing and BCBR banks (backend/fixtures/original) have their own free questions too.
+        self.assertEqual(SHOWCASE_BANKS, ('cms', 'neet_pg', 'ini_cet', 'nursing', 'bcbr'))
         summary = _seed()
 
         self._assert_bank_rows('cms', 2024, self.cms_2024, SHOWCASE_PER_YEAR)
@@ -120,7 +121,7 @@ class ShowcasePerBankTests(_BankData):
         self.assertEqual(ensure_showcase_for_year(2024), 25)
         self.assertEqual(
             {bank: len(_rows(bank, 2024)) for bank in SHOWCASE_BANKS},
-            {'cms': 10, 'neet_pg': 10, 'ini_cet': 5},
+            {'cms': 10, 'neet_pg': 10, 'ini_cet': 5, 'nursing': 0, 'bcbr': 0},
         )
         self.assertFalse(FreeShowcaseQuestion.objects.filter(year=2023).exists())
 
@@ -249,7 +250,7 @@ class FillIsIdempotentTests(_BankData):
         # Every deploy runs it (release.sh and start_web.sh both migrate): one query per bank for its
         # years, one count of the rows, one for the scholarship warning; the ini_cet 2024 bank and year
         # has fewer than ten questions and is looked at again (two queries).
-        self.assertLessEqual(len(queries), 7, [q['sql'] for q in queries])
+        self.assertLessEqual(len(queries), 4 + len(SHOWCASE_BANKS), [q['sql'] for q in queries])
         self.assertEqual(ensure_showcase_for_year(2024), 0)
         self.assertEqual(ensure_showcase('neet_pg', 2023), 0)
 

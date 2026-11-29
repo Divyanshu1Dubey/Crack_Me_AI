@@ -32,6 +32,9 @@ class Test(models.Model):
         ('usmle', 'USMLE'),
         ('fmge', 'FMGE'),
         ('mbbs', 'MBBS'),
+        ('state_mo', 'State Medical Officer'),
+        ('nursing', 'Nursing Officer'),
+        ('bcbr', 'BCBR'),
     ]
 
     title = models.CharField(max_length=300)

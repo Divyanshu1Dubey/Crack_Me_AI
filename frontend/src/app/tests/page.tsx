@@ -182,6 +182,9 @@ export default function TestsPage() {
     const examType: ExamKey = isExamKey(activeTrack) ? activeTrack : DEFAULT_EXAM;
     const exam = EXAMS[examType];
     const bankExam = exam.bank ?? examType;
+    // Published tests: FMGE and MBBS see the NEET PG library (they have none of their own); every other exam its own
+    // (the state MO track has the Rajasthan practice set, nursing and BCBR their practice tests).
+    const libraryExam = examType === 'fmge' || examType === 'mbbs' ? bankExam : examType;
 
     // Freemium (Task 11): a user is "premium" if they have an active
     // subscription OR are admin/staff — same source of truth as the
@@ -192,7 +195,7 @@ export default function TestsPage() {
         user?.is_admin === true;
 
     const fetchTests = (scope: ListScope, page: number) =>
-        testsAPI.list({ exam_type: scope === 'library' ? bankExam : examType, scope, page: String(page) });
+        testsAPI.list({ exam_type: scope === 'library' ? libraryExam : examType, scope, page: String(page) });
 
     useEffect(() => {
         // Wait for the exam: listing UPSC CMS first and then the student's exam showed the wrong tests.

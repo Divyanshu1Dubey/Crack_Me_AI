@@ -357,6 +357,8 @@ class ExamCatalogConsistencyTests(SimpleTestCase):
         self.assertEqual(te_views.EXAM_MARKING, {
             'cms': (True, 0.33), 'neet_pg': (True, 0.25), 'ini_cet': (True, 0.33),
             'fmge': (False, 0.0), 'mbbs': (False, 0.0), 'usmle': (False, 0.0),
+            # No verified pattern: practice tests without negative marking.
+            'state_mo': (False, 0.0), 'nursing': (False, 0.0), 'bcbr': (False, 0.0),
         })
         self.assertEqual((te_views.FULL_PAPER_QUESTIONS, te_views.CMS_PAPER_MINUTES), (120, 120))
 

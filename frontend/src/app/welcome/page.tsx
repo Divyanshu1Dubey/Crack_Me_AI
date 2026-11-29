@@ -23,6 +23,9 @@ const OFFER: Readonly<Record<ExamKey, string>> = {
     ini_cet: `INI-CET recall questions (${INI_CET_QUESTION_COUNT}), the NEET PG bank for every subject, and timed tests`,
     fmge: `Practice from our ${NEET_PG_QUESTION_COUNT}-question NEET PG bank (the same 19 subjects) and FMGE-pattern mocks`,
     mbbs: 'Subject-by-subject practice for all 19 MBBS subjects, the AI tutor, flashcards and calculators',
+    state_mo: 'The 19-subject MBBS bank, a Rajasthan medical officer practice set and the government-doctor jobs board',
+    nursing: 'An original nursing bank across 12 subjects (fundamentals to community health), timed practice tests and the AI tutor',
+    bcbr: 'Original practice questions for every BCBR module, a practice final and the biostatistics calculators',
     usmle: 'The AI tutor, flashcards and the medical calculators; the USMLE question bank is in development',
 };
 

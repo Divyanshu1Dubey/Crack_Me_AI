@@ -11,6 +11,8 @@ const LABELS: Record<string, { label: string; tone: string }> = {
   recall: { label: "Recall", tone: "bg-amber-500/80 text-black" },
   coaching_compiled: { label: "Coaching Compiled", tone: "bg-violet-500/80 text-white" },
   official_compiled: { label: "Official", tone: "bg-emerald-500/80 text-black" },
+  // Written for CrackCMS (nursing, BCBR): not from any exam paper.
+  original: { label: "Original practice", tone: "bg-sky-500/80 text-black" },
 };
 
 export default function RecallBadge({ status }: { status?: string | null }) {

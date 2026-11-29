@@ -56,7 +56,7 @@ const content: ExamLandingContent = {
         { q: 'What is the salary of a Medical Officer?', a: 'Central government Medical Officers are paid as per Pay Level-10 (₹56,100 - ₹1,77,500) plus Non-Practising Allowance (NPA), rural allowance, and HRA. State salaries vary.' },
         { q: 'Which is the easiest MO exam?', a: 'State NHM and ESI Corporation recruitments typically have shorter syllabi and predictable MCQ patterns. UPSC CMS is the most prestigious central MO exam.' },
         { q: 'How to crack MO exam in 3 months?', a: 'Solve 3,000+ PYQs, focus on PSM and Medicine (highest weightage), take 6 full mocks, and use AI tutor for reasoning on tricky clinical MCQs.' },
-        { q: 'Does CrackCMS cover my state?', a: 'Not with state-specific question sets yet. The UPSC CMS bank and the core subjects (Medicine, PSM, Surgery, OBG, Paediatrics) cover most of what state MO exams test; check your state PSC notification for its exact pattern.' },
+        { q: 'Does CrackCMS cover my state?', a: 'Rajasthan has a practice set for its 2026 medical officer exam; other states do not have state-specific sets yet. Choose State Medical Officer as your exam to practise the 19-subject MBBS bank, and check your state notification for its exact pattern.' },
     ],
     accentFrom: 'from-sky-600',
     accentTo: 'to-blue-700',
@@ -71,6 +71,32 @@ export default function MedicalOfficerPage() {
     return (
         <>
             <ExamLandingLayout content={content}>
+                {/* Rajasthan practice set (tests_engine create_practice_sets, exam track 'state_mo'). The date is from a
+                    news report (docs/strategy/crack-cms-8/expansion_exams_and_fields.md [I59], medium-low): say so. */}
+                <section aria-labelledby="rajasthan-title" className="mx-auto max-w-5xl px-4 pb-10 sm:px-6">
+                    <div className="rounded-2xl border border-primary/30 bg-primary/5 p-6">
+                        <p className="text-xs font-bold uppercase tracking-wider text-primary">New: Rajasthan</p>
+                        <h2 id="rajasthan-title" className="mt-1 text-2xl font-bold">Rajasthan medical officer exam 2026: practice set</h2>
+                        <p className="mt-2 text-sm text-muted-foreground">
+                            A news report gives 13 December 2026 for the RUHS-conducted test for 600 medical officer posts
+                            (<a href="https://medicine.careers360.com/articles/ruhs-medical-officer-2026-exam-date" target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">Careers360</a>,
+                            updated 14 September 2026). Confirm the date, pattern and syllabus on the official RUHS notice before you plan around it.
+                        </p>
+                        <ul className="mt-3 space-y-1 text-sm">
+                            <li>• 100 single-best-answer questions across the MBBS subjects, from our NEET PG and UPSC CMS banks</li>
+                            <li>• Timed at 120 minutes, no negative marking: a practice set, not the official pattern</li>
+                            <li>• In the app: choose <strong>State Medical Officer</strong> as your exam, then open Mock Tests</li>
+                        </ul>
+                        <div className="mt-4 flex flex-wrap gap-3">
+                            <Link href="/register" className="inline-flex items-center rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+                                Start free <ArrowRight className="ml-1 h-4 w-4" />
+                            </Link>
+                            <Link href="/government-doctor-jobs" className="inline-flex items-center rounded-xl border border-border px-4 py-2.5 text-sm font-semibold hover:bg-muted/50">
+                                Government doctor jobs
+                            </Link>
+                        </div>
+                    </div>
+                </section>
                 <div className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
                     <h2 className="text-2xl font-bold mb-6">Career Paths After Medical Officer Exam</h2>
                     <div className="grid gap-4 sm:grid-cols-3">

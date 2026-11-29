@@ -182,6 +182,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { path: '/institutions', priority: 0.7, changeFrequency: 'monthly' as const },
         // Install the website as an app (no app store)
         { path: '/download', priority: 0.6, changeFrequency: 'monthly' as const },
+        // New exam tracks and the free library (2026-11-29)
+        { path: '/nursing', priority: 0.9, changeFrequency: 'weekly' as const },
+        { path: '/bcbr', priority: 0.8, changeFrequency: 'monthly' as const },
+        { path: '/free-medical-books', priority: 0.8, changeFrequency: 'monthly' as const },
 
         // Guides hub + canonical guides
         { path: '/guides', priority: 0.9, changeFrequency: 'weekly' as const },

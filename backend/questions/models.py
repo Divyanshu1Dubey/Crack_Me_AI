@@ -85,6 +85,9 @@ class Subject(models.Model):
         ('ini_cet', 'INI-CET'),
         ('usmle', 'USMLE'),
         ('fmge', 'FMGE'),
+        # Original banks written for the platform (backend/fixtures/original/).
+        ('nursing', 'Nursing'),
+        ('bcbr', 'BCBR'),
     ]
 
     name = models.CharField(max_length=100, unique=True)
@@ -140,6 +143,9 @@ class Question(models.Model):
         ('ini_cet', 'INI-CET'),
         ('usmle', 'USMLE'),
         ('fmge', 'FMGE'),
+        # Original banks written for the platform (backend/fixtures/original/).
+        ('nursing', 'Nursing'),
+        ('bcbr', 'BCBR'),
     ]
 
     # Core fields
@@ -277,6 +283,8 @@ class Question(models.Model):
         ('recall', 'Recall'),
         ('coaching_compiled', 'Coaching Compiled'),
         ('official_compiled', 'Official / Compiled'),
+        # Written for the platform, not from any exam (backend/fixtures/original/, load_original_bank).
+        ('original', 'Original practice question'),
     ]
     QUESTION_TYPE_CHOICES = [
         ('single_best', 'Single Best Answer'),

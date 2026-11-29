@@ -8,11 +8,11 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-    BANK_SOURCE, EXAMS, EXAM_KEYS, examKey, mockCardsFor, negativeMarkingLabel, practiceHref, resolveExam,
+    BANK_SOURCE, EXAMS, EXAM_KEYS, PYQ_BANKS, examKey, mockCardsFor, negativeMarkingLabel, practiceHref, resolveExam,
 } from '../../src/lib/examCatalog.ts';
 import { EXAM_CODES, EXAM_LABELS } from '../../src/lib/appShellRoutes.ts';
 
@@ -110,7 +110,34 @@ test('each exam offers its own full mocks in the official pattern', () => {
     assert.equal(negativeMarkingLabel(0), 'No negative marking');
     assert.equal(negativeMarkingLabel(1 / 3), '−⅓ of the marks per wrong answer');
     // The stats endpoint's exam_source labels; INI-CET has its own bank (it was folded into NEET PG on the dashboard).
-    assert.deepEqual(BANK_SOURCE, { cms: 'UPSC CMS', neet_pg: 'NEET PG', ini_cet: 'INI-CET' });
+    assert.deepEqual(BANK_SOURCE, { cms: 'UPSC CMS', neet_pg: 'NEET PG', ini_cet: 'INI-CET', nursing: 'Nursing', bcbr: 'BCBR' });
+    assert.deepEqual([...PYQ_BANKS], ['cms', 'neet_pg', 'ini_cet']);
+});
+
+test('the state MO, nursing and BCBR tracks: their banks, pages and practice (no unverified pattern)', () => {
+    assert.equal(EXAMS.state_mo.bank, 'neet_pg');
+    assert.equal(EXAMS.nursing.bank, 'nursing');
+    assert.equal(EXAMS.bcbr.bank, 'bcbr');
+    for (const key of ['state_mo', 'nursing', 'bcbr'] as const) {
+        // No official pattern was verified for these exams: practice tests only.
+        assert.equal(EXAMS[key].mock, null, key);
+        assert.deepEqual(mockCardsFor(key), [], key);
+        assert.ok(existsSync(path.join(FRONTEND, 'src', 'app', ...EXAMS[key].landing.split('/').filter(Boolean), 'page.tsx')), key);
+    }
+    assert.equal(examKey('NORCET'), 'nursing');
+    assert.equal(examKey('State Medical Officer'), 'state_mo');
+    assert.equal(examKey('Basic Course in Biomedical Research'), 'bcbr');
+    // "Medical Officer" alone stays UPSC CMS, the central medical officer exam.
+    assert.equal(examKey('Medical Officer'), 'cms');
+    assert.equal(practiceHref('nursing'), '/questions?exam=nursing');
+    const welcome = read('src', 'app', 'welcome', 'page.tsx');
+    for (const key of ['state_mo', 'nursing', 'bcbr']) assert.match(welcome, new RegExp(`\\n    ${key}: '`), key);
+    const simulator = read('src', 'app', 'simulator', 'page.tsx');
+    assert.match(simulator, /const mockExam: ExamKey = exam\.mock \? examType : examType === 'mbbs' \? 'neet_pg' : examType;/);
+    assert.match(simulator, /test_type: 'mixed', num_questions: practiceCount, exam_type: examType/);
+    assert.match(read('src', 'app', 'tests', 'page.tsx'), /const libraryExam = examType === 'fmge' \|\| examType === 'mbbs' \? bankExam : examType;/);
+    const sitemap = read('src', 'app', 'sitemap.ts');
+    for (const route of ['/nursing', '/bcbr', '/free-medical-books']) assert.match(sitemap, new RegExp(`path: '${route}'`), route);
 });
 
 test('the Test Center, simulator, dashboard and AI pages follow the chosen exam', () => {
