@@ -9,18 +9,18 @@ django-filter>=26.2
 Pillow>=11.3
 python-dotenv>=1.2.4
 dj-database-url>=3.1.2
-psycopg[binary]>=3.3.8
+psycopg[binary]>=3.3.9
 google-generativeai>=0.8.6
-google-genai>=2.34.0
+google-genai>=3.6.1
 groq>=1.7.0
-openai>=3.45.0
-gunicorn>=26.2.0
+openai>=3.60.0
+gunicorn>=27.0.1
 whitenoise>=6.12.0
-cerebras-cloud-sdk>=1.91.0
-cohere>=7.3.0
+cerebras-cloud-sdk>=2.0.0
+cohere>=7.3.2
 together>=2.36.0
 # Phase 4E: Login security — brute-force protection
-django-axes>=9.0.0
+django-axes>=9.1.0
 # Argon2 password hasher (industry-standard, PWH winner)
 argon2-cffi>=25.1.0
 # Django-native sign-in (AUTH_PROVIDER=django). Both were only transitive
@@ -31,13 +31,13 @@ argon2-cffi>=25.1.0
 # 2.49.0.dev0 pre-release is not on PyPI, so a pin to it breaks deploys).
 # 2.40 has everything the verifier uses (a list of audiences, clock skew).
 bcrypt==5.0.0
-google-auth>=2.62.1,<3
+google-auth>=2.63.1,<3
 # Phase 7: Monitoring & structured logging
-sentry-sdk[django]>=2.73.0,<3  # 3.0 rejects send_default_pii: an unpinned install broke the 2026-11-28 deploy
-ddtrace>=4.16.1
+sentry-sdk[django]>=3.0.1,<4  # 3.0 rejects send_default_pii: an unpinned install broke the 2026-11-28 deploy
+ddtrace>=4.17.2
 python-json-logger>=4.2.0
 # PDF parsing for NEET PG
-PyMuPDF>=2.1
+PyMuPDF>=2.2
 # Admin Import Center parsers (material_importer/parser/: DOCX, PDF, PPTX).
 # They import these lazily and report "not installed" errors without them,
 # so every DOCX/PDF/PPTX upload failed on deploys built from this file.
@@ -47,7 +47,7 @@ python-pptx==1.0.2
 # Phase 10: Redis cache (optional — falls back to local memory if Redis unavailable)
 django-redis>=7.0.0
 # Supabase admin operations
-supabase>=2.34.0
+supabase>=2.34.1
 razorpay>=2.0.1
 # Phase 3: Video generation & Background tasks
 edge-tts>=7.3.1
@@ -55,7 +55,7 @@ edge-tts>=7.3.1
 moviepy>=2.2.1,<3
 django-q2>=1.11.1
 # Knowledge Base: embeddings + optional pgvector + local reranker
-sentence-transformers>=6.2.0
+sentence-transformers>=6.3.0
 # The servers have no GPU: install the CPU build of PyTorch (pulled in by
 # sentence-transformers). The default Linux wheel bundles ~3 GB of CUDA
 # libraries, which overflowed Railway's build disk. Pinned to an exact +cpu
@@ -63,16 +63,16 @@ sentence-transformers>=6.2.0
 # Railway runs Python 3.12 (backend/.python-version); 2.15.0+cpu has cp312 wheels.
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.15.0+cpu; sys_platform == "linux"
-numpy>=2.5.4
+numpy>=2.5.5
 # Security floors for transitive dependencies: the first versions without
 # known advisories (pip-audit, 2026-11-01). Without them pip keeps older,
 # vulnerable copies that are already installed or cached in a build layer.
 # Raise them when pip-audit reports new advisories.
 aiohttp>=3.14.5
 anyio>=4.16.0
-certifi>=2026.10.23
+certifi>=2026.11.20
 cryptography>=50.0.2
-filelock>=4.2.8
+filelock>=4.3.2
 fsspec>=2026.9.0
 h2>=4.4.1
 hpack>=4.2.0
